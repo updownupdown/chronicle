@@ -1,0 +1,70 @@
+:root {
+  /* Dark Oak Tabletop Surface (Single unified aesthetic — no light/dark switcher) */
+  --oak-deep: #15100c;
+  --oak-base: #1d1611;
+  --oak-panel: #271f18;
+  --oak-panel-hover: #31271f;
+  --oak-border: rgba(235, 222, 200, 0.14);
+  --oak-border-strong: rgba(235, 222, 200, 0.28);
+
+  /* Pale UI Text over Dark Oak */
+  --ui-ink: #f3ece0;
+  --ui-ink-secondary: #cbbda9;
+  --ui-ink-muted: #988a78;
+
+  /* Brass & Tactile Tabletop Accents */
+  --brass: #dca754;
+  --brass-bright: #e9be74;
+  --brass-soft: rgba(220, 167, 84, 0.16);
+  --accent: #d46945;
+  --accent-hover: #e27854;
+  --accent-ink: #1a120d;
+
+  --good: #6cb380;
+  --good-soft: rgba(108, 179, 128, 0.18);
+  --warn: #e0ad4f;
+  --warn-soft: rgba(224, 173, 79, 0.18);
+  --miss: #e06d64;
+  --miss-soft: rgba(224, 109, 100, 0.18);
+
+  /* Pale Playing Card Ink & Subtle Category-Tinted Stock */
+  --card-ink: #1e1813;
+  --card-ink-secondary: #53473c;
+  --card-ink-muted: #7b6e60;
+  --card-stock-default: #f7f1e6;
+  --card-border-default: #d6c8b2;
+
+  /* Subtle tint per category — pale archival playing card stock */
+  --card-bg-Invention: #faf1e4;
+  --card-bd-Invention: #dfc09d;
+  --card-pip-Invention: #b84c2b;
+
+  --card-bg-Event: #f9eef0;
+  --card-bd-Event: #dfb8be;
+  --card-pip-Event: #9f393b;
+
+  --card-bg-Person: #eef4ec;
+  --card-bd-Person: #b8cfb8;
+  --card-pip-Person: #3a6b48;
+
+  --card-bg-Place: #edf3f6;
+  --card-bd-Place: #b6cbd7;
+  --card-pip-Place: #335b73;
+
+  --card-bg-Era: #f7f2e1;
+  --card-bd-Era: #d9c592;
+  --card-pip-Era: #946b20;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.36), 0 12px 26px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.5), 0 18px 36px rgba(0, 0, 0, 0.36);
+
+  --header-h: 52px;
+  --bottom-nav-h: 62px;
+}

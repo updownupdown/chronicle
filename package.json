@@ -1,0 +1,20 @@
+{
+  "name": "chronicle",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "art:build": "node scripts/build-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "ts-fsrs": "^5.4.2"
+  }
+}

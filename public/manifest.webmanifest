@@ -1,0 +1,17 @@
+{
+  "name": "Chronicle — Historical Card Game",
+  "short_name": "Chronicle",
+  "description": "Place inventions, events, people, and monuments in time on a dark oak tabletop and collect them as you master history.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#19130f",
+  "theme_color": "#19130f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
