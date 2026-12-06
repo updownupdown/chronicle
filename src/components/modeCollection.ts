@@ -16,11 +16,11 @@ export function mountCollectionMode(root: HTMLElement, onStartPlaying: () => voi
       root.innerHTML = `
         <div class="coll-empty">
           <div style="font-size:2rem;color:var(--brass);margin-bottom:0.4rem;">✦</div>
-          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 0.4rem;">Your Collection is Empty</h2>
+          <h2 class="serif" style="font-size:1.45rem;margin:0 0 0.4rem;">Your Collection is Empty</h2>
           <p style="margin:0 0 1.15rem;color:var(--ui-ink-secondary);font-size:0.88rem;line-height:1.5;">
             Answer any card right <strong>3 times in a row</strong> to permanently add it to your cabinet.
           </p>
-          <div class="mono" style="font-size:0.78rem;color:var(--ui-ink-muted);margin-bottom:1.15rem;">
+          <div class="tabular" style="font-size:0.8rem;color:var(--ui-ink-muted);margin-bottom:1.15rem;">
             0 / ${stats.totalCatalog} collected${stats.inProgressCount > 0 ? ` · ${stats.inProgressCount} in progress` : ''}
           </div>
           <button type="button" class="btn btn-primary" id="coll-go-play">Play Card Drop</button>
@@ -33,8 +33,8 @@ export function mountCollectionMode(root: HTMLElement, onStartPlaying: () => voi
     root.innerHTML = `
       <div class="coll-header">
         <div>
-          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin:0;">Collection</h2>
-          <div class="mono" style="font-size:0.76rem;color:var(--ui-ink-muted);margin-top:0.15rem;">
+          <h2 class="serif" style="font-size:1.45rem;margin:0;">Collection</h2>
+          <div class="tabular" style="font-size:0.8rem;color:var(--ui-ink-muted);margin-top:0.15rem;">
             ${stats.collectedCount} / ${stats.totalCatalog} collected${stats.inProgressCount > 0 ? ` · ${stats.inProgressCount} on a streak` : ''}
           </div>
         </div>

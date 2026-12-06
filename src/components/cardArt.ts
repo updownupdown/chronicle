@@ -15,10 +15,10 @@ export function renderArtFrame(item: HistoricalItem, opts?: { useOriginal?: bool
 
   if (src) {
     return `
-      <div class="art-frame">
+      <div class="card-media" style="border-radius:10px;">
         <img src="${escapeHtml(src)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
       </div>`;
   }
 
-  return `<div class="art-frame">${buildGouacheFallbackSvg(item)}</div>`;
+  return `<div class="card-media" style="border-radius:10px;">${buildGouacheFallbackSvg(item)}</div>`;
 }

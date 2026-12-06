@@ -17,7 +17,8 @@ import {
 import { escapeHtml } from './cardArt';
 import { renderCategoryPicker, type PlayableCategory } from './categoryPicker';
 import { openCardInfoModal, openConfirmDialog, openWikiModal } from './modals';
-import { renderPlayingCard, renderStreakPips } from './playingCard';
+import { renderPlayingCard } from './playingCard';
+import { renderFeedbackPanel, renderGameBar, renderSummaryCard } from './ui';
 
 const TOTAL_ROUNDS = 5;
 
@@ -122,32 +123,31 @@ export function mountDateSlider(root: HTMLElement, onProgressChanged: () => void
     }
 
     if (phase === 'summary') {
-      root.innerHTML = `
-        <div class="summary-card">
-          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--brass);font-weight:700;">
-            Pin the Year Complete
-          </div>
-          <h2 style="font-family:var(--font-display);font-size:2.1rem;margin:0.35rem 0 0.25rem;" class="mono">
-            ${totalScore.toLocaleString()} <span style="font-size:1rem;color:var(--ui-ink-muted);">/ ${(TOTAL_ROUNDS * 1000).toLocaleString()}</span>
-          </h2>
-          <p style="margin:0 0 1.1rem;color:var(--ui-ink-secondary);font-size:0.88rem;">
-            ${
-              newlyCollected.length > 0
-                ? `★ ${newlyCollected.length} new ${newlyCollected.length === 1 ? 'card' : 'cards'} unlocked in your Collection!`
-                : 'Dial within Sharp Intuition or Bullseye 3 times in a row to collect a card.'
-            }
-          </p>
-          <div style="display:flex;justify-content:center;gap:0.55rem;">
-            <button type="button" class="btn btn-ghost" id="pin-cats">Categories</button>
-            <button type="button" class="btn btn-primary" id="pin-again">Play 5 More</button>
-          </div>
-        </div>`;
+      root.innerHTML = renderSummaryCard({
+        eyebrow: 'Pin the Year Complete',
+        scoreHtml: `${totalScore.toLocaleString()} <span style="font-size:1.05rem;color:var(--ui-ink-muted);">/ ${(TOTAL_ROUNDS * 1000).toLocaleString()}</span>`,
+        subtitle:
+          newlyCollected.length > 0
+            ? `★ ${newlyCollected.length} new ${newlyCollected.length === 1 ? 'card' : 'cards'} unlocked in your Collection!`
+            : 'Score Sharp Intuition or Bullseye 3 times in a row to collect a card.',
+        newlyCollected,
+        secondaryBtnId: 'pin-cats',
+        secondaryBtnLabel: 'Categories',
+        primaryBtnId: 'pin-again',
+        primaryBtnLabel: 'Play 5 More',
+      });
 
       root.querySelector('#pin-cats')?.addEventListener('click', () => {
         phase = 'pick';
         render();
       });
       root.querySelector('#pin-again')?.addEventListener('click', () => startCategory(chosenCategory));
+      root.querySelectorAll<HTMLButtonElement>('[data-sum-info]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const it = newlyCollected.find((x) => x.id === b.dataset.sumInfo);
+          if (it) openCardInfoModal(it, { revealed: true });
+        });
+      });
       return;
     }
 
@@ -161,13 +161,13 @@ export function mountDateSlider(root: HTMLElement, onProgressChanged: () => void
       : 'good';
 
     root.innerHTML = `
-      <div class="game-bar">
-        <div class="game-meta">
-          <span class="game-pill">${roundIdx + 1} / ${TOTAL_ROUNDS}</span>
-          <span>Score <strong class="mono" style="color:var(--ui-ink);">${totalScore.toLocaleString()}</strong></span>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="pin-end-btn">End game</button>
-      </div>
+      ${renderGameBar({
+        pillText: `${roundIdx + 1} / ${TOTAL_ROUNDS}`,
+        secondaryLabel: 'Score',
+        secondaryValue: totalScore.toLocaleString(),
+        actionId: 'pin-end-btn',
+        actionLabel: 'End game',
+      })}
 
       <div class="pin-stage">
         ${renderPlayingCard(item, {
@@ -181,7 +181,7 @@ export function mountDateSlider(root: HTMLElement, onProgressChanged: () => void
           !locked
             ? `<div class="dial-box">
                 <div class="dial-top">
-                  <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--ui-ink-muted);">${escapeHtml(item.anchorVerb)}</span>
+                  <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ui-ink-muted);">${escapeHtml(item.anchorVerb)}</span>
                   <span class="dial-year" id="pin-year-out">${escapeHtml(formatYear(guessYear))}</span>
                 </div>
 
@@ -199,36 +199,23 @@ export function mountDateSlider(root: HTMLElement, onProgressChanged: () => void
                   <button type="button" class="nudge-btn" data-nudge="50">+50</button>
                 </div>
 
-                <button type="button" class="btn btn-primary" id="pin-lock-btn" style="width:100%;margin-top:0.8rem;">
+                <button type="button" class="btn btn-primary" id="pin-lock-btn" style="width:100%;margin-top:0.85rem;">
                   Lock In ${escapeHtml(formatYear(guessYear))}
                 </button>
               </div>`
-            : `<div class="result-strip ${verdictCls}" style="width:100%;margin-bottom:0;">
-                <div class="result-head">
-                  <span class="result-badge ${verdictCls}">
-                    ${escapeHtml(locked.score.label)} · +${locked.score.points}
-                  </span>
-                  ${
-                    locked.progress.newlyCollected
-                      ? `<span class="mono" style="color:var(--brass-bright);font-size:0.78rem;font-weight:700;">★ Collected!</span>`
-                      : renderStreakPips(locked.progress.streak, locked.progress.collected)
-                  }
-                </div>
-                <div style="font-size:0.82rem;color:var(--ui-ink-secondary);margin-bottom:0.35rem;">
-                  ${locked.score.diff === 0 ? 'Exact year!' : `Off by ${locked.score.diff.toLocaleString()} year${locked.score.diff === 1 ? '' : 's'}`} · Actual: <strong class="mono" style="color:var(--ui-ink);">${escapeHtml(formatItemDate(item))}</strong>
-                </div>
-                ${renderProxBar(locked.guess, item.year)}
-                <p class="result-hook" style="margin-top:0.5rem;">${escapeHtml(item.hook)}</p>
-                <div class="result-actions">
-                  <div class="result-actions-left">
-                    <button type="button" class="btn btn-ghost btn-sm" id="pin-res-info">Info</button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="pin-res-wiki">Wiki</button>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" id="pin-next-btn">
-                    ${roundIdx + 1 >= TOTAL_ROUNDS ? 'Finish' : 'Next →'}
-                  </button>
-                </div>
-              </div>`
+            : renderFeedbackPanel({
+                verdict: verdictCls,
+                badgeText: `${locked.score.label} · +${locked.score.points}`,
+                subtitle: `${locked.score.diff === 0 ? 'Exact year!' : `Off by ${locked.score.diff.toLocaleString()} yr${locked.score.diff === 1 ? '' : 's'}`} · Actual: <strong class="tabular" style="color:var(--ui-ink);">${escapeHtml(formatItemDate(item))}</strong>`,
+                extraHtml: renderProxBar(locked.guess, item.year),
+                hookText: item.hook,
+                progress: locked.progress,
+                leftActionsHtml: `
+                  <button type="button" class="btn btn-ghost btn-sm" id="pin-res-info">Info</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pin-res-wiki">Wiki</button>`,
+                nextButtonId: 'pin-next-btn',
+                nextButtonLabel: roundIdx + 1 >= TOTAL_ROUNDS ? 'Finish' : 'Next →',
+              })
         }
       </div>`;
 
@@ -268,8 +255,8 @@ export function mountDateSlider(root: HTMLElement, onProgressChanged: () => void
     return `
       <div class="prox-bar">
         <div class="prox-gap" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;"></div>
-        <div class="prox-pin guess" style="left:${Math.max(13, Math.min(87, gPct)).toFixed(1)}%;">You: ${escapeHtml(formatYear(guess))}</div>
-        <div class="prox-pin actual" style="left:${Math.max(13, Math.min(87, aPct)).toFixed(1)}%;">Actual: ${escapeHtml(formatYear(actual))}</div>
+        <div class="prox-pin guess" style="left:${Math.max(14, Math.min(86, gPct)).toFixed(1)}%;">You: ${escapeHtml(formatYear(guess))}</div>
+        <div class="prox-pin actual" style="left:${Math.max(14, Math.min(86, aPct)).toFixed(1)}%;">Actual: ${escapeHtml(formatYear(actual))}</div>
       </div>`;
   }
 

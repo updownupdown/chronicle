@@ -10,7 +10,8 @@ import {
 import { escapeHtml } from './cardArt';
 import { renderCategoryPicker, type PlayableCategory } from './categoryPicker';
 import { openCardInfoModal, openConfirmDialog, openWikiModal } from './modals';
-import { renderPlayingCard, renderStreakPips } from './playingCard';
+import { renderPlayingCard } from './playingCard';
+import { renderFeedbackPanel, renderGameBar, renderSummaryCard } from './ui';
 
 const ROUND_CARDS = 10;
 
@@ -20,15 +21,20 @@ interface DropResult {
   progress: PlayRecordResult;
 }
 
+function isPcHoverMode(): boolean {
+  return window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 740px)').matches;
+}
+
 export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void): void {
   let phase: 'pick' | 'playing' | 'summary' = 'pick';
   let chosenCategory: PlayableCategory = 'all';
   let placed: HistoricalItem[] = [];
   let deck: HistoricalItem[] = [];
   let current: HistoricalItem | null = null;
-  let cardNumber = 0; // 1..10
+  let cardNumber = 0;
   let score = 0;
   let activeSlot = 1;
+  let hoveredSlot: number | null = null;
   let lastResult: DropResult | null = null;
   let newlyCollectedItems: HistoricalItem[] = [];
 
@@ -40,7 +46,6 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
         : filterCatalog([category]);
 
     const drawn = drawWeightedCards(pool, Math.min(pool.length, ROUND_CARDS + 3));
-    // Pick 3 anchors spread across time from the first 5 drawn cards for a great starting board
     const seedCandidates = drawn.slice(0, Math.min(5, drawn.length)).sort((a, b) => a.year - b.year);
     const anchors =
       seedCandidates.length >= 5
@@ -56,21 +61,24 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
     cardNumber = 1;
     score = 0;
     activeSlot = Math.min(1, placed.length);
+    hoveredSlot = null;
     lastResult = null;
     newlyCollectedItems = [];
     phase = 'playing';
     render();
-    requestAnimationFrame(() => scrollGapToCenter(activeSlot, 'instant'));
+    if (!isPcHoverMode()) {
+      requestAnimationFrame(() => scrollGapToCenter(activeSlot, 'instant'));
+    }
   }
 
-  function pointerLabelForSlot(slot: number): string {
-    if (!getSettings().showPointerRange) return 'Tap to place';
+  function rangeLabelForSlot(slot: number): string {
+    if (!getSettings().showPointerRange) return 'Drop here';
     const prev = slot > 0 ? placed[slot - 1] : null;
     const next = slot < placed.length ? placed[slot] : null;
     if (!prev && next) return `Before ${formatYearShort(next.year)}`;
     if (prev && !next) return `After ${formatYearShort(prev.year)}`;
     if (prev && next) return `${formatYearShort(prev.year)} – ${formatYearShort(next.year)}`;
-    return 'Tap to place';
+    return 'Drop here';
   }
 
   function scrollGapToCenter(slotIndex: number, behavior: ScrollBehavior = 'smooth') {
@@ -82,20 +90,26 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
     setActiveSlotUI(slotIndex);
   }
 
-  function setActiveSlotUI(slotIndex: number) {
-    activeSlot = Math.max(0, Math.min(placed.length, slotIndex));
+  function setActiveSlotUI(slotIndex: number | null) {
+    if (slotIndex !== null) {
+      activeSlot = Math.max(0, Math.min(placed.length, slotIndex));
+    }
+    hoveredSlot = slotIndex;
     root.querySelectorAll<HTMLElement>('.rail-gap').forEach((el) => {
-      el.classList.toggle('active', Number(el.dataset.gap) === activeSlot);
+      const idx = Number(el.dataset.gap);
+      const isActive = isPcHoverMode() ? hoveredSlot === idx : activeSlot === idx;
+      el.classList.toggle('active', isActive);
     });
     const pill = root.querySelector<HTMLElement>('#cd-pointer-text');
-    if (pill) pill.textContent = pointerLabelForSlot(activeSlot);
+    if (pill && slotIndex !== null) pill.textContent = rangeLabelForSlot(slotIndex);
   }
 
-  function placeCurrentCard() {
+  function placeCurrentCard(slotOverride?: number) {
     if (!current || lastResult) return;
+    const targetSlot = slotOverride ?? activeSlot;
     const card = current;
-    const prevYear = activeSlot > 0 ? placed[activeSlot - 1].year : -Infinity;
-    const nextYear = activeSlot < placed.length ? placed[activeSlot].year : Infinity;
+    const prevYear = targetSlot > 0 ? placed[targetSlot - 1].year : -Infinity;
+    const nextYear = targetSlot < placed.length ? placed[targetSlot].year : Infinity;
     const correct = card.year >= prevYear && card.year <= nextYear;
 
     if (correct) score += 1;
@@ -105,6 +119,7 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
 
     placed = [...placed, card].sort((a, b) => a.year - b.year);
     lastResult = { item: card, correct, progress };
+    hoveredSlot = null;
     render();
 
     requestAnimationFrame(() => {
@@ -129,8 +144,11 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
     current = deck.shift() ?? null;
     cardNumber += 1;
     activeSlot = Math.floor(placed.length / 2);
+    hoveredSlot = null;
     render();
-    requestAnimationFrame(() => scrollGapToCenter(activeSlot, 'instant'));
+    if (!isPcHoverMode()) {
+      requestAnimationFrame(() => scrollGapToCenter(activeSlot, 'instant'));
+    }
   }
 
   function confirmEndGame() {
@@ -148,10 +166,68 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
     });
   }
 
-  function bindRailScroll() {
+  function bindRailInteractions() {
     const rail = root.querySelector<HTMLElement>('#cd-rail');
     if (!rail || lastResult) return;
 
+    if (isPcHoverMode()) {
+      // Desktop: hover anywhere along the timeline rail (gaps OR left/right halves of cards!) to open the nearest gap
+      rail.addEventListener('mousemove', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest('.card-info-btn')) return;
+
+        const gapEl = target.closest<HTMLElement>('.rail-gap');
+        if (gapEl) {
+          setActiveSlotUI(Number(gapEl.dataset.gap));
+          return;
+        }
+
+        const cardEl = target.closest<HTMLElement>('.rail-card');
+        if (cardEl) {
+          const idx = Number(cardEl.dataset.placedIndex);
+          const rect = cardEl.getBoundingClientRect();
+          const slot = e.clientX < rect.left + rect.width / 2 ? idx : idx + 1;
+          setActiveSlotUI(slot);
+          return;
+        }
+
+        // Fallback: closest gap to cursor X
+        const gaps = rail.querySelectorAll<HTMLElement>('.rail-gap');
+        let best = 0;
+        let bestDist = Infinity;
+        gaps.forEach((g) => {
+          const r = g.getBoundingClientRect();
+          const d = Math.abs(r.left + r.width / 2 - e.clientX);
+          if (d < bestDist) {
+            bestDist = d;
+            best = Number(g.dataset.gap);
+          }
+        });
+        setActiveSlotUI(best);
+      });
+
+      rail.addEventListener('mouseleave', () => setActiveSlotUI(null));
+
+      // Support smooth horizontal wheel scrolling on mouse when > 6 cards are placed
+      rail.addEventListener(
+        'wheel',
+        (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && rail.scrollWidth > rail.clientWidth) {
+            e.preventDefault();
+            rail.scrollLeft += e.deltaY;
+          }
+        },
+        { passive: false }
+      );
+
+      // Clicking any gap drops the card straight into that hovered slot!
+      root.querySelectorAll<HTMLElement>('.rail-gap').forEach((g) => {
+        g.addEventListener('click', () => placeCurrentCard(Number(g.dataset.gap)));
+      });
+      return;
+    }
+
+    // Mobile Touch: scroll the rail to align the target gap beneath the center brass vertical line
     let rafId = 0;
     const updateClosestGap = () => {
       rafId = 0;
@@ -163,8 +239,7 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
 
       gaps.forEach((g) => {
         const r = g.getBoundingClientRect();
-        const mid = r.left + r.width / 2;
-        const d = Math.abs(mid - centerX);
+        const d = Math.abs(r.left + r.width / 2 - centerX);
         if (d < bestDist) {
           bestDist = d;
           bestIdx = Number(g.dataset.gap);
@@ -183,6 +258,10 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
       },
       { passive: true }
     );
+
+    root.querySelectorAll<HTMLElement>('.rail-gap').forEach((g) => {
+      g.addEventListener('click', () => scrollGapToCenter(Number(g.dataset.gap), 'smooth'));
+    });
   }
 
   function render() {
@@ -197,38 +276,19 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
     }
 
     if (phase === 'summary') {
-      root.innerHTML = `
-        <div class="summary-card">
-          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--brass);font-weight:700;">
-            Card Drop Complete
-          </div>
-          <h2 style="font-family:var(--font-display);font-size:2.1rem;margin:0.35rem 0 0.25rem;" class="mono">
-            ${score} / ${ROUND_CARDS}
-          </h2>
-          <p style="margin:0 0 1.1rem;color:var(--ui-ink-secondary);font-size:0.88rem;">
-            ${
-              newlyCollectedItems.length > 0
-                ? `★ ${newlyCollectedItems.length} new ${newlyCollectedItems.length === 1 ? 'card' : 'cards'} added to your Collection!`
-                : 'Keep placing cards right 3 times in a row to unlock them in your Collection.'
-            }
-          </p>
-          ${
-            newlyCollectedItems.length > 0
-              ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-bottom:1.1rem;">
-                  ${newlyCollectedItems
-                    .map(
-                      (it) =>
-                        `<button type="button" class="game-pill" data-sum-info="${it.id}" style="border-color:var(--brass);color:var(--brass-bright);">★ ${escapeHtml(it.title)}</button>`
-                    )
-                    .join('')}
-                </div>`
-              : ''
-          }
-          <div style="display:flex;justify-content:center;gap:0.55rem;">
-            <button type="button" class="btn btn-ghost" id="cd-change-cat">Categories</button>
-            <button type="button" class="btn btn-primary" id="cd-play-again">Play 10 More</button>
-          </div>
-        </div>`;
+      root.innerHTML = renderSummaryCard({
+        eyebrow: 'Card Drop Complete',
+        scoreHtml: `${score} <span style="font-size:1.1rem;color:var(--ui-ink-muted);">/ ${ROUND_CARDS}</span>`,
+        subtitle:
+          newlyCollectedItems.length > 0
+            ? `★ ${newlyCollectedItems.length} new ${newlyCollectedItems.length === 1 ? 'card' : 'cards'} unlocked in your Collection!`
+            : 'Answer a card right 3 times in a row to unlock it in your Collection.',
+        newlyCollected: newlyCollectedItems,
+        secondaryBtnId: 'cd-change-cat',
+        secondaryBtnLabel: 'Categories',
+        primaryBtnId: 'cd-play-again',
+        primaryBtnLabel: 'Play 10 More',
+      });
 
       root.querySelector('#cd-change-cat')?.addEventListener('click', () => {
         phase = 'pick';
@@ -244,116 +304,86 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
       return;
     }
 
-    // Playing phase
     const canPlace = Boolean(current && !lastResult);
+    const pcMode = isPcHoverMode();
 
     root.innerHTML = `
-      <div class="game-bar">
-        <div class="game-meta">
-          <span class="game-pill">${cardNumber} / ${ROUND_CARDS}</span>
-          <span>Score <strong class="mono" style="color:var(--ui-ink);">${score}</strong></span>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="cd-end-btn">End game</button>
-      </div>
+      ${renderGameBar({
+        pillText: `${cardNumber} / ${ROUND_CARDS}`,
+        secondaryLabel: 'Score',
+        secondaryValue: String(score),
+        actionId: 'cd-end-btn',
+        actionLabel: 'End game',
+      })}
 
-      <div class="drop-arena">
+      <div class="drop-arena ${pcMode ? 'pc-hover' : ''}">
         ${
           canPlace && current
             ? `<div class="active-card-zone">
-                <div id="cd-active-card-wrap">
-                  ${renderPlayingCard(current, {
-                    showYear: false,
-                    extraClass: 'active-play-card',
-                    infoButtonAttr: `data-active-info="1"`,
-                    cardAttr: `id="cd-active-card" role="button" tabindex="0" aria-label="Tap to place ${escapeHtml(current.title)}"`,
-                  })}
-                </div>
+                ${renderPlayingCard(current, {
+                  showYear: false,
+                  extraClass: 'active-play-card',
+                  infoButtonAttr: `data-active-info="1"`,
+                  cardAttr: `id="cd-active-card" role="button" tabindex="0" aria-label="Place ${escapeHtml(current.title)}"`,
+                })}
 
                 <div class="pointer-bridge">
                   <div class="pointer-stem-top"></div>
                   <button type="button" class="pointer-pill" id="cd-place-btn">
-                    <span id="cd-pointer-text">${escapeHtml(pointerLabelForSlot(activeSlot))}</span>
+                    <span id="cd-pointer-text">${escapeHtml(rangeLabelForSlot(activeSlot))}</span>
                   </button>
                   <div class="pointer-stem-bottom"></div>
                 </div>
+
+                <div class="pc-hover-hint">Hover along the timeline below and click a gap to place</div>
               </div>`
             : ''
         }
 
         ${
           lastResult
-            ? `<div class="result-strip ${lastResult.correct ? 'good' : 'miss'}">
-                <div class="result-head">
-                  <span class="result-badge ${lastResult.correct ? 'good' : 'miss'}">
-                    ${lastResult.correct ? 'Correct!' : 'Moved'} · ${escapeHtml(formatItemDate(lastResult.item))}
-                  </span>
-                  ${
-                    lastResult.progress.newlyCollected
-                      ? `<span class="mono" style="color:var(--brass-bright);font-size:0.78rem;font-weight:700;">★ Collected!</span>`
-                      : renderStreakPips(lastResult.progress.streak, lastResult.progress.collected)
-                  }
-                </div>
-                <div style="font-family:var(--font-display);font-weight:600;font-size:1rem;">${escapeHtml(lastResult.item.title)}</div>
-                <p class="result-hook">${escapeHtml(lastResult.item.hook)}</p>
-                <div class="result-actions">
-                  <div class="result-actions-left">
-                    <button type="button" class="btn btn-ghost btn-sm" id="cd-res-info">Info</button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="cd-res-wiki">Wiki</button>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" id="cd-next-btn">
-                    ${deck.length === 0 ? 'Finish' : 'Next →'}
-                  </button>
-                </div>
-              </div>`
+            ? renderFeedbackPanel({
+                verdict: lastResult.correct ? 'good' : 'miss',
+                badgeText: `${lastResult.correct ? 'Correct' : 'Moved'} · ${formatItemDate(lastResult.item)}`,
+                title: lastResult.item.title,
+                hookText: lastResult.item.hook,
+                progress: lastResult.progress,
+                leftActionsHtml: `
+                  <button type="button" class="btn btn-ghost btn-sm" id="cd-res-info">Info</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="cd-res-wiki">Wiki</button>`,
+                nextButtonId: 'cd-next-btn',
+                nextButtonLabel: deck.length === 0 ? 'Finish' : 'Next →',
+              })
             : ''
         }
 
         <div class="rail-shell">
           ${canPlace ? '<div class="rail-center-guide"></div>' : ''}
-          ${
-            canPlace
-              ? `<button type="button" class="rail-nudge left" id="cd-nudge-left" aria-label="Scroll earlier">‹</button>
-                 <button type="button" class="rail-nudge right" id="cd-nudge-right" aria-label="Scroll later">›</button>`
-              : ''
-          }
           <div class="rail-scroll" id="cd-rail">
             <div class="rail-spacer"></div>
-            ${renderRailContents(canPlace)}
+            ${renderRailContents(canPlace, pcMode)}
             <div class="rail-spacer"></div>
           </div>
         </div>
       </div>`;
 
-    // Wire End Game
     root.querySelector('#cd-end-btn')?.addEventListener('click', confirmEndGame);
 
-    // Wire Active Card & Pointer tap-to-place
     if (canPlace && current) {
       const activeItem = current;
       root.querySelector('#cd-active-card')?.addEventListener('click', (e) => {
         if ((e.target as HTMLElement).closest('[data-active-info]')) return;
-        placeCurrentCard();
+        if (!pcMode) placeCurrentCard();
       });
-      root.querySelector('#cd-place-btn')?.addEventListener('click', placeCurrentCard);
+      root.querySelector('#cd-place-btn')?.addEventListener('click', () => placeCurrentCard());
       root.querySelector('[data-active-info]')?.addEventListener('click', (e) => {
         e.stopPropagation();
         openCardInfoModal(activeItem, { revealed: false });
       });
 
-      root.querySelector('#cd-nudge-left')?.addEventListener('click', () => {
-        scrollGapToCenter(Math.max(0, activeSlot - 1), 'smooth');
-      });
-      root.querySelector('#cd-nudge-right')?.addEventListener('click', () => {
-        scrollGapToCenter(Math.min(placed.length, activeSlot + 1), 'smooth');
-      });
-      root.querySelectorAll<HTMLElement>('.rail-gap').forEach((g) => {
-        g.addEventListener('click', () => scrollGapToCenter(Number(g.dataset.gap), 'smooth'));
-      });
-
-      bindRailScroll();
+      bindRailInteractions();
     }
 
-    // Wire Post-Placement buttons
     if (lastResult) {
       const placedItem = lastResult.item;
       root.querySelector('#cd-res-info')?.addEventListener('click', () =>
@@ -363,25 +393,37 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
       root.querySelector('#cd-next-btn')?.addEventListener('click', nextCard);
     }
 
-    // Wire Info buttons & clicks on placed cards on the rail
     root.querySelectorAll<HTMLElement>('[data-placed-id]').forEach((el) => {
-      el.addEventListener('click', () => {
+      el.addEventListener('click', (e) => {
+        // On PC while actively placing, clicking a placed card's left/right side drops it into that adjacent slot unless clicking the `i` info button!
+        const isInfoClick = Boolean((e.target as HTMLElement).closest('.card-info-btn'));
+        if (canPlace && pcMode && !isInfoClick) {
+          const idx = Number(el.dataset.placedIndex);
+          const rect = el.getBoundingClientRect();
+          const slot = (e as MouseEvent).clientX < rect.left + rect.width / 2 ? idx : idx + 1;
+          placeCurrentCard(slot);
+          return;
+        }
         const item = placed.find((p) => p.id === el.dataset.placedId);
         if (item) openCardInfoModal(item, { revealed: true });
       });
     });
   }
 
-  function renderRailContents(canPlace: boolean): string {
+  function renderRailContents(canPlace: boolean, pcMode: boolean): string {
     let html = '';
     for (let i = 0; i <= placed.length; i++) {
       if (canPlace) {
+        const isAct = pcMode ? hoveredSlot === i : activeSlot === i;
         html += `
-          <div class="rail-gap ${i === activeSlot ? 'active' : ''}" data-gap="${i}">
-            <div class="rail-gap-bar"></div>
+          <div class="rail-gap ${isAct ? 'active' : ''}" data-gap="${i}">
+            <div class="rail-gap-target">
+              <span class="rail-gap-label">${escapeHtml(rangeLabelForSlot(i))}</span>
+              <span class="rail-gap-label" style="font-weight:500;opacity:0.85;">Click to place</span>
+            </div>
           </div>`;
       } else if (i > 0 && i < placed.length) {
-        html += `<div style="flex:0 0 10px;"></div>`;
+        html += `<div style="flex:0 0 12px;"></div>`;
       }
 
       if (i < placed.length) {
@@ -392,7 +434,7 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
           showYear: true,
           compact: true,
           extraClass: `rail-card ${justCls}`,
-          cardAttr: `data-placed-id="${item.id}"`,
+          cardAttr: `data-placed-id="${item.id}" data-placed-index="${i}"`,
           infoButtonAttr: `data-rail-info="${item.id}"`,
         });
       }

@@ -1,70 +1,64 @@
 :root {
-  /* Dark Oak Tabletop Surface (Single unified aesthetic — no light/dark switcher) */
-  --oak-deep: #15100c;
-  --oak-base: #1d1611;
-  --oak-panel: #271f18;
-  --oak-panel-hover: #31271f;
-  --oak-border: rgba(235, 222, 200, 0.14);
-  --oak-border-strong: rgba(235, 222, 200, 0.28);
+  /* Smooth Dark Walnut Tabletop (Zero stripes, rich tonal depth) */
+  --oak-deep: #120f0c;
+  --oak-base: #181410;
+  --oak-surface: #221c17;
+  --oak-surface-hover: #2c241e;
+  --oak-elevated: #2a221c;
+  --oak-line: rgba(242, 232, 214, 0.09);
+  --oak-line-strong: rgba(242, 232, 214, 0.2);
 
-  /* Pale UI Text over Dark Oak */
-  --ui-ink: #f3ece0;
-  --ui-ink-secondary: #cbbda9;
-  --ui-ink-muted: #988a78;
+  /* Pale Ivory UI Ink */
+  --ui-ink: #f4eee3;
+  --ui-ink-secondary: #c7bba9;
+  --ui-ink-muted: #938676;
 
-  /* Brass & Tactile Tabletop Accents */
-  --brass: #dca754;
-  --brass-bright: #e9be74;
-  --brass-soft: rgba(220, 167, 84, 0.16);
-  --accent: #d46945;
-  --accent-hover: #e27854;
-  --accent-ink: #1a120d;
+  /* Warm Brass & Tabletop Accents */
+  --brass: #d9a756;
+  --brass-bright: #ecc179;
+  --brass-soft: rgba(217, 167, 86, 0.14);
+  --accent: #d46d49;
+  --accent-soft: rgba(212, 109, 73, 0.18);
 
-  --good: #6cb380;
-  --good-soft: rgba(108, 179, 128, 0.18);
-  --warn: #e0ad4f;
-  --warn-soft: rgba(224, 173, 79, 0.18);
-  --miss: #e06d64;
-  --miss-soft: rgba(224, 109, 100, 0.18);
+  --good: #6eb883;
+  --good-soft: rgba(110, 184, 131, 0.16);
+  --warn: #e0af52;
+  --warn-soft: rgba(224, 175, 82, 0.16);
+  --miss: #e07268;
+  --miss-soft: rgba(224, 114, 104, 0.16);
 
-  /* Pale Playing Card Ink & Subtle Category-Tinted Stock */
-  --card-ink: #1e1813;
-  --card-ink-secondary: #53473c;
-  --card-ink-muted: #7b6e60;
-  --card-stock-default: #f7f1e6;
-  --card-border-default: #d6c8b2;
+  /* Borderless Pale Playing Card Stock (Subtly Tinted per Category) */
+  --card-ink: #1b1612;
+  --card-ink-secondary: #564a3e;
+  --card-ink-muted: #7e7163;
+  --card-stock-default: #f7f1e7;
 
-  /* Subtle tint per category — pale archival playing card stock */
-  --card-bg-Invention: #faf1e4;
-  --card-bd-Invention: #dfc09d;
-  --card-pip-Invention: #b84c2b;
+  --card-bg-Invention: #fbf3e7;
+  --card-pip-Invention: #b94e2c;
 
-  --card-bg-Event: #f9eef0;
-  --card-bd-Event: #dfb8be;
-  --card-pip-Event: #9f393b;
+  --card-bg-Event: #faf0f1;
+  --card-pip-Event: #a13a3c;
 
-  --card-bg-Person: #eef4ec;
-  --card-bd-Person: #b8cfb8;
-  --card-pip-Person: #3a6b48;
+  --card-bg-Person: #f0f5ee;
+  --card-pip-Person: #3c6c49;
 
-  --card-bg-Place: #edf3f6;
-  --card-bd-Place: #b6cbd7;
-  --card-pip-Place: #335b73;
+  --card-bg-Place: #eef4f7;
+  --card-pip-Place: #345d75;
 
-  --card-bg-Era: #f7f2e1;
-  --card-bd-Era: #d9c592;
-  --card-pip-Era: #946b20;
+  --card-bg-Era: #f8f3e4;
+  --card-pip-Era: #976d22;
 
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Typography: Outfit for UI, Newsreader for names of things */
+  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  --radius-sm: 8px;
-  --radius-md: 13px;
-  --radius-lg: 18px;
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.36), 0 12px 26px rgba(0, 0, 0, 0.28);
-  --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.5), 0 18px 36px rgba(0, 0, 0, 0.36);
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
-  --header-h: 52px;
-  --bottom-nav-h: 62px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.34), 0 14px 28px rgba(0, 0, 0, 0.24);
+  --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.48), 0 22px 42px rgba(0, 0, 0, 0.34);
+
+  --header-h: 56px;
+  --bottom-nav-h: 64px;
 }

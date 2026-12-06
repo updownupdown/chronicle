@@ -1,1040 +1,1248 @@
 {
   "era-abbasid": {
     "file": "art/era-abbasid.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Abbasid_banner.svg/1280px-Abbasid_banner.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Samrraa_05.jpg/1280px-Samrraa_05.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-achaemenid": {
     "file": "art/era-achaemenid.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Achaemenid_Empire_500_BCE.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2018-09-21_Iran%2C_Persepolis%2C_Tachara_%28from_the_southeast%29.jpg/1280px-2018-09-21_Iran%2C_Persepolis%2C_Tachara_%28from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-aztec": {
     "file": "art/era-aztec.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Aztec_Empire_ME_%28orthographic_projection%29.svg/960px-Aztec_Empire_ME_%28orthographic_projection%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Monolito_de_la_Piedra_del_Sol.jpg/1280px-Monolito_de_la_Piedra_del_Sol.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-byzantine": {
     "file": "art/era-byzantine.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Red_Eastern_Roman_Empire_565_CE.svg/1280px-Red_Eastern_Roman_Empire_565_CE.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Basilica_of_San_Vitale.jpg/1280px-Basilica_of_San_Vitale.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-classic-maya": {
     "file": "art/era-classic-maya.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mayamap.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tikal_3.jpg/1280px-Tikal_3.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-cold-war": {
     "file": "art/era-cold-war.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/NATO_vs._Warsaw_Pact_%281949-1990%29.svg/960px-NATO_vs._Warsaw_Pact_%281949-1990%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/1280px-Brandenburger_Tor_abends.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-gupta": {
     "file": "art/era-gupta.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/South_Asia_historical_AD375_EN.svg/1920px-South_Asia_historical_AD375_EN.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Ajanta_%2863%29.jpg/500px-Ajanta_%2863%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-han": {
     "file": "art/era-han.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Han_Dynasty_2_BC_%28cropped%29.svg/960px-Han_Dynasty_2_BC_%28cropped%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/1280px-51714-Terracota-Army.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-inca": {
     "file": "art/era-inca.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Tawa_chakana.svg/960px-Tawa_chakana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_27.JPG/1280px-Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_27.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-indus": {
     "file": "art/era-indus.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG/1280px-Mohenjodaro_-_view_of_the_stupa_mound.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-mali": {
     "file": "art/era-mali.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Map_of_the_Mali_Empire.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Djenne_great_mud_mosque.jpg/1280px-Djenne_great_mud_mosque.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-maurya": {
     "file": "art/era-maurya.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Maurya_Empire%2C_c.250_BCE_network_model_v01.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sarnath_capital.jpg/1280px-Sarnath_capital.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-ming": {
     "file": "art/era-ming.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Map_of_Ming_Chinese_empire_1415_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/A_Seated_Portrait_of_Ming_Emperor_Taizu.jpg/1280px-A_Seated_Portrait_of_Ming_Emperor_Taizu.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-mongol": {
     "file": "art/era-mongol.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Expansion_of_the_Mongol_Empire_1206%E2%80%931294.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kur_Ulug_Ulus.jpg/330px-Kur_Ulug_Ulus.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-mughal": {
     "file": "art/era-mughal.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/Joppen1907India1700a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/1280px-Delhi_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-old-kingdom": {
     "file": "art/era-old-kingdom.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/4th_Dynasty_of_Egypt-03.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pyramids_of_the_Giza_Necropolis.jpg/1280px-Pyramids_of_the_Giza_Necropolis.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-olmec": {
     "file": "art/era-olmec.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Olmec_Heartland_Overview_4.svg/1920px-Olmec_Heartland_Overview_4.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/San_Lorenzo_Monument_4_crop.jpg/500px-San_Lorenzo_Monument_4_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-ottoman": {
     "file": "art/era-ottoman.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/1280px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Sultan_Ahmed_Mosque_Istanbul_Turkey_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-qing": {
     "file": "art/era-qing.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/960px-Flag_of_China_%281889%E2%80%931912%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/1280px-Longevity_Hill_of_the_Summer_Palace.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-roman-empire": {
     "file": "art/era-roman-empire.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Roman_Empire_Trajan_117AD.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pont_du_Gard_BLS.jpg/1280px-Pont_du_Gard_BLS.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-roman-republic": {
     "file": "art/era-roman-republic.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Roman_republic%2C_territory_44_BC.svg/1920px-Roman_republic%2C_territory_44_BC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foro_Romano_Musei_Capitolini_Roma.jpg/1280px-Foro_Romano_Musei_Capitolini_Roma.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-shang": {
     "file": "art/era-shang.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Shang_dynasty.svg/960px-Shang_dynasty.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/HouMuWuDingFullView.jpg/1280px-HouMuWuDingFullView.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-song": {
     "file": "art/era-song.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/China_-_Song_Dynasty-en.svg/960px-China_-_Song_Dynasty-en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Bianjing_city_gate.JPG/1280px-Bianjing_city_gate.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-tang": {
     "file": "art/era-tang.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Tang_outline_map%2C_661.svg/1920px-Tang_outline_map%2C_661.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/%E5%94%90_%E4%B8%89%E5%BD%A9%E7%A2%97-Bowl_MET_DP342650.jpg/1280px-%E5%94%90_%E4%B8%89%E5%BD%A9%E7%A2%97-Bowl_MET_DP342650.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
+  },
+  "era-tokugawa": {
+    "file": "art/era-tokugawa.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/1280px-Himeji_castle_in_may_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "era-viking": {
     "file": "art/era-viking.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Bildsten_fr%C3%A5n_Smiss%2C_Gotland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Osebergskipet_2016.jpg/1280px-Osebergskipet_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-apollo11": {
     "file": "art/evt-apollo11.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/3840px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/1280px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-berlin-wall": {
     "file": "art/evt-berlin-wall.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/500px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-black-death": {
     "file": "art/evt-black-death.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/1346-1353_spread_of_the_Black_Death_in_Europe_map.svg/1280px-1346-1353_spread_of_the_Black_Death_in_Europe_map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Triumph_of_Death_Brueghel.jpg/1280px-Triumph_of_Death_Brueghel.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-bronze-collapse": {
     "file": "art/evt-bronze-collapse.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bronze_Age_End.svg/1280px-Bronze_Age_End.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Lion_Gate_-_Mycenae_by_Joy_of_Museums.jpg/1280px-Lion_Gate_-_Mycenae_by_Joy_of_Museums.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-caesar": {
     "file": "art/evt-caesar.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg/500px-Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-columbus": {
     "file": "art/evt-columbus.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Viajes_de_colon_en2.svg/960px-Viajes_de_colon_en2.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kolumbus-Santa-Maria.jpg/1280px-Kolumbus-Santa-Maria.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-constantinople": {
     "file": "art/evt-constantinople.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Le_si%C3%A8ge_de_Constantinople_%281453%29_by_Jean_Le_Tavernier_after_1455.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Le_si%C3%A8ge_de_Constantinople_%281453%29_by_Jean_Le_Tavernier_after_1455.jpg/500px-Le_si%C3%A8ge_de_Constantinople_%281453%29_by_Jean_Le_Tavernier_after_1455.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-dna": {
     "file": "art/evt-dna.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/DNA-structure-and-bases.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/DNA-structure-and-bases.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-fall-west-rome": {
     "file": "art/evt-fall-west-rome.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Roman_Republic_Empire_map.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Asher_B._Durand_-_Portrait_of_Thomas_Cole_-_Google_Art_Project.jpg/1280px-Asher_B._Durand_-_Portrait_of_Thomas_Cole_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-french-rev": {
     "file": "art/evt-french-rev.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/3840px-Anonymous_-_Prise_de_la_Bastille.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/1280px-Anonymous_-_Prise_de_la_Bastille.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-haiti": {
     "file": "art/evt-haiti.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg/1280px-Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-hammurabi": {
     "file": "art/evt-hammurabi.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/P1050763_Louvre_code_Hammurabi_face_rwk.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/P1050763_Louvre_code_Hammurabi_face_rwk.JPG/500px-P1050763_Louvre_code_Hammurabi_face_rwk.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-hastings": {
     "file": "art/evt-hastings.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Bayeux_Tapestry_scene57_Harold_death.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bayeux_Tapestry_scene57_Harold_death.jpg/1280px-Bayeux_Tapestry_scene57_Harold_death.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-hijra": {
     "file": "art/evt-hijra.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._286r_Jibril_delivers_to_Muhammad_a_message_from_God_telling_him_to_leave_Makka_for_Madina.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._286r_Jibril_delivers_to_Muhammad_a_message_from_God_telling_him_to_leave_Makka_for_Madina.jpg/1280px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-human-genome": {
     "file": "art/evt-human-genome.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_HGP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Wellcome_genome_bookcase.png/500px-Wellcome_genome_bookcase.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-magellan": {
     "file": "art/evt-magellan.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Detail_from_a_map_of_Ortelius_-_Magellan%27s_ship_Victoria.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Nao_Victoria.jpg/500px-Nao_Victoria.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-magna-carta": {
     "file": "art/evt-magna-carta.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/3840px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/1280px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-mammoths": {
     "file": "art/evt-mammoths.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%D0%9D%D0%B8%D0%B7%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%BD%D0%B0%D0%B4_%D0%A1%D0%BE%D0%BC%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%D0%B8_%D0%B3%D0%BE%D1%80%D0%B0%D0%BC%D0%B8.jpg/3840px-%D0%9D%D0%B8%D0%B7%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%BD%D0%B0%D0%B4_%D0%A1%D0%BE%D0%BC%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%D0%B8_%D0%B3%D0%BE%D1%80%D0%B0%D0%BC%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Siegsdorfer_Mammut.jpg/500px-Siegsdorfer_Mammut.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-marathon": {
     "file": "art/evt-marathon.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Scene_of_the_Battle_of_Marathon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Scene_of_the_Battle_of_Marathon.jpg/1280px-Scene_of_the_Battle_of_Marathon.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-meiji": {
     "file": "art/evt-meiji.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Emperor_Meiji_by_Takahashi_Yuichi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Emperor_Meiji_by_Takahashi_Yuichi.jpg/1280px-Emperor_Meiji_by_Takahashi_Yuichi.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-olympics": {
     "file": "art/evt-olympics.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/GR-olympia-palaestra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ancient_Olympia%2C_Greece2.jpg/500px-Ancient_Olympia%2C_Greece2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-origin-species": {
     "file": "art/evt-origin-species.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Origin_of_Species_title_page.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Origin_of_Species_title_page.jpg/1280px-Origin_of_Species_title_page.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-reformation": {
     "file": "art/evt-reformation.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Luther_95_Thesen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Luther_95_Thesen.png/1280px-Luther_95_Thesen.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-titanic": {
     "file": "art/evt-titanic.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/St%C3%B6wer_Titanic.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/St%C3%B6wer_Titanic.jpg/1280px-St%C3%B6wer_Titanic.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-us-declaration": {
     "file": "art/evt-us-declaration.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/3840px-United_States_Declaration_of_Independence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/1280px-United_States_Declaration_of_Independence.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-vesuvius": {
     "file": "art/evt-vesuvius.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Destruction_of_Pompeii_and_Herculaneum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Destruction_of_Pompeii_and_Herculaneum.jpg/1280px-Destruction_of_Pompeii_and_Herculaneum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-vinland": {
     "file": "art/evt-vinland.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Authentic_Viking_recreation.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Authentic_Viking_recreation.jpg/1280px-Authentic_Viking_recreation.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-ww1": {
     "file": "art/evt-ww1.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Bataille_de_Verdun_1916.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Bataille_de_Verdun_1916.jpg/1280px-Bataille_de_Verdun_1916.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-ww2": {
     "file": "art/evt-ww2.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Bundesarchiv_Bild_101I-646-5188-17%2C_Flugzeuge_Junkers_Ju_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bundesarchiv_Bild_101I-646-5188-17%2C_Flugzeuge_Junkers_Ju_87.jpg/500px-Bundesarchiv_Bild_101I-646-5188-17%2C_Flugzeuge_Junkers_Ju_87.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "evt-zheng-he": {
     "file": "art/evt-zheng-he.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/ZhengHeShips.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Portrait_assis_de_l%27empereur_Ming_Chengzu.jpg/1280px-Portrait_assis_de_l%27empereur_Ming_Chengzu.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-airplane": {
     "file": "art/inv-airplane.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/3840px-First_flight2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/1280px-First_flight2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-algebra": {
     "file": "art/inv-algebra.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Madrid_-_Ciudad_Universitaria%2C_Monumento_a_Muhammad_al-Juarismi_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Madrid_-_Ciudad_Universitaria%2C_Monumento_a_Muhammad_al-Juarismi_%28cropped%29.jpg/500px-Madrid_-_Ciudad_Universitaria%2C_Monumento_a_Muhammad_al-Juarismi_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-anesthesia": {
     "file": "art/inv-anesthesia.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Inside_the_Ether_Dome_at_Massachusetts_General_Hospital.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Inside_the_Ether_Dome_at_Massachusetts_General_Hospital.jpg/1280px-Inside_the_Ether_Dome_at_Massachusetts_General_Hospital.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-antikythera": {
     "file": "art/inv-antikythera.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Antikythera_Fragment_A_%28Front%29.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Antikythera_Fragment_A_%28Front%29.webp/1280px-Antikythera_Fragment_A_%28Front%29.webp?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-arpanet": {
     "file": "art/inv-arpanet.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Arpanet_logical_map%2C_march_1977.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/ARPANET_first_router_2.jpg/1280px-ARPANET_first_router_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-aspirin": {
     "file": "art/inv-aspirin.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Acetylsalicylic_acid.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Acetylsalicylic_acid.jpg/1280px-Acetylsalicylic_acid.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-automobile": {
     "file": "art/inv-automobile.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Benz_Patent-Motorwagen_Nr_2.jpg/3840px-Benz_Patent-Motorwagen_Nr_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Benz_Patent-Motorwagen_Nr_2.jpg/1280px-Benz_Patent-Motorwagen_Nr_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-ballpoint": {
     "file": "art/inv-ballpoint.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/03-BICcristal2008-03-26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/03-BICcristal2008-03-26.jpg/1280px-03-BICcristal2008-03-26.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-battery": {
     "file": "art/inv-battery.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Voltaic_pile.svg/960px-Voltaic_pile.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/VoltaBattery.JPG/1280px-VoltaBattery.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-bicycle": {
     "file": "art/inv-bicycle.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Draisine_or_Laufmaschine%2C_around_1820._Archetype_of_the_Bicycle._Pic_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Draisine_or_Laufmaschine%2C_around_1820._Archetype_of_the_Bicycle._Pic_01.jpg/1280px-Draisine_or_Laufmaschine%2C_around_1820._Archetype_of_the_Bicycle._Pic_01.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-braille": {
     "file": "art/inv-braille.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Reading_Braille.jpg/3840px-Reading_Braille.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Reading_Braille.jpg/1280px-Reading_Braille.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-bronze": {
     "file": "art/inv-bronze.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Metallurgical_diffusion.svg/3840px-Metallurgical_diffusion.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Early_Bronze_Age_swords%2C_Central_Europe.jpg/500px-Early_Bronze_Age_swords%2C_Central_Europe.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-can-opener": {
     "file": "art/inv-can-opener.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Kitchen-Modern-Can-Opener.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kitchen-Modern-Can-Opener.jpg/1280px-Kitchen-Modern-Can-Opener.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-canned-food": {
     "file": "art/inv-canned-food.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/FMIB_34482_Making_Salmon_Cans.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/FMIB_34482_Making_Salmon_Cans.jpeg/500px-FMIB_34482_Making_Salmon_Cans.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-cinema": {
     "file": "art/inv-cinema.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Institut_Lumi%C3%A8re_-_CINEMATOGRAPHE_Camera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Institut_Lumi%C3%A8re_Lyon.jpg/1280px-Institut_Lumi%C3%A8re_Lyon.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-compass": {
     "file": "art/inv-compass.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/2016_Busola.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2016_Busola.JPG/1280px-2016_Busola.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-container": {
     "file": "art/inv-container.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Container_01_KMJ.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/MAERSK_MC_KINNEY_M%C3%96LLER_%26_MARSEILLE_MAERSK_%2848694054418%29.jpg/1280px-MAERSK_MC_KINNEY_M%C3%96LLER_%26_MARSEILLE_MAERSK_%2848694054418%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-crispr": {
     "file": "art/inv-crispr.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png/500px-Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-crossbow": {
     "file": "art/inv-crossbow.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Une_arbal%C3%A8te_classique.jpg/3840px-Une_arbal%C3%A8te_classique.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Une_arbal%C3%A8te_classique.jpg/1280px-Une_arbal%C3%A8te_classique.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-cuneiform": {
     "file": "art/inv-cuneiform.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Xerxes_Cuneiform_Van.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Xerxes_Cuneiform_Van.JPG/1280px-Xerxes_Cuneiform_Van.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-dynamite": {
     "file": "art/inv-dynamite.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Inserting_dynamite_into_hole.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Inserting_dynamite_into_hole.jpg/500px-Inserting_dynamite_into_hole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-eyeglasses": {
     "file": "art/inv-eyeglasses.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2023_Okulary_korekcyjne.jpg/3840px-2023_Okulary_korekcyjne.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2023_Okulary_korekcyjne.jpg/1280px-2023_Okulary_korekcyjne.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-fax": {
     "file": "art/inv-fax.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pantelegraph.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Pantelegrafo_Caselli_Museo_scienza_e_tecnologia_Milano.jpg/1280px-Pantelegrafo_Caselli_Museo_scienza_e_tecnologia_Milano.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-flush-toilet": {
     "file": "art/inv-flush-toilet.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Toilet_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Toilet_photo.jpg/1280px-Toilet_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-friction-match": {
     "file": "art/inv-friction-match.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Friction_d%27une_allumette.jpg/3840px-Friction_d%27une_allumette.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Friction_d%27une_allumette.jpg/1280px-Friction_d%27une_allumette.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-glass": {
     "file": "art/inv-glass.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Roman_diatretglas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roman_diatretglas.jpg/1280px-Roman_diatretglas.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-glassblowing": {
     "file": "art/inv-glassblowing.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Glass_bubble.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Glass_bubble.jpg/1280px-Glass_bubble.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-gps": {
     "file": "art/inv-gps.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/GPS_Block_IIIA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/GPS_Block_IIIA.jpg/1280px-GPS_Block_IIIA.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-gunpowder": {
     "file": "art/inv-gunpowder.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Chinese_Gunpowder_Formula.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Gari-Melchers-War-Highsmith.jpeg/1280px-Gari-Melchers-War-Highsmith.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-gutenberg": {
     "file": "art/inv-gutenberg.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Gutenberg_press.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Gutenberg-Museum_Mainz_585-vh.jpg/1280px-Gutenberg-Museum_Mainz_585-vh.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-haber-bosch": {
     "file": "art/inv-haber-bosch.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Fritz_Haber.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Fritz_Haber.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+    "width": 480,
+    "height": 320,
+    "v": 3
+  },
+  "inv-hindu-arabic-zero": {
+    "file": "art/inv-hindu-arabic-zero.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Bakhshali_manuscript.jpg/500px-Bakhshali_manuscript.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-hot-air-balloon": {
     "file": "art/inv-hot-air-balloon.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Joseph-montgolfier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Joseph-montgolfier.jpg/500px-Joseph-montgolfier.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-indus-drains": {
     "file": "art/inv-indus-drains.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Mohenjodaro_Sindh.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Mohenjodaro_Sindh.jpeg/500px-Mohenjodaro_Sindh.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-iphone": {
     "file": "art/inv-iphone.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/IPhone_1st_Gen.svg/250px-IPhone_1st_Gen.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/IPhone_First_Generation_8GB_%283677961514%29.jpg/500px-IPhone_First_Generation_8GB_%283677961514%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-jikji": {
     "file": "art/inv-jikji.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Jikji_pages.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Jikji_pages.jpg/500px-Jikji_pages.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-laser": {
     "file": "art/inv-laser.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Guiding_the_Milky_Way_%28potw2222a%29.jpg/3840px-Guiding_the_Milky_Way_%28potw2222a%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Guiding_the_Milky_Way_%28potw2222a%29.jpg/1280px-Guiding_the_Milky_Way_%28potw2222a%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-lightbulb": {
     "file": "art/inv-lightbulb.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Gluehlampe_01_KMJ.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Gluehlampe_01_KMJ.png/500px-Gluehlampe_01_KMJ.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-lighter": {
     "file": "art/inv-lighter.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Johann_Wolfgang_D%C3%B6bereiner.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hamburg_Museum_2010-1207-217.jpg/500px-Hamburg_Museum_2010-1207-217.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
+  },
+  "inv-lydian-coins": {
+    "file": "art/inv-lydian-coins.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Electrum_on_quartz_Telluride_%28cropped%29.jpg/500px-Electrum_on_quartz_Telluride_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-marine-chronometer": {
     "file": "art/inv-marine-chronometer.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Frodsham_chronometer_mechanism.jpg/3840px-Frodsham_chronometer_mechanism.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Frodsham_chronometer_mechanism.jpg/1280px-Frodsham_chronometer_mechanism.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-mechanical-clock": {
     "file": "art/inv-mechanical-clock.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Casio_F-91W_82T38575.jpg/1280px-Casio_F-91W_82T38575.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-microscope": {
     "file": "art/inv-microscope.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg/1280px-Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-microwave": {
     "file": "art/inv-microwave.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Panasonic_NN-SD69LS_20220410.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Panasonic_NN-SD69LS_20220410.jpg/1280px-Panasonic_NN-SD69LS_20220410.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-newcomen-steam": {
     "file": "art/inv-newcomen-steam.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Newcomen_atmospheric_engine_animation.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/US-Colonial_%28NY-173%29-New_York-2_Aug_1775_REV.jpg/1280px-US-Colonial_%28NY-173%29-New_York-2_Aug_1775_REV.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-paper": {
     "file": "art/inv-paper.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Making_Paper.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Washi%28Sugihara_paper%29.JPG/1280px-Washi%28Sugihara_paper%29.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-paper-money": {
     "file": "art/inv-paper-money.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hue-tzu_%28Song_Dynasty_government_issue%29%2C_1023_-_John_E._Sandrock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hue-tzu_%28Song_Dynasty_government_issue%29%2C_1023_-_John_E._Sandrock.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-papyrus": {
     "file": "art/inv-papyrus.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Papyrus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg/500px-El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-penicillin": {
     "file": "art/inv-penicillin.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Penicillin_Core_v2.svg/500px-Penicillin_Core_v2.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Penicillium_notatum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 480,
+    "height": 320,
+    "v": 3
+  },
+  "inv-phoenician-alphabet": {
+    "file": "art/inv-phoenician-alphabet.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ahiram_sarcophag_from_Biblos_XIII-XBC.jpg/1280px-Ahiram_sarcophag_from_Biblos_XIII-XBC.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-phonograph": {
     "file": "art/inv-phonograph.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Edison_and_phonograph_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Conversazione_of_the_Royal_Society_of_Victoria.jpg/1280px-Conversazione_of_the_Royal_Society_of_Victoria.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-photography": {
     "file": "art/inv-photography.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg/3840px-Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg/1280px-Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-piano": {
     "file": "art/inv-piano.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Steinway_Vienna_002.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/BartolomeoCristofori.jpg/500px-BartolomeoCristofori.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-post-it": {
     "file": "art/inv-post-it.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Post-it-2020.svg/960px-Post-it-2020.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/PostItNotePad.JPG/500px-PostItNotePad.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-radio": {
     "file": "art/inv-radio.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Guglielmo_Marconi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Guglielmo_Marconi.jpg/500px-Guglielmo_Marconi.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-roman-concrete": {
     "file": "art/inv-roman-concrete.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Rome-Pantheon-Interieur1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/1280px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-seismoscope": {
     "file": "art/inv-seismoscope.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/20251004_Tomb_of_Zhang_Heng_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/20251004_Tomb_of_Zhang_Heng_03.jpg/500px-20251004_Tomb_of_Zhang_Heng_03.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-sliced-bread": {
     "file": "art/inv-sliced-bread.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Fresh_made_bread_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_made_bread_05.jpg/1280px-Fresh_made_bread_05.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-smallpox-vaccine": {
     "file": "art/inv-smallpox-vaccine.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Smallpox_vaccine.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Edward_Jenner.jpg/1280px-Edward_Jenner.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-sputnik": {
     "file": "art/inv-sputnik.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/1280px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-stainless-steel": {
     "file": "art/inv-stainless-steel.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sink_and_taps_in_the_men%27s_locker_room_3_BW.jpg/3840px-Sink_and_taps_in_the_men%27s_locker_room_3_BW.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sink_and_taps_in_the_men%27s_locker_room_3_BW.jpg/1280px-Sink_and_taps_in_the_men%27s_locker_room_3_BW.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-stethoscope": {
     "file": "art/inv-stethoscope.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Stethoscope-2.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Stethoscope-2.png/500px-Stethoscope-2.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-stirrup": {
     "file": "art/inv-stirrup.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/EnduranceStirrup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/EnduranceStirrup.jpg/500px-EnduranceStirrup.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-telegraph": {
     "file": "art/inv-telegraph.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Cooke_and_Wheatstone_electric_telegraph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Pavel_Shilling.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-telephone": {
     "file": "art/inv-telephone.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Telefon_BW_2012-02-18_13-44-32.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Telefon_BW_2012-02-18_13-44-32.JPG/1280px-Telefon_BW_2012-02-18_13-44-32.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-telescope": {
     "file": "art/inv-telescope.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/100inchHooker.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Zeiss2.jpg/330px-Zeiss2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-toothbrush": {
     "file": "art/inv-toothbrush.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Toothbrush_20050716_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Toothbrush_x3_20050716_001.jpg/1280px-Toothbrush_x3_20050716_001.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-transistor": {
     "file": "art/inv-transistor.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Transbauformen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Transbauformen.jpg/500px-Transbauformen.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-velcro": {
     "file": "art/inv-velcro.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Velcro_Hooks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Velcro_Hooks.jpg/1280px-Velcro_Hooks.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-watt-steam": {
     "file": "art/inv-watt-steam.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Maquina_vapor_Watt_ETSIIM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Maquina_vapor_Watt_ETSIIM.jpg/500px-Maquina_vapor_Watt_ETSIIM.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-wheel": {
     "file": "art/inv-wheel.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Landesmuseum_W%C3%BCrttemberg_Kelten_011.4.jpg/3840px-Landesmuseum_W%C3%BCrttemberg_Kelten_011.4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Denis_Bourez_-_British_Museum%2C_London_%288747049029%29_%282%29.jpg/1280px-Denis_Bourez_-_British_Museum%2C_London_%288747049029%29_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-wheeled-suitcase": {
     "file": "art/inv-wheeled-suitcase.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Suitcase1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Suitcase1.jpg/500px-Suitcase1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-woodblock": {
     "file": "art/inv-woodblock.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jingangjing.jpg/3840px-Jingangjing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jingangjing.jpg/1280px-Jingangjing.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-www": {
     "file": "art/inv-www.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Chrome_on_Linux.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/NeXTcube.jpg/1280px-NeXTcube.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-xrays": {
     "file": "art/inv-xrays.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Color_X-ray_photogram.jpg/3840px-Color_X-ray_photogram.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Color_X-ray_photogram.jpg/1280px-Color_X-ray_photogram.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "inv-zipper": {
     "file": "art/inv-zipper.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Coil_plastic_and_metal_zippers.jpg/1920px-Coil_plastic_and_metal_zippers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Coil_plastic_and_metal_zippers.jpg/1280px-Coil_plastic_and_metal_zippers.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-al-qarawiyyin": {
     "file": "art/plc-al-qarawiyyin.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/University_of_Al_Qaraouiyine.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/University_of_Al_Qaraouiyine.jpg/500px-University_of_Al_Qaraouiyine.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-alexandria": {
     "file": "art/plc-alexandria.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ancientlibraryalex.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ancientlibraryalex.jpg/500px-Ancientlibraryalex.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-angkor-wat": {
     "file": "art/plc-angkor-wat.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Angkor_Wat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1280px-Angkor_Wat.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-colosseum": {
     "file": "art/plc-colosseum.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/3840px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-eiffel": {
     "file": "art/plc-eiffel.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/ba/Eiffel_Tower_logo.svg/330px-Eiffel_Tower_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-forbidden-city": {
     "file": "art/plc-forbidden-city.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/3840px-The_Forbidden_City_-_View_from_Coal_Hill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/1280px-The_Forbidden_City_-_View_from_Coal_Hill.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-gobekli": {
     "file": "art/plc-gobekli.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/3840px-G%C3%B6bekli_Tepe%2C_Urfa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/1280px-G%C3%B6bekli_Tepe%2C_Urfa.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-great-zimbabwe": {
     "file": "art/plc-great-zimbabwe.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/3840px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg/1280px-Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-hagia-sophia": {
     "file": "art/plc-hagia-sophia.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Hagia_Sophia_%28228968325%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1280px-Hagia_Sophia_%28228968325%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-harvard": {
     "file": "art/plc-harvard.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/330px-Harvard_University_coat_of_arms.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Harvard_Yard_in_autumn%2C_Boston%2C_Massachusetts%2C_2015.jpg/1280px-Harvard_Yard_in_autumn%2C_Boston%2C_Massachusetts%2C_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-iss": {
     "file": "art/plc-iss.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/3840px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/1280px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-machu-picchu": {
     "file": "art/plc-machu-picchu.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/3840px-Machu_Picchu%2C_2023_%28012%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/1280px-Machu_Picchu%2C_2023_%28012%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-oxford": {
     "file": "art/plc-oxford.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Arms_of_University_of_Oxford.svg/500px-Arms_of_University_of_Oxford.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-panama": {
     "file": "art/plc-panama.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panama_Canal_Map_EN.svg/500px-Panama_Canal_Map_EN.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Panama_Canal_Gatun_Locks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-parthenon": {
     "file": "art/plc-parthenon.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/500px-The_Parthenon_in_Athens.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-petra": {
     "file": "art/plc-petra.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/3840px-Al_Deir_Petra.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/1280px-Al_Deir_Petra.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-pyramid": {
     "file": "art/plc-pyramid.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/1280px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-stonehenge": {
     "file": "art/plc-stonehenge.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/1280px-Stonehenge2007_07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-suez": {
     "file": "art/plc-suez.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Iss016e019375.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Suez_Canal%2C_Egypt_%2831596166706%29.jpg/1280px-Suez_Canal%2C_Egypt_%2831596166706%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "plc-taj-mahal": {
     "file": "art/plc-taj-mahal.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Taj_Mahal_%28Edited%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-ada-lovelace": {
     "file": "art/ppl-ada-lovelace.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png/500px-Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-alexander": {
     "file": "art/ppl-alexander.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg/1280px-Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-archimedes": {
     "file": "art/ppl-archimedes.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Domenico-Fetti_Archimedes_1620.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Domenico-Fetti_Archimedes_1620.jpg/1280px-Domenico-Fetti_Archimedes_1620.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-charlemagne": {
     "file": "art/ppl-charlemagne.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Charlemagne_denier_Mayence_812_814.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Charlemagne_denier_Mayence_812_814.jpg/1280px-Charlemagne_denier_Mayence_812_814.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-cleopatra": {
     "file": "art/ppl-cleopatra.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg/500px-Kleopatra-VII.-Altes-Museum-Berlin1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-confucius": {
     "file": "art/ppl-confucius.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Confucius%2C_fresco_from_a_Western_Han_tomb_of_Dongping_County%2C_Shandong_province%2C_China_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Confucius%2C_fresco_from_a_Western_Han_tomb_of_Dongping_County%2C_Shandong_province%2C_China_%28cropped%29.jpg/330px-Confucius%2C_fresco_from_a_Western_Han_tomb_of_Dongping_County%2C_Shandong_province%2C_China_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-curie": {
     "file": "art/ppl-curie.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Marie_Curie_c._1920s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/1280px-Marie_Curie_c._1920s.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-darwin": {
     "file": "art/ppl-darwin.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_crop.jpg/1280px-Charles_Darwin_seated_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-einstein": {
     "file": "art/ppl-einstein.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/3840px-Albert_Einstein_Head_cleaned.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-franklin": {
     "file": "art/ppl-franklin.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Rosalind_Franklin_%28retouched%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Rosalind_Franklin_%28retouched%29.jpg/330px-Rosalind_Franklin_%28retouched%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-galileo": {
     "file": "art/ppl-galileo.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-1920px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/A_nun%2C_traditionally_identified_as_Suor_Maria_Celeste%2C_daugh_Wellcome_L0031890.jpg/1280px-A_nun%2C_traditionally_identified_as_Suor_Maria_Celeste%2C_daugh_Wellcome_L0031890.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-genghis": {
     "file": "art/ppl-genghis.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/YuanEmperorAlbumGenghisPortrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/YuanEmperorAlbumGenghisPortrait.jpg/1280px-YuanEmperorAlbumGenghisPortrait.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
+  },
+  "ppl-hypatia": {
+    "file": "art/ppl-hypatia.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/1280px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-ibn-battuta": {
     "file": "art/ppl-ibn-battuta.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt%2C_a_painting_by_Hippolyte_Leon_Benett..jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt%2C_a_painting_by_Hippolyte_Leon_Benett..jpg/330px-Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt%2C_a_painting_by_Hippolyte_Leon_Benett..jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-ibn-sina": {
     "file": "art/ppl-ibn-sina.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Avicenna_Bust%2C_left_profile_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Avicenna_Bust%2C_left_profile_%28cropped%29.jpg/1280px-Avicenna_Bust%2C_left_profile_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-leonardo": {
     "file": "art/ppl-leonardo.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png/1280px-Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-lincoln": {
     "file": "art/ppl-lincoln.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg/1280px-Abraham_Lincoln_O-77_matte_collodion_print.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-mansa-musa": {
     "file": "art/ppl-mansa-musa.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_%28cropped%29.jpg/1280px-Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-mozart": {
     "file": "art/ppl-mozart.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg/1280px-The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-murasaki": {
     "file": "art/ppl-murasaki.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Murasaki-Shikibu-composing-Genji-Monogatari.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Genji_emaki_azumaya.jpg/1280px-Genji_emaki_azumaya.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-newton": {
     "file": "art/ppl-newton.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-pasteur": {
     "file": "art/ppl-pasteur.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/1280px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-qin-shi-huang": {
     "file": "art/ppl-qin-shi-huang.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/QinShiHuang19century.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QinShiHuang19century.jpg/1280px-QinShiHuang19century.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-shakespeare": {
     "file": "art/ppl-shakespeare.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/William_Shakespeare_by_John_Taylor%2C_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/William_Shakespeare_by_John_Taylor%2C_edited.jpg/1280px-William_Shakespeare_by_John_Taylor%2C_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-socrates": {
     "file": "art/ppl-socrates.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Socrates_Louvre.jpg/1280px-Socrates_Louvre.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   },
   "ppl-turing": {
     "file": "art/ppl-turing.webp",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Alan_turing_header.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "width": 320,
-    "height": 216
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Alan_turing_header.jpg/500px-Alan_turing_header.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "width": 480,
+    "height": 320,
+    "v": 3
   }
 }

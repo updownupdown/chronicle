@@ -3,13 +3,13 @@ import { formatSpanLabel, formatYear, randomShuffle } from '../lib/time';
 import { getCardWeight, loadProgress, recordPlayResult, type PlayRecordResult } from '../lib/progress';
 import { escapeHtml } from './cardArt';
 import { openCardInfoModal, openWikiModal } from './modals';
-import { renderPlayingCard, renderStreakPips } from './playingCard';
+import { renderPlayingCard } from './playingCard';
+import { renderFeedbackPanel, renderGameBar } from './ui';
 
 export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => void): void {
   function buildWeightedOverlapDeck(): OverlapQuestion[] {
     const store = loadProgress();
     const raw = randomShuffle(buildOverlapDeck());
-    // Sort softly by combined familiarity weight + slight randomness so less-known pairs appear earlier
     return raw.sort((a, b) => {
       const wa = getCardWeight(a.itemA.id, store) + getCardWeight(a.itemB.id, store) + Math.random() * 4;
       const wb = getCardWeight(b.itemA.id, store) + getCardWeight(b.itemB.id, store) + Math.random() * 4;
@@ -28,7 +28,6 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
     const correct = choice === q.answer;
     streak = correct ? streak + 1 : 0;
 
-    // Automatically record familiarity on the primary pair
     const progress = recordPlayResult(q.itemA.id, correct ? 'good' : 'miss');
     recordPlayResult(q.itemB.id, correct ? 'good' : 'miss');
     onProgressChanged();
@@ -50,66 +49,41 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
   function render() {
     const q = deck[idx];
     const revealed = Boolean(answered);
-    const items = q.kind === 'closer' && q.itemC ? [q.itemA, q.itemB, q.itemC] : [q.itemA, q.itemB];
+    const isCloser = q.kind === 'closer' && Boolean(q.itemC);
+    const allItems = isCloser && q.itemC ? [q.itemA, q.itemB, q.itemC] : [q.itemA, q.itemB];
 
     root.innerHTML = `
-      <div class="game-bar">
-        <div class="game-meta">
-          <span class="game-pill">${q.kind === 'overlap' ? 'Overlap?' : 'Closer in Time?'}</span>
-          <span>Streak <strong class="mono" style="color:var(--ui-ink);">${streak}</strong></span>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="ov-skip">Skip</button>
-      </div>
+      ${renderGameBar({
+        pillText: isCloser ? 'Closer in Time' : 'Overlap?',
+        secondaryLabel: 'Streak',
+        secondaryValue: String(streak),
+        actionId: 'ov-skip',
+        actionLabel: 'Skip',
+      })}
 
       <div class="overlap-wrap">
-        <h2 class="overlap-q">${escapeHtml(q.prompt)}</h2>
-
-        <div class="duel-grid ${items.length === 3 ? 'triple' : ''}">
-          ${items
-            .map((it) =>
-              renderPlayingCard(it, {
-                showYear: revealed,
-                showSpan: true,
-                compact: true,
-                infoButtonAttr: `data-ov-info="${it.id}"`,
-                cardAttr: revealed ? `data-ov-card="${it.id}" style="cursor:pointer;"` : '',
-              })
-            )
-            .join('')}
-        </div>
+        ${
+          isCloser && q.itemC
+            ? renderCloserLayout(q, q.itemC, revealed)
+            : renderOverlapLayout(q, revealed)
+        }
 
         ${
-          !answered
-            ? `<div class="choice-grid">
-                <button type="button" class="choice-btn" id="ov-yes">
-                  ${q.kind === 'overlap' ? 'Yes · Overlapped' : escapeHtml(q.itemB.title)}
-                </button>
-                <button type="button" class="choice-btn" id="ov-no">
-                  ${q.kind === 'overlap' ? 'No · Separate' : escapeHtml(q.itemC?.title ?? '')}
-                </button>
-              </div>`
-            : `
+          answered
+            ? `
               ${renderBars(q)}
-              <div class="result-strip ${answered.correct ? 'good' : 'miss'}" style="width:100%;margin-bottom:0;">
-                <div class="result-head">
-                  <span class="result-badge ${answered.correct ? 'good' : 'miss'}">
-                    ${answered.correct ? 'Spot on!' : 'Time Warp!'}
-                  </span>
-                  ${
-                    answered.progress.newlyCollected
-                      ? `<span class="mono" style="color:var(--brass-bright);font-size:0.78rem;font-weight:700;">★ Collected!</span>`
-                      : renderStreakPips(answered.progress.streak, answered.progress.collected)
-                  }
-                </div>
-                <p class="result-hook" style="margin-top:0.2rem;">${escapeHtml(q.explanation)}</p>
-                <div class="result-actions">
-                  <div class="result-actions-left">
-                    <button type="button" class="btn btn-ghost btn-sm" id="ov-wiki-a">Wiki · ${escapeHtml(q.itemA.title.split(' ')[0])}</button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="ov-wiki-b">Wiki · ${escapeHtml(q.itemB.title.split(' ')[0])}</button>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" id="ov-next">Next →</button>
-                </div>
-              </div>`
+              ${renderFeedbackPanel({
+                verdict: answered.correct ? 'good' : 'miss',
+                badgeText: answered.correct ? 'Spot on!' : 'Time Warp',
+                hookText: q.explanation,
+                progress: answered.progress,
+                leftActionsHtml: `
+                  <button type="button" class="btn btn-ghost btn-sm" id="ov-wiki-a">Wiki · ${escapeHtml(q.itemA.title.split(' ')[0])}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="ov-wiki-b">Wiki · ${escapeHtml(q.itemB.title.split(' ')[0])}</button>`,
+                nextButtonId: 'ov-next',
+                nextButtonLabel: 'Next →',
+              })}`
+            : ''
         }
       </div>`;
 
@@ -120,10 +94,23 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
     root.querySelector('#ov-wiki-a')?.addEventListener('click', () => openWikiModal(q.itemA));
     root.querySelector('#ov-wiki-b')?.addEventListener('click', () => openWikiModal(q.itemB));
 
+    // Direct card click for Closer in Time candidate cards!
+    if (isCloser && !revealed) {
+      root.querySelector('#closer-pick-b')?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('.card-info-btn')) return;
+        choose(true);
+      });
+      root.querySelector('#closer-pick-c')?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('.card-info-btn')) return;
+        choose(false);
+      });
+    }
+
+    // Corner `i` info buttons work both pre-answer (spoiler-free) and post-answer!
     root.querySelectorAll<HTMLButtonElement>('[data-ov-info]').forEach((b) => {
       b.addEventListener('click', (e) => {
         e.stopPropagation();
-        const found = items.find((x) => x.id === b.dataset.ovInfo);
+        const found = allItems.find((x) => x.id === b.dataset.ovInfo);
         if (found) openCardInfoModal(found, { revealed });
       });
     });
@@ -131,11 +118,97 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
     if (revealed) {
       root.querySelectorAll<HTMLElement>('[data-ov-card]').forEach((c) => {
         c.addEventListener('click', () => {
-          const found = items.find((x) => x.id === c.dataset.ovCard);
+          const found = allItems.find((x) => x.id === c.dataset.ovCard);
           if (found) openCardInfoModal(found, { revealed: true });
         });
       });
     }
+  }
+
+  /** Closer in Time: Distinct Reference Anchor Card on top + two directly clickable candidate cards below (no duplicate buttons!). */
+  function renderCloserLayout(
+    q: OverlapQuestion,
+    itemC: OverlapQuestion['itemA'],
+    revealed: boolean
+  ): string {
+    const bCls = !revealed
+      ? 'pickable-card'
+      : q.answer
+        ? 'picked-right'
+        : answered?.choice === true
+          ? 'picked-wrong'
+          : '';
+    const cCls = !revealed
+      ? 'pickable-card'
+      : !q.answer
+        ? 'picked-right'
+        : answered?.choice === false
+          ? 'picked-wrong'
+          : '';
+
+    return `
+      <div class="closer-anchor-zone">
+        <div class="closer-anchor-label">Which was closer in time to</div>
+        ${renderPlayingCard(q.itemA, {
+          showYear: revealed,
+          compact: true,
+          extraClass: 'closer-anchor-card',
+          infoButtonAttr: `data-ov-info="${q.itemA.id}"`,
+          cardAttr: revealed ? `data-ov-card="${q.itemA.id}" style="cursor:pointer;"` : '',
+        })}
+      </div>
+
+      <div class="closer-vs-divider">${revealed ? 'Result' : 'Tap the closer card'}</div>
+
+      <div class="duel-grid">
+        ${renderPlayingCard(q.itemB, {
+          showYear: revealed,
+          compact: true,
+          extraClass: bCls,
+          pickCtaText: revealed ? undefined : 'Closer in time',
+          infoButtonAttr: `data-ov-info="${q.itemB.id}"`,
+          cardAttr: revealed
+            ? `data-ov-card="${q.itemB.id}" style="cursor:pointer;"`
+            : `id="closer-pick-b" role="button" tabindex="0"`,
+        })}
+        ${renderPlayingCard(itemC, {
+          showYear: revealed,
+          compact: true,
+          extraClass: cCls,
+          pickCtaText: revealed ? undefined : 'Closer in time',
+          infoButtonAttr: `data-ov-info="${itemC.id}"`,
+          cardAttr: revealed
+            ? `data-ov-card="${itemC.id}" style="cursor:pointer;"`
+            : `id="closer-pick-c" role="button" tabindex="0"`,
+        })}
+      </div>`;
+  }
+
+  /** Overlap or Not?: Two equal span cards side-by-side + Yes/No decision pills. */
+  function renderOverlapLayout(q: OverlapQuestion, revealed: boolean): string {
+    return `
+      <h2 class="overlap-q">${escapeHtml(q.prompt)}</h2>
+      <div class="duel-grid">
+        ${[q.itemA, q.itemB]
+          .map((it) =>
+            renderPlayingCard(it, {
+              showYear: revealed,
+              showSpan: true,
+              compact: true,
+              infoButtonAttr: `data-ov-info="${it.id}"`,
+              cardAttr: revealed ? `data-ov-card="${it.id}" style="cursor:pointer;"` : '',
+            })
+          )
+          .join('')}
+      </div>
+      ${
+        !revealed
+          ? `<div class="choice-grid">
+              <button type="button" class="choice-btn" id="ov-yes">Yes · Overlapped</button>
+              <button type="button" class="choice-btn" id="ov-no">No · Separate</button>
+            </div>`
+          : ''
+      }`;
   }
 
   function renderBars(q: OverlapQuestion): string {
@@ -150,18 +223,18 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
       return `
         <div class="span-box">
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
-              <span>${escapeHtml(q.itemA.title)} ↔ ${escapeHtml(q.itemB.title)}</span>
-              <span class="mono">${dB.toLocaleString()}y</span>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+              <span class="serif">${escapeHtml(q.itemA.title)} ↔ ${escapeHtml(q.itemB.title)}</span>
+              <span class="tabular" style="font-weight:600;">${dB.toLocaleString()} yrs</span>
             </div>
             <div class="span-track">
               <div class="span-fill a" style="left:${Math.min(pct(q.itemA.year), pct(q.itemB.year)).toFixed(1)}%;width:${Math.max(2, Math.abs(pct(q.itemA.year) - pct(q.itemB.year))).toFixed(1)}%;"></div>
             </div>
           </div>
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
-              <span>${escapeHtml(q.itemA.title)} ↔ ${escapeHtml(q.itemC.title)}</span>
-              <span class="mono">${dC.toLocaleString()}y</span>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+              <span class="serif">${escapeHtml(q.itemA.title)} ↔ ${escapeHtml(q.itemC.title)}</span>
+              <span class="tabular" style="font-weight:600;">${dC.toLocaleString()} yrs</span>
             </div>
             <div class="span-track">
               <div class="span-fill b" style="left:${Math.min(pct(q.itemA.year), pct(q.itemC.year)).toFixed(1)}%;width:${Math.max(2, Math.abs(pct(q.itemA.year) - pct(q.itemC.year))).toFixed(1)}%;"></div>
@@ -182,23 +255,23 @@ export function mountOverlapMode(root: HTMLElement, onProgressChanged: () => voi
 
     return `
       <div class="span-box">
-        <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--ui-ink-muted);" class="mono">
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--ui-ink-muted);" class="tabular">
           <span>${formatYear(minY)}</span>
           <span>${formatYear(maxY)}</span>
         </div>
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
-            <strong>${escapeHtml(q.itemA.title)}</strong>
-            <span class="mono">${escapeHtml(formatSpanLabel(q.itemA))}</span>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+            <strong class="serif">${escapeHtml(q.itemA.title)}</strong>
+            <span class="tabular" style="color:var(--ui-ink-secondary);">${escapeHtml(formatSpanLabel(q.itemA))}</span>
           </div>
           <div class="span-track">
             <div class="span-fill a" style="left:${pct(a0).toFixed(1)}%;width:${Math.max(2, pct(a1) - pct(a0)).toFixed(1)}%;"></div>
           </div>
         </div>
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
-            <strong>${escapeHtml(q.itemB.title)}</strong>
-            <span class="mono">${escapeHtml(formatSpanLabel(q.itemB))}</span>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+            <strong class="serif">${escapeHtml(q.itemB.title)}</strong>
+            <span class="tabular" style="color:var(--ui-ink-secondary);">${escapeHtml(formatSpanLabel(q.itemB))}</span>
           </div>
           <div class="span-track">
             <div class="span-fill b" style="left:${pct(b0).toFixed(1)}%;width:${Math.max(2, pct(b1) - pct(b0)).toFixed(1)}%;"></div>
