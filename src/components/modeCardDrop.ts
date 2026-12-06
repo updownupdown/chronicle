@@ -419,7 +419,7 @@ export function mountCardDrop(root: HTMLElement, onProgressChanged: () => void):
           <div class="rail-gap ${isAct ? 'active' : ''}" data-gap="${i}">
             <div class="rail-gap-target">
               <span class="rail-gap-label">${escapeHtml(rangeLabelForSlot(i))}</span>
-              <span class="rail-gap-label" style="font-weight:500;opacity:0.85;">Click to place</span>
+              <span class="rail-gap-label rail-gap-sub">Click to place</span>
             </div>
           </div>`;
       } else if (i > 0 && i < placed.length) {
