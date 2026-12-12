@@ -5,6 +5,8 @@ export interface ActionSpec {
   label: string;
   icon?: IconName;
   primary?: boolean;
+  /** A black button, for moving on once the answer is shown. */
+  dark?: boolean;
   onClick: () => void;
   ariaLabel?: string;
 }
@@ -42,7 +44,7 @@ export class ActionBar {
     }
     specs.forEach((spec, i) => {
       const b = this.buttons[i];
-      b.className = `btn${spec.primary ? ' btn-primary' : ' btn-quiet'}`;
+      b.className = `btn${spec.dark ? ' btn-dark' : spec.primary ? ' btn-primary' : ' btn-quiet'}`;
       b.innerHTML = `${spec.icon ? icon(spec.icon, 22) : ''}<span>${spec.label.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
       if (spec.ariaLabel) b.setAttribute('aria-label', spec.ariaLabel);
       else b.removeAttribute('aria-label');

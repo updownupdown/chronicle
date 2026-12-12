@@ -1,89 +1,94 @@
 import type { HistoricalItem } from '../types';
 import { artHtml } from '../lib/art';
 import { escapeHtml } from '../lib/dom';
-import { formatItemDate } from '../lib/time';
-import { categoryBadge, icon } from './icons';
+import { formatItemDate, formatYearShort } from '../lib/time';
+import { categoryTag, icon } from './icons';
 
 export interface CardOptions {
-  /** Show the date (only once the answer is known). */
-  showDate?: boolean;
-  /** Show the info and Wikipedia buttons (only once the answer is known). */
-  tools?: boolean;
-  compact?: boolean;
-  clue?: boolean;
+  /** 'hand' is the tall card in Card Drop; 'short' is the shorter card in Pin the Year. */
+  size?: 'hand' | 'short';
+  /** A line shown in place of the clue, such as "When was it finished?" */
+  prompt?: string;
 }
 
 export function wikiUrl(item: HistoricalItem): string {
   return `https://en.wikipedia.org/wiki/${item.wikiSlug}`;
 }
 
+type CardNode = HTMLElement & { _item?: HistoricalItem; _open?: (item: HistoricalItem) => void };
+
 function cardInner(item: HistoricalItem, opts: CardOptions): string {
-  const tools = opts.tools
-    ? `<div class="card-tools">
-        <button type="button" class="icon-btn on-image" data-action="info" aria-label="Learn more about ${escapeHtml(item.title)}">${icon('info', 22)}</button>
-        <a class="icon-btn on-image" href="${escapeHtml(wikiUrl(item))}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(item.title)} on Wikipedia">${icon('book', 22)}</a>
-      </div>`
-    : '';
-  const date = opts.showDate ? `<div class="card-date">${escapeHtml(formatItemDate(item))}</div>` : '';
-  const clue = opts.clue === false ? '' : `<p class="card-clue">${escapeHtml(item.clue)}</p>`;
+  const line = opts.prompt ?? item.clue;
   return `
-    <div class="card-media">${artHtml(item, { eager: true })}${categoryBadge(item.category)}${tools}</div>
-    <div class="card-body">
-      <div class="card-title-row"><h2 class="card-title">${escapeHtml(item.title)}</h2>${date}</div>
-      ${clue}
+    <div class="poster-media">${artHtml(item, { eager: true })}</div>
+    <div class="poster-fade" aria-hidden="true"></div>
+    <div class="poster-text">
+      <div class="poster-tag">${categoryTag(item.category, true)}</div>
+      <h2 class="poster-title">${escapeHtml(item.title)}</h2>
+      <p class="poster-line">${escapeHtml(line)}</p>
     </div>`;
 }
 
-/** The big playing card. Update it in place with updateCard so layout never jumps. */
-export function createCard(item: HistoricalItem, opts: CardOptions = {}, onInfo?: (item: HistoricalItem) => void): HTMLElement {
-  const node = document.createElement('article');
-  node.className = `card${opts.compact ? ' is-compact' : ''}`;
+/**
+ * The card in your hand: a full photograph with its words on the picture.
+ * Update it in place with updateCard so the layout never jumps. Once the answer
+ * is known, revealCard shows the date and the whole card opens the look-up.
+ */
+export function createCard(item: HistoricalItem, opts: CardOptions = {}, onOpen?: (item: HistoricalItem) => void): HTMLElement {
+  const node = document.createElement('article') as CardNode;
+  node.className = `poster is-${opts.size ?? 'hand'}`;
   node.innerHTML = cardInner(item, opts);
-  node.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('[data-action="info"]');
-    if (btn && onInfo) onInfo((node as HTMLElement & { _item?: HistoricalItem })._item ?? item);
+  node._item = item;
+  node._open = onOpen;
+  const open = () => {
+    if (node.classList.contains('is-open') && node._open && node._item) node._open(node._item);
+  };
+  node.addEventListener('click', open);
+  node.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && node.classList.contains('is-open')) {
+      e.preventDefault();
+      open();
+    }
   });
-  (node as HTMLElement & { _item?: HistoricalItem })._item = item;
   return node;
 }
 
 export function updateCard(node: HTMLElement, item: HistoricalItem, opts: CardOptions = {}) {
-  (node as HTMLElement & { _item?: HistoricalItem })._item = item;
-  node.classList.toggle('is-compact', Boolean(opts.compact));
-  node.innerHTML = cardInner(item, opts);
+  const n = node as CardNode;
+  n._item = item;
+  n.className = `poster is-${opts.size ?? 'hand'}`;
+  n.removeAttribute('role');
+  n.removeAttribute('tabindex');
+  n.removeAttribute('aria-label');
+  n.innerHTML = cardInner(item, opts);
 }
 
-/** Reveal the date and tools on a card that is already on screen, without rebuilding the picture. */
-export function revealCard(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | null) {
+/** Show the answer on the card (a green or red pill with the date) and let the card open the look-up. */
+export function revealCard(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | 'near' | null, prefix?: string) {
   node.classList.toggle('is-right', state === 'right');
   node.classList.toggle('is-wrong', state === 'wrong');
-  const row = node.querySelector('.card-title-row');
-  if (row && !row.querySelector('.card-date')) {
-    row.insertAdjacentHTML('beforeend', `<div class="card-date fade-in">${escapeHtml(formatItemDate(item))}</div>`);
+  node.classList.add('is-open');
+  node.setAttribute('role', 'button');
+  node.tabIndex = 0;
+  node.setAttribute('aria-label', `${item.title}, ${formatItemDate(item)}. Read about it.`);
+  const tag = node.querySelector('.poster-tag');
+  if (tag) {
+    const ic = state === 'right' ? 'check' : state === 'wrong' ? 'cross' : 'calendar';
+    const word = prefix ?? (state === 'right' ? 'Right' : state === 'wrong' ? 'It was' : '');
+    const date = formatItemDate(item);
+    tag.innerHTML = `<span class="result-pill is-${state ?? 'plain'} fade-in">${icon(ic, 15)}<span>${escapeHtml(word ? (state === 'right' ? `${word}, ${date}` : `${word} ${date}`) : date)}</span></span>`;
   }
-  const media = node.querySelector('.card-media');
-  if (media && !media.querySelector('.card-tools')) {
-    media.insertAdjacentHTML(
-      'beforeend',
-      `<div class="card-tools fade-in">
-        <button type="button" class="icon-btn on-image" data-action="info" aria-label="Learn more about ${escapeHtml(item.title)}">${icon('info', 22)}</button>
-        <a class="icon-btn on-image" href="${escapeHtml(wikiUrl(item))}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(item.title)} on Wikipedia">${icon('book', 22)}</a>
-      </div>`
-    );
-  }
+  const line = node.querySelector('.poster-line');
+  if (line && item.hook) line.textContent = item.hook;
 }
 
-/** Small card for the Card Drop rail and lists. */
-export function miniHtml(item: HistoricalItem, state: 'right' | 'wrong' | null = null): string {
-  const mark = state
-    ? `<span class="mini-mark" aria-label="${state === 'right' ? 'Placed correctly' : 'Misplaced'}">${icon(state === 'right' ? 'check' : 'cross', 18)}</span>`
-    : '';
+/** A timeline card for Card Drop: the photo with its name on it, and the year on the line below. */
+export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null = null): string {
+  const mark = state ? icon(state === 'right' ? 'check' : 'cross', 14) : '';
   return `
-    <span class="mini-media">${artHtml(item, { alt: false })}${categoryBadge(item.category, 'sm')}${mark}</span>
-    <span class="mini-body">
-      <span class="mini-date">${escapeHtml(formatItemDate(item))}</span>
-      <span class="mini-title">${escapeHtml(item.title)}</span>
-    </span>`;
+    <span class="tl-photo">${artHtml(item, { alt: false })}<span class="tl-fade"></span><span class="tl-name">${escapeHtml(item.title)}</span></span>
+    <span class="tl-tick" aria-hidden="true"></span>
+    <span class="tl-year">${mark}${escapeHtml(formatYearShort(item.year))}</span>`;
 }
 
 export function relatedHtml(item: HistoricalItem, why: string): string {
@@ -93,6 +98,6 @@ export function relatedHtml(item: HistoricalItem, why: string): string {
       <span class="related-title">${escapeHtml(item.title)}</span>
       <span class="related-why">${escapeHtml(why)}</span>
     </span>
-    ${icon('arrowRight', 20)}
+    ${icon('chevronRight', 20)}
   </button>`;
 }

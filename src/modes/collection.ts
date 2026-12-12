@@ -4,10 +4,9 @@ import { el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { COLLECT_STREAK_TARGET, getCollectionStats, loadProgress } from '../lib/progress';
 import { formatItemDate } from '../lib/time';
-import { categoryBadge, CATEGORY_PLURAL, icon } from '../components/icons';
+import { CATEGORY_PLURAL, icon } from '../components/icons';
 import { openLearnSheet } from '../components/learn';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { modeHead } from './common';
 
 type Filter = 'all' | 'collected' | Category;
 
@@ -17,17 +16,12 @@ export function mountCollection(ctx: ModeContext): ModeHandle {
   ctx.actions.set(null);
   let filter: Filter = (localStorage.getItem(FILTER_KEY) as Filter | null) ?? 'all';
 
-  const root = el('div', { class: 'stack' });
+  const root = el('div', { class: 'stack coll' });
   ctx.stage.append(root);
-  const head = modeHead('Collection');
-  const stats = el('div', { class: 'coll-stats' });
-  const intro = el('p', {
-    class: 'muted',
-    text: `Every card in the game. Get one right ${COLLECT_STREAK_TARGET} times in a row to collect it. Tap any card to read its story.`,
-  });
-  const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Show' });
-  const grid = el('div', { class: 'coll-grid' });
-  root.append(head.node, stats, intro, chips, grid);
+  const stats = el('div', { class: 'coll-summary' });
+  const chips = el('div', { class: 'chips coll-chips', role: 'group', 'aria-label': 'Show' });
+  const grid = el('div', { class: 'coll-wall' });
+  root.append(stats, chips, grid);
 
   const options: Array<{ f: Filter; label: string }> = [
     { f: 'all', label: 'All' },
@@ -39,12 +33,11 @@ export function mountCollection(ctx: ModeContext): ModeHandle {
     { f: 'Era', label: CATEGORY_PLURAL.Era },
   ];
   for (const o of options) {
-    const isCat = o.f !== 'all' && o.f !== 'collected';
     const b = el('button', {
       type: 'button',
-      class: `chip${isCat ? '' : ' no-badge'}`,
+      class: 'chip',
       'aria-pressed': String(o.f === filter),
-      html: `${isCat ? categoryBadge(o.f as Category, 'sm') : o.f === 'collected' ? icon('star', 18) : ''}<span>${o.label}</span>`,
+      html: `<span>${o.label}</span>`,
     });
     b.addEventListener('click', () => {
       filter = o.f;
@@ -67,28 +60,36 @@ export function mountCollection(ctx: ModeContext): ModeHandle {
 
   function renderStats() {
     const s = getCollectionStats();
+    const pct = s.totalCatalog ? s.collectedCount / s.totalCatalog : 0;
+    const r = 26;
+    const c = 2 * Math.PI * r;
+    const away = s.nearlyCount ? ` · ${s.nearlyCount} one answer away` : s.seenCount ? ` · ${s.seenCount} seen` : '';
     stats.innerHTML = `
-      <div class="stat"><span class="stat-num">${s.collectedCount}</span><span class="stat-label">collected</span></div>
-      <div class="stat"><span class="stat-num">${s.seenCount}</span><span class="stat-label">seen</span></div>
-      <div class="stat"><span class="stat-num">${s.totalCatalog}</span><span class="stat-label">cards</span></div>`;
-    head.setRight(`${s.collectedCount} of ${s.totalCatalog}`);
+      <svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="${r}" fill="none" class="ring-bg" stroke-width="8"/>
+        <circle cx="32" cy="32" r="${r}" fill="none" class="ring-fg" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"${pct === 0 ? ' hidden' : ''}/>
+        <text x="32" y="37" text-anchor="middle">${Math.round(pct * 100)}%</text>
+      </svg>
+      <div><div class="coll-count">${s.collectedCount} of ${s.totalCatalog}</div><div class="coll-sub">collected${away}</div></div>`;
+    stats.setAttribute('aria-label', `${s.collectedCount} of ${s.totalCatalog} cards collected. Get a card right ${COLLECT_STREAK_TARGET} times in a row to collect it.`);
+    stats.setAttribute('role', 'group');
   }
 
-  function cardHtml(item: HistoricalItem, records: ReturnType<typeof loadProgress>['records']): string {
+  function cardHtml(item: HistoricalItem, records: ReturnType<typeof loadProgress>['records'], i: number): string {
     const rec = records[item.id];
     const seen = Boolean(rec);
     const collected = Boolean(rec?.collected);
     const streak = Math.min(COLLECT_STREAK_TARGET, rec?.streak ?? 0);
-    const pips = collected
-      ? `<span class="coll-star">${icon('star', 18)} Collected</span>`
-      : `<span class="pips" aria-label="${streak} of ${COLLECT_STREAK_TARGET} in a row">${Array.from({ length: COLLECT_STREAK_TARGET }, (_, i) => `<span class="pip${i < streak ? ' is-on' : ''}"></span>`).join('')}</span>`;
-    return `<button type="button" class="coll-card${collected ? ' is-collected' : ''}${seen ? '' : ' is-unseen'}" data-item="${escapeHtml(item.id)}">
-      <span class="coll-media">${artHtml(item, { alt: false })}${categoryBadge(item.category, 'sm')}</span>
-      <span class="coll-body">
-        <span class="coll-title">${escapeHtml(item.title)}</span>
-        <span class="coll-meta">${seen ? escapeHtml(formatItemDate(item)) : 'Not played yet'}</span>
-        ${pips}
-      </span>
+    const mark = collected
+      ? `<span class="wall-mark is-star" aria-label="Collected">${icon('star', 16)}</span>`
+      : seen
+        ? `<span class="wall-mark" aria-label="${streak} of ${COLLECT_STREAK_TARGET} in a row">${Array.from({ length: COLLECT_STREAK_TARGET }, (_, k) => `<i class="${k < streak ? 'is-on' : ''}"></i>`).join('')}</span>`
+        : '';
+    const tall = i % 4 === 0 || i % 4 === 3;
+    return `<button type="button" class="wall-tile${tall ? ' is-tall' : ''}${collected ? ' is-collected' : ''}${seen ? '' : ' is-unseen'}" data-item="${escapeHtml(item.id)}">
+      ${artHtml(item, { alt: false })}
+      <span class="wall-fade"></span>${mark}
+      <span class="wall-text"><span class="wall-title">${escapeHtml(item.title)}</span><span class="wall-meta">${seen ? escapeHtml(formatItemDate(item)) : 'Not played yet'}</span></span>
     </button>`;
   }
 
@@ -99,9 +100,11 @@ export function mountCollection(ctx: ModeContext): ModeHandle {
       if (filter === 'collected') return Boolean(records[i.id]?.collected);
       return i.category === filter;
     }).sort((a, b) => a.year - b.year);
+ // Two columns of photos in reading order: left, right, left, right, with heights that alternate.
+    const tiles = items.map((it, i) => cardHtml(it, records, i));
     grid.innerHTML = items.length
-      ? items.map((i) => cardHtml(i, records)).join('')
-      : `<p class="muted">Nothing here yet. Get a card right ${COLLECT_STREAK_TARGET} times in a row and it lands here.</p>`;
+      ? `<div class="wall-col">${tiles.filter((_, i) => i % 2 === 0).join('')}</div><div class="wall-col">${tiles.filter((_, i) => i % 2 === 1).join('')}</div>`
+      : `<p class="muted wall-empty">Nothing here yet. Get a card right ${COLLECT_STREAK_TARGET} times in a row and it lands here.</p>`;
   }
 
   renderStats();

@@ -32,10 +32,34 @@ export function poolFor(cat: PlayableCategory): HistoricalItem[] {
   return CATALOG.filter((i) => i.category === cat);
 }
 
-export function modeHead(title: string): { node: HTMLElement; setRight: (html: string) => void } {
-  const right = el('span', { class: 'mode-progress' });
-  const node = el('div', { class: 'mode-head' }, el('h1', { class: 'eyebrow', text: title }), right);
-  return { node, setRight: (html: string) => (right.innerHTML = html) };
+export interface ModeHead {
+  node: HTMLElement;
+  /** "Card 4 of 10", the share of the game done (0 to 1), and how many were right. */
+  setProgress: (label: string, done: number, right: number) => void;
+  hide: () => void;
+}
+
+/** The progress row under the page title: a label, a bar and the score. */
+export function modeHead(name: string): ModeHead {
+  const label = el('span', { class: 'progress-label' });
+  const fill = el('span', { class: 'progress-fill' });
+  const bar = el('span', { class: 'progress-track', role: 'progressbar', 'aria-label': `${name} progress`, 'aria-valuemin': '0', 'aria-valuemax': '100' }, fill, el('span', { class: 'progress-end' }));
+  const right = el('span', { class: 'progress-right' });
+  const node = el('div', { class: 'progress-row' }, label, bar, right);
+  return {
+    node,
+    setProgress(text, done, n) {
+      node.hidden = false;
+      label.textContent = text;
+      const pct = Math.round(Math.max(0, Math.min(1, done)) * 100);
+      fill.style.width = `${pct}%`;
+      bar.setAttribute('aria-valuenow', String(pct));
+      right.textContent = `${n} right`;
+    },
+    hide() {
+      node.hidden = true;
+    },
+  };
 }
 
 export function categoryChips(selected: PlayableCategory, onChange: (c: PlayableCategory) => void): HTMLElement {

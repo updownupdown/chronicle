@@ -3,6 +3,40 @@ import type { Category, HistoricalItem } from '../types';
 import { CATALOG } from '../data/catalog';
 
 const STORAGE_KEY = 'chronicle_progress_v1';
+const DAYS_KEY = 'chronicle_play_days';
+
+function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Note that the player played today. Kept as a short list of local dates. */
+function markPlayedToday(): void {
+  try {
+    const days = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
+    days.add(dayKey(new Date()));
+    localStorage.setItem(DAYS_KEY, JSON.stringify([...days].sort().slice(-400)));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Days played in a row, counting today, or up to yesterday if today has no play yet. */
+export function getDayStreak(): number {
+  let days: Set<string>;
+  try {
+    days = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
+  } catch {
+    return 0;
+  }
+  const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(d))) {
+    n += 1;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
 const COLLECT_STREAK_TARGET = 3;
 
 /**
@@ -155,6 +189,7 @@ export function recordPlayResult(itemId: string, outcome: PlayOutcome, correct =
   };
   store.totalPlays += 1;
   saveProgress(store);
+  markPlayedToday();
 
   return {
     streak,
@@ -233,6 +268,8 @@ export interface CollectionStats {
   collectedCount: number;
   inProgressCount: number;
   seenCount: number;
+  /** Cards one more right answer away from being collected. */
+  nearlyCount: number;
   byCategory: Record<Category, { total: number; collected: number }>;
 }
 
@@ -249,6 +286,7 @@ export function getCollectionStats(): CollectionStats {
   let collectedCount = 0;
   let inProgressCount = 0;
   let seenCount = 0;
+  let nearlyCount = 0;
 
   for (const item of CATALOG) {
     byCategory[item.category].total += 1;
@@ -260,6 +298,7 @@ export function getCollectionStats(): CollectionStats {
       byCategory[item.category].collected += 1;
     } else if (rec.streak > 0) {
       inProgressCount += 1;
+      if (rec.streak >= COLLECT_STREAK_TARGET - 1) nearlyCount += 1;
     }
   }
 
@@ -268,6 +307,7 @@ export function getCollectionStats(): CollectionStats {
     collectedCount,
     inProgressCount,
     seenCount,
+    nearlyCount,
     byCategory,
   };
 }
@@ -300,6 +340,11 @@ export function importProgressJson(raw: string): boolean {
 export function resetAllProgress(): void {
   const settings = getSettings();
   saveProgress({ version: 1, records: {}, settings, totalPlays: 0 });
+  try {
+    localStorage.removeItem(DAYS_KEY);
+  } catch {
+    /* ignore */
+  }
 }
 
 export { COLLECT_STREAK_TARGET };

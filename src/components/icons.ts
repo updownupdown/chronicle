@@ -22,12 +22,17 @@ const PATHS = {
   minus: '<line x1="5" y1="12" x2="19" y2="12"/>',
   star: '<polygon points="12 3.5 14.6 9 20.5 9.6 16 13.6 17.3 19.5 12 16.5 6.7 19.5 8 13.6 3.5 9.6 9.4 9"/>',
   chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+  chevronLeft: '<polyline points="15 6 9 12 15 18"/>',
+  chevronRight: '<polyline points="9 6 15 12 9 18"/>',
+  flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.3 2.3-5.4 3.6-7.6.5 1.7 1.3 2.8 2.5 3.4C11.8 7.4 13 5 15.2 3c.2 3.2 3.3 5.7 3.3 10.4 0 4.6-2.7 7.6-6.5 7.6z"/>',
+  expand: '<polyline points="4 9 4 4 9 4"/><polyline points="20 15 20 20 15 20"/><line x1="4" y1="4" x2="10" y2="10"/><line x1="20" y1="20" x2="14" y2="14"/>',
+  age: '<path d="M7 21v-6a5 5 0 0 1 10 0v6"/><circle cx="12" cy="5.5" r="2.5"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   // Navigation
-  navDrop: '<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V17"/>',
+  navDrop: '<rect x="3" y="6" width="7" height="12" rx="1.6"/><rect x="14" y="6" width="7" height="12" rx="1.6"/><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2.4"/>',
   navPin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
   navOverlap: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
-  navCollection: '<path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/>',
+  navCollection: '<rect x="3.5" y="3.5" width="7" height="9" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="6" rx="1.6"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.6"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><polyline points="20 5 20 11 14 11"/>',
   // Answer buttons
@@ -70,6 +75,11 @@ export const CATEGORY_PLURAL: Record<Category, string> = {
   Place: 'Places',
   Era: 'Eras',
 };
+
+/** A category name with its icon, on a soft pill (or a white one on a photo). */
+export function categoryTag(cat: Category, onPhoto = false): string {
+  return `<span class="tag cat-${cat}${onPhoto ? ' on-photo' : ''}">${icon(CATEGORY_ICON[cat], 14)}<span>${CATEGORY_LABEL[cat]}</span></span>`;
+}
 
 /** White icon on a coloured circle, labelled for screen readers. */
 export function categoryBadge(cat: Category, size: 'sm' | 'md' | 'lg' = 'md'): string {

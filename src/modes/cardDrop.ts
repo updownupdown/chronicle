@@ -1,10 +1,11 @@
 import type { HistoricalItem } from '../types';
 import { ITEM_BY_ID } from '../data/catalog';
-import { animate, el, flip, wait } from '../lib/dom';
+import { animate, el, prefersReducedMotion, wait } from '../lib/dom';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
 import { formatItemDate, formatYearShort, secondsSince } from '../lib/time';
-import { createCard, miniHtml, relatedHtml, revealCard, updateCard } from '../components/card';
+import { createCard, relatedHtml, revealCard, tlCardHtml, updateCard } from '../components/card';
 import { createLearn, openLearnSheet } from '../components/learn';
+import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 
@@ -15,6 +16,13 @@ interface DropResult {
   correct: boolean;
 }
 
+/**
+ * The timeline is a row of photo cards with a gap button between each pair.
+ * Scrolling snaps a gap to the middle; that gap opens into a card-sized slot by
+ * sliding its neighbours aside with transforms, so nothing reflows. Dropping a
+ * card swaps the gap for gap + card + gap and moves the scroll by the same
+ * amount, so the new card lands exactly where the slot was and nothing jumps.
+ */
 export function mountCardDrop(ctx: ModeContext): ModeHandle {
   let category: PlayableCategory = lastCategory('drop');
   let placed: HistoricalItem[] = [];
@@ -26,92 +34,122 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   let phase: 'choose' | 'reveal' | 'summary' = 'choose';
   let startedAt = 0;
 
-  const root = el('div', { class: 'stack' });
+  const root = el('div', { class: 'stack drop' });
   ctx.stage.append(root);
 
   const head = modeHead('Card Drop');
-  const card = createCard(poolFor('all')[0], { compact: true }, openLearnSheet);
-  const verdict = el('div');
-  const railHint = el('span', { class: 'tl-hint', text: 'Scroll to choose a gap' });
-  const railHead = el('div', { class: 'rail-head' }, el('span', { class: 'rail-title', text: 'Your timeline' }), railHint);
+  const card = createCard(poolFor('all')[0], { size: 'hand' }, openLearnSheet);
+  const verdict = el('div', { class: 'verdict-slot' });
+  const railCount = el('span', { class: 'rail-count' });
+  const railHead = el('div', { class: 'section-head' }, el('span', { text: 'Your timeline' }), railCount);
   const rail = el('div', { class: 'rail', role: 'list', 'aria-label': 'Your timeline' });
-  const guide = el('div', { class: 'rail-guide', 'aria-hidden': 'true' });
-  const railShell = el('div', { class: 'rail-shell' }, guide, rail);
+  const railShell = el('div', { class: 'rail-shell' }, el('div', { class: 'rail-axis', 'aria-hidden': 'true' }), rail);
   const learnSlot = el('div');
   const spacerL = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
   const spacerR = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
 
-  // ------------------------------------------------------------ rail helpers
+  // ------------------------------------------------------------ geometry
+
+  function metrics() {
+    const css = getComputedStyle(rail);
+    const w = parseFloat(css.getPropertyValue('--tl-w')) || 96;
+    const g = parseFloat(css.getPropertyValue('--tl-gap')) || 18;
+    // How far each neighbour slides so a card-sized slot opens with a gap on both sides.
+    return { w, g, open: w / 2 + g - g / 2 };
+  }
 
   function gaps(): HTMLButtonElement[] {
     return [...rail.querySelectorAll<HTMLButtonElement>('.rail-gap')];
   }
 
+  function items(): HTMLElement[] {
+    return [...rail.querySelectorAll<HTMLElement>('.rail-gap, .tl-card')];
+  }
+
   function makeGap(): HTMLButtonElement {
-    const g = el('button', { type: 'button', class: 'rail-gap', role: 'listitem' });
+    const g = el('button', {
+      type: 'button',
+      class: 'rail-gap',
+      role: 'listitem',
+      html: `<span class="gap-plus">${icon('plus', 14)}</span><span class="gap-slot" aria-hidden="true"><span class="gap-drop">${icon('arrowDown', 20)}</span></span><span class="gap-range"></span>`,
+    });
     g.addEventListener('click', () => {
       if (phase !== 'choose') return;
-      const idx = gaps().indexOf(g);
-      centerGap(idx, true);
+      centerGap(gaps().indexOf(g), true);
     });
     return g;
   }
 
-  function makeMini(item: HistoricalItem, state: 'right' | 'wrong' | null = null): HTMLButtonElement {
+  function makeCard(item: HistoricalItem, state: 'right' | 'wrong' | null = null): HTMLButtonElement {
     const m = el('button', {
       type: 'button',
-      class: `mini${state ? ` is-${state}` : ''}`,
+      class: `tl-card${state ? ` is-${state}` : ''}`,
       role: 'listitem',
       'data-item': item.id,
-      'aria-label': `${item.title}, ${formatItemDate(item)}. Read more.`,
-      html: miniHtml(item, state),
+      'aria-label': `${item.title}, ${formatItemDate(item)}. Read about it.`,
+      html: tlCardHtml(item, state),
     });
     m.addEventListener('click', () => openLearnSheet(ITEM_BY_ID[m.dataset.item ?? ''] ?? item));
     return m;
   }
 
-  function gapLabel(idx: number): string {
+  function rangeLabel(idx: number): string {
     const prev = idx > 0 ? placed[idx - 1] : null;
     const next = idx < placed.length ? placed[idx] : null;
-    if (!prev && next) return `Insert before ${formatYearShort(next.year)}`;
-    if (prev && !next) return `Insert after ${formatYearShort(prev.year)}`;
-    if (prev && next) return `Insert ${formatYearShort(prev.year)} – ${formatYearShort(next.year)}`;
-    return 'Insert';
+    if (!prev && next) return `Before ${formatYearShort(next.year)}`;
+    if (prev && !next) return `After ${formatYearShort(prev.year)}`;
+    if (prev && next) return `${formatYearShort(prev.year)}–${formatYearShort(next.year)}`;
+    return '';
+  }
+
+  /**
+   * Open the slot at gap idx: cards before it slide left, cards after it slide right.
+   * Gap buttons never move (they are the scroll-snap points); only their "+" moves with the cards.
+   */
+  function applyOpen(idx: number | null) {
+    const { open } = metrics();
+    let side = -1;
+    const gs = gaps();
+    for (const node of items()) {
+      if (node.classList.contains('rail-gap')) {
+        const on = idx !== null && gs.indexOf(node as HTMLButtonElement) === idx;
+        node.classList.toggle('is-active', on);
+        if (on) side = 1;
+        const plus = node.querySelector<HTMLElement>('.gap-plus');
+        if (plus) plus.style.transform = idx === null || on ? '' : `translateX(${side * open}px)`;
+      } else {
+        node.style.transform = idx === null ? '' : `translateX(${side * open}px)`;
+      }
+    }
   }
 
   function setActive(idx: number) {
     activeGap = Math.max(0, Math.min(placed.length, idx));
     gaps().forEach((g, i) => {
-      g.classList.toggle('is-active', i === activeGap);
-      const prev = i > 0 ? placed[i - 1] : null;
-      const next = i < placed.length ? placed[i] : null;
-      const where = prev && next ? `between ${formatYearShort(prev.year)} and ${formatYearShort(next.year)}` : prev ? `after ${formatYearShort(prev.year)}` : next ? `before ${formatYearShort(next.year)}` : '';
-      g.setAttribute('aria-label', `Gap ${where}`);
+      const range = rangeLabel(i);
+      g.setAttribute('aria-label', `Place it ${range ? range.replace('–', ' to ').toLowerCase() : 'here'}`);
       g.setAttribute('aria-current', i === activeGap ? 'true' : 'false');
+      const r = g.querySelector('.gap-range');
+      if (r) r.textContent = range;
     });
-    if (phase === 'choose') ctx.actions.setLabel(0, gapLabel(activeGap));
+    if (phase === 'choose') applyOpen(activeGap);
   }
 
   function sizeSpacers() {
-    const g = gaps()[0];
-    const gw = g ? g.offsetWidth : 44;
-    const w = Math.max(0, rail.clientWidth / 2 - gw / 2);
+    const { g } = metrics();
+    const w = Math.max(0, rail.clientWidth / 2 - g / 2);
     spacerL.style.width = `${w}px`;
     spacerR.style.width = `${w}px`;
   }
 
-  function scrollLeftFor(node: HTMLElement): number {
+  function centerOf(node: HTMLElement): number {
     return node.offsetLeft + node.offsetWidth / 2 - rail.clientWidth / 2;
-  }
-
-  function centerNode(node: HTMLElement, smooth: boolean) {
-    rail.scrollTo({ left: Math.max(0, scrollLeftFor(node)), behavior: smooth ? 'smooth' : 'auto' });
   }
 
   function centerGap(idx: number, smooth: boolean) {
     const g = gaps()[idx];
     if (!g) return;
-    centerNode(g, smooth);
+    rail.scrollTo({ left: Math.max(0, centerOf(g)), behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
     setActive(idx);
   }
 
@@ -134,20 +172,42 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     });
   });
 
+  // Arrow keys move between gaps, so the timeline works without a pointer.
+  rail.addEventListener('keydown', (e) => {
+    if (phase !== 'choose') return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const idx = activeGap + (e.key === 'ArrowLeft' ? -1 : 1);
+      centerGap(Math.max(0, Math.min(placed.length, idx)), true);
+      gaps()[activeGap]?.focus({ preventScroll: true });
+    }
+  });
+
   const resizeObs = new ResizeObserver(() => {
     sizeSpacers();
+    if (phase === 'choose') centerGap(activeGap, false);
   });
   resizeObs.observe(rail);
 
   function buildRail() {
     rail.innerHTML = '';
-    rail.append(spacerL);
-    rail.append(makeGap());
-    for (const p of placed) {
-      rail.append(makeMini(p), makeGap());
-    }
+    rail.append(spacerL, makeGap());
+    for (const p of placed) rail.append(makeCard(p), makeGap());
     rail.append(spacerR);
     sizeSpacers();
+  }
+
+  /** Move nodes without animating their transform (used when swapping geometry in one frame). */
+  function still(run: () => void) {
+    rail.classList.add('no-anim');
+    run();
+    void rail.offsetWidth;
+    rail.classList.remove('no-anim');
+  }
+
+  function setHead() {
+    const right = results.filter((r) => r.correct).length;
+    head.setProgress(`Card ${number} of ${ROUND_CARDS}`, (number - (phase === 'choose' ? 1 : 0)) / ROUND_CARDS, right);
   }
 
   // ------------------------------------------------------------ game flow
@@ -162,8 +222,9 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     deck = drawn.filter((d) => !ids.has(d.id)).slice(0, ROUND_CARDS);
     results = [];
     number = 0;
+    activeGap = 1;
     root.innerHTML = '';
-    root.append(head.node, card, verdict, railHead, railShell, learnSlot);
+    root.append(head.node, card, railHead, railShell, verdict, learnSlot);
     buildRail();
     nextCard(false);
   }
@@ -175,25 +236,46 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       return;
     }
     number += 1;
+    const wasReveal = phase === 'reveal';
     phase = 'choose';
-    head.setRight(`<span>Card ${number} of ${ROUND_CARDS}</span><span class="score-pill">${results.filter((r) => r.correct).length} right</span>`);
-    updateCard(card, current, { compact: true });
-    card.classList.remove('is-right', 'is-wrong');
+    setHead();
+    updateCard(card, current, { size: 'hand' });
     verdict.innerHTML = '';
     learnSlot.innerHTML = '';
-    railHint.textContent = 'Scroll to choose a gap';
+    railCount.textContent = `${number - 1} of ${ROUND_CARDS} placed`;
+    railCount.className = 'rail-count';
     rail.classList.remove('is-locked');
-    guide.classList.remove('is-off');
-    rail.querySelectorAll('.mini').forEach((m) => {
-      m.classList.remove('is-right', 'is-wrong', 'is-new');
-      m.querySelector('.mini-mark')?.remove();
+    rail.querySelectorAll<HTMLElement>('.tl-card.is-right, .tl-card.is-wrong').forEach((m) => {
+      const item = ITEM_BY_ID[m.dataset.item ?? ''];
+      m.classList.remove('is-right', 'is-wrong');
+      if (item) m.innerHTML = tlCardHtml(item);
     });
-    ctx.actions.set([{ label: gapLabel(activeGap), icon: 'arrowDown', primary: true, onClick: () => void insert() }]);
-    // Keep the player's spot: stay on the gap they were near.
-    requestAnimationFrame(() => centerGap(Math.min(activeGap, placed.length), animateIn));
+    ctx.actions.set([{ label: 'Place it here', icon: 'arrowDown', primary: true, onClick: () => void insert() }]);
+
+    // Open the slot just after the card that was placed last, gliding the row as one.
+    const idx = Math.min(activeGap, placed.length);
+    if (wasReveal) {
+      const nodes = [...rail.querySelectorAll<HTMLElement>('.tl-card, .gap-plus')];
+      const before = new Map(nodes.map((n) => [n, n.getBoundingClientRect().left]));
+      still(() => {
+        rail.scrollLeft = Math.max(0, centerOf(gaps()[idx]));
+        setActive(idx);
+      });
+      if (!prefersReducedMotion()) {
+        for (const n of nodes) {
+          const dx = (before.get(n) ?? 0) - n.getBoundingClientRect().left;
+          if (Math.abs(dx) > 0.5) {
+            const base = n.style.transform || 'translateX(0px)';
+            n.animate([{ transform: `translateX(${dx}px) ${base}` }, { transform: base }], { duration: 360, easing: 'cubic-bezier(0.2,0.8,0.2,1)' });
+          }
+        }
+      }
+    } else {
+      requestAnimationFrame(() => still(() => centerGap(idx, false)));
+    }
     if (animateIn) {
-      void animate(card, [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 1, transform: 'none' }], {
-        duration: 320,
+      void animate(card, [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], {
+        duration: 300,
         easing: 'cubic-bezier(0.2,0.8,0.2,1)',
       });
     }
@@ -207,7 +289,6 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const seconds = secondsSince(startedAt);
     ctx.actions.setDisabled(true);
     rail.classList.add('is-locked');
-    guide.classList.add('is-off');
 
     const idx = activeGap;
     const prevYear = idx > 0 ? placed[idx - 1].year : -Infinity;
@@ -216,52 +297,70 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     results.push({ item, correct });
     record(item, correct ? outcomeFromTiming(true, seconds) : 'miss', correct, ctx.onProgress);
 
-    // 1. The card drops into the chosen gap; the cards after it slide over.
+    // 1. The card drops into the slot. Swap the gap for gap + card + gap and move the
+    //    scroll by the slide distance, in one frame, so every card stays where it was.
     const gapEl = gaps()[idx];
-    const mini = makeMini(item);
-    mini.classList.add('is-new');
+    const tl = makeCard(item);
     const newGap = makeGap();
-    const movers = [...rail.querySelectorAll<HTMLElement>('.mini, .rail-gap')];
+    const { open } = metrics();
     const cardRect = card.getBoundingClientRect();
-    const slide = flip(movers, () => gapEl.after(mini, newGap), 380);
-    // Fly it in from the card above, then glide the rail so it sits in the middle.
-    const to = mini.getBoundingClientRect();
-    const dx = cardRect.left + cardRect.width / 2 - (to.left + to.width / 2);
+    still(() => {
+      gapEl.after(tl, newGap);
+      applyOpen(null);
+      rail.scrollLeft += open;
+    });
+    const to = tl.getBoundingClientRect();
     const dy = cardRect.top + cardRect.height / 2 - (to.top + to.height / 2);
-    await Promise.all([
-      slide,
-      animate(
-        mini,
-        [
-          { transform: `translate(${dx}px, ${dy}px) scale(1.25)`, opacity: 0.4 },
-          { transform: 'translate(0,0) scale(1)', opacity: 1 },
-        ],
-        { duration: 460, easing: 'cubic-bezier(0.2,0.8,0.2,1)' }
-      ),
-    ]);
-    centerNode(mini, true);
-
-    // 2. Right or wrong, shown on the card itself.
-    mini.classList.add(correct ? 'is-right' : 'is-wrong');
-    mini.innerHTML = miniHtml(item, correct ? 'right' : 'wrong');
+    const scale = Math.min(2.4, cardRect.width / to.width);
+    await animate(
+      tl,
+      [
+        { transform: `translateY(${dy}px) scale(${scale})`, opacity: 0 },
+        { transform: `translateY(${dy * 0.15}px) scale(1.04)`, opacity: 1, offset: 0.7 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 480, easing: 'cubic-bezier(0.2,0.8,0.2,1)' }
+    );
 
     placed = [...placed, item].sort((a, b) => a.year - b.year);
     const finalIdx = placed.indexOf(item);
 
-    // 3. If it was wrong, it moves to where it belongs.
+    // 2. Right or wrong, shown on the card and its year.
+    tl.classList.add(correct ? 'is-right' : 'is-wrong');
+    tl.innerHTML = tlCardHtml(item, correct ? 'right' : 'wrong');
+
+    // 3. If it was wrong, it moves to where it belongs and the row follows it.
     if (!correct) {
-      await wait(650);
-      const gs = gaps().filter((g) => g !== newGap);
-      const target = gs[finalIdx];
-      const moversNow = [...rail.querySelectorAll<HTMLElement>('.mini, .rail-gap')];
-      await flip(moversNow, () => target.after(mini, newGap), 520);
-      centerNode(mini, true);
+      await wait(700);
+      const target = gaps().filter((g) => g !== newGap)[finalIdx];
+      const nodes = items();
+      const before = new Map(nodes.map((n) => [n, n.getBoundingClientRect().left]));
+      const startScroll = rail.scrollLeft;
+      still(() => {
+        target.after(tl, newGap);
+        rail.scrollLeft = Math.max(0, centerOf(tl));
+      });
+      const shift = rail.scrollLeft - startScroll;
+      if (!prefersReducedMotion()) {
+        await Promise.all(
+          nodes.map((n) => {
+            const dx = (before.get(n) ?? 0) - n.getBoundingClientRect().left;
+            if (Math.abs(dx) < 0.5) return Promise.resolve();
+            return animate(n, [{ transform: `translateX(${dx}px)` }, { transform: 'none' }], {
+              duration: Math.min(900, 420 + Math.abs(shift) / 3),
+              easing: 'cubic-bezier(0.3,0.7,0.2,1)',
+            });
+          })
+        );
+      }
     }
-    activeGap = finalIdx;
-    setActive(finalIdx);
+    activeGap = finalIdx + 1;
+    setActive(activeGap);
 
     // 4. Reveal and teach.
     revealCard(card, item, correct ? 'right' : 'wrong');
+    railCount.textContent = correct ? 'Placed' : 'Moved to its place';
+    railCount.className = `rail-count ${correct ? 'is-right' : 'is-wrong'}`;
     const prev = finalIdx > 0 ? placed[finalIdx - 1] : null;
     const next = finalIdx < placed.length - 1 ? placed[finalIdx + 1] : null;
     const where = [prev ? `after ${prev.title}` : '', next ? `before ${next.title}` : ''].filter(Boolean).join(' and ');
@@ -270,12 +369,11 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       correct ? 'Right where it belongs' : 'Not quite',
       `${item.title}: ${formatItemDate(item)}${where ? `, ${where}` : ''}.`
     );
-    railHint.textContent = 'Tap a card to read about it';
+    setHead();
     learnSlot.innerHTML = '';
     learnSlot.append(createLearn(item, { inline: true }));
-    head.setRight(`<span>Card ${number} of ${ROUND_CARDS}</span><span class="score-pill">${results.filter((r) => r.correct).length} right</span>`);
     const last = deck.length === 0;
-    ctx.actions.set([{ label: last ? 'See results' : 'Next card', icon: 'arrowRight', primary: true, onClick: () => void goNext() }]);
+    ctx.actions.set([{ label: last ? 'See results' : 'Next card', icon: 'arrowRight', primary: true, dark: true, onClick: () => void goNext() }]);
   }
 
   async function goNext() {
@@ -289,7 +387,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     phase = 'summary';
     const score = results.filter((r) => r.correct).length;
     root.innerHTML = '';
-    head.setRight('');
+    head.hide();
     const list = el('div', { class: 'summary-list' });
     list.innerHTML = results
       .map((r) => `<div class="summary-row"><span class="dot ${r.correct ? 'is-right' : 'is-wrong'}" aria-label="${r.correct ? 'Right' : 'Wrong'}"></span>${relatedHtml(r.item, formatItemDate(r.item))}</div>`)
@@ -300,14 +398,12 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       if (item) openLearnSheet(item);
     });
     root.append(
-      head.node,
       el(
         'div',
         { class: 'start fade-in' },
-        el('div', {}, el('div', { class: 'summary-score', text: `${score} / ${ROUND_CARDS}` }), el('p', { class: 'muted', text: 'cards placed correctly' })),
-        el('p', { class: 'start-lead', text: 'Tap a card to read its story.' }),
+        el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: `${score} of ${ROUND_CARDS}` }), el('p', { class: 'muted', text: 'cards placed correctly' })),
         list,
-        el('h2', { class: 'eyebrow', text: 'Next game' }),
+        el('h2', { class: 'section-head', text: 'Next game' }),
         categoryChips(category, (c) => {
           category = c;
           rememberCategory('drop', c);

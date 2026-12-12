@@ -1,8 +1,9 @@
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/gallery.css';
 import { el } from './lib/dom';
-import { getCollectionStats } from './lib/progress';
-import { icon, logoSvg, type IconName } from './components/icons';
+import { getCollectionStats, getDayStreak } from './lib/progress';
+import { icon, type IconName } from './components/icons';
 import { ActionBar, type ModeContext, type ModeHandle } from './components/shell';
 import { mountCardDrop } from './modes/cardDrop';
 import { mountPinYear } from './modes/pinYear';
@@ -12,11 +13,11 @@ import { openSettings } from './app/settings';
 
 type Mode = 'drop' | 'pin' | 'overlap' | 'collection';
 
-const MODES: Array<{ id: Mode; label: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle }> = [
-  { id: 'drop', label: 'Card Drop', icon: 'navDrop', mount: mountCardDrop },
-  { id: 'pin', label: 'Pin Year', icon: 'navPin', mount: mountPinYear },
-  { id: 'overlap', label: 'Overlap', icon: 'navOverlap', mount: mountOverlap },
-  { id: 'collection', label: 'Collection', icon: 'navCollection', mount: mountCollection },
+const MODES: Array<{ id: Mode; label: string; title: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle }> = [
+  { id: 'drop', label: 'Card Drop', title: 'Card Drop', icon: 'navDrop', mount: mountCardDrop },
+  { id: 'pin', label: 'Pin Year', title: 'Pin the Year', icon: 'navPin', mount: mountPinYear },
+  { id: 'overlap', label: 'Overlap', title: 'Overlap', icon: 'navOverlap', mount: mountOverlap },
+  { id: 'collection', label: 'Collection', title: 'Collection', icon: 'navCollection', mount: mountCollection },
 ];
 
 const MODE_KEY = 'chronicle_mode';
@@ -29,11 +30,13 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
 
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
-const settingsBtn = el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Settings', html: icon('sliders', 24) });
+const settingsBtn = el('button', { type: 'button', class: 'round-btn', 'aria-label': 'Settings', html: icon('sliders', 20) });
+const title = el('h1', { class: 'page-title', text: 'Chronicle' });
+const streakCoin = el('span', { class: 'coin', role: 'img' });
 const topbar = el(
   'header',
   { class: 'topbar' },
-  el('div', { class: 'topbar-inner' }, el('div', { class: 'brand', html: `${logoSvg(28)}<span class="brand-title">Chronicle</span>` }), settingsBtn)
+  el('div', { class: 'topbar-inner' }, title, el('div', { class: 'topbar-tools' }, streakCoin, settingsBtn))
 );
 const stage = el('main', { class: 'stage', id: 'main' });
 const actions = new ActionBar();
@@ -46,7 +49,8 @@ for (const m of MODES) {
   const b = el('button', {
     type: 'button',
     class: 'nav-item',
-    html: `${icon(m.icon, 24)}<span class="nav-label">${m.label}</span>${m.id === 'collection' ? '<span class="nav-count" data-count hidden></span>' : ''}`,
+    'aria-label': m.label,
+    html: `${icon(m.icon, 22)}<span class="nav-label">${m.label}</span>${m.id === 'collection' ? '<span class="nav-count" data-count hidden></span>' : ''}`,
   });
   b.addEventListener('click', () => switchMode(m.id));
   navButtons.set(m.id, b);
@@ -56,6 +60,11 @@ for (const m of MODES) {
 app.append(topbar, stage, actions.el, nav);
 
 function updateCount() {
+  const days = getDayStreak();
+  streakCoin.innerHTML = `${icon('flame', 17)}<span>${days}</span>`;
+  streakCoin.setAttribute('aria-label', `${days} ${days === 1 ? 'day' : 'days'} in a row`);
+  streakCoin.title = `${days} ${days === 1 ? 'day' : 'days'} in a row`;
+  streakCoin.classList.toggle('is-cold', days === 0);
   const { collectedCount } = getCollectionStats();
   const badge = nav.querySelector<HTMLElement>('[data-count]');
   if (badge) {
@@ -82,6 +91,8 @@ function switchMode(mode: Mode, force = false) {
     /* ignore */
   }
   const def = MODES.find((m) => m.id === mode) ?? MODES[0];
+  title.textContent = def.title;
+  document.title = `${def.title} · Chronicle`;
   current = { mode: def.id, handle: def.mount({ stage, actions, onProgress: updateCount }) };
 }
 

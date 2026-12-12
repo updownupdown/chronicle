@@ -1,9 +1,11 @@
 import type { HistoricalItem } from '../types';
 import { buildOverlapDeck, checkOverlap, getItemSpan, ITEM_BY_ID, type OverlapQuestion } from '../data/catalog';
-import { animate, el } from '../lib/dom';
+import { animate, el, escapeHtml } from '../lib/dom';
+import { artHtml } from '../lib/art';
 import { outcomeFromTiming } from '../lib/progress';
-import { formatDuration, formatYear, NOW_YEAR, randomShuffle, secondsSince } from '../lib/time';
-import { createCard, relatedHtml, revealCard } from '../components/card';
+import { formatDuration, formatItemDate, formatYear, NOW_YEAR, randomShuffle, secondsSince } from '../lib/time';
+import { relatedHtml } from '../components/card';
+import { icon } from '../components/icons';
 import { CAT_COLOR, createLearn, openLearnSheet, timelineNames } from '../components/learn';
 import { frameYears, Timeline, type TimelineBar, type TimelineMarker, type TimelineSpan } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
@@ -20,6 +22,39 @@ function promptFor(q: OverlapQuestion): string {
   if (q.kind === 'closer') return 'Which is it closer to in time?';
   if (q.itemA.category === 'Person' && q.itemB.category === 'Person') return 'Were they alive at the same time?';
   return 'Did they overlap in time?';
+}
+
+/** A photo card with its name on the picture. After the answer, its date shows and a tap opens the look-up. */
+function photoCard(item: HistoricalItem, side: 'left' | 'right' | 'solo'): HTMLButtonElement {
+  const b = el('button', {
+    type: 'button',
+    class: `photo-card is-${side}`,
+    'data-item': item.id,
+    html: `${artHtml(item, { alt: false })}<span class="photo-fade"></span><span class="photo-text"><span class="photo-date" hidden></span><span class="photo-name">${escapeHtml(item.title)}</span></span>`,
+  });
+  b.setAttribute('aria-label', item.title);
+  return b;
+}
+
+function showDate(c: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | null) {
+  const d = c.querySelector<HTMLElement>('.photo-date');
+  if (d) {
+    d.hidden = false;
+    d.className = `photo-date fade-in${state ? ` is-${state}` : ''}`;
+    d.innerHTML = `${state ? icon(state === 'right' ? 'check' : 'cross', 13) : ''}<span>${escapeHtml(formatItemDate(item))}</span>`;
+  }
+  c.classList.add('is-open');
+  c.classList.toggle('is-right', state === 'right');
+  c.classList.toggle('is-wrong', state === 'wrong');
+  c.setAttribute('aria-label', `${item.title}, ${formatItemDate(item)}. Read about it.`);
+}
+
+const YES_SVG = '<svg width="48" height="30" viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="17" cy="15" r="12"/><circle cx="31" cy="15" r="12"/></svg>';
+const NO_SVG = '<svg width="48" height="30" viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="15" r="10"/><circle cx="36" cy="15" r="10"/></svg>';
+
+function answerTiles(q: OverlapQuestion): { yesSub: string; noSub: string } {
+  if (q.itemA.category === 'Person' && q.itemB.category === 'Person') return { yesSub: 'Their lives overlapped', noSub: 'Their lives never met' };
+  return { yesSub: 'They shared some years', noSub: 'Years apart' };
 }
 
 function end(item: HistoricalItem): number {
@@ -47,7 +82,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
 
   function setHead() {
     const right = results.filter((r) => r.correct).length;
-    head.setRight(`<span>Question ${index + 1} of ${deck.length}</span><span class="score-pill">${right} right</span>`);
+    head.setProgress(`Question ${index + 1} of ${deck.length}`, (index + (answered ? 1 : 0)) / deck.length, right);
   }
 
   function showQuestion(animateIn: boolean) {
@@ -59,53 +94,53 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     setHead();
     const body = el('div', { class: 'stack' });
     body.append(el('p', { class: 'question', text: promptFor(q) }));
+    ctx.actions.set(null);
+
+    const openCard = (e: Event) => {
+      const c = (e.target as HTMLElement).closest<HTMLElement>('.photo-card');
+      if (!c || !c.classList.contains('is-open')) return false;
+      const item = ITEM_BY_ID[c.dataset.item ?? ''];
+      if (item) openLearnSheet(item);
+      return true;
+    };
 
     if (q.kind === 'closer' && q.itemC) {
-      const anchor = createCard(q.itemA, { compact: true }, openLearnSheet);
-      anchor.classList.add('anchor-card');
-      const pair = el('div', { class: 'pair' });
-      for (const [item, choice] of [[q.itemB, true], [q.itemC, false]] as Array<[HistoricalItem, boolean]>) {
-        const c = createCard(item, { clue: false }, openLearnSheet);
-        c.classList.add('pair-card', 'is-pickable');
-        c.setAttribute('role', 'button');
-        c.tabIndex = 0;
+      const anchor = photoCard(q.itemA, 'solo');
+      anchor.classList.add('is-anchor');
+      const pair = el('div', { class: 'photo-pair is-choice' });
+      for (const [item, choice, side] of [[q.itemB, true, 'left'], [q.itemC, false, 'right']] as Array<[HistoricalItem, boolean, 'left' | 'right']>) {
+        const c = photoCard(item, side);
+        c.classList.add('is-pickable');
         c.setAttribute('aria-label', `Closer to ${item.title}`);
-        const pickIt = () => answer(choice, pair, c);
         c.addEventListener('click', (e) => {
-          if ((e.target as HTMLElement).closest('.card-tools')) return;
-          pickIt();
-        });
-        c.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            pickIt();
-          }
+          if (openCard(e)) return;
+          answer(choice, pair, c);
         });
         pair.append(c);
       }
-      body.prepend(anchor);
-      body.append(pair, el('p', { class: 'muted', text: 'Tap the card that is closer in time.' }));
-      ctx.actions.set(null);
+      anchor.addEventListener('click', openCard);
+      body.append(anchor, pair);
     } else {
-      const pair = el('div', { class: 'pair' });
-      pair.append(createCard(q.itemA, {}, openLearnSheet), createCard(q.itemB, {}, openLearnSheet));
-      body.append(pair);
-      ctx.actions.set([
-        { label: 'Overlap', icon: 'overlap', onClick: () => answer(true, pair) },
-        { label: 'Separate', icon: 'separate', onClick: () => answer(false, pair) },
-      ]);
+      const pair = el('div', { class: 'photo-pair' }, photoCard(q.itemA, 'left'), el('span', { class: 'pair-q', 'aria-hidden': 'true', text: '?' }), photoCard(q.itemB, 'right'));
+      pair.addEventListener('click', openCard);
+      const subs = answerTiles(q);
+      const yes = el('button', { type: 'button', class: 'answer-tile is-yes', html: `${YES_SVG}<span class="tile-word">Yes</span><span class="tile-sub">${subs.yesSub}</span>` });
+      const no = el('button', { type: 'button', class: 'answer-tile is-no', html: `${NO_SVG}<span class="tile-word">No</span><span class="tile-sub">${subs.noSub}</span>` });
+      yes.addEventListener('click', () => answer(true, pair, yes));
+      no.addEventListener('click', () => answer(false, pair, no));
+      body.append(pair, el('div', { class: 'answer-tiles' }, yes, no));
     }
     root.append(head.node, body);
     if (animateIn) {
       void animate(body, [{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], {
-        duration: 320,
+        duration: 300,
         easing: 'cubic-bezier(0.2,0.8,0.2,1)',
       });
     }
     startedAt = performance.now();
   }
 
-  function answer(choice: boolean, pair: HTMLElement, picked?: HTMLElement) {
+  function answer(choice: boolean, pair: HTMLElement, picked: HTMLElement) {
     if (answered) return;
     answered = true;
     const q = deck[index];
@@ -118,22 +153,24 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
 
     const body = root.lastElementChild as HTMLElement;
     const items = q.kind === 'closer' && q.itemC ? [q.itemA, q.itemB, q.itemC] : [q.itemA, q.itemB];
-    const cards = [...body.querySelectorAll<HTMLElement>('.card')];
-    cards.forEach((c, i) => {
-      const item = items[i];
+    const cards = [...body.querySelectorAll<HTMLElement>('.photo-card')];
+    cards.forEach((c) => {
+      const item = ITEM_BY_ID[c.dataset.item ?? ''];
       if (!item) return;
       c.classList.remove('is-pickable');
-      c.removeAttribute('role');
-      c.removeAttribute('tabindex');
       let state: 'right' | 'wrong' | null = null;
       if (q.kind === 'closer') {
         if (c === picked) state = correct ? 'right' : 'wrong';
-      } else if (i < 2) {
-        state = correct ? 'right' : 'wrong';
       }
-      revealCard(c, item, state);
+      showDate(c, item, state);
     });
     pair.classList.add('is-answered');
+    // The tile you chose shows whether it was right; the other steps back.
+    body.querySelectorAll<HTMLButtonElement>('.answer-tile').forEach((t) => {
+      t.disabled = true;
+      if (t === picked) t.classList.add(correct ? 'is-right' : 'is-wrong', 'is-picked');
+      else t.classList.add(correct ? 'is-dim' : 'is-answer');
+    });
 
     // Verdict
     let title: string;
@@ -153,8 +190,10 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       spans.push({ a: Math.min(q.itemA.year, far.year), b: Math.max(q.itemA.year, far.year), label: formatDuration(dFar), color: 'var(--ink-2)', row: 1 });
     } else {
       const res = checkOverlap(q.itemA, q.itemB);
-      const said = choice ? 'Overlap' : 'Separate';
-      title = correct ? `${said}. You got it.` : `Not quite: they ${q.answer ? 'overlapped' : 'never met'}`;
+      const both = q.itemA.category === 'Person' && q.itemB.category === 'Person';
+      title = correct
+        ? `${choice ? 'Yes' : 'No'}, you got it`
+        : `Not quite: ${both ? (q.answer ? 'their lives overlapped' : 'their lives never met') : q.answer ? 'they shared some years' : 'they were years apart'}`;
       sub = res.overlaps
         ? res.overlapYears === 0
           ? 'They share the same year.'
@@ -199,7 +238,6 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     tl = new Timeline({ window: [wa, wb], markers, spans, bars, rows: Math.max(spans.length + (q.kind === 'closer' ? 0 : 2), bars.length) });
 
     const verdictNode = el('div', { html: verdictHtml(correct ? 'right' : 'wrong', title, sub) });
-    body.querySelector(':scope > .muted')?.remove();
     body.append(verdictNode, tl.el);
 
     // Learn more: one deep dive at a time, switchable.
@@ -219,7 +257,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     show(items[0], seg.querySelector('button') as HTMLButtonElement);
 
     const last = index + 1 >= deck.length;
-    ctx.actions.set([{ label: last ? 'See results' : 'Next question', icon: 'arrowRight', primary: true, onClick: () => void next() }]);
+    ctx.actions.set([{ label: last ? 'See results' : 'Next question', icon: 'arrowRight', dark: true, onClick: () => void next() }]);
   }
 
   async function next() {
@@ -238,7 +276,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     tl = null;
     const score = results.filter((r) => r.correct).length;
     root.innerHTML = '';
-    head.setRight('');
+    head.hide();
     const list = el('div', { class: 'summary-list' });
     list.innerHTML = results
       .map((r) => {
@@ -253,12 +291,10 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       if (item) openLearnSheet(item);
     });
     root.append(
-      head.node,
       el(
         'div',
         { class: 'start fade-in' },
-        el('div', {}, el('div', { class: 'summary-score', text: `${score} / ${deck.length}` }), el('p', { class: 'muted', text: 'answered correctly' })),
-        el('p', { class: 'start-lead', text: 'Tap any of them to read its story.' }),
+        el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: `${score} of ${deck.length}` }), el('p', { class: 'muted', text: 'answered correctly' })),
         list
       )
     );
