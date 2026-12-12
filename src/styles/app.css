@@ -1906,3 +1906,10 @@ p {
 .more-btn {
   margin: 0 0 20px;
 }
+
+.learn-hero figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}

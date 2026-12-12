@@ -1,6 +1,6 @@
 import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
-import { artHtml, getImageCredit } from '../lib/art';
+import { artHtml, getArtEntry, getImageCredit, getLargeImageUrl } from '../lib/art';
 import { el, escapeHtml } from '../lib/dom';
 import { fetchArticle, fetchMedia, type WikiArticle, type WikiSection } from '../lib/wiki';
 import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, NOW_YEAR, yearsAgo } from '../lib/time';
@@ -167,7 +167,11 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   }
 
   const hero = el('figure', { class: 'learn-hero', style: 'margin:0' });
-  hero.innerHTML = `${artHtml(item, { eager: true })}<figcaption>${escapeHtml(credit.credit ?? 'Picture: Wikimedia Commons')}</figcaption>`;
+  const creditText = escapeHtml(credit.credit ? `Picture: ${credit.credit}` : 'Picture: Wikimedia Commons');
+  const creditHtml = credit.sourcePage
+    ? `<a href="${escapeHtml(credit.sourcePage)}" target="_blank" rel="noopener">${creditText}</a>`
+    : creditText;
+  hero.innerHTML = `${artHtml(item, { eager: true })}<figcaption>${creditHtml}</figcaption>`;
   root.append(hero);
 
   const meta = [formatSpanLabel(item), item.place].filter(Boolean).join(' · ');
@@ -253,6 +257,25 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     el('p', { class: 'credit', style: 'padding:0', text: 'Text and pictures from Wikipedia and Wikimedia Commons, shared under Creative Commons licences.' })
   );
 
+  // A sharper copy of the card picture when it was chosen by hand; otherwise the article's lead picture.
+  const curatedLarge = (getArtEntry(item) as { v?: number } | null)?.v === 4 ? getLargeImageUrl(item) : null;
+  function swapHero(url: string, caption?: string) {
+    const img = new Image();
+    img.alt = item.title;
+    img.decoding = 'async';
+    img.onload = () => {
+      const portrait = img.naturalHeight > img.naturalWidth * 1.05;
+      hero.classList.toggle('is-portrait', portrait);
+      const old = hero.querySelector('img, svg');
+      if (old) old.replaceWith(img);
+      img.classList.add('fade-in');
+      const cap = hero.querySelector('figcaption');
+      if (cap && caption) cap.textContent = caption;
+    };
+    img.src = url;
+  }
+  if (curatedLarge) swapHero(curatedLarge);
+
   // Load the article and pictures in the background.
   void fetchArticle(item.wikiSlug).then((article) => {
     if (!article) {
@@ -260,21 +283,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
       return;
     }
     renderStory(storyBody, article);
-    if (article.image) {
-      const img = new Image();
-      img.alt = item.title;
-      img.decoding = 'async';
-      img.onload = () => {
-        const portrait = img.naturalHeight > img.naturalWidth * 1.05;
-        hero.classList.toggle('is-portrait', portrait);
-        const old = hero.querySelector('img, svg');
-        if (old) old.replaceWith(img);
-        img.classList.add('fade-in');
-        const cap = hero.querySelector('figcaption');
-        if (cap) cap.textContent = 'Picture from the Wikipedia article';
-      };
-      img.src = article.image.url;
-    }
+    if (!curatedLarge && article.image) swapHero(article.image.url, 'Picture from the Wikipedia article');
   });
   void fetchMedia(item.wikiSlug).then((media) => {
     const pics = media.slice(1, 11);
