@@ -53,7 +53,10 @@
   "evt-mammoths": "File:Siegsdorfer Mammut.jpg",
   "evt-marathon": "File:Scene of the Battle of Marathon.jpg",
   "evt-meiji": "File:Emperor Meiji by Takahashi Yuichi.jpg",
-  "evt-nz-suffrage": "File:Mrs. K. W. Sheppard (cropped).jpg",
+  "evt-nz-suffrage": {
+    "file": "File:Mrs. K. W. Sheppard (cropped).jpg",
+    "focus": 0.42
+  },
   "evt-olympics": "File:GR-olympia-palaestra.jpg",
   "evt-origin-species": "File:Darwin's finches by Gould.jpg",
   "evt-reformation": "File:Wittenberg Thesentuer Schlosskirche.JPG",
@@ -213,15 +216,27 @@
   "ppl-joan-of-arc": "File:Joan of Arc miniature graded.jpg",
   "ppl-john-harrison": "File:John Harrison (Gemälde).jpg",
   "ppl-kahlo": "File:Frida Kahlo, by Guillermo Kahlo.jpg",
-  "ppl-kepler": "File:JKepler.jpg",
+  "ppl-kepler": {
+    "file": "File:JKepler.jpg",
+    "pos": "north"
+  },
   "ppl-leonardo": "File:Francesco Melzi - Portrait of Leonardo (colour correction).png",
   "ppl-lincoln": "File:Abraham Lincoln O-77 matte collodion print.jpg",
-  "ppl-mandela": "File:Nelson Mandela 1994.jpg",
+  "ppl-mandela": {
+    "file": "File:Nelson Mandela 1994.jpg",
+    "focus": 0.5
+  },
   "ppl-mansa-musa": "File:Catalan Atlas BNF Sheet 6 Mansa Musa (cropped).jpg",
   "ppl-marco-polo": "File:Caravane Marco Polo.jpg",
   "ppl-mendel": "File:Gregor Mendel 2.jpg",
-  "ppl-michelangelo": "File:Michelangelo Daniele da Volterra (dettaglio).jpg",
-  "ppl-mozart": "File:The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg",
+  "ppl-michelangelo": {
+    "file": "File:Michelangelo Daniele da Volterra (dettaglio).jpg",
+    "focus": 0.45
+  },
+  "ppl-mozart": {
+    "file": "File:The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg",
+    "focus": 0.45
+  },
   "ppl-murasaki": {
     "file": "File:Hyakuninisshu 057.jpg",
     "fit": "contain"
