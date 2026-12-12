@@ -1,7 +1,7 @@
 # People, born 1750 to 1900 (birth year, death year)
 P | Horatio Nelson | 1758 | 1805 |  | Europe | Burnham Thorpe, England | 52.94 | 0.73 |  | Horatio_Nelson | British admiral who lost an arm and an eye and died winning the Battle of Trafalgar. | His body was brought home preserved in a barrel of brandy.
 P | Edward Jenner | 1749 | 1823 |  | Europe | Berkeley, England | 51.69 | -2.46 |  | Edward_Jenner | English country doctor who tested a vaccine against smallpox using cowpox. | His first test was on his gardener's eight-year-old son.
-P | Mungo Park | 1771 | 1806 |  | Europe | Selkirk, Scotland | 55.55 | -2.84 |  | Mungo_Park | Scottish explorer who travelled the Niger River and drowned in its rapids. | His book about his first journey was a bestseller in Europe.
+P | Mungo Park | 1771 | 1806 |  | Europe | Selkirk, Scotland | 55.55 | -2.84 |  | Mungo_Park_(explorer) | Scottish explorer who travelled the Niger River and drowned in its rapids. | His book about his first journey was a bestseller in Europe.
 P | Sacagawea | 1788 | 1812 | c. 1788 | Americas | Lemhi Valley, Idaho | 44.80 | -113.60 |  | Sacagawea | Lemhi Shoshone woman who guided and interpreted for the Lewis and Clark expedition. | She made the journey carrying her baby son on her back.
 P | Sequoyah | 1770 | 1843 | c. 1770 | Americas | Tuskegee, Tennessee | 35.56 | -84.20 |  | Sequoyah | Cherokee silversmith who invented a writing system for his language. | Within a few years most Cherokee could read and write in it.
 P | Ludwig Boltzmann | 1844 | 1906 |  | Europe | Vienna, Austria | 48.21 | 16.37 |  | Ludwig_Boltzmann | Austrian physicist who explained heat as the motion of countless atoms. | His formula for entropy is carved on his gravestone.
