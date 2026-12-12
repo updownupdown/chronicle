@@ -79,7 +79,8 @@ export class YearSlider {
     this.track.addEventListener('pointerup', (e) => this.up(e));
     this.track.addEventListener('pointercancel', (e) => this.up(e));
     this.track.addEventListener('keydown', (e) => this.key(e));
-    new ResizeObserver(() => this.render()).observe(this.track);
+    const ro = new ResizeObserver(() => (this.track.isConnected ? this.render() : ro.disconnect()));
+    ro.observe(this.track);
     this.render();
   }
 

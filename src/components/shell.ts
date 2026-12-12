@@ -64,12 +64,63 @@ export class ActionBar {
   }
 }
 
+type ActionsLike = Pick<ActionBar, 'set' | 'setLabel' | 'setDisabled'>;
+
+/**
+ * A screen's own handle on the shared action bar. Games stay alive in the background
+ * when you switch tabs, so each keeps its buttons here and they reach the real bar only
+ * while that screen is showing; showing it again puts its buttons back.
+ */
+export class ModeActions implements ActionsLike {
+  private specs: ActionSpec[] | null = null;
+  private labels = new Map<number, string>();
+  private disabled = false;
+  active = false;
+
+  private bar: ActionBar;
+
+  constructor(bar: ActionBar) {
+    this.bar = bar;
+  }
+
+  set(specs: ActionSpec[] | null) {
+    this.specs = specs;
+    this.labels.clear();
+    this.disabled = false;
+    if (this.active) this.bar.set(specs);
+  }
+
+  setLabel(index: number, label: string) {
+    this.labels.set(index, label);
+    if (this.active) this.bar.setLabel(index, label);
+  }
+
+  setDisabled(disabled: boolean) {
+    this.disabled = disabled;
+    if (this.active) this.bar.setDisabled(disabled);
+  }
+
+  /** Put this screen's buttons on the bar. */
+  show() {
+    this.active = true;
+    this.bar.set(this.specs);
+    for (const [i, l] of this.labels) this.bar.setLabel(i, l);
+    if (this.disabled) this.bar.setDisabled(true);
+  }
+
+  hide() {
+    this.active = false;
+  }
+}
+
 export interface ModeContext {
   stage: HTMLElement;
-  actions: ActionBar;
+  actions: ActionsLike;
   onProgress: () => void;
 }
 
 export interface ModeHandle {
   destroy?: () => void;
+  /** Called when the screen is shown again after another tab. */
+  onShow?: () => void;
 }

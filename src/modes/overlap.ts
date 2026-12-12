@@ -19,6 +19,7 @@ interface Result {
 }
 
 function promptFor(q: OverlapQuestion): string {
+  if (q.curated) return q.prompt;
   if (q.kind === 'closer') return 'Which is it closer to in time?';
   if (q.itemA.category === 'Person' && q.itemB.category === 'Person') return 'Were they alive at the same time?';
   return 'Did they overlap in time?';
@@ -93,7 +94,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     root.innerHTML = '';
     setHead();
     const body = el('div', { class: 'stack' });
-    body.append(el('p', { class: 'question', text: promptFor(q) }));
+    body.append(el('p', { class: `question${q.curated ? ' is-long' : ''}`, text: promptFor(q) }));
     ctx.actions.set(null);
 
     const openCard = (e: Event) => {

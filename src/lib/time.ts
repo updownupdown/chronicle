@@ -48,6 +48,30 @@ export function formatItemDate(item: HistoricalItem): string {
   return formatYear(item.year);
 }
 
+/** Person and Era cards are placed by one year (birth, start) though their label is a range. */
+function anchorWord(item: HistoricalItem): string | null {
+  if (item.category === 'Person') return 'Born';
+  if (item.category === 'Era') return 'Began';
+  return null;
+}
+
+/** The year a card is placed by, said plainly: "Born 1643", "Began 550 BC", otherwise its usual date. */
+export function formatAnchorDate(item: HistoricalItem): string {
+  const word = anchorWord(item);
+  if (!word) return formatItemDate(item);
+  const circa = /^c\./.test(item.yearLabel ?? '') ? 'c. ' : '';
+  return `${word} ${circa}${formatYear(item.year)}`;
+}
+
+/** Where a card's own label differs from the year it is placed by, the extra words to show beside it. */
+export function anchorNote(item: HistoricalItem): string | null {
+  if (item.category === 'Person') return 'Placed by birth year';
+  if (item.category === 'Era') return 'Placed by start year';
+  return null;
+}
+
+export const lowerFirst = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);
+
 export function hasSpan(item: HistoricalItem): boolean {
   return typeof item.spanStart === 'number' && typeof item.spanEnd === 'number' && item.spanEnd > item.spanStart;
 }

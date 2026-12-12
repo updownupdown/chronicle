@@ -4,7 +4,7 @@ import './styles/gallery.css';
 import { el } from './lib/dom';
 import { getCollectionStats, getDayStreak } from './lib/progress';
 import { icon, type IconName } from './components/icons';
-import { ActionBar, type ModeContext, type ModeHandle } from './components/shell';
+import { ActionBar, ModeActions, type ModeContext, type ModeHandle } from './components/shell';
 import { mountCardDrop } from './modes/cardDrop';
 import { mountPinYear } from './modes/pinYear';
 import { mountOverlap } from './modes/overlap';
@@ -13,10 +13,10 @@ import { openSettings } from './app/settings';
 
 type Mode = 'drop' | 'pin' | 'overlap' | 'collection';
 
-const MODES: Array<{ id: Mode; label: string; title: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle }> = [
-  { id: 'drop', label: 'Card Drop', title: 'Card Drop', icon: 'navDrop', mount: mountCardDrop },
-  { id: 'pin', label: 'Pin Year', title: 'Pin the Year', icon: 'navPin', mount: mountPinYear },
-  { id: 'overlap', label: 'Overlap', title: 'Overlap', icon: 'navOverlap', mount: mountOverlap },
+const MODES: Array<{ id: Mode; label: string; title: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle; keep?: boolean }> = [
+  { id: 'drop', label: 'Card Drop', title: 'Card Drop', icon: 'navDrop', mount: mountCardDrop, keep: true },
+  { id: 'pin', label: 'Pin Year', title: 'Pin the Year', icon: 'navPin', mount: mountPinYear, keep: true },
+  { id: 'overlap', label: 'Overlap', title: 'Overlap', icon: 'navOverlap', mount: mountOverlap, keep: true },
   { id: 'collection', label: 'Collection', title: 'Collection', icon: 'navCollection', mount: mountCollection },
 ];
 
@@ -73,14 +73,32 @@ function updateCount() {
   }
 }
 
-let current: { mode: Mode; handle: ModeHandle } | null = null;
+interface Screen {
+  mode: Mode;
+  handle: ModeHandle;
+  pane: HTMLElement;
+  actions: ModeActions;
+  scrollY: number;
+}
+
+/** Games stay mounted while you visit other tabs, so a game in progress is still there when you come back. */
+const screens = new Map<Mode, Screen>();
+let current: Screen | null = null;
 
 function switchMode(mode: Mode, force = false) {
   if (!force && current?.mode === mode) return;
-  current?.handle.destroy?.();
-  stage.innerHTML = '';
-  actions.set(null);
-  window.scrollTo({ top: 0 });
+  const def = MODES.find((m) => m.id === mode) ?? MODES[0];
+  if (current) {
+    current.scrollY = window.scrollY;
+    current.actions.hide();
+    current.pane.hidden = true;
+    const prevDef = MODES.find((m) => m.id === current!.mode);
+    if (!prevDef?.keep || (force && current.mode === def.id)) {
+      current.handle.destroy?.();
+      current.pane.remove();
+      screens.delete(current.mode);
+    }
+  }
   for (const [id, b] of navButtons) {
     if (id === mode) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -90,16 +108,41 @@ function switchMode(mode: Mode, force = false) {
   } catch {
     /* ignore */
   }
-  const def = MODES.find((m) => m.id === mode) ?? MODES[0];
   title.textContent = def.title;
   document.title = `${def.title} · Chronicle`;
-  current = { mode: def.id, handle: def.mount({ stage, actions, onProgress: updateCount }) };
+
+  let screen = screens.get(def.id);
+  if (screen) {
+    screen.pane.hidden = false;
+    screen.actions.show();
+    window.scrollTo({ top: screen.scrollY });
+    screen.handle.onShow?.();
+  } else {
+    const pane = el('div', { class: 'stage-pane' });
+    stage.append(pane);
+    const modeActions = new ModeActions(actions);
+    modeActions.active = true;
+    actions.set(null);
+    window.scrollTo({ top: 0 });
+    const handle = def.mount({ stage: pane, actions: modeActions, onProgress: updateCount });
+    screen = { mode: def.id, handle, pane, actions: modeActions, scrollY: 0 };
+    screens.set(def.id, screen);
+  }
+  current = screen;
 }
 
 settingsBtn.addEventListener('click', () =>
   openSettings(() => {
+    // Progress was loaded or erased: games kept in the background start fresh.
     updateCount();
-    if (current?.mode === 'collection') switchMode('collection', true);
+    const mode = current?.mode ?? 'drop';
+    for (const sc of screens.values()) {
+      sc.handle.destroy?.();
+      sc.pane.remove();
+    }
+    screens.clear();
+    current = null;
+    switchMode(mode, true);
   })
 );
 

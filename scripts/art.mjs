@@ -51,7 +51,7 @@ async function get(url, as = 'json') {
 /** Cards from the data files: id, title, year, category, wikiSlug. */
 async function readCards() {
   const cards = [];
-  for (const f of ['inventions', 'events', 'people', 'places', 'eras', 'more']) {
+  for (const f of ['inventions', 'events', 'people', 'places', 'eras', 'more', 'world']) {
     const text = await fs.readFile(path.join(DATA, `${f}.ts`), 'utf8');
     for (const block of text.split(/\n  \{\n/).slice(1)) {
       const field = (k) => block.match(new RegExp(`\\b${k}:\\s*'((?:[^'\\\\]|\\\\.)*)'`))?.[1]?.replace(/\\'/g, "'");

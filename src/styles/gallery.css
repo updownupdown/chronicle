@@ -404,6 +404,14 @@ h1, h2, h3 {
 
 .poster-tag {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag.tag-note {
+  padding: 0 10px;
+  color: var(--ink-2);
+  font-weight: 600;
 }
 
 .poster-title {
@@ -685,6 +693,12 @@ h1, h2, h3 {
 
 .tl-card.is-right .tl-photo { box-shadow: 0 0 0 2.5px var(--good); }
 .tl-card.is-right .tl-stem { background: var(--good); }
+.tl-pre {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
 .tl-card.is-right .tl-year { color: var(--good); }
 .tl-card.is-wrong .tl-photo { box-shadow: 0 0 0 2.5px var(--miss); }
 .tl-card.is-wrong .tl-stem { background: var(--miss); }
@@ -1018,6 +1032,11 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
   text-align: left;
   text-wrap: balance;
+}
+
+.question.is-long {
+  font-size: 21px;
+  line-height: 27px;
 }
 
 .photo-pair {

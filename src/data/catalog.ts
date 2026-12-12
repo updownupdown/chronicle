@@ -5,6 +5,7 @@ import { EVENTS } from './events';
 import { PEOPLE } from './people';
 import { PLACES } from './places';
 import { MORE } from './more';
+import { WORLD } from './world';
 import { META } from './meta';
 import { isOngoing, NOW_YEAR, randomShuffle } from '../lib/time';
 
@@ -18,6 +19,7 @@ export const CATALOG: HistoricalItem[] = [
   ...PLACES,
   ...ERAS,
   ...MORE,
+  ...WORLD,
 ]
   .map((item) => {
     const meta = META[item.id];
@@ -51,6 +53,8 @@ export interface OverlapQuestion {
   itemB: HistoricalItem;
   itemC?: HistoricalItem; // For 'closer' questions: was itemA closer to itemB or itemC?
   prompt: string;
+  /** True for the hand-written questions, whose prompt is shown as the question. */
+  curated?: boolean;
   answer: boolean; // For overlap: true = overlapped. For closer: true = closer to B, false = closer to C
   explanation: string;
 }
@@ -63,28 +67,28 @@ const CURATED_OVERLAPS: Array<{
   c?: string;
   prompt?: string;
 }> = [
-  { kind: 'overlap', a: 'plc-pyramid', b: 'evt-mammoths', prompt: 'Did the completed Great Pyramid of Giza overlap with living Woolly Mammoths?' },
-  { kind: 'overlap', a: 'plc-oxford', b: 'era-aztec', prompt: 'Was Oxford University already teaching before the Aztec Empire even ended—or did they overlap?' },
-  { kind: 'overlap', a: 'era-tokugawa', b: 'inv-fax', prompt: 'Could a Samurai in Edo Japan have lived at the same time as a commercial Fax service?' },
-  { kind: 'overlap', a: 'era-byzantine', b: 'inv-gutenberg', prompt: 'Did the Byzantine (Eastern Roman) Empire overlap with Gutenberg’s Printing Press?' },
-  { kind: 'overlap', a: 'era-ottoman', b: 'plc-eiffel', prompt: 'Did the Ottoman Empire overlap with the opening of the Eiffel Tower?' },
-  { kind: 'overlap', a: 'ppl-galileo', b: 'ppl-shakespeare', prompt: 'Were Galileo Galilei and William Shakespeare alive at the same time?' },
-  { kind: 'overlap', a: 'ppl-darwin', b: 'ppl-lincoln', prompt: 'Did Charles Darwin and Abraham Lincoln live overlapping lives?' },
-  { kind: 'overlap', a: 'era-han', b: 'era-roman-empire', prompt: 'Did China’s Han Dynasty overlap with the Imperial Roman Empire?' },
-  { kind: 'overlap', a: 'plc-harvard', b: 'ppl-newton', prompt: 'Was Harvard College founded during Isaac Newton’s lifetime (or did they overlap)?' },
-  { kind: 'overlap', a: 'era-qing', b: 'evt-titanic', prompt: 'Was China’s Qing Dynasty still ruling when the RMS Titanic sank?' },
-  { kind: 'overlap', a: 'era-mali', b: 'era-aztec', prompt: 'Did West Africa’s Mali Empire overlap with the Aztec Empire in Mexico?' },
-  { kind: 'overlap', a: 'plc-machu-picchu', b: 'ppl-leonardo', prompt: 'Was Machu Picchu an active Inca citadel during Leonardo da Vinci’s lifetime?' },
-  { kind: 'overlap', a: 'era-indus', b: 'era-old-kingdom', prompt: 'Did the Mature Indus Valley Civilization overlap with Egypt’s Old Kingdom?' },
+  { kind: 'overlap', a: 'plc-pyramid', b: 'evt-mammoths', prompt: 'Were woolly mammoths still alive when the Great Pyramid was finished?' },
+  { kind: 'overlap', a: 'plc-oxford', b: 'era-aztec', prompt: 'Was Oxford already teaching while the Aztec Empire stood?' },
+  { kind: 'overlap', a: 'era-tokugawa', b: 'inv-fax', prompt: 'Could a samurai in Edo Japan have sent a fax?' },
+  { kind: 'overlap', a: 'era-byzantine', b: 'inv-gutenberg', prompt: 'Was the Byzantine Empire still standing when Gutenberg began printing?' },
+  { kind: 'overlap', a: 'era-ottoman', b: 'plc-eiffel', prompt: 'Was the Ottoman Empire still around when the Eiffel Tower opened?' },
+  { kind: 'overlap', a: 'ppl-galileo', b: 'ppl-shakespeare', prompt: 'Were Galileo and Shakespeare alive at the same time?' },
+  { kind: 'overlap', a: 'ppl-darwin', b: 'ppl-lincoln', prompt: 'Were Darwin and Lincoln alive at the same time?' },
+  { kind: 'overlap', a: 'era-han', b: 'era-roman-empire', prompt: 'Did China’s Han dynasty rule at the same time as imperial Rome?' },
+  { kind: 'overlap', a: 'plc-harvard', b: 'ppl-newton', prompt: 'Did Harvard exist during Isaac Newton’s lifetime?' },
+  { kind: 'overlap', a: 'era-qing', b: 'evt-titanic', prompt: 'Was China’s Qing dynasty still ruling when the Titanic sank?' },
+  { kind: 'overlap', a: 'era-mali', b: 'era-aztec', prompt: 'Did the Mali Empire and the Aztec Empire exist at the same time?' },
+  { kind: 'overlap', a: 'plc-machu-picchu', b: 'ppl-leonardo', prompt: 'Was Machu Picchu in use during Leonardo da Vinci’s lifetime?' },
+  { kind: 'overlap', a: 'era-indus', b: 'era-old-kingdom', prompt: 'Did the Indus Valley cities thrive at the same time as Egypt’s Old Kingdom?' },
   { kind: 'overlap', a: 'era-viking', b: 'era-abbasid', prompt: 'Did the Viking Age overlap with Baghdad’s Abbasid Caliphate?' },
-  { kind: 'overlap', a: 'era-mughal', b: 'evt-us-declaration', prompt: 'Was India’s Mughal Empire still standing when the US declared independence?' },
-  { kind: 'overlap', a: 'ppl-cleopatra', b: 'plc-colosseum', prompt: 'Could Cleopatra VII have visited the Roman Colosseum?' },
-  { kind: 'overlap', a: 'ppl-socrates', b: 'ppl-alexander', prompt: 'Did Socrates live long enough to meet Alexander the Great?' },
-  { kind: 'overlap', a: 'era-classic-maya', b: 'era-tang', prompt: 'Did the Classic Maya Civilization overlap with China’s Tang Dynasty?' },
-  { kind: 'closer', a: 'ppl-cleopatra', b: 'inv-iphone', c: 'plc-pyramid', prompt: 'Did Cleopatra live closer in time to the 2007 iPhone or to the building of the Great Pyramid?' },
-  { kind: 'closer', a: 'inv-lighter', b: 'inv-bicycle', c: 'inv-friction-match', prompt: 'Was the first Lighter invented closer in time to the Bicycle or to the Friction Match?' },
-  { kind: 'closer', a: 'plc-oxford', b: 'evt-hastings', c: 'era-aztec', prompt: 'Was Oxford University founded closer in time to the Battle of Hastings or to the Aztec Empire?' },
-  { kind: 'closer', a: 'inv-airplane', b: 'evt-apollo11', c: 'inv-hot-air-balloon', prompt: 'Was the Wright brothers’ first flight closer in time to the Apollo 11 Moon landing or to the first Hot Air Balloon?' },
+  { kind: 'overlap', a: 'era-mughal', b: 'evt-us-declaration', prompt: 'Was the Mughal Empire still standing when the US declared independence?' },
+  { kind: 'overlap', a: 'ppl-cleopatra', b: 'plc-colosseum', prompt: 'Could Cleopatra have visited the Colosseum?' },
+  { kind: 'overlap', a: 'ppl-socrates', b: 'ppl-alexander', prompt: 'Could Socrates have met Alexander the Great?' },
+  { kind: 'overlap', a: 'era-classic-maya', b: 'era-tang', prompt: 'Did the Classic Maya cities thrive at the same time as China’s Tang dynasty?' },
+  { kind: 'closer', a: 'ppl-cleopatra', b: 'inv-iphone', c: 'plc-pyramid', prompt: 'Did Cleopatra live closer in time to the iPhone or to the Great Pyramid?' },
+  { kind: 'closer', a: 'inv-lighter', b: 'inv-bicycle', c: 'inv-friction-match', prompt: 'Was the first lighter invented closer in time to the bicycle or to the friction match?' },
+  { kind: 'closer', a: 'plc-oxford', b: 'evt-hastings', c: 'era-aztec', prompt: 'Was Oxford founded closer in time to the Battle of Hastings or to the Aztec Empire?' },
+  { kind: 'closer', a: 'inv-airplane', b: 'evt-apollo11', c: 'inv-hot-air-balloon', prompt: 'Was the Wrights’ first flight closer in time to the Moon landing or to the first hot air balloon?' },
 ];
 
 export function getItemSpan(item: HistoricalItem): [number, number] {
@@ -145,8 +149,8 @@ function curatedQuestions(): OverlapQuestion[] {
     const b = ITEM_BY_ID[q.b];
     const c = q.c ? ITEM_BY_ID[q.c] : undefined;
     if (!a || !b) continue;
-    if (q.kind === 'overlap') out.push(overlapQuestion(a, b, q.prompt));
-    else if (c) out.push(closerQuestion(a, b, c, q.prompt));
+    if (q.kind === 'overlap') out.push({ ...overlapQuestion(a, b, q.prompt), curated: Boolean(q.prompt) });
+    else if (c) out.push({ ...closerQuestion(a, b, c, q.prompt), curated: Boolean(q.prompt) });
   }
   return out;
 }

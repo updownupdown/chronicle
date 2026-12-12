@@ -227,6 +227,7 @@ function mount(wrap: HTMLElement, controls: HTMLElement, world: WorldData, opts:
     },
     { passive: false }
   );
-  new ResizeObserver(() => draw()).observe(wrap);
+  const ro = new ResizeObserver(() => (wrap.isConnected ? draw() : ro.disconnect()));
+  ro.observe(wrap);
   draw();
 }

@@ -2,8 +2,8 @@ import type { HistoricalItem } from '../types';
 import { ITEM_BY_ID } from '../data/catalog';
 import { animate, el, prefersReducedMotion, wait } from '../lib/dom';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
-import { formatItemDate, formatYearShort, secondsSince } from '../lib/time';
-import { createCard, relatedHtml, revealCard, tlCardHtml, updateCard } from '../components/card';
+import { anchorNote, formatAnchorDate, lowerFirst, formatItemDate, formatYearShort, secondsSince } from '../lib/time';
+import { createCard, relatedHtml, revealAnchored, tlCardHtml, updateCard } from '../components/card';
 import { createLearn, openLearnSheet } from '../components/learn';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
@@ -239,7 +239,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const wasReveal = phase === 'reveal';
     phase = 'choose';
     setHead();
-    updateCard(card, current, { size: 'hand' });
+    updateCard(card, current, { size: 'hand', note: anchorNote(current) });
     verdict.innerHTML = '';
     learnSlot.innerHTML = '';
     railCount.textContent = `${number - 1} of ${ROUND_CARDS} placed`;
@@ -361,7 +361,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     setActive(activeGap);
 
     // 4. Reveal and teach.
-    revealCard(card, item, correct ? 'right' : 'wrong');
+    revealAnchored(card, item, correct ? 'right' : 'wrong');
     railCount.textContent = correct ? 'Placed' : 'Moved to its place';
     railCount.className = `rail-count ${correct ? 'is-right' : 'is-wrong'}`;
     const prev = finalIdx > 0 ? placed[finalIdx - 1] : null;
@@ -370,7 +370,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     verdict.innerHTML = verdictHtml(
       correct ? 'right' : 'wrong',
       correct ? 'Right where it belongs' : 'Not quite',
-      `${item.title}: ${formatItemDate(item)}${where ? `, ${where}` : ''}.`
+      `${item.title}: ${anchorNote(item) ? `${lowerFirst(formatAnchorDate(item))} (${formatItemDate(item)})` : formatItemDate(item)}${where ? `, ${where}` : ''}.`
     );
     setHead();
     learnSlot.innerHTML = '';

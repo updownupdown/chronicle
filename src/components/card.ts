@@ -1,7 +1,7 @@
 import type { HistoricalItem } from '../types';
 import { artHtml } from '../lib/art';
 import { escapeHtml } from '../lib/dom';
-import { formatItemDate, formatYearShort } from '../lib/time';
+import { anchorNote, formatAnchorDate, formatItemDate, formatYearShort } from '../lib/time';
 import { categoryTag, icon } from './icons';
 
 export interface CardOptions {
@@ -9,6 +9,8 @@ export interface CardOptions {
   size?: 'hand' | 'short';
   /** A line shown in place of the clue, such as "When was it finished?" */
   prompt?: string;
+  /** A small note beside the category tag, such as "Placed by birth year". */
+  note?: string | null;
 }
 
 export function wikiUrl(item: HistoricalItem): string {
@@ -23,7 +25,7 @@ function cardInner(item: HistoricalItem, opts: CardOptions): string {
     <div class="poster-media">${artHtml(item, { eager: true })}</div>
     <div class="poster-fade" aria-hidden="true"></div>
     <div class="poster-text">
-      <div class="poster-tag">${categoryTag(item.category, true)}</div>
+      <div class="poster-tag">${categoryTag(item.category, true)}${opts.note ? `<span class="tag on-photo tag-note">${escapeHtml(opts.note)}</span>` : ''}</div>
       <h2 class="poster-title">${escapeHtml(item.title)}</h2>
       <p class="poster-line">${escapeHtml(line)}</p>
     </div>`;
@@ -64,7 +66,13 @@ export function updateCard(node: HTMLElement, item: HistoricalItem, opts: CardOp
 }
 
 /** Show the answer on the card (a green or red pill with the date) and let the card open the look-up. */
-export function revealCard(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | 'near' | null, prefix?: string) {
+export function revealCard(
+  node: HTMLElement,
+  item: HistoricalItem,
+  state: 'right' | 'wrong' | 'near' | null,
+  prefix?: string,
+  dateText?: string
+) {
   node.classList.toggle('is-right', state === 'right');
   node.classList.toggle('is-wrong', state === 'wrong');
   node.classList.add('is-open');
@@ -75,11 +83,27 @@ export function revealCard(node: HTMLElement, item: HistoricalItem, state: 'righ
   if (tag) {
     const ic = state === 'right' ? 'check' : state === 'wrong' ? 'cross' : 'calendar';
     const word = prefix ?? (state === 'right' ? 'Right' : state === 'wrong' ? 'It was' : '');
-    const date = formatItemDate(item);
+    const date = dateText ?? formatItemDate(item);
     tag.innerHTML = `<span class="result-pill is-${state ?? 'plain'} fade-in">${icon(ic, 15)}<span>${escapeHtml(word ? (state === 'right' ? `${word}, ${date}` : `${word} ${date}`) : date)}</span></span>`;
   }
   const line = node.querySelector('.poster-line');
   if (line && item.hook) line.textContent = item.hook;
+}
+
+/**
+ * Reveal a card by the year it was placed by. People and Eras read "Right, born 1643" or
+ * "Born 1643" rather than their whole lifespan, which is not what the game asked for.
+ */
+export function revealAnchored(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | 'near') {
+  if (!anchorNote(item)) {
+    revealCard(node, item, state, state === 'near' ? 'Close, it was' : undefined);
+    return;
+  }
+  const date = formatAnchorDate(item);
+  const lower = date.charAt(0).toLowerCase() + date.slice(1);
+  if (state === 'right') revealCard(node, item, state, 'Right', lower);
+  else if (state === 'near') revealCard(node, item, state, 'Close,', lower);
+  else revealCard(node, item, state, '', date);
 }
 
 /** A timeline card for Card Drop: the photo with its name on it, and the year on the line below. */
@@ -88,7 +112,7 @@ export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null
   return `
     <span class="tl-photo">${artHtml(item, { alt: false })}<span class="tl-fade"></span><span class="tl-name">${escapeHtml(item.title)}</span></span>
     <span class="tl-stem" aria-hidden="true"></span>
-    <span class="tl-year">${mark}${escapeHtml(formatYearShort(item.year))}</span>`;
+    <span class="tl-year">${mark}${item.category === 'Person' ? '<span class="tl-pre">b.</span>' : ''}${escapeHtml(formatYearShort(item.year))}</span>`;
 }
 
 export function relatedHtml(item: HistoricalItem, why: string): string {

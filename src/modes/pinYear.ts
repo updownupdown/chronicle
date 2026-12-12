@@ -3,7 +3,7 @@ import { el, escapeHtml, animate } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
 import { formatDuration, formatYear, formatYearShort, hasSpan, MIN_YEAR, NOW_YEAR, scoreYearGuess, secondsSince, type YearGuessScore } from '../lib/time';
-import { createCard, relatedHtml, revealCard, updateCard } from '../components/card';
+import { createCard, relatedHtml, revealAnchored, updateCard } from '../components/card';
 import { createLearn, openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
 import { frameYears, Timeline } from '../components/timeline';
 import { YearSlider } from '../components/yearSlider';
@@ -207,7 +207,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     setHead(round + 1);
     const state = score.correct ? 'right' : score.grade === 'era' ? 'near' : 'wrong';
     verdict.innerHTML = verdictHtml(state, score.headline, score.diff === 0 ? `It was ${formatYear(actual)}.` : `You said ${formatYear(guess)}. It was ${formatYear(actual)}.`);
-    revealCard(card, item, state === 'near' ? 'near' : score.correct ? 'right' : 'wrong', state === 'near' ? 'Close, it was' : undefined);
+    revealAnchored(card, item, state === 'near' ? 'near' : score.correct ? 'right' : 'wrong');
     learnSlot.innerHTML = '';
     learnSlot.append(createLearn(item, { inline: true }));
     const last = round + 1 >= ROUNDS;
