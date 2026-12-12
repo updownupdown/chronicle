@@ -1,0 +1,35 @@
+# Builds card pictures from Wikimedia Commons. Runs only on the art-run branch.
+# The job to run is in scripts/art-job.json: {"mode": "candidates" | "build", "only": "id1,id2"}.
+name: Card art
+on:
+  push:
+    branches: [art-run]
+permissions:
+  contents: write
+concurrency:
+  group: art-run
+  cancel-in-progress: false
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run art job
+        run: |
+          MODE=$(node -p "require('./scripts/art-job.json').mode")
+          ONLY=$(node -p "require('./scripts/art-job.json').only || ''")
+          rm -rf art-review
+          if [ -n "$ONLY" ]; then node scripts/art.mjs "$MODE" "--only=$ONLY"; else node scripts/art.mjs "$MODE"; fi
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A -f art-review public/art src/data/art-manifest.json
+          git commit -m "Card art: $(node -p "require('./scripts/art-job.json').mode")" || echo "nothing to commit"
+          git push

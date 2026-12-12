@@ -4,6 +4,8 @@ import { ERAS } from './eras';
 import { EVENTS } from './events';
 import { PEOPLE } from './people';
 import { PLACES } from './places';
+import { MORE } from './more';
+import { META } from './meta';
 
 export const CATALOG: HistoricalItem[] = [
   ...INVENTIONS,
@@ -11,7 +13,13 @@ export const CATALOG: HistoricalItem[] = [
   ...PEOPLE,
   ...PLACES,
   ...ERAS,
-].sort((a, b) => a.year - b.year);
+  ...MORE,
+]
+  .map((item) => {
+    const meta = META[item.id];
+    return meta ? { ...item, place: item.place ?? meta.place, who: item.who ?? meta.who } : item;
+  })
+  .sort((a, b) => a.year - b.year);
 
 export const ITEM_BY_ID: Record<string, HistoricalItem> = Object.fromEntries(
   CATALOG.map((item) => [item.id, item])
