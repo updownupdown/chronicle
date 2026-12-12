@@ -5,11 +5,11 @@ import { escapeHtml } from './dom';
 const manifest = manifestData as ArtManifest;
 
 const PALETTE: Record<HistoricalItem['category'], [string, string, string]> = {
-  Invention: ['#3b2a1e', '#5a3a22', '#b5541c'],
-  Event: ['#3a2323', '#55302e', '#a83a3a'],
-  Person: ['#22302a', '#2f463a', '#3c7a50'],
-  Place: ['#1f2a33', '#2a3e4f', '#2f6690'],
-  Era: ['#342b1a', '#4d3f22', '#8a6a1f'],
+  Invention: ['#f3e9e1', '#e8d6c8', '#b5541c'],
+  Event: ['#f3e5e3', '#e8d0cc', '#a83a3a'],
+  Person: ['#e5efe8', '#d1e2d6', '#3c7a50'],
+  Place: ['#e3ebf2', '#cddbe7', '#2f6690'],
+  Era: ['#f1ebdd', '#e4d9c1', '#8a6a1f'],
 };
 
 function base(): string {

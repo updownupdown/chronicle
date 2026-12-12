@@ -1,27 +1,33 @@
 :root {
-  /* Walnut and brass */
-  --bg: #181410;
-  --bg-deep: #120f0c;
-  --surface: #221c17;
-  --surface-2: #2c241d;
-  --surface-3: #362c23;
-  --line: #3d3329;
-  --line-strong: #56483a;
+  /* Neutral stone, ink and bronze */
+  --bg: #f4f4f1;
+  --bg-deep: #ebebe7;
+  --surface: #ffffff;
+  --surface-2: #efefeb;
+  --surface-3: #e6e6e1;
+  --line: #e0e0da;
+  --line-strong: #c8c8c1;
 
-  --ink: #f4eee3;
-  --ink-2: #c2b5a1;
-  --ink-3: #9d8f7c;
+  --ink: #18181b;
+  --ink-2: #4b4c52;
+  --ink-3: #6b6c72;
 
-  --brass: #d9a756;
-  --brass-bright: #ecc179;
-  --brass-soft: rgba(217, 167, 86, 0.16);
-  --on-brass: #1b1510;
+  /* Accent: deep bronze, kept for markers, active states and links */
+  --brass: #8a5a1c;
+  --brass-bright: #6f4613;
+  --brass-soft: rgba(138, 90, 28, 0.1);
+  --on-brass: #ffffff;
 
-  --good: #7cc792;
-  --good-strong: #3c9a5a;
-  --good-soft: rgba(124, 199, 146, 0.16);
-  --miss: #e8806f;
-  --miss-soft: rgba(232, 128, 111, 0.16);
+  /* The one button to press: near-black ink */
+  --primary: #1c1c1f;
+  --primary-hover: #34343a;
+  --on-primary: #ffffff;
+
+  --good: #2e7a4a;
+  --good-strong: #236a3d;
+  --good-soft: rgba(46, 122, 74, 0.1);
+  --miss: #b4412f;
+  --miss-soft: rgba(180, 65, 47, 0.1);
 
   /* Category colours: white icon on a solid circle */
   --cat-Invention: #b5541c;
@@ -33,16 +39,16 @@
   --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
 
-  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.06);
+  --shadow-lift: 0 12px 30px rgba(24, 24, 27, 0.16);
 
-  --header-h: 56px;
-  --nav-h: 68px;
-  --action-h: 76px;
+  --header-h: 54px;
+  --nav-h: 62px;
+  --action-h: 70px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --content-w: 600px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

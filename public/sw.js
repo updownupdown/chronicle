@@ -1,6 +1,6 @@
 // Network first for pages, so a new version shows up on the next visit;
 // cache first for hashed assets and pictures, which never change under the same name.
-const CACHE_NAME = 'chronicle-v2';
+const CACHE_NAME = 'chronicle-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

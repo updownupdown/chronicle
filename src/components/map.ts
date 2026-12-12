@@ -150,8 +150,8 @@ function mount(wrap: HTMLElement, controls: HTMLElement, world: WorldData, opts:
     const r = 9 * u;
     parts.push(
       `<circle cx="${px}" cy="${py}" r="${r * 2.4}" fill="rgba(217,167,86,0.22)"/>`,
-      `<path d="M${px} ${py} l${-r} ${-r * 1.5} a${r} ${r} 0 1 1 ${2 * r} 0 z" fill="#d9a756" stroke="#14110e" stroke-width="${2 * u}"/>`,
-      `<circle cx="${px}" cy="${py - r * 1.75}" r="${r * 0.38}" fill="#14110e"/>`
+      `<path d="M${px} ${py} l${-r} ${-r * 1.5} a${r} ${r} 0 1 1 ${2 * r} 0 z" fill="#8a5a1c" stroke="#ffffff" stroke-width="${2 * u}"/>`,
+      `<circle cx="${px}" cy="${py - r * 1.75}" r="${r * 0.38}" fill="#ffffff"/>`
     );
     const labelW = opts.label.length * 9.5 * u;
     const fitsRight = px + 14 * u + labelW < cx + vw / 2 - 6 * u;

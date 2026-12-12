@@ -4,8 +4,8 @@
   "description": "A history card game. Place inventions, people, events and places in time, then read their stories.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#181410",
-  "theme_color": "#181410",
+  "background_color": "#f4f4f1",
+  "theme_color": "#f4f4f1",
   "icons": [
     {
       "src": "./icon.svg",
