@@ -23,8 +23,28 @@ export function formatYearShort(year: number): string {
   return String(Math.max(1, y));
 }
 
+const commas = (t: string) => t.replace(/\d{4,}/g, (n) => Number(n).toLocaleString('en-US'));
+
+/**
+ * One date style everywhere: "1643–1727", "AD 748–814", "c. 2,560 BC", "202 BC – AD 220".
+ * The data's labels use BCE/CE; they are normalised here.
+ */
+export function normaliseDateLabel(label: string): string {
+  const t = label.trim();
+  const mixed = t.match(/^(c\. )?(.+?)\s*BCE\s*[–-]\s*(.+?)\s*CE$/);
+  if (mixed) return `${mixed[1] ?? ''}${commas(mixed[2])} BC – AD ${mixed[3]}`;
+  if (/BCE$/.test(t)) return commas(t.replace(/\s*BCE$/, ' BC'));
+  if (/CE$/.test(t)) {
+    const body = t.replace(/\s*CE$/, '');
+    const nums = (body.match(/\d+/g) ?? []).map(Number);
+    if (nums.length && Math.max(...nums) < 1000) return body.replace(/^(c\. )?/, (c) => `${c}AD `);
+    return body;
+  }
+  return t;
+}
+
 export function formatItemDate(item: HistoricalItem): string {
-  if (item.yearLabel) return item.yearLabel;
+  if (item.yearLabel) return normaliseDateLabel(item.yearLabel);
   return formatYear(item.year);
 }
 
@@ -48,7 +68,7 @@ export function formatSpanLabel(item: HistoricalItem): string {
 export function formatDuration(years: number): string {
   const n = Math.abs(Math.round(years));
   if (n === 1) return '1 year';
-  if (n >= 1000) return `${(Math.round(n / 50) * 50).toLocaleString('en-US')} years`;
+  if (n >= 3000) return `${(Math.round(n / 100) * 100).toLocaleString('en-US')} years`;
   return `${n.toLocaleString('en-US')} years`;
 }
 

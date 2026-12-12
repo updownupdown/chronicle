@@ -3,7 +3,7 @@ import { el, escapeHtml, animate } from '../lib/dom';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
 import { formatDuration, formatYear, hasSpan, NOW_YEAR, scoreYearGuess, secondsSince, type YearGuessScore } from '../lib/time';
 import { createCard, relatedHtml, revealCard, updateCard } from '../components/card';
-import { createLearn, openLearnSheet } from '../components/learn';
+import { createLearn, openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
 import { frameYears, nudgeRow, Timeline } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
@@ -94,16 +94,16 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
         : 'miss';
     record(item, outcome, score.correct, ctx.onProgress);
 
-    const guessColor = score.correct ? 'var(--good)' : 'var(--miss)';
+    const guessColor = score.correct ? 'var(--good)' : score.grade === 'era' ? 'var(--brass)' : 'var(--miss)';
     const markers = [
-      { year: actual, color: 'var(--brass)', label: formatYear(actual) },
+      { year: actual, color: 'var(--ink)', label: formatYear(actual) },
       ...(score.diff > 0 ? [{ year: guess, color: guessColor, label: formatYear(guess) }] : []),
     ];
     const spans = score.diff > 0
       ? [{ a: Math.min(guess, actual), b: Math.max(guess, actual), label: formatDuration(score.diff), color: guessColor, row: 0 }]
       : [];
     const bars = hasSpan(item)
-      ? [{ a: item.spanStart as number, b: Math.min(NOW_YEAR, item.spanEnd as number), color: '#3c7a50', names: [item.title, item.title.split(' ').slice(-1)[0], ''], row: spans.length }]
+      ? [{ a: item.spanStart as number, b: Math.min(NOW_YEAR, item.spanEnd as number), color: CAT_COLOR[item.category], names: timelineNames(item), row: spans.length }]
       : [];
     tl.setPick(false);
     tl.setContent({ markers, spans, bars, rows: spans.length + bars.length });

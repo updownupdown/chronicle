@@ -4,7 +4,7 @@ import { animate, el } from '../lib/dom';
 import { outcomeFromTiming } from '../lib/progress';
 import { formatDuration, formatYear, NOW_YEAR, randomShuffle, secondsSince } from '../lib/time';
 import { createCard, relatedHtml, revealCard } from '../components/card';
-import { CAT_COLOR, createLearn, openLearnSheet } from '../components/learn';
+import { CAT_COLOR, createLearn, openLearnSheet, timelineNames } from '../components/learn';
 import { frameYears, Timeline, type TimelineBar, type TimelineMarker, type TimelineSpan } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { modeHead, record, scrollToTop, verdictHtml } from './common';
@@ -14,13 +14,6 @@ const ROUNDS = 8;
 interface Result {
   q: OverlapQuestion;
   correct: boolean;
-}
-
-function shortName(item: HistoricalItem): string[] {
-  const t = item.title;
-  const words = t.replace(/^(The|the)\s+/, '').split(/\s+/);
-  const last = item.category === 'Person' ? words[words.length - 1] : words.slice(0, 2).join(' ');
-  return [t, words.length > 2 ? words.slice(0, 3).join(' ') : t, last, ''];
 }
 
 function promptFor(q: OverlapQuestion): string {
@@ -95,7 +88,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       ctx.actions.set(null);
     } else {
       const pair = el('div', { class: 'pair' });
-      pair.append(createCard(q.itemA, { clue: false }, openLearnSheet), createCard(q.itemB, { clue: false }, openLearnSheet));
+      pair.append(createCard(q.itemA, {}, openLearnSheet), createCard(q.itemB, {}, openLearnSheet));
       body.append(pair);
       ctx.actions.set([
         { label: 'Overlap', icon: 'overlap', onClick: () => answer(true, pair) },
@@ -170,7 +163,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       [q.itemA, q.itemB].forEach((it, row) => {
         const [a, b] = getItemSpan(it);
         if (b > a) {
-          bars.push({ a, b: end(it), color: CAT_COLOR[it.category], names: shortName(it), row });
+          bars.push({ a, b: end(it), color: CAT_COLOR[it.category], names: timelineNames(it), row });
         } else {
           markers.push({ year: a, color: CAT_COLOR[it.category], label: formatYear(a) });
           bars.push({ a: a - 0.5, b: a + 0.5, color: CAT_COLOR[it.category], names: [''], row });
@@ -186,7 +179,22 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
         spans.push({ a: gapA, b: gapB, label: `${formatDuration(res.gapYears)} apart`, color: 'var(--miss)', row: 2 });
       }
     }
-    const years = [...items.flatMap((it) => [getItemSpan(it)[0], end(it)])];
+    let years = [...items.flatMap((it) => [getItemSpan(it)[0], end(it)])];
+    if (q.kind === 'overlap') {
+      // When one span dwarfs the other (a pyramid that still stands), frame the short one and what links them.
+      const [a0, a1] = [getItemSpan(q.itemA)[0], end(q.itemA)];
+      const [b0, b1] = [getItemSpan(q.itemB)[0], end(q.itemB)];
+      const la = a1 - a0;
+      const lb = b1 - b0;
+      const [s0, s1, l0, l1] = la <= lb ? [a0, a1, b0, b1] : [b0, b1, a0, a1];
+      const short = Math.max(1, s1 - s0);
+      if (Math.max(la, lb) > 4 * short + 50) {
+        const pad = Math.max(30, short * 0.8);
+        const lo = Math.min(s0, Math.max(l0, s0 - pad * 3));
+        const hi = Math.max(s1, Math.min(l1, s1 + pad * 3));
+        years = [lo - pad, hi + pad];
+      }
+    }
     const [wa, wb] = frameYears(years, 20);
     tl = new Timeline({ window: [wa, wb], markers, spans, bars, rows: Math.max(spans.length + (q.kind === 'closer' ? 0 : 2), bars.length) });
 

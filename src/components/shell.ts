@@ -18,17 +18,20 @@ export class ActionBar {
   constructor() {
     this.inner = el('div', { class: 'action-bar-inner' });
     this.el = el('div', { class: 'action-bar is-hidden' }, this.inner);
+    this.el.inert = true;
   }
 
   /** Replace the buttons. Reuses existing buttons when the count matches, so nothing jumps. */
   set(specs: ActionSpec[] | null) {
     if (!specs || specs.length === 0) {
       this.el.classList.add('is-hidden');
+      this.el.inert = true;
       document.querySelector('.stage')?.classList.add('no-action');
       return;
     }
     document.querySelector('.stage')?.classList.remove('no-action');
     this.el.classList.remove('is-hidden');
+    this.el.inert = false;
     if (this.buttons.length !== specs.length) {
       this.inner.innerHTML = '';
       this.buttons = specs.map(() => {

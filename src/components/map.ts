@@ -154,9 +154,15 @@ function mount(wrap: HTMLElement, controls: HTMLElement, world: WorldData, opts:
       `<circle cx="${px}" cy="${py - r * 1.75}" r="${r * 0.38}" fill="#14110e"/>`
     );
     const labelW = opts.label.length * 9.5 * u;
-    const leftSide = px + 14 * u + labelW > cx + vw / 2;
+    const fitsRight = px + 14 * u + labelW < cx + vw / 2 - 6 * u;
+    const fitsLeft = px - 14 * u - labelW > cx - vw / 2 + 6 * u;
+    const [lx, ly, anchor] = fitsRight
+      ? [px + 14 * u, py - 8 * u, 'start']
+      : fitsLeft
+        ? [px - 14 * u, py - 8 * u, 'end']
+        : [Math.max(cx - vw / 2 + labelW / 2 + 6 * u, Math.min(cx + vw / 2 - labelW / 2 - 6 * u, px)), py - r * 3.4, 'middle'];
     parts.push(
-      `<text class="map-pin-label" x="${leftSide ? px - 14 * u : px + 14 * u}" y="${py - 8 * u}" text-anchor="${leftSide ? 'end' : 'start'}" style="font-size:${17 * u}px;stroke-width:${5 * u}px">${escapeHtml(opts.label)}</text>`
+      `<text class="map-pin-label" x="${lx}" y="${ly}" text-anchor="${anchor}" style="font-size:${17 * u}px;stroke-width:${5 * u}px">${escapeHtml(opts.label)}</text>`
     );
     labels.innerHTML = parts.join('');
   };

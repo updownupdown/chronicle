@@ -39,11 +39,21 @@ function titleFromSlug(slug: string): string {
   }
 }
 
+function clean(p: string): string {
+  return p
+    .trim()
+    .replace(/^[.,;:]\s*/, '') // left behind where a template was removed
+    .replace(/\s+([.,;:])/g, '$1')
+    .replace(/([a-z\)\]])\.([A-Z])/g, '$1. $2') // "unorthodox.Starting" where two paragraphs ran together
+    .replace(/\(\s*[;,]?\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ');
+}
+
 function toParagraphs(text: string): string[] {
   return text
     .split(/\n+/)
-    .map((p) => p.trim())
-    .filter((p) => p.length > 0 && !/^\{\\displaystyle/.test(p));
+    .map(clean)
+    .filter((p) => p.length > 1 && !/\{\\displaystyle|\\[a-z]+\{/.test(p));
 }
 
 export function fetchArticle(slug: string): Promise<WikiArticle | null> {

@@ -24,6 +24,16 @@ export const CAT_COLOR: Record<HistoricalItem['category'], string> = {
   Era: '#8a6a1f',
 };
 
+const REGION_NAME: Record<HistoricalItem['region'], string> = {
+  Americas: 'The Americas',
+  Europe: 'Europe',
+  MENA: 'North Africa and the Middle East',
+  Africa: 'Africa',
+  'South Asia': 'South Asia',
+  'East Asia': 'East Asia',
+  Global: 'Worldwide',
+};
+
 function factHtml(iconName: Parameters<typeof icon>[0], label: string, value: string, wide = false): string {
   return `<div class="fact${wide ? ' is-wide' : ''}">${icon(iconName, 22)}<div><div class="fact-label">${escapeHtml(label)}</div><div class="fact-value">${escapeHtml(value)}</div></div></div>`;
 }
@@ -38,7 +48,7 @@ function factsHtml(item: HistoricalItem): string {
     const label = item.category === 'Person' ? 'Lifetime' : isOngoing(item) ? 'Standing for' : 'Lasted';
     out.push(factHtml('clock', label, formatDuration(len)));
   }
-  out.push(factHtml('pin', 'Where', item.place ?? item.region));
+  out.push(factHtml('pin', 'Where', item.place ?? REGION_NAME[item.region]));
   if (item.who && item.category !== 'Person') out.push(factHtml('user', 'Who', item.who, true));
   // Keep the grid even: widen the last cell when the count is odd.
   if (out.length % 2 === 1) out[out.length - 1] = out[out.length - 1].replace('class="fact"', 'class="fact is-wide"');
@@ -77,16 +87,46 @@ function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: 
   return out.slice(0, 4);
 }
 
-function sectionHtml(s: WikiSection): string {
-  const head = s.level <= 2 ? `<h3>${escapeHtml(s.title)}</h3>` : `<h4 class="eyebrow">${escapeHtml(s.title)}</h4>`;
+function sectionHtml(s: WikiSection, top: boolean): string {
+  const head = top ? '' : `<h4 class="eyebrow">${escapeHtml(s.title)}</h4>`;
   const body = s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
-  return `${head}${body ? `<div class="prose">${body}</div>` : ''}`;
+  return `${head}${body}`;
+}
+
+const CLAMP = 5;
+
+function chapterNode(chapter: WikiSection[], open: boolean): HTMLElement {
+  const det = el('details', { class: 'chapter' });
+  det.open = open;
+  const count = chapter.reduce((n, s) => n + s.paragraphs.length, 0);
+  det.append(
+    el('summary', {
+      html: `<span class="chapter-title">${escapeHtml(chapter[0].title)}</span><span class="chapter-meta">${count} paragraph${count === 1 ? '' : 's'}</span>${icon('chevronDown', 22)}`,
+    })
+  );
+  const prose = el('div', { class: 'prose' });
+  prose.innerHTML = chapter.map((s, i) => sectionHtml(s, i === 0)).join('');
+  det.append(prose);
+  // Long chapters show their start, then continue on request.
+  const blocks = [...prose.children];
+  let paras = 0;
+  const cut = blocks.findIndex((b) => b.tagName === 'P' && ++paras > CLAMP);
+  if (cut > 0) {
+    const hidden = blocks.slice(cut);
+    hidden.forEach((b) => ((b as HTMLElement).hidden = true));
+    const more = el('button', { type: 'button', class: 'btn btn-quiet btn-small more-btn', html: `<span>Continue reading</span>${icon('chevronDown', 20)}` });
+    more.addEventListener('click', () => {
+      hidden.forEach((b) => ((b as HTMLElement).hidden = false));
+      more.remove();
+    });
+    det.append(more);
+  }
+  return det;
 }
 
 function renderStory(target: HTMLElement, article: WikiArticle) {
   target.innerHTML = '';
-  const lead = el('div', { class: 'prose', html: article.lead.map((p) => `<p>${escapeHtml(p)}</p>`).join('') });
-  target.append(lead);
+  target.append(el('div', { class: 'prose story-lead', html: article.lead.map((p) => `<p>${escapeHtml(p)}</p>`).join('') }));
 
   // Group subsections under their chapter.
   const chapters: WikiSection[][] = [];
@@ -95,32 +135,18 @@ function renderStory(target: HTMLElement, article: WikiArticle) {
     else chapters[chapters.length - 1].push(s);
   }
   const nonEmpty = chapters.filter((c) => c.some((s) => s.paragraphs.length > 0));
-  const FIRST = 2;
-  const shown = el('div', { class: 'learn-section' });
-  shown.innerHTML = nonEmpty
-    .slice(0, FIRST)
-    .map((c) => c.map(sectionHtml).join(''))
-    .join('');
-  target.append(shown);
+  if (!nonEmpty.length) return;
+  const list = el('div', { class: 'chapters' });
+  nonEmpty.forEach((c, i) => list.append(chapterNode(c, i === 0)));
+  target.append(list);
+}
 
-  const rest = nonEmpty.slice(FIRST);
-  if (rest.length) {
-    const titles = rest.map((c) => c[0].title).slice(0, 4).join(', ');
-    const more = el(
-      'button',
-      { class: 'btn btn-quiet', type: 'button' },
-      `Keep reading: ${titles}${rest.length > 4 ? '…' : ''}`
-    );
-    more.style.whiteSpace = 'normal';
-    more.style.textAlign = 'left';
-    more.style.padding = '12px 16px';
-    more.addEventListener('click', () => {
-      const extra = el('div', { class: 'learn-section fade-in' });
-      extra.innerHTML = rest.map((c) => c.map(sectionHtml).join('')).join('');
-      more.replaceWith(extra);
-    });
-    target.append(more);
-  }
+/** Names for a timeline pill, longest first; the first that fits is shown. */
+export function timelineNames(item: HistoricalItem): string[] {
+  const plain = item.title.replace(/\s*\([^)]*\)/g, '').trim();
+  const words = plain.replace(/^The\s+/i, '').split(/\s+/);
+  const short = item.category === 'Person' ? words[words.length - 1] : words.slice(0, 2).join(' ');
+  return [...new Set([item.title, plain, short, words[0]])].concat(['']);
 }
 
 export interface LearnOptions {
@@ -165,7 +191,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   // Where
   if (item.coords && (item.coords[0] !== 0 || item.coords[1] !== 0)) {
     const where = el('div', { class: 'learn-section' }, el('h3', { text: 'Where' }));
-    where.append(createMap({ lat: item.coords[0], lon: item.coords[1], label: item.place?.split(',')[0] ?? item.title }));
+    where.append(createMap({ lat: item.coords[0], lon: item.coords[1], label: item.place?.split(',')[0] ?? item.title.replace(/\s*\([^)]*\)/g, '') }));
     root.append(where);
   }
 
@@ -179,7 +205,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
             a: item.spanStart as number,
             b: Math.min(NOW_YEAR, item.spanEnd as number),
             color,
-            names: [item.title, item.title.split(' ').slice(-1)[0], ''],
+            names: timelineNames(item),
             row: 0,
           },
         ],
@@ -245,7 +271,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
         if (old) old.replaceWith(img);
         img.classList.add('fade-in');
         const cap = hero.querySelector('figcaption');
-        if (cap) cap.textContent = 'Picture: the lead image of the Wikipedia article';
+        if (cap) cap.textContent = 'Picture from the Wikipedia article';
       };
       img.src = article.image.url;
     }

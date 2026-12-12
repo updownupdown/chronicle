@@ -1,4 +1,8 @@
 /* ------------------------------------------------------------------ base */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -952,6 +956,19 @@ p {
   padding: 10px 12px 12px;
 }
 
+.pair .card-title-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.pair .card-clue {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .pair .card-date {
   font-size: 1.25rem;
   margin-top: 6px;
@@ -1052,6 +1069,7 @@ p {
 }
 
 .learn-hero.is-portrait img {
+  max-height: 340px;
   object-fit: contain;
   background: var(--bg-deep);
 }
@@ -1827,4 +1845,64 @@ p {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.chapters {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter {
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.chapter summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter summary svg {
+  flex-shrink: 0;
+  color: var(--ink-2);
+  transition: transform 200ms var(--ease-out);
+}
+
+.chapter[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.chapter-title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chapter-meta {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.chapter .prose {
+  padding-bottom: 16px;
+}
+
+.chapter .prose h4 {
+  margin: 20px 0 8px;
+}
+
+.more-btn {
+  margin: 0 0 20px;
 }

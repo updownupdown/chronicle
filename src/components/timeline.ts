@@ -460,8 +460,8 @@ export class Timeline {
       );
     }
     parts.push(`<div class="tl-ov-window" style="left:${wx.toFixed(1)}px;width:${ww.toFixed(1)}px"></div>`);
-    parts.push(`<div class="tl-ov-handle" style="left:${(Math.min(wx, xa) - 12).toFixed(1)}px"></div>`);
-    parts.push(`<div class="tl-ov-handle" style="left:${(Math.max(wx + ww, xb) + 2).toFixed(1)}px"></div>`);
+    parts.push(`<div class="tl-ov-handle" style="left:${Math.max(0, Math.min(wx, xa) - 12).toFixed(1)}px"></div>`);
+    parts.push(`<div class="tl-ov-handle" style="left:${Math.min(W - 10, Math.max(wx + ww, xb) + 2).toFixed(1)}px"></div>`);
     OVERVIEW_TICKS.forEach((t, i) => {
       const x = overviewU(t.y) * W;
       const align = i === 0 ? 'left' : i === OVERVIEW_TICKS.length - 1 ? 'right' : 'center';
