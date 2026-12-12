@@ -635,7 +635,7 @@ p {
 }
 
 .tl-beyond-label {
-  top: 0;
+  top: 26px;
   font-size: 0.875rem;
   line-height: 20px;
   color: var(--ink-3, var(--ink-2));
