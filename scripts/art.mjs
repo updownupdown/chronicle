@@ -18,6 +18,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { readExtra } from './extra-cards.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'src', 'data');
@@ -26,6 +27,8 @@ const REVIEW = path.join(ROOT, 'art-review');
 const MANIFEST = path.join(DATA, 'art-manifest.json');
 const HINTS = path.join(ROOT, 'scripts', 'art-hints.json');
 const PICKS = path.join(ROOT, 'scripts', 'art-picks.json');
+const AUTO = path.join(ROOT, 'scripts', 'art-picks-auto.json');
+const MISSING = process.argv.includes('--missing');
 
 const UA = 'ChronicleHistoryGame/4.0 (https://github.com/updownupdown/chronicle; educational art build)';
 const W = 720;
@@ -66,6 +69,7 @@ async function readCards() {
       });
     }
   }
+  for (const c of await readExtra()) cards.push({ id: c.id, title: c.title, category: c.category, slug: c.slug, year: c.year });
   return cards.filter((c) => ONLY.length === 0 || ONLY.includes(c.id));
 }
 
@@ -210,12 +214,15 @@ async function candidates() {
 
 async function build() {
   const cards = await readCards();
-  const picks = JSON.parse(await fs.readFile(PICKS, 'utf8'));
+  const auto = JSON.parse(await fs.readFile(AUTO, 'utf8').catch(() => '{}'));
+  const picks = { ...auto, ...JSON.parse(await fs.readFile(PICKS, 'utf8')) };
   const manifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8'));
   await fs.mkdir(REVIEW, { recursive: true });
   await fs.mkdir(OUT, { recursive: true });
 
-  const chosen = cards.filter((c) => picks[c.id]);
+  // --missing builds only cards that have a pick but no picture yet.
+  const chosen = cards.filter((c) => picks[c.id] && (!MISSING || !manifest[c.id]));
+  console.log('building', chosen.length);
   const spec = (id) => (typeof picks[id] === 'string' ? { file: picks[id] } : picks[id]);
   const info = await imageInfo(chosen.map((c) => spec(c.id).file), 1280);
 
@@ -286,7 +293,7 @@ async function build() {
     const group = rows.slice(i, i + 4);
     grid.push({ id: group.map((r) => r.id).join('  '), label: '', tiles: group.map((r) => ({ ...r.tiles[0], caption: r.id })) });
   }
-  await drawSheets(grid, 'final', 360, 240, 6);
+  await drawSheets(grid.slice(0, 120), 'final', 360, 240, 6);
 }
 
 if (MODE === 'candidates') await candidates();

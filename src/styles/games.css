@@ -912,7 +912,7 @@ body.in-game .stage.no-action {
 
 /* ------------------------------------------------------------------ Where on the map */
 .pick-map {
-  height: 340px;
+  height: min(52vh, 440px);
   touch-action: none;
   cursor: crosshair;
   background: #dce6ec;

@@ -7,6 +7,7 @@ import { PLACES } from './places';
 import { MORE } from './more';
 import { WORLD } from './world';
 import { META } from './meta';
+import { EXTRA } from './extra';
 import { isOngoing, NOW_YEAR, randomShuffle } from '../lib/time';
 
 /** The year the card data was written; a span ending then means "still standing". */
@@ -20,6 +21,7 @@ export const CATALOG: HistoricalItem[] = [
   ...ERAS,
   ...MORE,
   ...WORLD,
+  ...EXTRA.filter((x, i, all) => all.findIndex((y) => y.wikiSlug === x.wikiSlug) === i),
 ]
   .map((item) => {
     const meta = META[item.id];

@@ -93,7 +93,7 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     map.reveal(item.coords, label);
     card.dataset.learn = item.id;
     rows.push({ item, ok, note: `${km.toLocaleString()} km away · ${label}` });
-    slot.innerHTML = verdictHtml(ok ? 'right' : outcome === 'close' ? 'near' : 'wrong', `${km.toLocaleString()} km away`, `${got.toLocaleString()} points · ${label}`);
+    slot.innerHTML = verdictHtml(ok ? 'right' : outcome === 'close' ? 'near' : 'wrong', `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;
     const last = i === deck.length - 1;

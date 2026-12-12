@@ -55,8 +55,8 @@ export function createPickMap(): PickMap {
     wrap.innerHTML = '';
     wrap.append(svg, controls);
     const labels = svg.querySelector('.map-labels') as SVGGElement;
-    let vw = 360 * S;
-    let cx = 10 * S;
+    let vw = 250 * S;
+    let cx = 15 * S;
     let cy = -22 * S;
     const minW = 3 * S;
     const maxW = 400 * S;
@@ -106,8 +106,8 @@ export function createPickMap(): PickMap {
       draw();
     };
     const home = () => {
-      vw = 360 * S;
-      cx = 10 * S;
+      vw = 250 * S;
+      cx = 15 * S;
       cy = -22 * S;
       draw();
     };
