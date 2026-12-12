@@ -1,13 +1,26 @@
 import type { HistoricalItem } from '../types';
 
+/** The present, for spans that are still running and for "years ago". */
+export const NOW_YEAR = new Date().getFullYear();
+/** Earliest year the timelines can show. */
+export const MIN_YEAR = -10000;
+
+/**
+ * Plain year label: "1759", "AD 476", "2,560 BC".
+ * Years before 1000 get "AD" so a bare "476" is not mistaken for a count.
+ */
 export function formatYear(year: number): string {
-  if (year < 0) return `${Math.abs(Math.round(year)).toLocaleString()} BCE`;
-  return `${Math.round(year)} CE`;
+  const y = Math.round(year);
+  if (y < 0) return `${Math.abs(y).toLocaleString('en-US')} BC`;
+  if (y < 1000) return `AD ${Math.max(1, y)}`;
+  return String(y);
 }
 
+/** Compact form for tight spaces (gap labels, tick labels). */
 export function formatYearShort(year: number): string {
-  if (year < 0) return `${Math.abs(Math.round(year))} BCE`;
-  return `${Math.round(year)}`;
+  const y = Math.round(year);
+  if (y < 0) return `${Math.abs(y).toLocaleString('en-US')} BC`;
+  return String(Math.max(1, y));
 }
 
 export function formatItemDate(item: HistoricalItem): string {
@@ -15,110 +28,82 @@ export function formatItemDate(item: HistoricalItem): string {
   return formatYear(item.year);
 }
 
+export function hasSpan(item: HistoricalItem): boolean {
+  return typeof item.spanStart === 'number' && typeof item.spanEnd === 'number' && item.spanEnd > item.spanStart;
+}
+
+export function isOngoing(item: HistoricalItem): boolean {
+  return typeof item.spanEnd === 'number' && item.spanEnd >= NOW_YEAR - 1;
+}
+
 export function formatSpanLabel(item: HistoricalItem): string {
-  if (typeof item.spanStart === 'number' && typeof item.spanEnd === 'number') {
-    const endLabel = item.spanEnd >= 2025 ? 'Present' : formatYear(item.spanEnd);
-    return `${formatYear(item.spanStart)} – ${endLabel}`;
+  if (hasSpan(item)) {
+    const end = isOngoing(item) ? 'today' : formatYear(item.spanEnd as number);
+    return `${formatYear(item.spanStart as number)} – ${end}`;
   }
   return formatItemDate(item);
 }
 
-/**
- * Piecewise non-linear slider scale (0..1000) -> Year (-9500..2025)
- * Gives generous resolution to modern centuries while still reaching deep antiquity.
- */
-interface ScaleStop {
-  pos: number; // 0..1000
-  year: number;
+/** "61 years", "1 year", "4,500 years" for long stretches. */
+export function formatDuration(years: number): string {
+  const n = Math.abs(Math.round(years));
+  if (n === 1) return '1 year';
+  if (n >= 1000) return `${(Math.round(n / 50) * 50).toLocaleString('en-US')} years`;
+  return `${n.toLocaleString('en-US')} years`;
 }
 
-export const SLIDER_STOPS: ScaleStop[] = [
-  { pos: 0, year: -9500 },
-  { pos: 90, year: -3500 },
-  { pos: 260, year: -500 },
-  { pos: 450, year: 1000 },
-  { pos: 680, year: 1750 },
-  { pos: 1000, year: 2025 },
-];
-
-export const SLIDER_TICKS: Array<{ year: number; label: string }> = [
-  { year: -9500, label: '9500 BCE' },
-  { year: -1000, label: '1000 BCE' },
-  { year: 1000, label: '1000 CE' },
-  { year: 1750, label: '1750' },
-  { year: 1920, label: '1920' },
-  { year: 2025, label: '2025' },
-];
-
-export function sliderToYear(pos: number): number {
-  const clamped = Math.max(0, Math.min(1000, pos));
-  for (let i = 0; i < SLIDER_STOPS.length - 1; i++) {
-    const a = SLIDER_STOPS[i];
-    const b = SLIDER_STOPS[i + 1];
-    if (clamped >= a.pos && clamped <= b.pos) {
-      const t = (clamped - a.pos) / (b.pos - a.pos);
-      const raw = a.year + t * (b.year - a.year);
-      // Snap cleanly depending on era
-      if (raw < -2000) return Math.round(raw / 50) * 50;
-      if (raw < 0) return Math.round(raw / 10) * 10;
-      if (raw < 1500) return Math.round(raw / 5) * 5;
-      return Math.round(raw);
-    }
-  }
-  return 2025;
-}
-
-export function yearToSlider(year: number): number {
-  const clamped = Math.max(-9500, Math.min(2025, year));
-  for (let i = 0; i < SLIDER_STOPS.length - 1; i++) {
-    const a = SLIDER_STOPS[i];
-    const b = SLIDER_STOPS[i + 1];
-    if (clamped >= a.year && clamped <= b.year) {
-      const t = (clamped - a.year) / (b.year - a.year);
-      return Math.round(a.pos + t * (b.pos - a.pos));
-    }
-  }
-  return 1000;
+export function yearsAgo(year: number): string {
+  const n = NOW_YEAR - Math.round(year);
+  if (n <= 0) return 'This year';
+  if (n >= 1000) return `About ${(Math.round(n / 100) * 100).toLocaleString('en-US')} years ago`;
+  return `${n.toLocaleString('en-US')} years ago`;
 }
 
 export interface YearGuessScore {
   points: number; // 0..1000
   diff: number;
-  grade: 'bullseye' | 'great' | 'close' | 'miss';
-  label: string;
+  grade: 'exact' | 'close' | 'era' | 'miss';
+  /** Headline shown after locking in, e.g. "61 years too late". */
+  headline: string;
+  /** True when the guess was close enough to count as right for memory and streaks. */
+  correct: boolean;
 }
 
-/** Era-aware proximity scoring so antiquity and modern years both feel fair. */
+/** How many years count as "close" depends on how long ago it was. */
+export function toleranceFor(actual: number): { close: number; era: number } {
+  if (actual < -1500) return { close: 150, era: 600 };
+  if (actual < 500) return { close: 50, era: 250 };
+  if (actual < 1600) return { close: 20, era: 100 };
+  return { close: 5, era: 30 };
+}
+
+/** Era-aware scoring so antiquity and modern years both feel fair. */
 export function scoreYearGuess(guess: number, actual: number): YearGuessScore {
-  const diff = Math.abs(guess - actual);
-  // Tolerance scales with how far back in time the event is
-  const bullseyeTol = actual < -1500 ? 120 : actual < 500 ? 45 : actual < 1600 ? 18 : 6;
-  const greatTol = actual < -1500 ? 350 : actual < 500 ? 150 : actual < 1600 ? 65 : 22;
-  const closeTol = actual < -1500 ? 900 : actual < 500 ? 400 : actual < 1600 ? 180 : 60;
+  const diff = Math.abs(Math.round(guess) - Math.round(actual));
+  const tol = toleranceFor(actual);
+  const direction = guess > actual ? 'too late' : 'too early';
 
-  if (diff === 0) {
-    return { points: 1000, diff, grade: 'bullseye', label: 'Exact Year! Bullseye!' };
+  if (diff === 0) return { points: 1000, diff, grade: 'exact', headline: 'Spot on', correct: true };
+  if (diff <= tol.close) {
+    return {
+      points: Math.round(800 + (1 - diff / tol.close) * 180),
+      diff,
+      grade: 'close',
+      headline: `Very close: ${formatDuration(diff)} ${direction}`,
+      correct: true,
+    };
   }
-  if (diff <= bullseyeTol) {
-    const pts = Math.round(900 + (1 - diff / bullseyeTol) * 95);
-    return { points: pts, diff, grade: 'bullseye', label: 'Bullseye!' };
+  if (diff <= tol.era) {
+    return {
+      points: Math.round(400 + (1 - (diff - tol.close) / (tol.era - tol.close)) * 380),
+      diff,
+      grade: 'era',
+      headline: `Right era: ${formatDuration(diff)} ${direction}`,
+      correct: false,
+    };
   }
-  if (diff <= greatTol) {
-    const pts = Math.round(650 + (1 - (diff - bullseyeTol) / (greatTol - bullseyeTol)) * 240);
-    return { points: pts, diff, grade: 'great', label: 'Sharp Intuition' };
-  }
-  if (diff <= closeTol) {
-    const pts = Math.round(300 + (1 - (diff - greatTol) / (closeTol - greatTol)) * 340);
-    return { points: pts, diff, grade: 'close', label: 'Same Era' };
-  }
-  const decay = Math.max(0, Math.round(280 * Math.exp(-(diff - closeTol) / (closeTol * 1.5))));
-  return { points: decay, diff, grade: 'miss', label: 'Time Warp!' };
-}
-
-/** Deterministic daily seed YYYYMMDD */
-export function getTodaySeed(): number {
-  const d = new Date();
-  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const points = Math.max(0, Math.round(380 * Math.exp(-(diff - tol.era) / (tol.era * 2))));
+  return { points, diff, grade: 'miss', headline: `${formatDuration(diff)} ${direction}`, correct: false };
 }
 
 export function seededShuffle<T>(arr: readonly T[], seed: number): T[] {
@@ -137,4 +122,9 @@ export function seededShuffle<T>(arr: readonly T[], seed: number): T[] {
 
 export function randomShuffle<T>(arr: readonly T[]): T[] {
   return seededShuffle(arr, Math.floor(Math.random() * 1e9) ^ Date.now());
+}
+
+/** Seconds since a timestamp from performance.now(). */
+export function secondsSince(start: number): number {
+  return (performance.now() - start) / 1000;
 }

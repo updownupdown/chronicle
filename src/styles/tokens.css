@@ -1,64 +1,49 @@
 :root {
-  /* Smooth Dark Walnut Tabletop (Zero stripes, rich tonal depth) */
-  --oak-deep: #120f0c;
-  --oak-base: #181410;
-  --oak-surface: #221c17;
-  --oak-surface-hover: #2c241e;
-  --oak-elevated: #2a221c;
-  --oak-line: rgba(242, 232, 214, 0.09);
-  --oak-line-strong: rgba(242, 232, 214, 0.2);
+  /* Walnut and brass */
+  --bg: #181410;
+  --bg-deep: #120f0c;
+  --surface: #221c17;
+  --surface-2: #2c241d;
+  --surface-3: #362c23;
+  --line: #3d3329;
+  --line-strong: #56483a;
 
-  /* Pale Ivory UI Ink */
-  --ui-ink: #f4eee3;
-  --ui-ink-secondary: #c7bba9;
-  --ui-ink-muted: #938676;
+  --ink: #f4eee3;
+  --ink-2: #c2b5a1;
+  --ink-3: #9d8f7c;
 
-  /* Warm Brass & Tabletop Accents */
   --brass: #d9a756;
   --brass-bright: #ecc179;
-  --brass-soft: rgba(217, 167, 86, 0.14);
-  --accent: #d46d49;
-  --accent-soft: rgba(212, 109, 73, 0.18);
+  --brass-soft: rgba(217, 167, 86, 0.16);
+  --on-brass: #1b1510;
 
-  --good: #6eb883;
-  --good-soft: rgba(110, 184, 131, 0.16);
-  --warn: #e0af52;
-  --warn-soft: rgba(224, 175, 82, 0.16);
-  --miss: #e07268;
-  --miss-soft: rgba(224, 114, 104, 0.16);
+  --good: #7cc792;
+  --good-strong: #3c9a5a;
+  --good-soft: rgba(124, 199, 146, 0.16);
+  --miss: #e8806f;
+  --miss-soft: rgba(232, 128, 111, 0.16);
 
-  /* Borderless Pale Playing Card Stock (Subtly Tinted per Category) */
-  --card-ink: #1b1612;
-  --card-ink-secondary: #564a3e;
-  --card-ink-muted: #7e7163;
-  --card-stock-default: #f7f1e7;
+  /* Category colours: white icon on a solid circle */
+  --cat-Invention: #b5541c;
+  --cat-Event: #a83a3a;
+  --cat-Person: #3c7a50;
+  --cat-Place: #2f6690;
+  --cat-Era: #8a6a1f;
 
-  --card-bg-Invention: #fbf3e7;
-  --card-pip-Invention: #b94e2c;
-
-  --card-bg-Event: #faf0f1;
-  --card-pip-Event: #a13a3c;
-
-  --card-bg-Person: #f0f5ee;
-  --card-pip-Person: #3c6c49;
-
-  --card-bg-Place: #eef4f7;
-  --card-pip-Place: #345d75;
-
-  --card-bg-Era: #f8f3e4;
-  --card-pip-Era: #976d22;
-
-  /* Typography: Outfit for UI, Newsreader for names of things */
   --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 
-  --radius-sm: 9px;
+  --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-lg: 18px;
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.34), 0 14px 28px rgba(0, 0, 0, 0.24);
-  --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.48), 0 22px 42px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.5);
 
   --header-h: 56px;
-  --bottom-nav-h: 64px;
+  --nav-h: 68px;
+  --action-h: 76px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --content-w: 600px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

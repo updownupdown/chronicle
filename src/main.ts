@@ -1,104 +1,98 @@
 import './styles/tokens.css';
 import './styles/app.css';
-import type { AppMode } from './types';
+import { el } from './lib/dom';
 import { getCollectionStats } from './lib/progress';
-import { mountCardDrop } from './components/modeCardDrop';
-import { mountDateSlider } from './components/modeDateSlider';
-import { mountOverlapMode } from './components/modeOverlap';
-import { mountCollectionMode } from './components/modeCollection';
-import { openSettingsModal } from './components/modals';
+import { icon, logoSvg, type IconName } from './components/icons';
+import { ActionBar, type ModeContext, type ModeHandle } from './components/shell';
+import { mountCardDrop } from './modes/cardDrop';
+import { mountPinYear } from './modes/pinYear';
+import { mountOverlap } from './modes/overlap';
+import { mountCollection } from './modes/collection';
+import { applySettings, openSettings } from './app/settings';
 
-// Register lightweight service worker for PWA installability
+type Mode = 'drop' | 'pin' | 'overlap' | 'collection';
+
+const MODES: Array<{ id: Mode; label: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle }> = [
+  { id: 'drop', label: 'Card Drop', icon: 'navDrop', mount: mountCardDrop },
+  { id: 'pin', label: 'Pin Year', icon: 'navPin', mount: mountPinYear },
+  { id: 'overlap', label: 'Overlap', icon: 'navOverlap', mount: mountOverlap },
+  { id: 'collection', label: 'Collection', icon: 'navCollection', mount: mountCollection },
+];
+
+const MODE_KEY = 'chronicle_mode';
+
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
-let activeMode: AppMode = 'card-drop';
+applySettings();
 
-function updateCollectionCounters() {
+const app = document.querySelector<HTMLDivElement>('#app')!;
+const settingsBtn = el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Settings', html: icon('sliders', 24) });
+const topbar = el(
+  'header',
+  { class: 'topbar' },
+  el('div', { class: 'topbar-inner' }, el('div', { class: 'brand', html: `${logoSvg(28)}<span class="brand-title">Chronicle</span>` }), settingsBtn)
+);
+const stage = el('main', { class: 'stage', id: 'main' });
+const actions = new ActionBar();
+const nav = el('nav', { class: 'bottom-nav', 'aria-label': 'Games' });
+const navInner = el('div', { class: 'bottom-nav-inner' });
+nav.append(navInner);
+
+const navButtons = new Map<Mode, HTMLButtonElement>();
+for (const m of MODES) {
+  const b = el('button', {
+    type: 'button',
+    class: 'nav-item',
+    html: `${icon(m.icon, 24)}<span class="nav-label">${m.label}</span>${m.id === 'collection' ? '<span class="nav-count" data-count hidden></span>' : ''}`,
+  });
+  b.addEventListener('click', () => switchMode(m.id));
+  navButtons.set(m.id, b);
+  navInner.append(b);
+}
+
+app.append(topbar, stage, actions.el, nav);
+
+function updateCount() {
   const { collectedCount } = getCollectionStats();
-  document.querySelectorAll<HTMLElement>('[data-coll-badge]').forEach((el) => {
-    el.textContent = String(collectedCount);
-    el.style.display = collectedCount > 0 ? '' : 'none';
-  });
+  const badge = nav.querySelector<HTMLElement>('[data-count]');
+  if (badge) {
+    badge.textContent = String(collectedCount);
+    badge.hidden = collectedCount === 0;
+  }
 }
 
-function switchMode(mode: AppMode) {
-  activeMode = mode;
-  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  renderApp();
+let current: { mode: Mode; handle: ModeHandle } | null = null;
+
+function switchMode(mode: Mode, force = false) {
+  if (!force && current?.mode === mode) return;
+  current?.handle.destroy?.();
+  stage.innerHTML = '';
+  actions.set(null);
+  window.scrollTo({ top: 0 });
+  for (const [id, b] of navButtons) {
+    if (id === mode) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  }
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    /* ignore */
+  }
+  const def = MODES.find((m) => m.id === mode) ?? MODES[0];
+  current = { mode: def.id, handle: def.mount({ stage, actions, onProgress: updateCount }) };
 }
 
-function renderApp() {
-  const app = document.querySelector<HTMLDivElement>('#app');
-  if (!app) return;
+settingsBtn.addEventListener('click', () =>
+  openSettings(() => {
+    updateCount();
+    if (current?.mode === 'collection') switchMode('collection', true);
+  })
+);
 
-  const { collectedCount } = getCollectionStats();
-
-  app.innerHTML = `
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="topbar-inner">
-          <div class="brand">
-            <img src="./icon.svg" alt="" class="brand-mark" />
-            <h1 class="brand-title">Chronicle</h1>
-          </div>
-
-          <nav class="desktop-nav" role="tablist" aria-label="Modes">
-            <button type="button" class="nav-pill ${activeMode === 'card-drop' ? 'active' : ''}" data-mode="card-drop">Card Drop</button>
-            <button type="button" class="nav-pill ${activeMode === 'date-slider' ? 'active' : ''}" data-mode="date-slider">Pin the Year</button>
-            <button type="button" class="nav-pill ${activeMode === 'overlap' ? 'active' : ''}" data-mode="overlap">Overlap</button>
-            <button type="button" class="nav-pill ${activeMode === 'collection' ? 'active' : ''}" data-mode="collection">
-              Collection <span class="nav-count" data-coll-badge style="${collectedCount > 0 ? '' : 'display:none;'}">${collectedCount}</span>
-            </button>
-          </nav>
-
-          <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Settings" title="Settings">
-            ⚙ Settings
-          </button>
-        </div>
-      </header>
-
-      <main class="main-stage" id="mode-stage"></main>
-
-      <nav class="bottom-nav" role="tablist" aria-label="Navigation">
-        <button type="button" class="bnav-item ${activeMode === 'card-drop' ? 'active' : ''}" data-mode="card-drop">
-          <span class="bnav-icon">▤</span>
-          <span>Card Drop</span>
-        </button>
-        <button type="button" class="bnav-item ${activeMode === 'date-slider' ? 'active' : ''}" data-mode="date-slider">
-          <span class="bnav-icon">◎</span>
-          <span>Pin Year</span>
-        </button>
-        <button type="button" class="bnav-item ${activeMode === 'overlap' ? 'active' : ''}" data-mode="overlap">
-          <span class="bnav-icon">⧖</span>
-          <span>Overlap</span>
-        </button>
-        <button type="button" class="bnav-item ${activeMode === 'collection' ? 'active' : ''}" data-mode="collection">
-          <span class="bnav-icon">★</span>
-          <span>Collection</span>
-          <span class="bnav-dot" data-coll-badge style="${collectedCount > 0 ? '' : 'display:none;'}">${collectedCount}</span>
-        </button>
-      </nav>
-    </div>`;
-
-  app.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => switchMode(btn.dataset.mode as AppMode));
-  });
-
-  app.querySelector('#open-settings-btn')?.addEventListener('click', () => {
-    openSettingsModal(() => renderApp());
-  });
-
-  const stage = app.querySelector<HTMLElement>('#mode-stage');
-  if (!stage) return;
-
-  if (activeMode === 'card-drop') mountCardDrop(stage, updateCollectionCounters);
-  else if (activeMode === 'date-slider') mountDateSlider(stage, updateCollectionCounters);
-  else if (activeMode === 'overlap') mountOverlapMode(stage, updateCollectionCounters);
-  else if (activeMode === 'collection') mountCollectionMode(stage, () => switchMode('card-drop'));
-}
-
-renderApp();
+updateCount();
+const saved = localStorage.getItem(MODE_KEY) as Mode | null;
+switchMode(saved && MODES.some((m) => m.id === saved) ? saved : 'drop');

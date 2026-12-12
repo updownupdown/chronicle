@@ -1,5 +1,4 @@
 export type Category = 'Invention' | 'Event' | 'Person' | 'Place' | 'Era';
-// Note: 'Deep Time' is shelved for a future expansion pack.
 
 export type Region =
   | 'Americas'
@@ -21,6 +20,10 @@ export interface HistoricalItem {
   spanStart?: number;
   spanEnd?: number;
   coords: [number, number];
+  /** Human-readable place name, e.g. "London, England". */
+  place?: string;
+  /** Key person or people behind it (inventor, leader, builder). */
+  who?: string;
   clue: string;
   hook: string;
   whyItMattered: string;
@@ -32,13 +35,15 @@ export interface HistoricalItem {
 export interface ArtManifestEntry {
   file: string;
   originalUrl?: string;
+  sourcePage?: string;
+  credit?: string;
   width?: number;
   height?: number;
 }
 
 export type ArtManifest = Record<string, ArtManifestEntry>;
 
-export type AppMode = 'card-drop' | 'date-slider' | 'overlap' | 'collection';
+
 
 export interface WikiSummary {
   title: string;

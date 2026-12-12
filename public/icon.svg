@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1b1511" />
-  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#d9a452" stroke-opacity="0.28" stroke-width="6" />
-  <!-- Stacked pale archival card silhouette -->
-  <rect x="128" y="88" width="256" height="336" rx="28" fill="#f7f1e5" />
-  <rect x="148" y="108" width="216" height="296" rx="18" fill="none" stroke="#b54c2e" stroke-opacity="0.3" stroke-width="4" />
-  <!-- Minimalist brass hourglass / alignment needle emblem -->
-  <path d="M196 156 H316 L268 242 L316 328 H196 L244 242 Z" fill="none" stroke="#241c16" stroke-width="14" stroke-linejoin="round" />
-  <path d="M218 176 H294 L256 226 Z" fill="#cf6440" />
-  <path d="M256 266 L290 314 H222 Z" fill="#d9a452" />
-  <line x1="184" y1="156" x2="328" y2="156" stroke="#241c16" stroke-width="14" stroke-linecap="round" />
-  <line x1="184" y1="328" x2="328" y2="328" stroke="#241c16" stroke-width="14" stroke-linecap="round" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><rect width="32" height="32" rx="7" fill="#2C241D"/><rect x="4" y="6" width="24" height="6" fill="#D9A756"/><rect x="6" y="12" width="6" height="14" fill="#D9A756"/><rect x="20" y="12" width="6" height="14" fill="#D9A756"/></svg>

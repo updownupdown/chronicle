@@ -1,49 +1,66 @@
 import manifestData from '../data/art-manifest.json';
-import type { ArtManifest, Category, HistoricalItem } from '../types';
+import type { ArtManifest, ArtManifestEntry, HistoricalItem } from '../types';
+import { escapeHtml } from './dom';
 
 const manifest = manifestData as ArtManifest;
 
-const CATEGORY_PALETTE: Record<Category, { bg1: string; bg2: string; accent: string; ink: string; glyph: string }> = {
-  Invention: { bg1: '#f0dec4', bg2: '#d9b584', accent: '#b85a3a', ink: '#2d2118', glyph: '⚙' },
-  Event: { bg1: '#e6d7c8', bg2: '#c59d82', accent: '#9e3f35', ink: '#2c1e1a', glyph: '✦' },
-  Person: { bg1: '#e2e5d5', bg2: '#b3be9f', accent: '#4f6d52', ink: '#212b22', glyph: '◈' },
-  Place: { bg1: '#dce3e6', bg2: '#9fb4be', accent: '#3d5e73', ink: '#1d2a33', glyph: '▲' },
-  Era: { bg1: '#ece1c8', bg2: '#c9b07d', accent: '#8c692b', ink: '#2c2416', glyph: '❖' },
+const PALETTE: Record<HistoricalItem['category'], [string, string, string]> = {
+  Invention: ['#3b2a1e', '#5a3a22', '#b5541c'],
+  Event: ['#3a2323', '#55302e', '#a83a3a'],
+  Person: ['#22302a', '#2f463a', '#3c7a50'],
+  Place: ['#1f2a33', '#2a3e4f', '#2f6690'],
+  Era: ['#342b1a', '#4d3f22', '#8a6a1f'],
 };
 
+function base(): string {
+  const b = import.meta.env.BASE_URL || './';
+  return b.endsWith('/') ? b : `${b}/`;
+}
+
+export function getArtEntry(item: HistoricalItem): ArtManifestEntry | null {
+  return manifest[item.id] ?? null;
+}
+
+/** The bundled card image (small, works offline). */
 export function getArtUrl(item: HistoricalItem): string | null {
   const entry = manifest[item.id];
   if (!entry?.file) return null;
-  const base = import.meta.env.BASE_URL || './';
-  return `${base.endsWith('/') ? base : base + '/'}${entry.file}`;
+  const v = (entry as ArtManifestEntry & { v?: number }).v;
+  return `${base()}${entry.file}${v ? `?v=${v}` : ''}`;
 }
 
-export function getOriginalWikiImage(item: HistoricalItem): string | null {
-  return manifest[item.id]?.originalUrl ?? null;
+/** A large version from Wikimedia Commons, loaded only when online. */
+export function getLargeImageUrl(item: HistoricalItem): string | null {
+  const url = manifest[item.id]?.originalUrl;
+  if (!url) return null;
+  return url.replace('://thumb.wikimedia.org/', '://upload.wikimedia.org/').replace(/\?.*$/, '');
 }
 
-/** Deterministic warm gouache-style SVG fallback when a card has no raster image. */
-export function buildGouacheFallbackSvg(item: HistoricalItem): string {
-  const pal = CATEGORY_PALETTE[item.category];
-  // Simple hash for subtle geometric variation
+export function getImageCredit(item: HistoricalItem): { credit?: string; sourcePage?: string } {
+  const e = manifest[item.id];
+  return { credit: e?.credit, sourcePage: e?.sourcePage };
+}
+
+/** Quiet painted placeholder for cards without a picture. */
+export function fallbackArtSvg(item: HistoricalItem): string {
+  const [c1, c2, accent] = PALETTE[item.category];
   let h = 0;
   for (let i = 0; i < item.id.length; i++) h = (h * 31 + item.id.charCodeAt(i)) >>> 0;
-  const cx = 80 + (h % 160);
-  const cy = 50 + ((h >> 4) % 90);
+  const cx = 60 + (h % 200);
+  const cy = 40 + ((h >> 5) % 100);
+  const gid = `g-${item.id}`;
+  return `<svg class="art-fallback" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${escapeHtml(item.title)}" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="320" height="200" fill="url(#${gid})"/>
+    <circle cx="${cx}" cy="${cy}" r="70" fill="${accent}" fill-opacity="0.22"/>
+    <path d="M0 150 Q100 122 190 146 T320 136 V200 H0 Z" fill="${accent}" fill-opacity="0.25"/>
+  </svg>`;
+}
 
-  return `
-    <svg viewBox="0 0 320 216" class="gouache-fallback-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.title}">
-      <defs>
-        <linearGradient id="g-${item.id}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${pal.bg1}" />
-          <stop offset="100%" stop-color="${pal.bg2}" />
-        </linearGradient>
-      </defs>
-      <rect width="320" height="216" fill="url(#g-${item.id})" />
-      <circle cx="${cx}" cy="${cy}" r="66" fill="${pal.accent}" fill-opacity="0.18" />
-      <path d="M0,164 Q100,136 190,158 T320,148 L320,216 L0,216 Z" fill="${pal.accent}" fill-opacity="0.22" />
-      <rect x="14" y="14" width="292" height="188" rx="6" fill="none" stroke="${pal.ink}" stroke-opacity="0.18" stroke-width="1.5" />
-      <text x="160" y="114" text-anchor="middle" font-size="44" fill="${pal.accent}" fill-opacity="0.72">${pal.glyph}</text>
-      <text x="160" y="152" text-anchor="middle" font-family="serif" font-size="13" letter-spacing="1.5" fill="${pal.ink}" fill-opacity="0.65">${item.category.toUpperCase()} · ${item.region.toUpperCase()}</text>
-    </svg>`;
+/** <img> for the bundled art, or the placeholder. */
+export function artHtml(item: HistoricalItem, opts: { eager?: boolean; alt?: boolean } = {}): string {
+  const src = getArtUrl(item);
+  if (!src) return fallbackArtSvg(item);
+  const alt = opts.alt === false ? '' : escapeHtml(item.title);
+  return `<img src="${escapeHtml(src)}" alt="${alt}" ${opts.eager ? '' : 'loading="lazy"'} decoding="async" />`;
 }

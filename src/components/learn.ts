@@ -1,0 +1,275 @@
+import type { HistoricalItem } from '../types';
+import { CATALOG, ITEM_BY_ID } from '../data/catalog';
+import { artHtml, getImageCredit } from '../lib/art';
+import { el, escapeHtml } from '../lib/dom';
+import { fetchArticle, fetchMedia, type WikiArticle, type WikiSection } from '../lib/wiki';
+import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, NOW_YEAR, yearsAgo } from '../lib/time';
+import { relatedHtml, wikiUrl } from './card';
+import { CATEGORY_LABEL, categoryBadge, icon } from './icons';
+import { createMap } from './map';
+import { Timeline, windowAround } from './timeline';
+import { openSheet } from './sheet';
+
+/**
+ * The deep dive: everything about one card, laid out to be scrolled through
+ * rather than opened from a small icon. Used below every answer and in a sheet
+ * from the collection.
+ */
+
+export const CAT_COLOR: Record<HistoricalItem['category'], string> = {
+  Invention: '#b5541c',
+  Event: '#a83a3a',
+  Person: '#3c7a50',
+  Place: '#2f6690',
+  Era: '#8a6a1f',
+};
+
+function factHtml(iconName: Parameters<typeof icon>[0], label: string, value: string, wide = false): string {
+  return `<div class="fact${wide ? ' is-wide' : ''}">${icon(iconName, 22)}<div><div class="fact-label">${escapeHtml(label)}</div><div class="fact-value">${escapeHtml(value)}</div></div></div>`;
+}
+
+function factsHtml(item: HistoricalItem): string {
+  const out: string[] = [];
+  const when = hasSpan(item) ? formatSpanLabel(item) : formatItemDate(item);
+  out.push(factHtml('calendar', item.category === 'Person' ? 'Lived' : 'When', when));
+  out.push(factHtml('hourglass', 'How long ago', yearsAgo(item.year)));
+  if (hasSpan(item)) {
+    const len = (isOngoing(item) ? NOW_YEAR : (item.spanEnd as number)) - (item.spanStart as number);
+    const label = item.category === 'Person' ? 'Lifetime' : isOngoing(item) ? 'Standing for' : 'Lasted';
+    out.push(factHtml('clock', label, formatDuration(len)));
+  }
+  out.push(factHtml('pin', 'Where', item.place ?? item.region));
+  if (item.who && item.category !== 'Person') out.push(factHtml('user', 'Who', item.who, true));
+  // Keep the grid even: widen the last cell when the count is odd.
+  if (out.length % 2 === 1) out[out.length - 1] = out[out.length - 1].replace('class="fact"', 'class="fact is-wide"');
+  return `<div class="facts">${out.join('')}</div>`;
+}
+
+function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: string }> {
+  const out: Array<{ item: HistoricalItem; why: string }> = [];
+  const used = new Set([item.id]);
+  // The person behind an invention or event, when we have their card.
+  if (item.who) {
+    for (const p of CATALOG) {
+      if (p.category === 'Person' && !used.has(p.id) && item.who.includes(p.title.split(' (')[0])) {
+        out.push({ item: p, why: 'The person behind it' });
+        used.add(p.id);
+      }
+    }
+  }
+  // Things this person made or led.
+  if (item.category === 'Person') {
+    const name = item.title.split(' (')[0];
+    for (const c of CATALOG) {
+      if (!used.has(c.id) && c.who && c.who.includes(name)) {
+        out.push({ item: c, why: `${CATEGORY_LABEL[c.category]} by ${name.split(' ').slice(-1)[0]}` });
+        used.add(c.id);
+      }
+    }
+  }
+  // The nearest cards of the same kind, before and after: what led to it and what came next.
+  const same = CATALOG.filter((c) => c.category === item.category && !used.has(c.id));
+  const before = same.filter((c) => c.year <= item.year).sort((a, b) => b.year - a.year)[0];
+  const after = same.filter((c) => c.year > item.year).sort((a, b) => a.year - b.year)[0];
+  const kind = CATEGORY_LABEL[item.category].toLowerCase();
+  if (before) out.push({ item: before, why: `Previous ${kind}, ${formatDuration(item.year - before.year)} earlier` });
+  if (after) out.push({ item: after, why: `Next ${kind}, ${formatDuration(after.year - item.year)} later` });
+  return out.slice(0, 4);
+}
+
+function sectionHtml(s: WikiSection): string {
+  const head = s.level <= 2 ? `<h3>${escapeHtml(s.title)}</h3>` : `<h4 class="eyebrow">${escapeHtml(s.title)}</h4>`;
+  const body = s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+  return `${head}${body ? `<div class="prose">${body}</div>` : ''}`;
+}
+
+function renderStory(target: HTMLElement, article: WikiArticle) {
+  target.innerHTML = '';
+  const lead = el('div', { class: 'prose', html: article.lead.map((p) => `<p>${escapeHtml(p)}</p>`).join('') });
+  target.append(lead);
+
+  // Group subsections under their chapter.
+  const chapters: WikiSection[][] = [];
+  for (const s of article.sections) {
+    if (s.level <= 2 || chapters.length === 0) chapters.push([s]);
+    else chapters[chapters.length - 1].push(s);
+  }
+  const nonEmpty = chapters.filter((c) => c.some((s) => s.paragraphs.length > 0));
+  const FIRST = 2;
+  const shown = el('div', { class: 'learn-section' });
+  shown.innerHTML = nonEmpty
+    .slice(0, FIRST)
+    .map((c) => c.map(sectionHtml).join(''))
+    .join('');
+  target.append(shown);
+
+  const rest = nonEmpty.slice(FIRST);
+  if (rest.length) {
+    const titles = rest.map((c) => c[0].title).slice(0, 4).join(', ');
+    const more = el(
+      'button',
+      { class: 'btn btn-quiet', type: 'button' },
+      `Keep reading: ${titles}${rest.length > 4 ? '…' : ''}`
+    );
+    more.style.whiteSpace = 'normal';
+    more.style.textAlign = 'left';
+    more.style.padding = '12px 16px';
+    more.addEventListener('click', () => {
+      const extra = el('div', { class: 'learn-section fade-in' });
+      extra.innerHTML = rest.map((c) => c.map(sectionHtml).join('')).join('');
+      more.replaceWith(extra);
+    });
+    target.append(more);
+  }
+}
+
+export interface LearnOptions {
+  inline?: boolean;
+}
+
+export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTMLElement {
+  const root = el('section', { class: 'learn', 'aria-label': `About ${item.title}` });
+  const credit = getImageCredit(item);
+
+  if (opts.inline) {
+    const cue = el('button', { class: 'learn-cue', type: 'button', html: `<span>The story of ${escapeHtml(item.title)}</span>${icon('arrowDown', 20)}` });
+    cue.addEventListener('click', () => {
+      const top = hero.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+    root.append(cue);
+  }
+
+  const hero = el('figure', { class: 'learn-hero', style: 'margin:0' });
+  hero.innerHTML = `${artHtml(item, { eager: true })}<figcaption>${escapeHtml(credit.credit ?? 'Picture: Wikimedia Commons')}</figcaption>`;
+  root.append(hero);
+
+  const meta = [formatSpanLabel(item), item.place].filter(Boolean).join(' · ');
+  root.append(
+    el(
+      'div',
+      { class: 'learn-title' },
+      el('span', { html: categoryBadge(item.category, 'lg') }),
+      el('div', {}, el('h2', { text: item.title }), el('p', { class: 'learn-sub', text: meta }))
+    )
+  );
+
+  root.append(el('div', { html: factsHtml(item) }));
+
+  const callouts = el('div', { class: 'stack' });
+  callouts.innerHTML = `
+    <div class="callout"><span class="eyebrow callout-label">Why it matters</span>${escapeHtml(item.whyItMattered)}</div>
+    <div class="callout"><span class="eyebrow callout-label">Did you know</span>${escapeHtml(item.hook)}</div>`;
+  root.append(callouts);
+
+  // Where
+  if (item.coords && (item.coords[0] !== 0 || item.coords[1] !== 0)) {
+    const where = el('div', { class: 'learn-section' }, el('h3', { text: 'Where' }));
+    where.append(createMap({ lat: item.coords[0], lon: item.coords[1], label: item.place?.split(',')[0] ?? item.title }));
+    root.append(where);
+  }
+
+  // When
+  const when = el('div', { class: 'learn-section' }, el('h3', { text: 'When' }));
+  const color = CAT_COLOR[item.category];
+  const content = hasSpan(item)
+    ? {
+        bars: [
+          {
+            a: item.spanStart as number,
+            b: Math.min(NOW_YEAR, item.spanEnd as number),
+            color,
+            names: [item.title, item.title.split(' ').slice(-1)[0], ''],
+            row: 0,
+          },
+        ],
+        markers: [
+          { year: item.spanStart as number, color: 'var(--ink)' },
+          ...(isOngoing(item) ? [] : [{ year: item.spanEnd as number, color: 'var(--ink)' }]),
+        ],
+        rows: 1,
+      }
+    : { markers: [{ year: item.year, color: 'var(--brass)' }], rows: 0 };
+  const span = hasSpan(item) ? ((item.spanEnd as number) - (item.spanStart as number)) * 1.6 + 20 : undefined;
+  const mid = hasSpan(item) ? ((item.spanStart as number) + Math.min(NOW_YEAR, item.spanEnd as number)) / 2 : item.year;
+  const tl = new Timeline({ window: windowAround(mid, span), ...content });
+  when.append(tl.el, el('p', { class: 'tl-hint', text: 'Drag the ruler, or the window on the strip above it, to see where this sits in all of history.' }));
+  root.append(when);
+
+  // Story from Wikipedia
+  const story = el('div', { class: 'learn-section' }, el('h3', { text: 'The full story' }));
+  const storyBody = el('div', { class: 'learn-section' });
+  storyBody.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="width:70%"></div>';
+  story.append(storyBody);
+  root.append(story);
+
+  const gallery = el('div', { class: 'learn-section', hidden: true }, el('h3', { text: 'Pictures' }));
+  root.append(gallery);
+
+  const related = relatedItems(item);
+  if (related.length) {
+    const rel = el('div', { class: 'learn-section' }, el('h3', { text: 'Keep exploring' }));
+    const list = el('div', { class: 'related', html: related.map((r) => relatedHtml(r.item, r.why)).join('') });
+    list.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-item]') as HTMLElement | null;
+      const next = btn ? ITEM_BY_ID[btn.dataset.item ?? ''] : null;
+      if (next) openLearnSheet(next);
+    });
+    rel.append(list);
+    root.append(rel);
+  }
+
+  root.append(
+    el('div', {
+      class: 'link-row',
+      html: `<a class="btn btn-quiet" href="${escapeHtml(wikiUrl(item))}" target="_blank" rel="noopener">${icon('book', 20)}Read it on Wikipedia${icon('external', 18)}</a>`,
+    }),
+    el('p', { class: 'credit', style: 'padding:0', text: 'Text and pictures from Wikipedia and Wikimedia Commons, shared under Creative Commons licences.' })
+  );
+
+  // Load the article and pictures in the background.
+  void fetchArticle(item.wikiSlug).then((article) => {
+    if (!article) {
+      storyBody.innerHTML = `<p class="muted">The Wikipedia article could not be loaded just now. You can still read it on Wikipedia.</p>`;
+      return;
+    }
+    renderStory(storyBody, article);
+    if (article.image) {
+      const img = new Image();
+      img.alt = item.title;
+      img.decoding = 'async';
+      img.onload = () => {
+        const portrait = img.naturalHeight > img.naturalWidth * 1.05;
+        hero.classList.toggle('is-portrait', portrait);
+        const old = hero.querySelector('img, svg');
+        if (old) old.replaceWith(img);
+        img.classList.add('fade-in');
+        const cap = hero.querySelector('figcaption');
+        if (cap) cap.textContent = 'Picture: the lead image of the Wikipedia article';
+      };
+      img.src = article.image.url;
+    }
+  });
+  void fetchMedia(item.wikiSlug).then((media) => {
+    const pics = media.slice(1, 11);
+    if (pics.length < 2) return;
+    const strip = el('div', { class: 'gallery' });
+    strip.innerHTML = pics
+      .map(
+        (m) =>
+          `<figure><img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.caption || item.title)}" loading="lazy" decoding="async" />${m.caption ? `<figcaption>${escapeHtml(m.caption)}</figcaption>` : ''}</figure>`
+      )
+      .join('');
+    strip.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.closest('figure')?.remove()));
+    gallery.append(strip);
+    gallery.hidden = false;
+  });
+
+  return root;
+}
+
+export function openLearnSheet(item: HistoricalItem) {
+  const sheet = openSheet({ title: item.title, full: true });
+  sheet.body.append(createLearn(item));
+}
+

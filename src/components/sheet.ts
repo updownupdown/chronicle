@@ -1,0 +1,89 @@
+import { icon } from './icons';
+import { el } from '../lib/dom';
+
+export interface SheetHandle {
+  body: HTMLElement;
+  close: () => void;
+}
+
+let openCount = 0;
+
+/**
+ * Bottom sheet for deep dives and settings. Closes on the X, the backdrop,
+ * Escape, or the phone's back gesture.
+ */
+export function openSheet(opts: { title: string; full?: boolean; onClose?: () => void }): SheetHandle {
+  const backdrop = el('div', { class: 'sheet-backdrop' });
+  const closeBtn = el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', html: icon('close') });
+  const body = el('div', { class: 'sheet-body' });
+  const sheet = el(
+    'div',
+    { class: `sheet${opts.full ? ' is-full' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title },
+    el('div', { class: 'sheet-head' }, el('div', { class: 'sheet-title', text: opts.title }), closeBtn),
+    body
+  );
+  document.body.append(backdrop, sheet);
+  openCount += 1;
+  document.body.style.overflow = 'hidden';
+  const prevFocus = document.activeElement as HTMLElement | null;
+
+  requestAnimationFrame(() => {
+    backdrop.classList.add('is-open');
+    sheet.classList.add('is-open');
+    closeBtn.focus({ preventScroll: true });
+  });
+
+  let closed = false;
+  const marker = { chronicleSheet: Date.now() };
+  history.pushState(marker, '');
+
+  const finish = () => {
+    if (closed) return;
+    closed = true;
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('popstate', onPop);
+    backdrop.classList.remove('is-open');
+    sheet.classList.remove('is-open');
+    openCount = Math.max(0, openCount - 1);
+    if (openCount === 0) document.body.style.overflow = '';
+    window.setTimeout(() => {
+      backdrop.remove();
+      sheet.remove();
+    }, 340);
+    prevFocus?.focus?.({ preventScroll: true });
+    opts.onClose?.();
+  };
+
+  const close = () => {
+    if (closed) return;
+    // Pop our history entry; the popstate handler finishes the close.
+    if (history.state && (history.state as typeof marker).chronicleSheet === marker.chronicleSheet) history.back();
+    else finish();
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') close();
+  };
+  const onPop = () => finish();
+
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('popstate', onPop);
+
+  return { body, close };
+}
+
+let toastTimer = 0;
+
+export function showToast(html: string) {
+  document.querySelector('.toast')?.remove();
+  const t = el('div', { class: 'toast', role: 'status', html });
+  document.body.append(t);
+  requestAnimationFrame(() => t.classList.add('is-in'));
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    t.classList.remove('is-in');
+    window.setTimeout(() => t.remove(), 300);
+  }, 2800);
+}

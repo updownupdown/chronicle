@@ -5,7 +5,27 @@ import { CATALOG } from '../data/catalog';
 const STORAGE_KEY = 'chronicle_progress_v1';
 const COLLECT_STREAK_TARGET = 3;
 
+/**
+ * How a play went. Nobody is asked to rate themselves: the outcome comes from
+ * whether the answer was right and how long it took (see outcomeFromTiming).
+ */
 export type PlayOutcome = 'perfect' | 'good' | 'close' | 'miss';
+
+/** Seconds that separate a quick, confident answer from a hesitant one. */
+const FAST_SECONDS = 8;
+const SLOW_SECONDS = 25;
+
+/**
+ * Turn a right/wrong answer plus the time it took into a memory grade.
+ * Quick and right means the card is well known; slow and right means it is
+ * still shaky and should come back sooner.
+ */
+export function outcomeFromTiming(correct: boolean, seconds: number, nearMiss = false): PlayOutcome {
+  if (!correct) return nearMiss ? 'close' : 'miss';
+  if (seconds <= FAST_SECONDS) return 'perfect';
+  if (seconds >= SLOW_SECONDS) return 'close';
+  return 'good';
+}
 
 export interface CardProgress {
   card: Card;
@@ -17,7 +37,7 @@ export interface CardProgress {
 }
 
 export interface UserSettings {
-  showPointerRange: boolean;
+  reduceMotion: boolean;
 }
 
 export interface ProgressStore {
@@ -28,7 +48,7 @@ export interface ProgressStore {
 }
 
 const DEFAULT_SETTINGS: UserSettings = {
-  showPointerRange: true,
+  reduceMotion: false,
 };
 
 const scheduler = fsrs({ enable_fuzz: true, maximum_interval: 365 });
@@ -105,7 +125,7 @@ export interface PlayRecordResult {
  * Automatically updates FSRS memory stability & Collection streak based purely on gameplay.
  * No manual rating buttons required!
  */
-export function recordPlayResult(itemId: string, outcome: PlayOutcome): PlayRecordResult {
+export function recordPlayResult(itemId: string, outcome: PlayOutcome, correct = outcome === 'perfect' || outcome === 'good'): PlayRecordResult {
   const store = loadProgress();
   const now = new Date();
   const existing = store.records[itemId];
@@ -125,12 +145,12 @@ export function recordPlayResult(itemId: string, outcome: PlayOutcome): PlayReco
   let streak = existing?.streak ?? 0;
   const wasCollected = existing?.collected ?? false;
 
-  if (outcome === 'perfect' || outcome === 'good') {
+  if (correct) {
     streak += 1;
   } else if (outcome === 'miss') {
     streak = 0;
   }
-  // 'close' holds current streak steady without breaking it
+  // A near miss holds the streak steady without breaking it
 
   const collected = wasCollected || streak >= COLLECT_STREAK_TARGET;
   const newlyCollected = !wasCollected && collected;
@@ -141,7 +161,7 @@ export function recordPlayResult(itemId: string, outcome: PlayOutcome): PlayReco
     collected,
     collectedAt: newlyCollected ? now.toISOString() : existing?.collectedAt,
     timesPlayed: (existing?.timesPlayed ?? 0) + 1,
-    timesCorrect: (existing?.timesCorrect ?? 0) + (outcome === 'perfect' || outcome === 'good' ? 1 : 0),
+    timesCorrect: (existing?.timesCorrect ?? 0) + (correct ? 1 : 0),
   };
   store.totalPlays += 1;
   saveProgress(store);
