@@ -10,7 +10,6 @@ I | Electromagnetic induction | 1831 |  | 1831 | Europe | London, England | 51.5
 I | Cell theory | 1839 |  | 1839 | Europe | Berlin, Germany | 52.52 | 13.40 |  | Cell_theory | Two scientists argued that all plants and animals are made of tiny units. | One studied plants, the other animals, and they compared notes over dinner.
 I | Saxophone | 1846 |  | 1846 | Europe | Paris, France | 48.86 | 2.35 |  | Saxophone | A brass instrument played with a reed like a clarinet. | It is named after its Belgian inventor, Adolphe Sax.
 I | Laws of heredity | 1865 |  | 1865 | Europe | Brno, Czech Republic | 49.20 | 16.61 |  | Mendelian_inheritance | A monk's pea experiments showed how traits pass from parents to offspring. | His work was ignored for 35 years.
-I | Typewriter | 1868 |  | 1868 | Americas | Milwaukee | 43.04 | -87.91 |  | Typewriter | A machine with keys that struck letters onto paper. | The QWERTY layout began with it.
 I | Safety bicycle | 1885 |  | 1885 | Europe | Coventry, England | 52.41 | -1.51 |  | Safety_bicycle | Two equal wheels and a chain drive replaced the risky high-wheeler. | It gave many women a new freedom to travel.
 I | Zeppelin | 1900 |  | 1900 | Europe | Friedrichshafen, Germany | 47.65 | 9.48 |  | Zeppelin | A giant rigid airship with a metal frame and gas bags inside. | The first one flew over Lake Constance.
 I | Crossword puzzle | 1913 |  | 1913 | Americas | New York | 40.71 | -74.01 |  | Crossword | A grid of interlocking words printed in a newspaper as a Christmas puzzle. | The first one was diamond-shaped.
