@@ -259,8 +259,14 @@
   "era-songhai": "File:Askia.jpg",
   "ppl-nzinga": "File:Ann Zingha.jpg",
   "evt-adwa": "File:Prisoner-Adwa.jpg",
-  "ppl-maathai": "File:Wangari Maathai in 2001.jpg",
-  "evt-sa-election": "File:Nelson Mandela 1994.jpg",
+  "ppl-maathai": {
+    "file": "File:Wangari Maathai in 2001.jpg",
+    "focus": 0.47
+  },
+  "evt-sa-election": {
+    "file": "File:Nelson Mandela 1994.jpg",
+    "focus": 0.45
+  },
   "ppl-ashoka": "File:Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway.jpg",
   "plc-sanchi": "File:003 Front View (33709016166).jpg",
   "ppl-aryabhata": "File:Aryabhatta of Bihar.jpg",
