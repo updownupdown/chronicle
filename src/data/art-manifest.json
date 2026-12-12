@@ -123,8 +123,7 @@
     "credit": "Sayf al-Vâhidî. Hérât. Afghanistan · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 48
+    "v": 4
   },
   "era-mughal": {
     "file": "art/era-mughal.webp",
@@ -187,8 +186,7 @@
     "credit": "User:MatthiasKabel · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 73
+    "v": 4
   },
   "era-shang": {
     "file": "art/era-shang.webp",
@@ -362,8 +360,7 @@
     "credit": "Adiput (talk) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 21
+    "v": 4
   },
   "evt-human-genome": {
     "file": "art/evt-human-genome.webp",
@@ -372,8 +369,7 @@
     "credit": "Russ London · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 26
+    "v": 4
   },
   "evt-krakatoa": {
     "file": "art/evt-krakatoa.webp",
@@ -582,8 +578,7 @@
     "credit": "Logg Tandy · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 71
+    "v": 4
   },
   "inv-apple-ii": {
     "file": "art/inv-apple-ii.webp",
@@ -653,8 +648,7 @@
     "credit": "Stefan Malmesjö · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 79
+    "v": 4
   },
   "inv-bronze": {
     "file": "art/inv-bronze.webp",
@@ -790,16 +784,14 @@
     "credit": "Daderot · CC0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 33
+    "v": 4
   },
   "inv-glass": {
     "file": "art/inv-glass.webp",
     "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roman_diatretglas.jpg/1280px-Roman_diatretglas.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "width": 480,
     "height": 320,
-    "v": 3,
-    "fy": 45
+    "v": 3
   },
   "inv-glassblowing": {
     "file": "art/inv-glassblowing.webp",
@@ -1045,8 +1037,7 @@
     "credit": "Hunefer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 77
+    "v": 4
   },
   "inv-pascaline": {
     "file": "art/inv-pascaline.webp",
@@ -1073,8 +1064,7 @@
     "credit": "Crulina 98 · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 50
+    "v": 4
   },
   "inv-periodic-table": {
     "file": "art/inv-periodic-table.webp",
@@ -1171,8 +1161,7 @@
     "credit": "Benjamin Smith · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 26
+    "v": 4
   },
   "inv-roman-concrete": {
     "file": "art/inv-roman-concrete.webp",
@@ -1190,8 +1179,7 @@
     "credit": "Windmemories · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 75
+    "v": 4
   },
   "inv-sewing-machine": {
     "file": "art/inv-sewing-machine.webp",
@@ -1228,8 +1216,7 @@
     "credit": "Markus Schweiß · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 20
+    "v": 4
   },
   "inv-sputnik": {
     "file": "art/inv-sputnik.webp",
@@ -1310,8 +1297,7 @@
     "credit": "Aldermanseven · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 41
+    "v": 4
   },
   "inv-transistor": {
     "file": "art/inv-transistor.webp",
@@ -1388,8 +1374,7 @@
     "credit": "Wilhelm Röntgen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 50
+    "v": 4
   },
   "inv-zipper": {
     "file": "art/inv-zipper.webp",
@@ -1558,8 +1543,7 @@
     "credit": "Al_Khazneh_Petra.jpg: Graham Racher from London, UK derivative work: MrPanyGoff · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 54
+    "v": 4
   },
   "plc-pyramid": {
     "file": "art/plc-pyramid.webp",
@@ -1727,7 +1711,7 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 68
+    "fy": 25
   },
   "ppl-edison": {
     "file": "art/ppl-edison.webp",
@@ -1756,8 +1740,7 @@
     "credit": "Raphael · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 8
+    "v": 4
   },
   "ppl-faraday": {
     "file": "art/ppl-faraday.webp",
@@ -1776,8 +1759,7 @@
     "credit": "MRC Laboratory of Molecular Biology · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 12
+    "v": 4
   },
   "ppl-galileo": {
     "file": "art/ppl-galileo.webp",
@@ -1813,8 +1795,7 @@
     "credit": "After Katsushika Hokusai · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 73
+    "v": 4
   },
   "ppl-hypatia": {
     "file": "art/ppl-hypatia.webp",
@@ -1841,8 +1822,7 @@
     "credit": "Léon Benett · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 87
+    "v": 4
   },
   "ppl-ibn-sina": {
     "file": "art/ppl-ibn-sina.webp",
@@ -1930,8 +1910,7 @@
     "credit": "attributed to Abraham Cresques · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4,
-    "fy": 47
+    "v": 4
   },
   "ppl-marco-polo": {
     "file": "art/ppl-marco-polo.webp",

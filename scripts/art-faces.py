@@ -16,10 +16,24 @@ MANIFEST = os.path.join(ROOT, 'src', 'data', 'art-manifest.json')
 frontal = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 profile = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')
 
+# Checked by eye on Dec 12: these detections were wrong (objects, crowds, profiles), or the
+# face sits where the detector missed it. Overrides win; skipped cards keep the default.
+SKIP = set('''evt-hijra evt-human-genome inv-antikythera inv-braille inv-glass inv-papyrus
+inv-penicillin inv-rocket inv-seismoscope inv-spinning-jenny inv-toothbrush inv-xrays plc-petra
+inv-friction-match ppl-hokusai ppl-ibn-battuta ppl-euclid era-mongol ppl-mansa-musa ppl-franklin
+era-roman-republic'''.split())
+OVERRIDE = {'ppl-darwin': 25}
+
 manifest = json.load(open(MANIFEST, encoding='utf-8'))
 found = 0
 for key, entry in manifest.items():
     entry.pop('fy', None)
+    if key in OVERRIDE:
+        entry['fy'] = OVERRIDE[key]
+        found += 1
+        continue
+    if key in SKIP:
+        continue
     img = cv2.imread(os.path.join(ROOT, 'public', entry.get('file', '')))
     if img is None:
         continue
