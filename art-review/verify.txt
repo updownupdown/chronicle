@@ -1,8 +1,113 @@
-954 cards checked, 175 listed below.
-945 new pictures picked; no usable picture for 8: xp-mungo-park, xi-dialysis, xe-battle-of-kirina, xe-battle-of-ain-jalut, xe-battle-of-tondibi, xe-transfer-of-sovereignty-over-hong-kong, xl-hoi-an, xl-blue-mosque
+1762 cards checked, 371 listed below.
+466 new pictures picked; no usable picture for 14: xp-rabia-of-basra, xp-bhaskara-i, xp-ahmad-baba-al-timbukti, xp-osei-kofi-tutu-i, xe-battle-of-kirina, xe-battle-of-ain-jalut, xe-battle-of-tondibi, xe-transfer-of-sovereignty-over-hong-kong, xl-sheikh-zayed-grand-mosque, xi-rutherford-model, xp-sunni-ali, xp-madhava-of-sangamagrama, xi-mp3, xe-siege-of-orleans
 
+b01.txt:2 xp-imhotep | Imhotep | Imhotep | Egyptian polymath, later deified | born -2690 vs -2801; died -2640 vs -2701
+b01.txt:4 xp-akhenaten | Akhenaten | Akhenaten | Eighteenth Dynasty Egyptian pharaoh | born -1380 vs -1401
+b01.txt:8 xp-sargon-of-akkad | Sargon of Akkad | Sargon_of_Akkad | Founder of the Akkadian Empire | born -2334 vs -2351; died -2279 vs -2301
+b01.txt:9 xp-enheduanna | Enheduanna | Enheduanna | Sumerian high priestess, c. 2300 BCE | born -2285 vs -2301; died -2250 vs -2301
+b01.txt:11 xp-nebuchadnezzar-ii | Nebuchadnezzar II | Nebuchadnezzar_II | King of Babylon from 605 to 562 BC | birthplace 177 km off (31.33, 45.64)
+b01.txt:14 xp-zoroaster | Zoroaster | Zoroaster | Iranian prophet and spiritual founder of Zoroastrianism | no birth on Wikidata
+b01.txt:15 xp-the-buddha | Siddhartha Gautama | The_Buddha | Founder of Buddhism | born -563 vs -501; died -483 vs -501
+b01.txt:19 xp-chandragupta-maurya | Chandragupta Maurya | Chandragupta_Maurya | Founder of the Maurya Empire (340–295 BCE) | born -350 vs -340
+b01.txt:21 xp-kalidasa | Kalidasa | Kālidāsa -> Kalidasa | Classical Sanskrit poet and playwright (4th–5th centuries CE) | no birth on Wikidata
+b01.txt:22 xp-laozi | Laozi | Laozi | Semi-legendary Chinese philosopher, founder of Taoism | born -571 vs -580; died -471 vs -501; birthplace 497 km off (30.42, 112.17)
+b01.txt:27 xp-cai-lun | Cai Lun | Cai_Lun | Chinese Han dynasty official and paper innovator | born 50 vs 48
+b01.txt:28 xp-ban-zhao | Ban Zhao | Ban_Zhao | Late 1st/early 2nd century Chinese historian, philosopher and scholar | birthplace 416 km off (34.66, 112.40)
+b01.txt:31 xp-faxian | Faxian | Faxian | Buddhist Silk Road pilgrim (337–c. 422) | birthplace 155 km off (36.53, 113.03)
+b01.txt:34 xp-li-bai | Li Bai | Li_Bai | Chinese poet (701–762) | birthplace 2867 km off (31.78, 104.74)
+b01.txt:39 xp-homer | Homer | Homer | Ancient Greek poet | born -800 vs -901; died -701 vs -801
+b01.txt:40 xp-sappho | Sappho | Sappho | Ancient Greek lyric poet (c. 630–c. 570 BC) | born -630 vs -651
+b01.txt:42 xp-pythagoras | Pythagoras | Pythagoras | Greek philosopher (c. 570 – c. 495 BC) | born -570 vs -583; died -495 vs -491
+b01.txt:43 xp-aesop | Aesop | Aesop | Ancient Greek storyteller (620–564 BCE) | birthplace 356 km off (37.69, 26.94)
+b01.txt:49 xp-democritus | Democritus | Democritus | Greek philosopher (c. 460–c. 370 BC) | died -370 vs -361
+b01.txt:51 xp-diogenes | Diogenes | Diogenes | 4th-century BC Greek Cynic philosopher | born -412 vs -400
+b01.txt:57 xp-spartacus | Spartacus | Spartacus | Thracian gladiator who led a slave revolt (c. 103 – 71 BC) | birthplace 129 km off (42.00, 26.00)
+b01.txt:64 xp-pliny-the-elder | Pliny the Elder | Pliny_the_Elder | Roman military commander and writer (AD23/24–79) | born 23 vs 20
+b01.txt:66 xp-galen | Galen | Galen | Greek physician, surgeon, and philosopher (c. 129–216 AD) | died 216 vs 300
+b01.txt:72 xp-attila | Attila | Attila | Ruler of the Hunnic Empire from 434 to 453 | born 406 vs 500
+b01.txt:76 xp-khadija-bint-khuwaylid | Khadija | Khadija_bint_Khuwaylid | First wife of Muhammad (554–619) | born 555 vs 557
+b01.txt:77 xp-ali-ibn-abi-talib | Ali ibn Abi Talib | Ali_ibn_Abi_Talib -> Ali | Shia Imam (632–661) and Rashidun caliph (656–661) | 
+b01.txt:78 xp-harun-al-rashid | Harun al-Rashid | Harun_al-Rashid | 5th Abbasid caliph (r. 786–809) | born 763 vs 766
+b01.txt:79 xp-al-kindi | Al-Kindi | Al-Kindi | Muslim Arab philosopher, mathematician and physician (c. 801–873) | died 873 vs 870
+b01.txt:81 xp-al-farabi | Al-Farabi | Al-Farabi | Islamic philosopher and music theorist (c. 870 – 950/951) | born 872 vs 870
+b01.txt:82 xp-al-biruni | Al-Biruni | Al-Biruni | Khwarazmian polymath (973–1048) | died 1050 vs 1048
+b01.txt:84 xp-rabia-of-basra | Rabia of Basra | Rabia_of_Basra -> Rabia Basri | Female Sufi scholar and saint (died 801) | born 714 vs 710
+b01.txt:85 xp-fatima-al-fihri | Fatima al-Fihri | Fatima_al-Fihri -> Fatima al-Fihriya | Founder of the al-Qarawiyyin mosque in Fez, Morocco (c. 800–880) | 
+b01.txt:86 xp-ezana-of-axum | Ezana of Axum | Ezana_of_Axum | 4th-century ruler of the Kingdom of Aksum | no birth on Wikidata
+b01.txt:87 xp-piye | Piye | Piye | Ancient Kushite king and pharaoh | born -790 vs -801
+b01.txt:89 xp-amanirenas | Amanirenas | Amanirenas | Queen of the Meroitic Kingdom of Kush | born -60 vs -51
+b01.txt:90 xp-dido | Dido | Dido | Legendary founder and first queen of Carthage | no birth on Wikidata
+b01.txt:91 xp-maimonides | Moses Maimonides | Maimonides | Medieval Jewish philosopher (1135/1138–1204) | born 1138 vs 1135
+b01.txt:95 xp-leif-erikson | Leif Erikson | Leif_Erikson | Norse explorer (c. 970–c. 1020) | born 970 vs 972; birthplace 121 km off (65.06, -21.54)
+b01.txt:102 xp-zhang-qian | Zhang Qian | Zhang_Qian | Imperial envoy to the world outside of China in the 2nd century BC | born -164 vs -200
+b01.txt:103 xp-hua-tuo | Hua Tuo | Hua_Tuo | Chinese physician (c. 140–208) | born 140 vs 200
+b01.txt:106 xp-queen-seondeok-of-silla | Queen Seondeok | Queen_Seondeok_of_Silla | Monarch of Silla from 632 to 647 | born 595 vs 606
+b01.txt:108 xp-theodoric-the-great | Theodoric the Great | Theodoric_the_Great | King of Italy from 493 to 526 | birthplace 150 km off (48.11, 16.86)
+b01.txt:117 xp-tiglath-pileser-iii | Tiglath-Pileser III | Tiglath-Pileser_III | 8th-Century BCE Assyrian king, Neo-Assyrian Empire | no birth on Wikidata
+b01.txt:118 xp-croesus | Croesus | Croesus | King of Lydia from 585 or 561 to 547 BC | birthplace 238 km off (40.00, 30.00)
+b01.txt:119 xp-xerxes-i | Xerxes I | Xerxes_I | King of Kings of the Achaemenid Empire from 486 to 465 BC | birthplace 855 km off (32.54, 44.42)
+b01.txt:120 xp-leonidas-i | Leonidas I | Leonidas_I | King of Sparta from c. 489 BC to 480 BC | no birth on Wikidata
+b01.txt:122 xp-phidias | Phidias | Phidias | Greek sculptor, painter and architect (c.480–430 BC) | born -480 vs -500
+b01.txt:123 xp-thucydides | Thucydides | Thucydides | 5th-century BC Athenian historian and general | died -400 vs -395
+b01.txt:126 xp-philip-ii-of-macedon | Philip II of Macedon | Philip_II_of_Macedon | King of Macedon from 359 to 336 BC | born -382 vs -386
+b01.txt:127 xp-ptolemy-i-soter | Ptolemy I Soter | Ptolemy_I_Soter | Pharaoh of Egypt from 305 to 282 BC | died -282 vs -286
+b01.txt:134 xp-paul-the-apostle | Paul the Apostle | Paul_the_Apostle | Christian apostle and missionary (c. 5 – c. 64/65) | died 64 vs 66
+b01.txt:135 xp-hillel-the-elder | Hillel the Elder | Hillel_the_Elder | Jewish sage (c. 110 BCE – 10 CE) | born -110 vs -101; died 10 vs 100
+b01.txt:137 xp-synesius | Synesius | Synesius | Ancient Greek bishop and alchemist (c.373–c.414) | born 373 vs 370
+b01.txt:142 xp-diocletian | Diocletian | Diocletian | Roman emperor from 284 to 305 | born 244 vs 240; died 311 vs 316
+b01.txt:144 xp-jerome | Jerome | Jerome | Priest and theologian (c. 342/347 – 420) | born 342 vs 345
+b01.txt:149 xp-boethius | Boethius | Boethius | Roman senator and philosopher (480–524 AD) | born 477 vs 480
+b01.txt:154 xp-rajendra-i | Rajendra I | Rajendra_I | Chola emperor from 1014 to 1044 | born 971 vs 1000
+b01.txt:161 xp-menelik-i | Menelik I | Menelik_I | Mythical Emperor of Ethiopia from c. 975 to 950 BC | born -990 vs -1001; died -940 vs -1001; birthplace 587 km off (9.00, 40.00)
+b01.txt:162 xp-queen-of-sheba | Queen of Sheba | Queen_of_Sheba | Historical figure in the Abrahamic religions | died -900 vs -1001
+b01.txt:167 xp-khufu | Khufu | Khufu | Fourth Dynasty ancient Egyptian pharaoh | born -2620 vs -2701
+b01.txt:168 xp-djoser | Djoser | Djoser | Pharaoh of the third dynasty of Egypt | born -2700 vs -2801; died -2649 vs -2701
+b01.txt:169 xp-gilgamesh | Gilgamesh | Gilgamesh | Sumerian ruler and protagonist of the Epic of Gilgamesh | no birth on Wikidata
+b01.txt:170 xp-ur-nammu | Ur-Nammu | Ur-Nammu | King of Ur | born -2150 vs -2001
+b01.txt:171 xp-yu-the-great | Yu the Great | Yu_the_Great | Xia Dynasty king and founder | born -2200 vs -2297; died -2100 vs -2197; birthplace 780 km off (35.84, 103.45)
+b01.txt:172 xp-king-wu-of-zhou | King Wu of Zhou | King_Wu_of_Zhou | First King of the Zhou dynasty (r. 1046–1043 BCE) | born -1076 vs -1151; birthplace 198 km off (35.60, 109.30)
+b01.txt:174 xp-fu-hao | Fu Hao | Fu_Hao | Shang dynasty general, queen consort to King Wu Ding | born -1250 vs -1301
+b01.txt:175 xp-ananda | Ananda | Ananda -> Ānanda | Attendant of the Buddha and main figure in First Buddhist Council | born -560 vs -601; died -460 vs -501
+b01.txt:176 xp-valmiki | Valmiki | Valmiki | Legendary Indian poet, author of the Ramayana | no birth on Wikidata
+b01.txt:177 xp-vyasa | Vyasa | Vyasa | Ancient Indian Sage | no birth on Wikidata; birthplace 373 km off (26.12, 79.73)
+b01.txt:178 xp-thiruvalluvar | Thiruvalluvar | Thiruvalluvar | Tamil poet and philosopher | no birth on Wikidata
+b01.txt:179 xp-nagarjuna | Nagarjuna | Nagarjuna | Indian Mahayana Buddhist philosopher from the early 1st millenium CE | birthplace 505 km off (13.00, 77.00)
+b01.txt:180 xp-kanishka | Kanishka | Kanishka | Kushan emperor from 127 to 150 | birthplace 199 km off (35.00, 69.70)
+b01.txt:181 xp-samudragupta | Samudragupta | Samudragupta | Gupta emperor from 335 to 375 | born 318 vs 335; birthplace 849 km off (28.62, 77.25)
+b01.txt:182 xp-varahamihira | Varahamihira | Varahamihira -> Varāhamihira | Indian mathematician-astronomer-astrologer (505–587) | 
+b02.txt:4 xp-al-ghazali | Al-Ghazali | Al-Ghazali | Sunni Muslim polymath (c. 1058–1111) | born 1058 vs 1056
+b02.txt:6 xp-muhammad-al-idrisi | Al-Idrisi | Muhammad_al-Idrisi | Arab geographer (1100–1165) | born 1100 vs 1110
+b02.txt:9 xp-eleanor-of-aquitaine | Eleanor of Aquitaine | Eleanor_of_Aquitaine | Queen of France (1137–52) and England (1154–89); Duchess of Aquitaine (1137–1204) | born 1122 vs 1124
+b02.txt:12 xp-fibonacci | Fibonacci | Fibonacci | Italian mathematician (c. 1170 – c. 1240/50) | died 1250 vs 1240
+b02.txt:19 xp-kublai-khan | Kublai Khan | Kublai_Khan | Emperor of Yuan China from 1271 to 1294 | birthplace 192 km off (47.10, 109.17)
+b02.txt:22 xp-zheng-he | Zheng He | Zheng_He | Chinese admiral and diplomat (1371–1433/1435) | birthplace 1822 km off (27.67, 120.57)
+b02.txt:37 xp-sundiata-keita | Sundiata Keita | Sundiata_Keita | Founder and first ruler of the Mali Empire | born 1217 vs 1190
+b02.txt:38 xp-askia-the-great | Askia Muhammad I | Askia_the_Great -> Askia Muhammad I | First ruler of the Askia dynasty of the Songhai Empire | birthplace 320 km off (16.77, -3.00)
+b02.txt:40 xp-idris-alooma | Idris Alooma | Idris_Alooma | Ruler of the Kanem–Bornu Empire (c. 1570–1603) | born 1564 vs 1570
+b02.txt:44 xp-osei-kofi-tutu-i | Osei Tutu | Osei_Kofi_Tutu_I | Monarch of the Kingdom of Asante | born 1660 vs 1636
+b02.txt:45 xp-leo-africanus | Leo Africanus | Leo_Africanus | Maghrebi author (c. 1494-c. 1554) | died 1554 vs 1600
+b02.txt:46 xp-ahmad-ibn-majid | Ahmad ibn Majid | Ahmad_ibn_Mājid -> Ahmad ibn Majid | Arab navigator and cartographer (c.1432–c.1500) | 
+b02.txt:48 xp-mimar-sinan | Mimar Sinan | Mimar_Sinan | 16th-century Ottoman chief architect and civil engineer | born 1488 vs 1490
+b02.txt:49 xp-hurrem-sultan | Hürrem Sultan | Hurrem_Sultan -> Hürrem Sultan | Haseki Sultan of the Ottoman Empire | born 1502 vs 1505
+b02.txt:50 xp-piri-reis | Piri Reis | Piri_Reis | Ottoman admiral and cartographer | born 1465 vs 1470
+b02.txt:58 xp-shivaji | Shivaji | Shivaji | Chhatrapati of the Marathas from 1674 to 1680 | born 1630 vs 1627
+b02.txt:60 xp-kabir | Kabir | Kabir | Indian poet and spiritual master | born 1440 vs 1398
+b02.txt:61 xp-meera | Mirabai | Meera -> Mirabai | Hindu mystic poet (1499–1546) | 
+b02.txt:62 xp-tulsidas | Tulsidas | Tulsidas | Hindu saint and poet (1511–1623) | born 1532 vs 1511
+b02.txt:68 xp-pachacuti | Pachacuti | Pachacuti | Sapa Inca of the Inca Empire | born 1418 vs 1391
+b02.txt:69 xp-atahualpa | Atahualpa | Atahualpa | Last Inca Emperor (ruled 1532–1533) | born 1502 vs 1500
+b02.txt:70 xp-la-malinche | Malinche | La_Malinche | Nahua aide to Hernán Cortés | no birth on Wikidata
+b02.txt:74 xp-juana-ines-de-la-cruz | Sor Juana Inés de la Cruz | Juana_Inés_de_la_Cruz | Mexican Catholic nun, philosopher, composer and poet (1648–1695) | born 1648 vs 1651
+b02.txt:83 xp-jan-hus | Jan Hus | Jan_Hus | Czech theologian, philosopher, and martyr (c. 1369–1415) | born 1372 vs 1370
+b02.txt:88 xp-titian | Titian | Titian | Italian painter (c. 1488–1576) | born 1488 vs 1490
+b02.txt:101 xp-vasco-da-gama | Vasco da Gama | Vasco_da_Gama | Portuguese explorer (c. 1460s – 1524) | born 1469 vs 1460
+b02.txt:102 xp-bartolomeu-dias | Bartolomeu Dias | Bartolomeu_Dias | Portuguese maritime explorer (c. 1450–1500) | born 1450 vs 1467
+b02.txt:113 xp-artemisia-gentileschi | Artemisia Gentileschi | Artemisia_Gentileschi | Italian painter (born 1593) | died 1656 vs 1653
+b02.txt:149 xp-olaudah-equiano | Olaudah Equiano | Olaudah_Equiano | Black British abolitionist and writer (c. 1745 – 1797) | birthplace 159 km off (6.32, 5.60)
+b02.txt:150 xp-phillis-wheatley | Phillis Wheatley | Phillis_Wheatley | American writer (c. 1753–1784) | birthplace 202 km off (13.82, -15.05)
+b02.txt:154 xp-ram-mohan-roy | Ram Mohan Roy | Ram_Mohan_Roy -> Raja Ram Mohan Roy | Indian reformer and writer (1772–1833) | 
 b03.txt:2 xp-horatio-nelson | Horatio Nelson | Horatio_Nelson -> Horatio Nelson, 1st Viscount Nelson | Royal Navy officer (1758–1805) | 
-b03.txt:4 xp-mungo-park | Mungo Park | Mungo_Park | Topics referred to by the same term | DISAMBIGUATION; no birth on Wikidata
+b03.txt:4 xp-mungo-park-explorer | Mungo Park | Mungo_Park_(explorer) | Scottish naturalist and explorer of the African continent (1771–1806) | birthplace 209 km off (57.00, -5.00)
 b03.txt:5 xp-sacagawea | Sacagawea | Sacagawea | Native American explorer (c.1788 – 1812) | born 1788 vs 1786
 b03.txt:52 xp-crazy-horse | Crazy Horse | Crazy_Horse | Lakota war leader (c. 1840–1877) | birthplace 284 km off (44.50, -100.00)
 b03.txt:57 xp-benito-juarez | Benito Juárez | Benito_Juárez | President of Mexico from 1858 to 1872 | birthplace 1142 km off (25.45, -103.24)
@@ -17,13 +122,11 @@ b04.txt:64 xp-desmond-tutu | Desmond Tutu | Desmond_Tutu | South African bishop 
 b04.txt:65 xp-steve-biko | Steve Biko | Steve_Biko | South African anti-apartheid activist (1946–1977) | birthplace 145 km off (-32.88, 27.40)
 b04.txt:68 xp-golda-meir | Golda Meir | Golda_Meir | Prime Minister of Israel from 1969 to 1974 | birthplace 2665 km off (58.65, 70.12)
 b04.txt:146 xp-orville-wright | Orville Wright | Orville_Wright -> Wright brothers | American aviation pioneers, inventors of the airplane (1867–1948) | no birth on Wikidata
-b04.txt:156 xp-bhagat-singh | Bhagat Singh | Bhagat_Singh | Indian revolutionary (1907–1931) | birthplace 1779 km off (22.54, 88.34)
 b05.txt:2 xi-control-of-fire-by-early-humans | Fire-making with flint | Control_of_fire_by_early_humans | Aspect of human history | year -400000 vs -1000001
 b05.txt:9 xi-copper | Copper smelting | Copper | Chemical element with atomic number 29 (Cu) | year -5000 vs -7001
 b05.txt:14 xi-egyptian-hieroglyphs | Egyptian hieroglyphs | Egyptian_hieroglyphs | Ancient Egyptian writing system | map 428 km off (29.80, 31.30)
 b05.txt:18 xi-iron-age | Iron smelting | Iron_Age | Archaeological period | map 1590 km off (28.00, 45.00)
 b05.txt:29 xi-banknote | Paper money | Banknote | Paper money issued by a bank | year 1024 vs 618
-b05.txt:32 xi-cannon | Cannon | Cannon | Large-caliber gun | year 1288 vs 1326
 b05.txt:33 xi-distilled-beverage | Distillation of spirits | Distilled_beverage -> Liquor | Alcoholic drink produced by distillation | 
 b05.txt:36 xi-hand-cannon | Gunpowder hand cannon | Hand_cannon | Early firearm, 13th-15th century | year 1280 vs 1250
 b05.txt:51 xi-pressure-cooking | Pressure cooker | Pressure_cooking -> Pressure cooker | Device for preparing food | 
@@ -42,7 +145,6 @@ b06.txt:45 xi-artificial-cardiac-pacemaker | Pacemaker | Artificial_cardiac_pace
 b06.txt:49 xi-traffic-light | Traffic light | Traffic_light | Signaling device to control competing flows of traffic | year 1912 vs 1868
 b06.txt:51 xi-hearing-aid | Hearing aid | Hearing_aid | Electroacoustic device | year 1902 vs 1601
 b06.txt:52 xi-solar-cell | Solar cell | Solar_cell | Device used to produce electricity from light | year 1954 vs 1839
-b06.txt:68 xi-dialysis | Kidney dialysis | Dialysis | Topics referred to by the same term | DISAMBIGUATION
 b06.txt:74 xi-instant-noodle | Instant noodles | Instant_noodle -> Instant noodles | Noodles sold in a precooked and dried block with flavoring | year 1958 vs 1950
 b06.txt:76 xi-m-pesa | Mobile money | M-Pesa -> M-PESA | Mobile banking service owned by Safaricom | 
 b07.txt:4 xe-settlement-of-the-americas | Humans enter the Americas | Settlement_of_the_Americas -> Peopling of the Americas | Prehistoric migration from Asia to the Americas | map 7256 km off (19.00, -96.00)
@@ -155,8 +257,7 @@ b10.txt:25 xl-brihadisvara-temple-thanjavur | Brihadisvara Temple | Brihadisvara
 b10.txt:29 xl-potala-palace | Potala Palace | Potala_Palace | Fortress in Lhasa, Tibet | year 1645 vs 637
 b10.txt:30 xl-himeji-castle | Himeji Castle | Himeji_Castle | Japanese castle in Hyōgo Prefecture | year 1609 vs 1347
 b10.txt:37 xl-bagan | Bagan | Bagan | UNESCO historical city in Mandalay Region, Myanmar | year 1044 vs 200
-b10.txt:39 xl-hoi-an | Hội An | Hội_An | Topics referred to by the same term | DISAMBIGUATION
-b10.txt:48 xl-blue-mosque | Blue Mosque | Blue_Mosque | Topics referred to by the same term | DISAMBIGUATION
+b10.txt:48 xl-sultan-ahmed-mosque | Blue Mosque | Sultan_Ahmed_Mosque -> Blue Mosque, Istanbul | 17th-century mosque in Turkey | 
 b10.txt:50 xl-krak-des-chevaliers | Krak des Chevaliers | Krak_des_Chevaliers | Crusader castle near Homs, Syria | year 1142 vs 1031
 b10.txt:53 xl-leptis-magna | Leptis Magna | Leptis_Magna | Ancient city in modern Libya | year -1000 vs -701
 b10.txt:58 xl-lamu-old-town | Lamu Old Town | Lamu_Old_Town -> Lamu | Town in Lamu County, Kenya | 
@@ -173,6 +274,101 @@ b10.txt:101 xl-tiwanaku | Tiwanaku | Tiwanaku | Archaeological site in Bolivia |
 b10.txt:103 xl-palenque | Palenque | Palenque | Ancient Maya city-state in Chiapas, Mexico | year 600 vs -226
 b10.txt:106 xl-mesa-verde-national-park | Mesa Verde | Mesa_Verde_National_Park | U.S. national park in Colorado | year 1190 vs 1906
 b10.txt:107 xl-chaco-culture-national-historical-park | Chaco Canyon | Chaco_Culture_National_Historical_Park | U.S. national park in New Mexico | year 850 vs 1980
-b10.txt:110 xl-walled-city-of-cartagena | Cartagena walled city | Walled_City_of_Cartagena |  | NO PAGE
 b10.txt:122 xl-chapultepec-castle | Chapultepec Castle | Chapultepec_Castle | Museum in Mexico City, Mexico | year 1785 vs 1944
 b10.txt:124 xl-great-barrier-reef | Great Barrier Reef | Great_Barrier_Reef | Coral reef system in Queensland, Australia | map 291 km off (-16.40, 145.80)
+b11.txt:4 xl-temple-of-artemis | Temple of Artemis | Temple_of_Artemis | Ancient Greek temple in Ephesus (near present-day Selçuk, Turkey) | year -550 vs -323
+b11.txt:6 xl-pergamon | Pergamon | Pergamon | Ancient Greek city in Anatolia | year -281 vs -801
+b11.txt:11 xl-meenakshi-temple | Meenakshi Temple | Meenakshi_Temple | Historic Hindu temple in Madurai, Tamil Nadu, India | year 1600 vs 1200
+b11.txt:12 xl-amer-fort | Amber Fort | Amer_Fort -> Amber Fort | World Heritage Site in India | 
+b11.txt:23 xl-itsukushima-shrine | Itsukushima Shrine | Itsukushima_Shrine | Shinto shrine in Hiroshima Prefecture, Japan | year 1168 vs 593
+b11.txt:36 xl-goreme-national-park | Cappadocia cave churches | Göreme_National_Park -> Göreme Historical National Park | National park in Nevşehir, Turkey | 
+b11.txt:40 xl-rijksmuseum | Rijksmuseum | Rijksmuseum | National museum in Amsterdam, Netherlands | year 1885 vs 1800
+b11.txt:44 xl-aqueduct-of-segovia | Segovia aqueduct | Aqueduct_of_Segovia | Roman aqueduct in Segovia, Spain | year 100 vs 200
+b11.txt:54 xl-bran-castle | Bran Castle | Bran_Castle | Castle in Transylvania, Romania | year 1388 vs 1289
+b11.txt:55 xl-schonbrunn-palace | Schönbrunn Palace | Schönbrunn_Palace | Palace in Vienna, Austria | year 1696 vs 1638
+b11.txt:68 xl-santiago-de-compostela-cathedral | Santiago de Compostela Cathedral | Santiago_de_Compostela_Cathedral | Catholic cathedral in Galicia, Spain | year 1075 vs 801
+b11.txt:84 xl-teatro-amazonas | Teatro Amazonas | Teatro_Amazonas -> Amazon Theatre | Opera house in Manaus, Brazil | 
+b11.txt:98 xl-chernobyl-exclusion-zone | Chernobyl exclusion zone | Chernobyl_Exclusion_Zone -> Chernobyl exclusion zone | Disaster exclusion zone in Ukraine | 
+b11.txt:99 xl-bletchley-park | Bletchley Park | Bletchley_Park | WWII code-breaking site | year 1938 vs 1877
+b12.txt:3 xe-iliad | Iliad composed | Iliad | Epic poem attributed to Homer | year -750 vs -801
+b12.txt:5 xe-classic-of-poetry | Book of Songs compiled | Classic_of_Poetry | Collection of ancient Chinese poetry | year -600 vs -701
+b12.txt:7 xe-rosetta-stone | Rosetta Stone carved | Rosetta_Stone | Egyptian stele with three versions of a 196 BC decree | map 3346 km off (51.52, -0.13)
+b12.txt:9 xe-aeneid | Aeneid written | Aeneid | Latin epic poem by Virgil | year -19 vs -51
+b12.txt:12 xe-shahnameh | Shahnameh completed | Shahnameh | Epic poem by Ferdowsi | year 1010 vs 1000
+b12.txt:13 xe-bayeux-tapestry | Bayeux Tapestry made | Bayeux_Tapestry | Embroidery depicting the 1066 Norman invasion of England | year 1070 vs 1100
+b12.txt:15 xe-the-song-of-roland | Song of Roland written | The_Song_of_Roland -> Song of Roland | 11th-century French epic poem | year 1100 vs 1200
+b12.txt:19 xe-mona-lisa | Mona Lisa painted | Mona_Lisa | Painting by Leonardo da Vinci | map 888 km off (48.86, 2.34)
+b12.txt:29 xe-philosophi-naturalis-principia-mathematica | Principia published | Philosophiæ_Naturalis_Principia_Mathematica | 1687 work by Isaac Newton | year 1687 vs 1680
+b12.txt:35 xe-dream-of-the-red-chamber | Dream of the Red Chamber | Dream_of_the_Red_Chamber | Vernacular Chinese novel by Cao Xueqin | year 1791 vs 1701
+b12.txt:36 xe-pride-and-prejudice | Pride and Prejudice published | Pride_and_Prejudice | 1813 novel by Jane Austen | year 1813 vs 1800
+b12.txt:41 xe-war-and-peace | War and Peace published | War_and_Peace | 1869 literary work by Leo Tolstoy | year 1869 vs 1863
+b12.txt:42 xe-les-miserables | Les Misérables published | Les_Misérables | 1862 novel by Victor Hugo | year 1862 vs 1900
+b12.txt:43 xe-alice-s-adventures-in-wonderland | Alice's Adventures in Wonderland published | Alice's_Adventures_in_Wonderland | 1865 children's novel by Lewis Carroll | year 1865 vs 1862
+b12.txt:44 xe-impression-sunrise | Impression, Sunrise painted | Impression,_Sunrise | 1872 painting by Claude Monet | map 1130 km off (41.59, 9.28)
+b12.txt:46 xe-the-starry-night | The Starry Night painted | The_Starry_Night | 1889 painting by Vincent van Gogh | map 6236 km off (40.76, -73.98)
+b12.txt:50 xe-les-demoiselles-d-avignon | Les Demoiselles d'Avignon painted | Les_Demoiselles_d'Avignon | 1907 painting by Pablo Picasso | map 5832 km off (40.76, -73.98)
+b12.txt:52 xe-ulysses-novel | Ulysses published | Ulysses_(novel) | 1922 novel by James Joyce | year 1922 vs 1914
+b12.txt:54 xe-one-hundred-years-of-solitude | One Hundred Years of Solitude published | One_Hundred_Years_of_Solitude | 1967 novel by Gabriel García Márquez | year 1967 vs 1960
+b12.txt:55 xe-guernica-picasso | Guernica painted | Guernica_(Picasso) | 1937 anti-war painting by Pablo Picasso | map 1054 km off (40.41, -3.69)
+b12.txt:56 xe-the-diary-of-a-young-girl | The Diary of Anne Frank published | The_Diary_of_a_Young_Girl | Diary by Anne Frank | year 1947 vs 1942
+b12.txt:60 xe-the-beatles-in-the-united-states | The Beatles on Ed Sullivan | The_Beatles_in_the_United_States -> Beatlemania | Fan frenzy for the British band the Beatles | year 1964 vs 1960
+b12.txt:63 xe-harry-potter-and-the-philosopher-s-stone | Harry Potter first published | Harry_Potter_and_the_Philosopher's_Stone | 1997 fantasy novel by J. K. Rowling | year 1997 vs 1990
+b12.txt:67 xi-radioactivity | Radioactivity discovered | Radioactivity -> Radioactive decay | Emissions from unstable atomic nuclei | 
+b12.txt:80 xi-lucy-australopithecus | Lucy fossil found | Lucy_(Australopithecus) -> Lucy (hominid) | 3.2-million-year-old fossilized hominid | 
+b12.txt:81 xi-laetoli-footprints | Laetoli footprints found | Laetoli_footprints -> Laetoli | National Historic Site of Tanzania | 
+b12.txt:83 xi-de-motu-cordis | Circulation of the blood described | De_Motu_Cordis -> Exercitatio Anatomica de Motu Cordis et Sanguinis in Animalibus | Best-known work of English physician William Harvey (1578-1657) published 1628 | 
+b12.txt:85 xi-halley-s-comet | Halley predicts a comet's return | Halley's_Comet | Periodic comet | year 1705 vs -466
+b13.txt:3 xp-sunni-ali | Sunni Ali | Sunni_Ali -> Sonni Ali | First king of the Songhai Empire | born 1430 vs 1464
+b13.txt:8 xp-bhaskara-ii | Bhaskara II | Bhāskara_II | Indian mathematician and astronomer (1114–1185) | birthplace 240 km off (18.99, 75.75)
+b13.txt:15 xp-jang-yeong-sil | Jang Yeong-sil | Jang_Yeong-sil -> Chang Yŏngsil | Korean inventor (1390–1442) | born 1390 vs 1400
+b13.txt:16 xp-roberto-clemente | Roberto Clemente | Roberto_Clemente | Puerto Rican baseball player (1934–1972) | birthplace 7709 km off (42.50, 12.50)
+b14.txt:4 xi-domestication-of-the-horse | Domesticated horse | Domestication_of_the_horse |  | map 537 km off (48.70, 70.50)
+b14.txt:8 xi-tin-can | Tin can | Tin_can -> Steel and tin cans | Sealed container for storage of foods | 
+b14.txt:11 xi-saxophone | Saxophone | Saxophone | Single-reed woodwind instrument | year 1846 vs 1840
+b14.txt:32 xe-three-kingdoms | End of the Han dynasty | Three_Kingdoms | Period of Chinese history from 220 to 280 CE | map 681 km off (35.00, 105.00)
+b14.txt:36 xe-jingkang-incident | Jingkang incident | Jingkang_incident | Part of the Jin–Song wars (1127) | year 1127 vs 1125
+b14.txt:39 xe-siege-of-orleans | Siege of Orléans | Siege_of_Orléans -> Battle of Orléans | Topics referred to by the same term | DISAMBIGUATION
+b14.txt:45 xe-tulip-mania | Tulip mania | Tulip_mania | 17th-century economic bubble in the Netherlands | year 1637 vs 1634
+b14.txt:53 xe-war-of-1812 | War of 1812 | War_of_1812 | 1812–1815 conflict in North America | map 2082 km off (47.00, -105.00)
+b14.txt:58 xe-mexican-american-war | Mexican-American War | Mexican–American_War | 1846–1848 conflict between Mexico and the United States | year 1846 vs 1840
+b14.txt:62 xe-alaska-purchase | Alaska Purchase | Alaska_Purchase | 1867 sale by Russia to the United States | map 4610 km off (38.90, -77.04)
+b14.txt:63 xe-war-of-the-pacific | War of the Pacific | War_of_the_Pacific | Territorial conflict between Chile and allied Peru and Bolivia (1879–84) | map 1686 km off (-9.40, -76.00)
+b14.txt:67 xe-maji-maji-rebellion | Maji Maji Rebellion | Maji_Maji_Rebellion | Uprising in the south and east of German East Africa, 1905–1907 | map 947 km off (-2.41, 30.54)
+b14.txt:68 xe-sinking-of-the-rms-lusitania | Sinking of the Lusitania | Sinking_of_the_RMS_Lusitania -> Sinking of RMS Lusitania | World War I maritime disaster | 
+b14.txt:72 xe-unification-of-saudi-arabia | Founding of Saudi Arabia | Unification_of_Saudi_Arabia |  | year 1932 vs 1902
+b14.txt:89 xe-iran-iraq-war | Iran-Iraq War | Iran–Iraq_War | 1980–1988 armed conflict in West Asia | map 566 km off (32.00, 53.00)
+b14.txt:95 xe-gulf-war | Gulf War | Gulf_War | 1990–1991 conflict in the Middle East | map 622 km off (33.00, 43.00)
+b14.txt:99 xe-western-african-ebola-epidemic | West African Ebola epidemic | Western_African_Ebola_epidemic | 2013–2016 major disease outbreak | map 5188 km off (54.60, -2.00)
+b14.txt:100 xe-2016-united-kingdom-european-union-membership-re | Brexit referendum | 2016_United_Kingdom_European_Union_membership_referendum |  | map 366 km off (54.60, -2.00)
+b15.txt:5 xl-citadel-of-aleppo | Citadel of Aleppo | Citadel_of_Aleppo | Oldest castle in the world | year -2000 vs 1150
+b15.txt:6 xl-byblos | Byblos | Byblos | City in Keserwan-Jbeil, Lebanon | year -5000 vs -8001
+b15.txt:13 xl-shibam | Shibam | Shibam | Town in Hadhramaut, Yemen | year 300 vs 1600
+b15.txt:23 xl-zhaozhou-bridge | Zhaozhou Bridge | Zhaozhou_Bridge -> Anji Bridge | Bridge in Zhao County in Hebei Province, China | 
+b15.txt:31 xl-shirakawa-go | Shirakawa-gō | Shirakawa-gō -> Shirakawa Village | Historic village in Gifu prefecture, Japan | 
+b15.txt:33 xl-wat-arun | Wat Arun | Wat_Arun | Buddhist temple in central Bangkok, Thailand | year 1800 vs 1656
+b15.txt:38 xl-my-son | Mỹ Sơn | Mỹ_Sơn | Commune in South Central Coast and Central Highlands, Vietnam | map 462 km off (11.67, 108.86)
+b15.txt:41 xl-lothal | Lothal | Lothal | Prominent city of the ancient Indus valley civilization (present-day Gujarat, India) | year -2200 vs -2400
+b15.txt:51 xl-boudhanath | Boudhanath | Boudhanath -> Boudha Stupa | Buddhist stupa in Boudha, Kathmandu, Nepal | 
+b15.txt:52 xl-volubilis | Volubilis | Volubilis | Partly excavated Berber city in Morocco | year -250 vs -400
+b15.txt:54 xl-koutoubia-mosque | Koutoubia Mosque | Koutoubia_Mosque -> Kutubiyya Mosque | Mosque in Marrakesh, Morocco | 
+b15.txt:56 xl-philae | Philae | Philae -> Philae temple complex | 7th or 6th-century BC temple in Egypt | 
+b15.txt:58 xl-aswan-dam | Aswan High Dam | Aswan_Dam -> Aswan High Dam | Dam in Aswan, Egypt | 
+b15.txt:60 xl-kano-city-walls | Kano city walls | Kano_city_walls |  | NO PAGE
+b15.txt:61 xl-osun-osogbo-sacred-grove | Osun-Osogbo Sacred Grove | Osun-Osogbo_Sacred_Grove -> Osun-Osogbo | UNESCO World Heritage Site in Osogbo, Nigeria | 
+b15.txt:67 xl-cliff-of-bandiagara | Cliff of Bandiagara | Cliff_of_Bandiagara -> Bandiagara Escarpment | Escarpment in Dogon country of Mali | 
+b15.txt:69 xl-ruins-of-loropeni | Ruins of Loropéni | Ruins_of_Loropéni | UNESCO World Heritage Site in Sud-Ouest Region, Burkina Faso | year 1000 vs 1400
+b15.txt:77 xl-jesuit-missions-of-the-guaranis | Jesuit Missions of the Guaraní | Jesuit_Missions_of_the_Guaranis |  | NO PAGE
+b15.txt:80 xl-great-serpent-mound | Great Serpent Mound | Great_Serpent_Mound -> Serpent Mound | Precontact effigy mound in Ohio, United States | 
+b15.txt:82 xl-rideau-canal | Rideau Canal | Rideau_Canal | Boat canal in Ontario, Canada | map 147 km off (44.22, -76.48)
+b15.txt:87 xl-waitangi-treaty-grounds | Waitangi Treaty Grounds | Waitangi_Treaty_Grounds -> Waitangi, Northland | Locality in the Bay of Islands, North Island, New Zealand | 
+b15.txt:89 xl-budj-bim-cultural-landscape | Budj Bim | Budj_Bim_Cultural_Landscape -> Budj Bim | Mountain in Victoria, Australia | 
+b15.txt:92 xl-cave-of-altamira | Cave of Altamira | Cave_of_Altamira | Cave with prehistoric paintings in Spain | year -36000 vs -13001
+b15.txt:96 xl-hungarian-parliament-building | Hungarian Parliament Building | Hungarian_Parliament_Building | Seat of the National Assembly of Hungary | year 1904 vs 2000
+b15.txt:97 xl-warsaw-old-town | Warsaw Old Town | Warsaw_Old_Town -> Old Town, Warsaw | Neighbourhood and City Information System area in Poland | 
+b15.txt:103 xl-roman-forum | Roman Forum | Roman_Forum | Ancient Roman centre of Rome, Italy | year -500 vs -801
+b16.txt:2 xp-trung-sisters | Trưng sisters | Trưng_sisters | 1st-century AD Vietnamese queens and military leaders | no birth on Wikidata
+b16.txt:10 xp-mohammad-mosaddegh | Mohammad Mosaddegh | Mohammad_Mosaddegh | Prime Minister of Iran from 1951 to 1953 | born 1882 vs 1880
+b16.txt:24 xp-ahilya-bai-holkar | Ahilyabai Holkar | Ahilya_Bai_Holkar -> Ahilyabai Holkar | Queen of the Malwa kingdom (1725–1795) | 
+b16.txt:38 xp-bernardo-o-higgins | Bernardo O'Higgins | Bernardo_O'Higgins | Chilean independence leader (1778–1842) | born 1778 vs 1776
+b16.txt:42 xp-kamehameha-i | Kamehameha I | Kamehameha_I | King of Hawaii from 1795 to 1819 | born 1758 vs 1800
+b16.txt:45 xp-bennelong | Bennelong | Bennelong | Indigenous Australian cross-cultural pioneer | birthplace 2015 km off (-25.00, 133.00)
