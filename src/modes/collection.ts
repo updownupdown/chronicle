@@ -93,21 +93,51 @@ export function mountCollection(ctx: ModeContext): ModeHandle {
     </button>`;
   }
 
+  /** Tiles are added a batch at a time as you scroll, so a big collection opens fast. */
+  const BATCH = 36;
+  let pending: HistoricalItem[] = [];
+  let shown = 0;
+  let records: ReturnType<typeof loadProgress>['records'] = {};
+  const cols = [el('div', { class: 'wall-col' }), el('div', { class: 'wall-col' })];
+  const sentinel = el('div', { class: 'wall-more', 'aria-hidden': 'true' });
+  const more: Pick<IntersectionObserver, 'observe' | 'disconnect'> =
+    typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) addBatch();
+        }, { rootMargin: '800px 0px' })
+      : { observe: () => { while (shown < pending.length) addBatch(); }, disconnect: () => {} };
+
+  function addBatch() {
+    const next = pending.slice(shown, shown + BATCH);
+    next.forEach((item, k) => {
+      const i = shown + k;
+      cols[i % 2].insertAdjacentHTML('beforeend', cardHtml(item, records, i));
+    });
+    shown += next.length;
+    if (shown >= pending.length) more.disconnect();
+  }
+
   function renderGrid() {
-    const records = loadProgress().records;
-    const items = CATALOG.filter((i) => {
+    records = loadProgress().records;
+    pending = CATALOG.filter((i) => {
       if (filter === 'all') return true;
       if (filter === 'collected') return Boolean(records[i.id]?.collected);
       return i.category === filter;
     }).sort((a, b) => a.year - b.year);
- // Two columns of photos in reading order: left, right, left, right, with heights that alternate.
-    const tiles = items.map((it, i) => cardHtml(it, records, i));
-    grid.innerHTML = items.length
-      ? `<div class="wall-col">${tiles.filter((_, i) => i % 2 === 0).join('')}</div><div class="wall-col">${tiles.filter((_, i) => i % 2 === 1).join('')}</div>`
-      : `<p class="muted wall-empty">Nothing here yet. Get a card right ${COLLECT_STREAK_TARGET} times in a row and it lands here.</p>`;
+    shown = 0;
+    more.disconnect();
+    cols.forEach((c) => (c.innerHTML = ''));
+    if (!pending.length) {
+      grid.innerHTML = `<p class="muted wall-empty">Nothing here yet. Get a card right ${COLLECT_STREAK_TARGET} times in a row and it lands here.</p>`;
+      return;
+    }
+    // Two columns of photos in reading order: left, right, left, right, with heights that alternate.
+    grid.replaceChildren(...cols, sentinel);
+    addBatch();
+    if (shown < pending.length) more.observe(sentinel);
   }
 
   renderStats();
   renderGrid();
-  return {};
+  return { destroy: () => more.disconnect() };
 }

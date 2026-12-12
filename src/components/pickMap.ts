@@ -1,0 +1,211 @@
+import { escapeHtml } from '../lib/dom';
+import { icon } from './icons';
+import { buildPaths, loadWorld, type WorldData } from './map';
+
+/** Great-circle distance in kilometres. */
+export function distanceKm(a: [number, number], b: [number, number]): number {
+  const R = 6371;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(b[0] - a[0]);
+  const dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export interface PickMap {
+  el: HTMLElement;
+  guess: () => [number, number] | null;
+  /** Show the true place next to the guess and fit both in view. */
+  reveal: (at: [number, number], label: string) => void;
+  /** Clear the pins and show the whole world again. */
+  reset: () => void;
+  onPick: (cb: (at: [number, number]) => void) => void;
+}
+
+/** A world map to tap on: drag to move, pinch or the buttons to zoom, tap to drop a pin. */
+export function createPickMap(): PickMap {
+  const wrap = document.createElement('div');
+  wrap.className = 'map pick-map';
+  wrap.innerHTML = `<div class="skeleton" style="position:absolute;inset:0;height:auto;border-radius:0"></div>`;
+  const controls = document.createElement('div');
+  controls.className = 'map-controls';
+  controls.innerHTML = `<button type="button" data-z="in" aria-label="Zoom in">${icon('plus', 17)}</button><i aria-hidden="true"></i><button type="button" data-z="out" aria-label="Zoom out">${icon('minus', 17)}</button>`;
+
+  let guess: [number, number] | null = null;
+  let truth: { at: [number, number]; label: string } | null = null;
+  let pickCb: ((at: [number, number]) => void) | null = null;
+  let api: { draw: () => void; fit: (pts: Array<[number, number]>) => void; home: () => void } | null = null;
+  let locked = false;
+
+  void loadWorld().then((w) => {
+    if (!w) {
+      wrap.innerHTML = '<p class="muted" style="padding:16px">The map could not load.</p>';
+      return;
+    }
+    api = mount(w);
+  });
+
+  function mount(world: WorldData) {
+    const S = world.scale;
+    const p = buildPaths(world);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.innerHTML = `<g><path class="map-land" d="${p.land}"/><path class="map-lake" d="${p.lakes}"/><path class="map-border" d="${p.borders}"/></g><g class="map-labels"></g>`;
+    wrap.innerHTML = '';
+    wrap.append(svg, controls);
+    const labels = svg.querySelector('.map-labels') as SVGGElement;
+    let vw = 250 * S;
+    let cx = 15 * S;
+    let cy = -22 * S;
+    const minW = 3 * S;
+    const maxW = 400 * S;
+    const size = () => {
+      const r = wrap.getBoundingClientRect();
+      return { w: Math.max(1, r.width), h: Math.max(1, r.height), left: r.left, top: r.top };
+    };
+    const xy = (at: [number, number]) => [at[1] * S, -at[0] * S];
+
+    const pin = (x: number, y: number, u: number, cls: string) => {
+      const r = 8 * u;
+      return `<path class="${cls}" d="M${x} ${y} l${-r} ${-r * 1.5} a${r} ${r} 0 1 1 ${2 * r} 0 z" stroke-width="${2 * u}"/><circle cx="${x}" cy="${y - r * 1.75}" r="${r * 0.38}" fill="#fff"/>`;
+    };
+
+    const draw = () => {
+      const { w, h } = size();
+      const vh = (vw * h) / w;
+      svg.setAttribute('viewBox', `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`);
+      const u = vw / w;
+      const parts: string[] = [];
+      if (truth && guess) {
+        const [gx, gy] = xy(guess);
+        const [tx, ty] = xy(truth.at);
+        parts.push(`<line class="pick-line" x1="${gx}" y1="${gy}" x2="${tx}" y2="${ty}" stroke-width="${2.5 * u}" stroke-dasharray="${6 * u} ${5 * u}"/>`);
+      }
+      if (guess) {
+        const [gx, gy] = xy(guess);
+        parts.push(pin(gx, gy, u, 'pick-guess'));
+      }
+      if (truth) {
+        const [tx, ty] = xy(truth.at);
+        parts.push(`<circle cx="${tx}" cy="${ty}" r="${20 * u}" class="pick-halo"/>`, pin(tx, ty, u, 'pick-truth'));
+        parts.push(`<text class="map-pin-label" x="${tx}" y="${ty + 22 * u}" text-anchor="middle" style="font-size:${15 * u}px;stroke-width:${5 * u}px">${escapeHtml(truth.label)}</text>`);
+      }
+      labels.innerHTML = parts.join('');
+    };
+
+    const fit = (pts: Array<[number, number]>) => {
+      const xs = pts.map((q) => xy(q)[0]);
+      const ys = pts.map((q) => xy(q)[1]);
+      const { w, h } = size();
+      const bw = Math.max(...xs) - Math.min(...xs);
+      const bh = Math.max(...ys) - Math.min(...ys);
+      cx = (Math.max(...xs) + Math.min(...xs)) / 2;
+      cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+      vw = Math.max(14 * S, Math.min(maxW, Math.max(bw * 1.6, ((bh * 1.8) * w) / h)));
+      draw();
+    };
+    const home = () => {
+      vw = 250 * S;
+      cx = 15 * S;
+      cy = -22 * S;
+      draw();
+    };
+
+    controls.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('[data-z]') as HTMLElement | null;
+      if (!b) return;
+      vw = Math.max(minW, Math.min(maxW, vw * (b.dataset.z === 'in' ? 0.55 : 1.8)));
+      draw();
+    });
+
+    const pointers = new Map<number, { x: number; y: number }>();
+    let last: { x: number; y: number } | null = null;
+    let downAt: { x: number; y: number } | null = null;
+    let moved = 0;
+    let pinch0 = 0;
+    let vw0 = vw;
+    wrap.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('.map-controls')) return;
+      wrap.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        downAt = { x: e.clientX, y: e.clientY };
+        moved = 0;
+      }
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
+        vw0 = vw;
+        moved = 99;
+      }
+      last = { x: e.clientX, y: e.clientY };
+    });
+    wrap.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size >= 2) {
+        const [a, b] = [...pointers.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch0 > 10) {
+          vw = Math.max(minW, Math.min(maxW, (vw0 * pinch0) / Math.max(10, d)));
+          draw();
+        }
+        return;
+      }
+      if (!last) return;
+      if (downAt) moved = Math.max(moved, Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y));
+      const u = vw / size().w;
+      cx -= (e.clientX - last.x) * u;
+      cy -= (e.clientY - last.y) * u;
+      last = { x: e.clientX, y: e.clientY };
+      draw();
+    });
+    const up = (e: PointerEvent) => {
+      const wasSingle = pointers.size === 1;
+      pointers.delete(e.pointerId);
+      if (e.type === 'pointerup' && wasSingle && moved < 8 && !locked) {
+        const { w, h, left, top } = size();
+        const u = vw / w;
+        const vh = (vw * h) / w;
+        const x = cx - vw / 2 + (e.clientX - left) * u;
+        const y = cy - vh / 2 + (e.clientY - top) * u;
+        let lon = x / S;
+        lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+        const lat = Math.max(-85, Math.min(85, -y / S));
+        guess = [lat, lon];
+        draw();
+        pickCb?.(guess);
+      }
+      if (pointers.size === 0) {
+        last = null;
+        downAt = null;
+      } else last = [...pointers.values()][0];
+    };
+    wrap.addEventListener('pointerup', up);
+    wrap.addEventListener('pointercancel', up);
+    const ro = new ResizeObserver(() => (wrap.isConnected ? draw() : ro.disconnect()));
+    ro.observe(wrap);
+    draw();
+    return { draw, fit, home };
+  }
+
+  return {
+    el: wrap,
+    guess: () => guess,
+    reveal(at, label) {
+      truth = { at, label };
+      locked = true;
+      if (api) api.fit(guess ? [guess, at] : [at]);
+    },
+    reset() {
+      guess = null;
+      truth = null;
+      locked = false;
+      api?.home();
+    },
+    onPick(cb) {
+      pickCb = cb;
+    },
+  };
+}

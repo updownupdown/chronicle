@@ -8,7 +8,7 @@ import { icon } from './icons';
  * or the buttons to zoom.
  */
 
-interface WorldData {
+export interface WorldData {
   scale: number;
   land: number[][];
   borders: number[][];
@@ -20,7 +20,7 @@ interface WorldData {
 let worldPromise: Promise<WorldData | null> | null = null;
 let paths: { land: string; borders: string; rivers: string; lakes: string } | null = null;
 
-function loadWorld(): Promise<WorldData | null> {
+export function loadWorld(): Promise<WorldData | null> {
   if (!worldPromise) {
     const base = import.meta.env.BASE_URL || './';
     worldPromise = fetch(`${base.endsWith('/') ? base : base + '/'}world.json`)
@@ -46,7 +46,7 @@ function ringsToPath(rings: number[][], close: boolean): string {
   return out.join('');
 }
 
-function buildPaths(w: WorldData) {
+export function buildPaths(w: WorldData) {
   if (!paths) {
     paths = {
       land: ringsToPath(w.land, true),

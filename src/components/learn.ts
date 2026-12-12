@@ -188,10 +188,12 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   root.append(el('h3', { class: 'section-head', text: 'At a glance' }), el('div', { html: factsHtml(item) }));
 
   root.append(
-    el('h3', { class: 'section-head', text: 'Why it matters' }),
+    el('h3', { class: 'section-head', text: item.whyItMattered ? 'Why it matters' : 'Did you know?' }),
     el('div', {
       class: 'panel blurbs',
-      html: `<p class="blurb-why">${escapeHtml(item.whyItMattered)}</p><p class="blurb-hook"><strong>Did you know?</strong> ${escapeHtml(item.hook)}</p>`,
+      html: item.whyItMattered
+        ? `<p class="blurb-why">${escapeHtml(item.whyItMattered)}</p><p class="blurb-hook"><strong>Did you know?</strong> ${escapeHtml(item.hook)}</p>`
+        : `<p class="blurb-hook">${escapeHtml(item.hook)}</p>`,
     })
   );
 

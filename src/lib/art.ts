@@ -38,7 +38,16 @@ export function getLargeImageUrl(item: HistoricalItem): string | null {
 
 export function getImageCredit(item: HistoricalItem): { credit?: string; sourcePage?: string } {
   const e = manifest[item.id];
-  return { credit: e?.credit, sourcePage: e?.sourcePage };
+  return { credit: e?.credit ? cleanCredit(e.credit) : undefined, sourcePage: e?.sourcePage };
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
+
+/** Commons credits arrive as HTML text, sometimes with the name written twice ("Unknown authorUnknown author"). */
+export function cleanCredit(text: string): string {
+  let t = text.replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (_, k: string) => ENTITIES[k]);
+  t = t.replace(/^(.{3,}?)\1(?= ·|$)/, '$1');
+  return t.replace(/\s+/g, ' ').trim();
 }
 
 /** Quiet painted placeholder for cards without a picture. */

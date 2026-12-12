@@ -324,12 +324,18 @@ export function exportProgressJson(): string {
   } catch {
     /* ignore */
   }
-  return JSON.stringify({ ...loadProgress(), playDays: days }, null, 2);
+  let gameStats: unknown = {};
+  try {
+    gameStats = JSON.parse(localStorage.getItem('chronicle_game_stats') ?? '{}');
+  } catch {
+    /* ignore */
+  }
+  return JSON.stringify({ ...loadProgress(), playDays: days, gameStats }, null, 2);
 }
 
 export function importProgressJson(raw: string): boolean {
   try {
-    const parsed = JSON.parse(raw) as Partial<ProgressStore> & { playDays?: unknown };
+    const parsed = JSON.parse(raw) as Partial<ProgressStore> & { playDays?: unknown; gameStats?: unknown };
     if (!parsed || typeof parsed.records !== 'object' || parsed.records === null) return false;
     // Every record needs a memory card, or loading it later would throw and lose everything.
     for (const rec of Object.values(parsed.records)) {
@@ -339,6 +345,9 @@ export function importProgressJson(raw: string): boolean {
       const mine = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
       for (const d of parsed.playDays) if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) mine.add(d);
       localStorage.setItem(DAYS_KEY, JSON.stringify([...mine].sort().slice(-400)));
+    }
+    if (parsed.gameStats && typeof parsed.gameStats === 'object' && !Array.isArray(parsed.gameStats)) {
+      localStorage.setItem('chronicle_game_stats', JSON.stringify(parsed.gameStats));
     }
     saveProgress({
       version: 1,
@@ -357,6 +366,8 @@ export function resetAllProgress(): void {
   saveProgress({ version: 1, records: {}, settings, totalPlays: 0 });
   try {
     localStorage.removeItem(DAYS_KEY);
+    localStorage.removeItem('chronicle_game_stats');
+    localStorage.removeItem('chronicle_daily_six');
   } catch {
     /* ignore */
   }

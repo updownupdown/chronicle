@@ -13,6 +13,19 @@ let nextId = Date.now();
 const stack: number[] = [];
 
 /**
+ * Only the top sheet can be reached: the page and any sheet below it are made inert,
+ * so Tab stays inside the open sheet and screen readers don't wander behind it.
+ */
+function syncInert() {
+  const top = stack[stack.length - 1];
+  for (const node of Array.from(document.body.children) as HTMLElement[]) {
+    if (node.classList.contains('toast')) continue;
+    const id = Number(node.dataset.sheet ?? NaN);
+    node.inert = top !== undefined && id !== top;
+  }
+}
+
+/**
  * Bottom sheet for deep dives and settings. Closes on the X, the backdrop,
  * Escape, or the phone's back gesture.
  */
@@ -26,6 +39,8 @@ export function openSheet(opts: { title: string; full?: boolean; onClose?: () =>
     el('div', { class: 'sheet-head' }, el('div', { class: 'sheet-title', text: opts.title }), closeBtn),
     body
   );
+  const marker = { chronicleSheet: nextId++ };
+  backdrop.dataset.sheet = sheet.dataset.sheet = String(marker.chronicleSheet);
   document.body.append(backdrop, sheet);
   openCount += 1;
   document.body.style.overflow = 'hidden';
@@ -38,8 +53,8 @@ export function openSheet(opts: { title: string; full?: boolean; onClose?: () =>
   });
 
   let closed = false;
-  const marker = { chronicleSheet: nextId++ };
   stack.push(marker.chronicleSheet);
+  syncInert();
   history.pushState(marker, '');
   const isTop = () => stack[stack.length - 1] === marker.chronicleSheet;
 
@@ -49,6 +64,7 @@ export function openSheet(opts: { title: string; full?: boolean; onClose?: () =>
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('popstate', onPop);
     stack.splice(stack.indexOf(marker.chronicleSheet), 1);
+    syncInert();
     backdrop.classList.remove('is-open');
     sheet.classList.remove('is-open');
     openCount = Math.max(0, openCount - 1);
