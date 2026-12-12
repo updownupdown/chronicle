@@ -1644,6 +1644,11 @@ h1, h2, h3 {
   align-items: start;
 }
 
+.wall-more {
+  grid-column: 1 / -1;
+  height: 1px;
+}
+
 .wall-col {
   display: flex;
   flex-direction: column;

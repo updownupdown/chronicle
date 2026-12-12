@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/gallery.css';

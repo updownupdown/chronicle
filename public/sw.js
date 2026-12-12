@@ -1,6 +1,6 @@
 // Network first for pages, so a new version shows up on the next visit;
 // cache first for hashed assets and pictures, which never change under the same name.
-const CACHE_NAME = 'chronicle-v4';
+const CACHE_NAME = 'chronicle-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -44,16 +44,25 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Each deploy brings new hashed scripts and styles. Once a fresh page is in, drop the
-// old ones it no longer names, so the cache doesn't grow with every release.
+// Each deploy brings new hashed scripts, styles and fonts. Once a fresh page is in, drop the
+// old ones that neither the page nor its scripts and styles name, so the cache doesn't grow
+// with every release. Fonts are named only inside the style sheet, so that is read too.
 async function pruneAssets(res) {
   const html = await res.text();
-  const keep = new Set((html.match(/assets\/[^"' )]+/g) || []).map((p) => p.split('?')[0]));
-  if (!keep.size) return;
+  const named = (html.match(/assets\/[^"' )]+/g) || []).map((p) => p.split('?')[0]);
+  if (!named.length) return;
   const cache = await caches.open(CACHE_NAME);
+  let text = html;
+  for (const p of named) {
+    if (!/\.(css|js)$/.test(p)) continue;
+    const url = new URL(p, self.registration.scope).href;
+    const hit = (await cache.match(url)) || (await fetch(url).then((r) => put(url, r)).catch(() => null));
+    if (hit && hit.ok) text += await hit.clone().text();
+  }
   for (const req of await cache.keys()) {
     const path = new URL(req.url).pathname;
-    const i = path.indexOf('/assets/');
-    if (i >= 0 && !keep.has(path.slice(i + 1))) await cache.delete(req);
+    if (!path.includes('/assets/')) continue;
+    const file = path.slice(path.lastIndexOf('/') + 1);
+    if (!text.includes(file)) await cache.delete(req);
   }
 }

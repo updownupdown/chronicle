@@ -50,8 +50,8 @@
   --cat-soft-Place: #d7f0ea;
   --cat-soft-Era: #ececea;
 
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Inter', -apple-system, sans-serif;
+  --font-ui: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Inter Variable', -apple-system, sans-serif;
 
   --radius-sm: 10px;
   --radius-md: 16px;
