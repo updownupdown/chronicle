@@ -2076,5 +2076,194 @@
     "height": 480,
     "v": 4,
     "fy": 65
+  },
+  "era-aksum": {
+    "file": "art/era-aksum.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Aksum_obelisk.jpg/1280px-Aksum_obelisk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aksum_obelisk.jpg",
+    "credit": "Tesfawel · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-meroe": {
+    "file": "art/plc-meroe.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Meroe_N6.JPG/1280px-Meroe_N6.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Meroe_N6.JPG",
+    "credit": "TrackHD · CC BY-SA 3.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-lalibela": {
+    "file": "art/plc-lalibela.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg/1280px-Lalibela%2C_san_giorgio%2C_esterno_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg",
+    "credit": "Sailko · CC BY 3.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-djinguereber": {
+    "file": "art/plc-djinguereber.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Djinguereber_in_Timbuktu.jpg/1280px-Djinguereber_in_Timbuktu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Djinguereber_in_Timbuktu.jpg",
+    "credit": "upyernoz from Haverford, USA · CC BY 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "era-songhai": {
+    "file": "art/era-songhai.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Askia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Askia.jpg",
+    "credit": "Taguelmoust · CC BY-SA 3.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "ppl-nzinga": {
+    "file": "art/ppl-nzinga.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ann_Zingha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ann_Zingha.jpg",
+    "credit": "Achille Devéria · Public domain",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "evt-adwa": {
+    "file": "art/evt-adwa.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Prisoner-Adwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Prisoner-Adwa.jpg",
+    "credit": "Unknown authorUnknown author · Public domain",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "ppl-maathai": {
+    "file": "art/ppl-maathai.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wangari_Maathai_in_2001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_2001.jpg",
+    "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel Maryland, USA · CC BY-SA 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "evt-sa-election": {
+    "file": "art/evt-sa-election.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/1280px-Nelson_Mandela_1994.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+    "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel · CC BY-SA 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "ppl-ashoka": {
+    "file": "art/ppl-ashoka.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+    "credit": "Photo Dharma from Sadao, Thailand · CC BY 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-sanchi": {
+    "file": "art/plc-sanchi.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/003_Front_View_%2833709016166%29.jpg/1280px-003_Front_View_%2833709016166%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:003_Front_View_(33709016166).jpg",
+    "credit": "Photo Dharma from Sadao, Thailand · CC BY 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "ppl-aryabhata": {
+    "file": "art/ppl-aryabhata.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Aryabhatta_of_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aryabhatta_of_Bihar.jpg",
+    "credit": "Cpjha13 · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "inv-chaturanga": {
+    "file": "art/inv-chaturanga.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Chaturanga_Chess_Set.jpg/1280px-Chaturanga_Chess_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chaturanga_Chess_Set.jpg",
+    "credit": "Chaturaji · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-konark": {
+    "file": "art/plc-konark.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/1280px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
+    "credit": "Subhrajyoti07 · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "ppl-tagore": {
+    "file": "art/ppl-tagore.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/1926_Rabindrath_Tagore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1926_Rabindrath_Tagore.jpg",
+    "credit": "Georges Chevalier · CC BY 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "evt-partition": {
+    "file": "art/evt-partition.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Jawaharlal_Nehru_delivering_his_%22tryst_with_destiny%22_speech.jpg/1280px-Jawaharlal_Nehru_delivering_his_%22tryst_with_destiny%22_speech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_delivering_his_%22tryst_with_destiny%22_speech.jpg",
+    "credit": "Unknown authorUnknown author · Public domain",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-teotihuacan": {
+    "file": "art/plc-teotihuacan.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg/1280px-2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pir%C3%A1mide_del_Sol.jpg",
+    "credit": "Burkhard Mücke · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "plc-borobudur": {
+    "file": "art/plc-borobudur.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/1280px-Pradaksina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pradaksina.jpg",
+    "credit": "Heri nugroho · CC BY-SA 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "era-classical-greece": {
+    "file": "art/era-classical-greece.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/The_Acropolis_of_Athens_as_seen_from_the_Pnyx_in_October_2025.jpg/1280px-The_Acropolis_of_Athens_as_seen_from_the_Pnyx_in_October_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Acropolis_of_Athens_as_seen_from_the_Pnyx_in_October_2025.jpg",
+    "credit": "Nikos Kitsakis · CC BY 4.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "era-renaissance": {
+    "file": "art/era-renaissance.webp",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Sunset_over_florence_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunset_over_florence_1.jpg",
+    "credit": "Steve Hersey · CC BY 2.0",
+    "width": 720,
+    "height": 480,
+    "v": 4
+  },
+  "era-industrial": {
+    "file": "art/era-industrial.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Powerloom_weaving_in_1835.jpg/1280px-Powerloom_weaving_in_1835.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Powerloom_weaving_in_1835.jpg",
+    "credit": "Illustrator T. Allom, Engraver J. Tingle · Public domain",
+    "width": 720,
+    "height": 480,
+    "v": 4
   }
 }
