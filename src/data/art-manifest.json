@@ -123,7 +123,8 @@
     "credit": "Sayf al-Vâhidî. Hérât. Afghanistan · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 48
   },
   "era-mughal": {
     "file": "art/era-mughal.webp",
@@ -186,7 +187,8 @@
     "credit": "User:MatthiasKabel · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 73
   },
   "era-shang": {
     "file": "art/era-shang.webp",
@@ -360,7 +362,8 @@
     "credit": "Adiput (talk) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 21
   },
   "evt-human-genome": {
     "file": "art/evt-human-genome.webp",
@@ -369,7 +372,8 @@
     "credit": "Russ London · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 26
   },
   "evt-krakatoa": {
     "file": "art/evt-krakatoa.webp",
@@ -423,7 +427,8 @@
     "credit": "Takahashi Yuichi (1828-1894) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 17
   },
   "evt-nz-suffrage": {
     "file": "art/evt-nz-suffrage.webp",
@@ -432,7 +437,8 @@
     "credit": "H. H. Clifford, see https://collection.canterburymuseum.com/objects/243177/glass · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 53
   },
   "evt-olympics": {
     "file": "art/evt-olympics.webp",
@@ -576,7 +582,8 @@
     "credit": "Logg Tandy · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 71
   },
   "inv-apple-ii": {
     "file": "art/inv-apple-ii.webp",
@@ -646,7 +653,8 @@
     "credit": "Stefan Malmesjö · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 79
   },
   "inv-bronze": {
     "file": "art/inv-bronze.webp",
@@ -772,7 +780,8 @@
     "credit": "Circle of Hieronimo Custodis · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 40
   },
   "inv-friction-match": {
     "file": "art/inv-friction-match.webp",
@@ -781,14 +790,16 @@
     "credit": "Daderot · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 33
   },
   "inv-glass": {
     "file": "art/inv-glass.webp",
     "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roman_diatretglas.jpg/1280px-Roman_diatretglas.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "width": 480,
     "height": 320,
-    "v": 3
+    "v": 3,
+    "fy": 45
   },
   "inv-glassblowing": {
     "file": "art/inv-glassblowing.webp",
@@ -869,7 +880,8 @@
     "credit": "Louis Schmidt · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 49
   },
   "inv-integrated-circuit": {
     "file": "art/inv-integrated-circuit.webp",
@@ -950,7 +962,8 @@
     "credit": "Joseph-Siffred Duplessis · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 47
   },
   "inv-lydian-coins": {
     "file": "art/inv-lydian-coins.webp",
@@ -986,7 +999,8 @@
     "credit": "Jan Verkolje · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 44
   },
   "inv-microwave": {
     "file": "art/inv-microwave.webp",
@@ -1031,7 +1045,8 @@
     "credit": "Hunefer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 77
   },
   "inv-pascaline": {
     "file": "art/inv-pascaline.webp",
@@ -1058,7 +1073,8 @@
     "credit": "Crulina 98 · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 50
   },
   "inv-periodic-table": {
     "file": "art/inv-periodic-table.webp",
@@ -1067,7 +1083,8 @@
     "credit": "Original: Unknown authorUnknown author Upload: Germansociety2014 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 54
   },
   "inv-phoenician-alphabet": {
     "file": "art/inv-phoenician-alphabet.webp",
@@ -1110,7 +1127,8 @@
     "credit": "The Owl. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 40
   },
   "inv-post-it": {
     "file": "art/inv-post-it.webp",
@@ -1153,7 +1171,8 @@
     "credit": "Benjamin Smith · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 26
   },
   "inv-roman-concrete": {
     "file": "art/inv-roman-concrete.webp",
@@ -1171,7 +1190,8 @@
     "credit": "Windmemories · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 75
   },
   "inv-sewing-machine": {
     "file": "art/inv-sewing-machine.webp",
@@ -1198,7 +1218,8 @@
     "credit": "CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 37
   },
   "inv-spinning-jenny": {
     "file": "art/inv-spinning-jenny.webp",
@@ -1207,7 +1228,8 @@
     "credit": "Markus Schweiß · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 20
   },
   "inv-sputnik": {
     "file": "art/inv-sputnik.webp",
@@ -1288,7 +1310,8 @@
     "credit": "Aldermanseven · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 41
   },
   "inv-transistor": {
     "file": "art/inv-transistor.webp",
@@ -1365,7 +1388,8 @@
     "credit": "Wilhelm Röntgen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 50
   },
   "inv-zipper": {
     "file": "art/inv-zipper.webp",
@@ -1534,7 +1558,8 @@
     "credit": "Al_Khazneh_Petra.jpg: Graham Racher from London, UK derivative work: MrPanyGoff · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 54
   },
   "plc-pyramid": {
     "file": "art/plc-pyramid.webp",
@@ -1597,7 +1622,8 @@
     "credit": "Alfred Edward Chalon · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 33
   },
   "ppl-alexander": {
     "file": "art/ppl-alexander.webp",
@@ -1633,7 +1659,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 38
   },
   "ppl-beethoven": {
     "file": "art/ppl-beethoven.webp",
@@ -1642,7 +1669,8 @@
     "credit": "Joseph Karl Stieler · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 47
   },
   "ppl-charlemagne": {
     "file": "art/ppl-charlemagne.webp",
@@ -1678,7 +1706,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 65
   },
   "ppl-curie": {
     "file": "art/ppl-curie.webp",
@@ -1687,7 +1716,8 @@
     "credit": "Henri Manuel · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 59
   },
   "ppl-darwin": {
     "file": "art/ppl-darwin.webp",
@@ -1696,7 +1726,8 @@
     "credit": "Charles_Darwin_seated.jpg: Henry Maull (1829–1914) and John Fox (1832–1907) (Mau · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 68
   },
   "ppl-edison": {
     "file": "art/ppl-edison.webp",
@@ -1705,7 +1736,8 @@
     "credit": "Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 21
   },
   "ppl-einstein": {
     "file": "art/ppl-einstein.webp",
@@ -1714,7 +1746,8 @@
     "credit": "Oren Jack Turner · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 58
   },
   "ppl-euclid": {
     "file": "art/ppl-euclid.webp",
@@ -1723,7 +1756,8 @@
     "credit": "Raphael · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 8
   },
   "ppl-faraday": {
     "file": "art/ppl-faraday.webp",
@@ -1732,7 +1766,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 47
   },
   "ppl-franklin": {
     "file": "art/ppl-franklin.webp",
@@ -1741,7 +1776,8 @@
     "credit": "MRC Laboratory of Molecular Biology · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 12
   },
   "ppl-galileo": {
     "file": "art/ppl-galileo.webp",
@@ -1750,7 +1786,8 @@
     "credit": "Justus Sustermans · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 41
   },
   "ppl-gandhi": {
     "file": "art/ppl-gandhi.webp",
@@ -1759,7 +1796,8 @@
     "credit": "Elliott &amp; Fry · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 24
   },
   "ppl-genghis": {
     "file": "art/ppl-genghis.webp",
@@ -1775,7 +1813,8 @@
     "credit": "After Katsushika Hokusai · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 73
   },
   "ppl-hypatia": {
     "file": "art/ppl-hypatia.webp",
@@ -1802,7 +1841,8 @@
     "credit": "Léon Benett · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 87
   },
   "ppl-ibn-sina": {
     "file": "art/ppl-ibn-sina.webp",
@@ -1811,7 +1851,8 @@
     "credit": "National Library of Medicine · No restrictions",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 74
   },
   "ppl-joan-of-arc": {
     "file": "art/ppl-joan-of-arc.webp",
@@ -1820,7 +1861,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 25
   },
   "ppl-john-harrison": {
     "file": "art/ppl-john-harrison.webp",
@@ -1829,7 +1871,8 @@
     "credit": "Thomas King († circa 1796date QS:P,+1796-00-00T00:00:00Z/9,P1480,Q5727902) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 32
   },
   "ppl-kahlo": {
     "file": "art/ppl-kahlo.webp",
@@ -1838,7 +1881,8 @@
     "credit": "Guillermo Kahlo · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 47
   },
   "ppl-kepler": {
     "file": "art/ppl-kepler.webp",
@@ -1847,7 +1891,8 @@
     "credit": "August Köhler [1] · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 40
   },
   "ppl-leonardo": {
     "file": "art/ppl-leonardo.webp",
@@ -1865,7 +1910,8 @@
     "credit": "Alexander Gardner · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 59
   },
   "ppl-mandela": {
     "file": "art/ppl-mandela.webp",
@@ -1874,7 +1920,8 @@
     "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 54
   },
   "ppl-mansa-musa": {
     "file": "art/ppl-mansa-musa.webp",
@@ -1883,7 +1930,8 @@
     "credit": "attributed to Abraham Cresques · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 47
   },
   "ppl-marco-polo": {
     "file": "art/ppl-marco-polo.webp",
@@ -1901,7 +1949,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 44
   },
   "ppl-michelangelo": {
     "file": "art/ppl-michelangelo.webp",
@@ -1919,7 +1968,8 @@
     "credit": "Johann Nepomuk della Croce · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 50
   },
   "ppl-murasaki": {
     "file": "art/ppl-murasaki.webp",
@@ -1937,7 +1987,8 @@
     "credit": "Jacques-Louis David · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 9
   },
   "ppl-newton": {
     "file": "art/ppl-newton.webp",
@@ -1946,7 +1997,8 @@
     "credit": "Godfrey Kneller · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 32
   },
   "ppl-nightingale": {
     "file": "art/ppl-nightingale.webp",
@@ -1955,7 +2007,8 @@
     "credit": "Henry Hering (1814-1893) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 55
   },
   "ppl-pasteur": {
     "file": "art/ppl-pasteur.webp",
@@ -1964,7 +2017,8 @@
     "credit": "Paul Nadar · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 37
   },
   "ppl-qin-shi-huang": {
     "file": "art/ppl-qin-shi-huang.webp",
@@ -1991,7 +2045,8 @@
     "credit": "Attributed to John Taylor · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 50
   },
   "ppl-socrates": {
     "file": "art/ppl-socrates.webp",
@@ -2000,7 +2055,8 @@
     "credit": "Copy of Lysippos (?) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 60
   },
   "ppl-tesla": {
     "file": "art/ppl-tesla.webp",
@@ -2009,7 +2065,8 @@
     "credit": "Napoleon Sarony · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 49
   },
   "ppl-tubman": {
     "file": "art/ppl-tubman.webp",
@@ -2018,7 +2075,8 @@
     "credit": "Powelson, Benjamin F. 1823 - 1885 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 29
   },
   "ppl-turing": {
     "file": "art/ppl-turing.webp",
@@ -2027,7 +2085,8 @@
     "credit": "Elliott &amp; Fry · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 63
   },
   "ppl-van-gogh": {
     "file": "art/ppl-van-gogh.webp",
@@ -2036,6 +2095,7 @@
     "credit": "Vincent van Gogh · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 65
   }
 }

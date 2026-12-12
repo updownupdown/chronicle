@@ -25,7 +25,7 @@ export function getArtEntry(item: HistoricalItem): ArtManifestEntry | null {
 export function getArtUrl(item: HistoricalItem): string | null {
   const entry = manifest[item.id];
   if (!entry?.file) return null;
-  const v = (entry as ArtManifestEntry & { v?: number }).v;
+  const v = entry.v;
   return `${base()}${entry.file}${v ? `?v=${v}` : ''}`;
 }
 
@@ -62,5 +62,16 @@ export function artHtml(item: HistoricalItem, opts: { eager?: boolean; alt?: boo
   const src = getArtUrl(item);
   if (!src) return fallbackArtSvg(item);
   const alt = opts.alt === false ? '' : escapeHtml(item.title);
-  return `<img src="${escapeHtml(src)}" alt="${alt}" ${opts.eager ? '' : 'loading="lazy"'} decoding="async" />`;
+  return `<img src="${escapeHtml(src)}" alt="${alt}" style="object-position:50% ${focusY(item)}%" ${opts.eager ? '' : 'loading="lazy"'} decoding="async" />`;
+}
+
+/**
+ * Vertical object-position for a card picture. Card bands are much wider than the
+ * pictures, so they show only a slice: aim that slice a little above the face so the
+ * head stays in view, and lean portraits without a detected face towards the top.
+ */
+export function focusY(item: HistoricalItem): number {
+  const fy = manifest[item.id]?.fy;
+  if (typeof fy === 'number') return Math.max(0, Math.min(100, Math.round(fy - 12)));
+  return item.category === 'Person' ? 28 : 50;
 }

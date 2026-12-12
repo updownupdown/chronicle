@@ -34,8 +34,8 @@ const REGION_NAME: Record<HistoricalItem['region'], string> = {
   Global: 'Worldwide',
 };
 
-function factHtml(iconName: Parameters<typeof icon>[0], label: string, value: string, wide = false): string {
-  return `<div class="fact${wide ? ' is-wide' : ''}">${icon(iconName, 22)}<div><div class="fact-label">${escapeHtml(label)}</div><div class="fact-value">${escapeHtml(value)}</div></div></div>`;
+function factHtml(iconName: Parameters<typeof icon>[0], label: string, value: string): string {
+  return `<div class="fact">${icon(iconName, 20)}<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
 }
 
 function factsHtml(item: HistoricalItem): string {
@@ -49,10 +49,8 @@ function factsHtml(item: HistoricalItem): string {
     out.push(factHtml('clock', label, formatDuration(len)));
   }
   out.push(factHtml('pin', 'Where', item.place ?? REGION_NAME[item.region]));
-  if (item.who && item.category !== 'Person') out.push(factHtml('user', 'Who', item.who, true));
-  // Keep the grid even: widen the last cell when the count is odd.
-  if (out.length % 2 === 1) out[out.length - 1] = out[out.length - 1].replace('class="fact"', 'class="fact is-wide"');
-  return `<div class="facts">${out.join('')}</div>`;
+  if (item.who && item.category !== 'Person') out.push(factHtml('user', 'Who', item.who));
+  return `<dl class="facts">${out.join('')}</dl>`;
 }
 
 function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: string }> {
@@ -186,10 +184,10 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
 
   root.append(el('div', { html: factsHtml(item) }));
 
-  const callouts = el('div', { class: 'stack' });
+  const callouts = el('div', { class: 'blurbs' });
   callouts.innerHTML = `
-    <div class="callout"><span class="eyebrow callout-label">Why it matters</span>${escapeHtml(item.whyItMattered)}</div>
-    <div class="callout"><span class="eyebrow callout-label">Did you know</span>${escapeHtml(item.hook)}</div>`;
+    <p class="blurb is-why"><span class="blurb-icon" role="img" aria-label="Why it matters" title="Why it matters">${icon('ripple', 20)}</span><span>${escapeHtml(item.whyItMattered)}</span></p>
+    <p class="blurb is-hook"><span class="blurb-icon" role="img" aria-label="Did you know" title="Did you know">${icon('sparkle', 18)}</span><span>${escapeHtml(item.hook)}</span></p>`;
   root.append(callouts);
 
   // Where
@@ -258,7 +256,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   );
 
   // A sharper copy of the card picture when it was chosen by hand; otherwise the article's lead picture.
-  const curatedLarge = (getArtEntry(item) as { v?: number } | null)?.v === 4 ? getLargeImageUrl(item) : null;
+  const curatedLarge = (getArtEntry(item))?.v === 4 ? getLargeImageUrl(item) : null;
   function swapHero(url: string, caption?: string) {
     const img = new Image();
     img.alt = item.title;

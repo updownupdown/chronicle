@@ -40,10 +40,7 @@ export function fromHtml<T extends Element = HTMLElement>(html: string): T {
 }
 
 export function prefersReducedMotion(): boolean {
-  return (
-    document.documentElement.classList.contains('reduce-motion') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /** Animate an element and resolve when done (resolves at once when motion is reduced). */

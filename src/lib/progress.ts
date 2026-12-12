@@ -36,9 +36,8 @@ export interface CardProgress {
   timesCorrect: number;
 }
 
-export interface UserSettings {
-  reduceMotion: boolean;
-}
+/** No settings yet; kept so saved progress files stay compatible. */
+export type UserSettings = Record<string, never>;
 
 export interface ProgressStore {
   version: 1;
@@ -47,9 +46,7 @@ export interface ProgressStore {
   totalPlays: number;
 }
 
-const DEFAULT_SETTINGS: UserSettings = {
-  reduceMotion: false,
-};
+const DEFAULT_SETTINGS: UserSettings = {};
 
 const scheduler = fsrs({ enable_fuzz: true, maximum_interval: 365 });
 
@@ -82,7 +79,7 @@ export function loadProgress(): ProgressStore {
     return {
       version: 1,
       records,
-      settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
+      settings: { ...DEFAULT_SETTINGS },
       totalPlays: parsed.totalPlays ?? 0,
     };
   } catch {
@@ -100,13 +97,6 @@ export function saveProgress(store: ProgressStore): void {
 
 export function getSettings(): UserSettings {
   return loadProgress().settings;
-}
-
-export function updateSettings(patch: Partial<UserSettings>): UserSettings {
-  const store = loadProgress();
-  store.settings = { ...store.settings, ...patch };
-  saveProgress(store);
-  return store.settings;
 }
 
 export function getCardProgress(itemId: string): CardProgress | null {
@@ -298,7 +288,7 @@ export function importProgressJson(raw: string): boolean {
     saveProgress({
       version: 1,
       records: parsed.records,
-      settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
+      settings: { ...DEFAULT_SETTINGS },
       totalPlays: parsed.totalPlays ?? 0,
     });
     return true;

@@ -79,7 +79,8 @@ const OVERVIEW_TICKS: Array<{ y: number; text: string }> = [
 
 /** Whole-history position 0..1 (log of years before now). */
 export function overviewU(y: number): number {
-  return (LMAX - Math.log10(YMAX - y + 100)) / (LMAX - LMIN);
+  const c = Math.max(MIN_YEAR, Math.min(YMAX, y));
+  return (LMAX - Math.log10(YMAX - c + 100)) / (LMAX - LMIN);
 }
 
 function overviewYear(u: number): number {
@@ -91,7 +92,17 @@ function textWidth(text: string, bold: boolean): number {
   return Math.ceil(text.length * (bold ? 9 : 8.6));
 }
 
-function clampWindow(a: number, b: number): [number, number] {
+/**
+ * Keep a window inside history. A pick timeline reads its year from the centre line,
+ * so there the centre (not the edges) is kept inside history: the ruler may run past
+ * today or before the first year, shaded, so every year can sit under the line.
+ */
+function clampWindow(a: number, b: number, centred = false): [number, number] {
+  if (centred) {
+    const span = Math.max(MIN_SPAN, Math.min(MAX_SPAN, b - a));
+    const c = Math.max(MIN_YEAR, Math.min(YMAX, a + span / 2));
+    return [c - span / 2, c + span / 2];
+  }
   let s = Math.max(MIN_SPAN, Math.min(MAX_SPAN, b - a));
   let lo = a;
   let hi = a + s;
@@ -180,7 +191,7 @@ export class Timeline {
     this.pick = Boolean(opts.pick);
     this.onChange = opts.onChange;
     this.content = { markers: opts.markers, spans: opts.spans, bars: opts.bars, bands: opts.bands, rows: opts.rows };
-    [this.a, this.b] = clampWindow(opts.window[0], opts.window[1]);
+    [this.a, this.b] = this.clamp(opts.window[0], opts.window[1]);
 
     this.el = document.createElement('div');
     this.el.className = 'tl';
@@ -216,6 +227,10 @@ export class Timeline {
     this.render();
   }
 
+  private clamp(a: number, b: number): [number, number] {
+    return clampWindow(a, b, this.pick);
+  }
+
   get year(): number {
     return Math.round((this.a + this.b) / 2);
   }
@@ -240,7 +255,7 @@ export class Timeline {
 
   /** Move or zoom the window, optionally animated. */
   setWindow(a: number, b: number, animate = false) {
-    const [ta, tb] = clampWindow(a, b);
+    const [ta, tb] = this.clamp(a, b);
     cancelAnimationFrame(this.tween);
     if (!animate || prefersReducedMotion()) {
       this.a = ta;
@@ -275,7 +290,7 @@ export class Timeline {
   nudge(n: number) {
     const s = this.b - this.a;
     let c = Math.round((this.a + this.b) / 2) + n;
-    c = Math.max(MIN_YEAR + s / 2, Math.min(YMAX - s / 2, c));
+    c = this.pick ? Math.max(MIN_YEAR, Math.min(YMAX, c)) : Math.max(MIN_YEAR + s / 2, Math.min(YMAX - s / 2, c));
     this.a = c - s / 2;
     this.b = c + s / 2;
     this.render();
@@ -312,7 +327,7 @@ export class Timeline {
           // Tap outside the window: jump there, then keep dragging it.
           const c = overviewYear(x / this.width);
           const h = (this.b - this.a) / 2;
-          [this.a, this.b] = clampWindow(c - h, c + h);
+          [this.a, this.b] = this.clamp(c - h, c + h);
           this.render();
           kind = 'move';
         }
@@ -410,7 +425,7 @@ export class Timeline {
   }
 
   private applyWindow(a: number, b: number) {
-    [this.a, this.b] = clampWindow(a, b);
+    [this.a, this.b] = this.clamp(a, b);
     cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(() => this.render());
   }
@@ -419,7 +434,7 @@ export class Timeline {
   private snapToYear() {
     const c = this.year;
     const h = (this.b - this.a) / 2;
-    [this.a, this.b] = clampWindow(c - h, c + h);
+    [this.a, this.b] = this.clamp(c - h, c + h);
     this.render();
   }
 
@@ -488,7 +503,7 @@ export class Timeline {
     const parts: string[] = [];
     const majors: LabelItem[] = [];
     const tickParts: string[] = [];
-    for (let y = Math.ceil(a / minor) * minor; y <= b + 1e-6; y += minor) {
+    for (let y = Math.ceil(Math.max(a, MIN_YEAR) / minor) * minor; y <= Math.min(b, YMAX) + 1e-6; y += minor) {
       const major = Math.round(y) % step === 0;
       tickParts.push(
         `<div class="tl-tick${major ? ' is-major' : ''}" style="left:${(X(y) - 0.75).toFixed(1)}px;top:${axisY + 1}px"></div>`
@@ -500,6 +515,15 @@ export class Timeline {
       parts.push(
         `<div class="tl-grid" style="left:${(l.x - 0.5).toFixed(1)}px;top:22px;height:${axisY - 22}px"></div>`
       );
+    }
+    if (b > YMAX) {
+      const x1 = X(YMAX);
+      parts.push(`<div class="tl-beyond" style="left:${x1.toFixed(1)}px;width:${(W - x1).toFixed(1)}px;top:22px;height:${axisY - 22 + 10}px"></div>`);
+      parts.push(`<div class="tl-beyond-label" style="left:${(x1 + 6).toFixed(1)}px">Today</div>`);
+    }
+    if (a < MIN_YEAR) {
+      const x2 = X(MIN_YEAR);
+      parts.push(`<div class="tl-beyond" style="left:0;width:${x2.toFixed(1)}px;top:22px;height:${axisY - 22 + 10}px"></div>`);
     }
     for (const band of this.content.bands ?? []) {
       if (band.b < a || band.a > b) continue;

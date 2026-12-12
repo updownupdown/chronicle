@@ -1,5 +1,5 @@
 import { el } from '../lib/dom';
-import { exportProgressJson, getSettings, importProgressJson, resetAllProgress, updateSettings } from '../lib/progress';
+import { exportProgressJson, importProgressJson, resetAllProgress } from '../lib/progress';
 import { openSheet, showToast } from '../components/sheet';
 import { icon, logoSvg } from '../components/icons';
 
@@ -8,10 +8,6 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   installPrompt = e as Event & { prompt: () => Promise<void> };
 });
-
-export function applySettings() {
-  document.documentElement.classList.toggle('reduce-motion', getSettings().reduceMotion);
-}
 
 function row(label: string, desc: string, control: HTMLElement): HTMLElement {
   return el(
@@ -24,15 +20,6 @@ function row(label: string, desc: string, control: HTMLElement): HTMLElement {
 
 export function openSettings(onProgressChanged: () => void) {
   const sheet = openSheet({ title: 'Settings' });
-
-  const motion = el('label', { class: 'switch' });
-  const input = el('input', { type: 'checkbox', 'aria-label': 'Reduce motion' });
-  input.checked = getSettings().reduceMotion;
-  input.addEventListener('change', () => {
-    updateSettings({ reduceMotion: input.checked });
-    applySettings();
-  });
-  motion.append(input, el('span'));
 
   const exportBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', html: `${icon('arrowDown', 20)}<span>Save</span>` });
   exportBtn.addEventListener('click', () => {
@@ -63,7 +50,6 @@ export function openSettings(onProgressChanged: () => void) {
   });
 
   sheet.body.append(
-    row('Reduce motion', 'Fewer animations when cards move.', motion),
     row('Save your progress', 'Download a file you can load on another device.', el('div', { class: 'btn-pair' }, exportBtn, importBtn, file)),
     row('Start over', 'Erase what you’ve played and collected.', resetBtn)
   );

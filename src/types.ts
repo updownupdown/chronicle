@@ -39,6 +39,10 @@ export interface ArtManifestEntry {
   credit?: string;
   width?: number;
   height?: number;
+  /** Picture version, bumped when the picture changes. */
+  v?: number;
+  /** Where the face is, in % from the top, when the picture has one. */
+  fy?: number;
 }
 
 export type ArtManifest = Record<string, ArtManifestEntry>;

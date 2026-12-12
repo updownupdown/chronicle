@@ -8,7 +8,7 @@ import { mountCardDrop } from './modes/cardDrop';
 import { mountPinYear } from './modes/pinYear';
 import { mountOverlap } from './modes/overlap';
 import { mountCollection } from './modes/collection';
-import { applySettings, openSettings } from './app/settings';
+import { openSettings } from './app/settings';
 
 type Mode = 'drop' | 'pin' | 'overlap' | 'collection';
 
@@ -27,7 +27,6 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   });
 }
 
-applySettings();
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const settingsBtn = el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Settings', html: icon('sliders', 24) });
