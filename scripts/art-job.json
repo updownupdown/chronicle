@@ -1,1 +1,1 @@
-{"mode": "build", "only": "ppl-maathai,evt-sa-election"}
+{"mode": "verify", "only": ""}
