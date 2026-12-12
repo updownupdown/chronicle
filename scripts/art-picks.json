@@ -6,12 +6,18 @@
   "era-classic-maya": "File:Tikal 3.jpg",
   "era-cold-war": "File:C-47s at Tempelhof Airport Berlin 1948.jpg",
   "era-gupta": "File:AJANTA CAVES - C.SHELARE (2).jpg",
-  "era-han": "File:Bronze horse with lead saddle, Han Dynasty.jpg",
+  "era-han": {
+    "file": "File:Bronze horse with lead saddle, Han Dynasty.jpg",
+    "fit": "contain"
+  },
   "era-inca": "File:Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 27.JPG",
   "era-indus": "File:Mohenjodaro - view of the stupa mound.JPG",
   "era-mali": "File:Djenne great mud mosque.jpg",
-  "era-maurya": "File:Sarnath capital.jpg",
-  "era-ming": "File:清康熙 景德鎮窯青花五倫圖煨瓷瓶-Vase with auspicious animals MET DP-14359-001.jpg",
+  "era-maurya": {
+    "file": "File:Sarnath capital.jpg",
+    "fit": "contain"
+  },
+  "era-ming": "File:A Seated Portrait of Ming Emperor Taizu.jpg",
   "era-mongol": "File:Temüjin proclaimed as Genghis Khan in 1206 Jami' al-tawarikh manuscript.jpg",
   "era-mughal": "File:Delhi fort.jpg",
   "era-old-kingdom": "File:Saqqara BW 5.jpg",
@@ -24,7 +30,10 @@
   "era-tang": "File:SancaiHorseTang7-8thCentury.JPG",
   "era-tokugawa": "File:Himeji castle in may 2015.jpg",
   "era-viking": "File:Osebergskipet 2016.jpg",
-  "evt-apollo11": "File:A Man on the Moon, AS11-40-5903 (cropped).jpg",
+  "evt-apollo11": {
+    "file": "File:A Man on the Moon, AS11-40-5903 (cropped).jpg",
+    "pos": "north"
+  },
   "evt-berlin-wall": "File:West and East Germans at the Brandenburg Gate in 1989.jpg",
   "evt-black-death": "File:The Triumph of Death by Pieter Bruegel the Elder.jpg",
   "evt-bronze-collapse": "File:Lion Gate - Mycenae by Joy of Museums.jpg",
@@ -69,7 +78,7 @@
   "inv-bicycle": "File:Draisine or Laufmaschine, around 1820. Archetype of the Bicycle. Pic 01.jpg",
   "inv-braille": "File:Reading Braille.jpg",
   "inv-bronze": "File:Mycenaean Type G Bronze Sword replica.png",
-  "inv-can-opener": "File:BullOpener.png",
+  "inv-can-opener": "File:Kitchen-Modern-Can-Opener.jpg",
   "inv-canned-food": "File:Museo do mar de Galicia - conservas antigas.jpg",
   "inv-cinema": "File:Sortieusinelumiere.jpg",
   "inv-compass": "File:Model Si Nan of Han Dynasty.jpg",
@@ -79,7 +88,7 @@
   "inv-crossbow": "File:Han crossbow trigger components.jpg",
   "inv-cuneiform": "File:P1150884 Louvre Uruk III tablette écriture précunéiforme AO19936 rwk.jpg",
   "inv-dynamite": "File:Nobels Extradynamit label.jpg",
-  "inv-eyeglasses": "File:AlbertusMagnus.jpg",
+  "inv-eyeglasses": "File:38 Ugo da San Caro.jpg",
   "inv-fax": "File:Pantelegrafo Caselli particolare Museo scienza e tecnologia Milano.jpg",
   "inv-flush-toilet": "File:Sir John Harington by Hieronimo Custodis.jpg",
   "inv-friction-match": "File:Phosphorus bottle pocket matches, 1828 - Joseph Allen Skinner Museum - DSC07746.JPG",
@@ -89,11 +98,17 @@
   "inv-gutenberg": "File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg",
   "inv-haber-bosch": "File:Fritz Haber.png",
   "inv-hindu-arabic-zero": "File:Bakhshali manuscript.jpg",
-  "inv-hot-air-balloon": "File:Montgolfier Balloon.JPG",
+  "inv-hot-air-balloon": {
+    "file": "File:Montgolfier Balloon.JPG",
+    "fit": "contain"
+  },
   "inv-indus-drains": "File:Dholavira1.JPG",
   "inv-insulin": "File:F. G. Banting 1923.jpg",
   "inv-integrated-circuit": "File:EPROM Microchip SuperMacro.jpg",
-  "inv-iphone": "File:IPhone First Generation 8GB (3677961514).jpg",
+  "inv-iphone": {
+    "file": "File:IPhone First Generation 8GB (3677961514).jpg",
+    "fit": "contain"
+  },
   "inv-jacquard": "File:Masson Mills WTM 10 Jacquard Card Cutter 5890.JPG",
   "inv-jet": "File:Ohain USAF He 178 page61.jpg",
   "inv-jikji": "File:Korean book-Jikji-Selected Teachings of Buddhist Sages and Seon Masters-1377.jpg",
@@ -174,7 +189,10 @@
   "ppl-aristotle": "File:Aristotle Altemps Inv8575.jpg",
   "ppl-babbage": "File:Charles Babbage - 1860.jpg",
   "ppl-beethoven": "File:Joseph Karl Stieler's Beethoven mit dem Manuskript der Missa solemnis.jpg",
-  "ppl-charlemagne": "File:Charlemagne denier Mayence 812 814.jpg",
+  "ppl-charlemagne": {
+    "file": "File:Charlemagne denier Mayence 812 814.jpg",
+    "fit": "contain"
+  },
   "ppl-cleopatra": "File:Cleopatra VII, dalla via appia tra ariccia e genzano, 40-30 ac ca. 01.JPG",
   "ppl-confucius": "File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China (cropped).jpg",
   "ppl-copernicus": "File:Nikolaus Kopernikus MOT.jpg",
@@ -204,7 +222,10 @@
   "ppl-mendel": "File:Gregor Mendel 2.jpg",
   "ppl-michelangelo": "File:Michelangelo Daniele da Volterra (dettaglio).jpg",
   "ppl-mozart": "File:The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg",
-  "ppl-murasaki": "File:Hyakuninisshu 057.jpg",
+  "ppl-murasaki": {
+    "file": "File:Hyakuninisshu 057.jpg",
+    "fit": "contain"
+  },
   "ppl-napoleon": "File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg",
   "ppl-newton": "File:Portrait of Sir Isaac Newton, 1689 (brightened).jpg",
   "ppl-nightingale": "File:Florence Nightingale (H Hering NPG x82368).jpg",

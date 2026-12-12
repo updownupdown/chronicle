@@ -230,8 +230,17 @@ async function build() {
     const src = await get(f.thumb, 'buffer');
     if (!src) continue;
     const portrait = f.height > f.width * 1.05;
-    const position = s.pos ?? (card.category === 'Person' || portrait ? 'north' : 'attention');
+    const position = s.pos ?? (portrait ? 'focus' : card.category === 'Person' ? 'north' : 'attention');
     const pipeline = sharp(src).rotate();
+    if (position === 'focus' && !s.trim && s.fit !== 'contain') {
+      // Tall pictures (portraits, statues): keep a 3:2 band centred a third of the way down,
+      // where a face usually sits, instead of the very top or the middle.
+      const meta = await sharp(src).metadata();
+      const boxH = Math.min(meta.height, Math.round((meta.width * H) / W));
+      const centre = meta.height * (s.focus ?? 0.33);
+      const top = Math.max(0, Math.min(meta.height - boxH, Math.round(centre - boxH / 2)));
+      pipeline.extract({ left: 0, top, width: meta.width, height: boxH });
+    }
     if (s.trim) {
       const meta = await sharp(src).metadata();
       const [l, t, r, b] = s.trim; // fractions of the image to keep: left, top, right, bottom
@@ -242,8 +251,16 @@ async function build() {
         height: Math.round(meta.height * (b - t)),
       });
     }
+    // fit 'contain' keeps a tall object whole on its own background colour (sampled from the top-left corner).
+    let background = { r: 255, g: 255, b: 255 };
+    if (s.fit === 'contain') {
+      const { data } = await sharp(src).extract({ left: 2, top: 2, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+      background = { r: data[0], g: data[1], b: data[2] };
+    }
     const out = await pipeline
-      .resize(W, H, { fit: 'cover', position: position === 'attention' ? sharp.strategy.attention : position })
+      .resize(W, H, s.fit === 'contain'
+        ? { fit: 'contain', background }
+        : { fit: 'cover', position: position === 'attention' ? sharp.strategy.attention : position === 'focus' ? 'centre' : position })
       .modulate({ saturation: 0.96 })
       .webp({ quality: 74, effort: 5 })
       .toBuffer();
