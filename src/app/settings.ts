@@ -36,6 +36,7 @@ export function openSettings(onProgressChanged: () => void) {
     const f = file.files?.[0];
     if (!f) return;
     const ok = importProgressJson(await f.text());
+    file.value = '';
     showToast(ok ? 'Progress loaded.' : 'That file isn’t a Chronicle progress file.');
     if (ok) onProgressChanged();
   });

@@ -59,9 +59,19 @@ export function isOngoing(item: HistoricalItem): boolean {
 export function formatSpanLabel(item: HistoricalItem): string {
   if (hasSpan(item)) {
     const end = isOngoing(item) ? 'today' : formatYear(item.spanEnd as number);
-    return `${formatYear(item.spanStart as number)} – ${end}`;
+    const circa = /^c\./.test(item.yearLabel ?? '') ? 'c. ' : '';
+    return `${circa}${formatYear(item.spanStart as number)} – ${end}`;
   }
   return formatItemDate(item);
+}
+
+/**
+ * The date to show where a card stands for its whole span (Overlap): its own label when
+ * that is already a range, otherwise the span, so a pyramid reads "c. 2,560 BC – today".
+ */
+export function formatRangeDate(item: HistoricalItem): string {
+  const own = formatItemDate(item);
+  return hasSpan(item) && !/[–-]/.test(own) ? formatSpanLabel(item) : own;
 }
 
 /** "61 years", "1 year", "4,500 years" for long stretches. */

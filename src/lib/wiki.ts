@@ -106,7 +106,12 @@ export function fetchArticle(slug: string): Promise<WikiArticle | null> {
         image: thumb?.source ? { url: thumb.source, width: thumb.width, height: thumb.height } : undefined,
       } satisfies WikiArticle;
     })
-    .catch(() => null);
+    .catch(() => null)
+    .then((a) => {
+      // A failed load (offline for a moment) is tried again next time.
+      if (!a) articleCache.delete(slug);
+      return a;
+    });
   articleCache.set(slug, p);
   return p;
 }
@@ -115,9 +120,10 @@ export function fetchArticle(slug: string): Promise<WikiArticle | null> {
 export function fetchMedia(slug: string): Promise<WikiMedia[]> {
   const cached = mediaCache.get(slug);
   if (cached) return cached;
-  const p = fetch(`${REST}/page/media-list/${encodeURIComponent(titleFromSlug(slug).replace(/ /g, '_'))}`)
+  const p: Promise<WikiMedia[]> = fetch(`${REST}/page/media-list/${encodeURIComponent(titleFromSlug(slug).replace(/ /g, '_'))}`)
     .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
+    .then((data): WikiMedia[] | null => {
+      if (!data) return null;
       const out: WikiMedia[] = [];
       const seen = new Set<string>();
       for (const it of data?.items ?? []) {
@@ -135,7 +141,11 @@ export function fetchMedia(slug: string): Promise<WikiMedia[]> {
       }
       return out;
     })
-    .catch(() => []);
+    .catch(() => null)
+    .then((m) => {
+      if (!m) mediaCache.delete(slug);
+      return m ?? [];
+    });
   mediaCache.set(slug, p);
   return p;
 }

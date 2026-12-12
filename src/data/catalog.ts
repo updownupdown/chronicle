@@ -6,6 +6,10 @@ import { PEOPLE } from './people';
 import { PLACES } from './places';
 import { MORE } from './more';
 import { META } from './meta';
+import { isOngoing, NOW_YEAR, randomShuffle } from '../lib/time';
+
+/** The year the card data was written; a span ending then means "still standing". */
+const DATA_YEAR = 2026;
 
 export const CATALOG: HistoricalItem[] = [
   ...INVENTIONS,
@@ -17,7 +21,9 @@ export const CATALOG: HistoricalItem[] = [
 ]
   .map((item) => {
     const meta = META[item.id];
-    return meta ? { ...item, place: item.place ?? meta.place, who: item.who ?? meta.who } : item;
+    const withMeta = meta ? { ...item, place: item.place ?? meta.place, who: item.who ?? meta.who } : item;
+    // The data marks things that still stand with the year it was written in; keep them running to the present.
+    return typeof withMeta.spanEnd === 'number' && withMeta.spanEnd >= DATA_YEAR ? { ...withMeta, spanEnd: Math.max(NOW_YEAR, withMeta.spanEnd) } : withMeta;
   })
   .sort((a, b) => a.year - b.year);
 
@@ -102,77 +108,144 @@ export function checkOverlap(a: HistoricalItem, b: HistoricalItem): {
   return { overlaps: false, overlapYears: 0, gapYears: start - end };
 }
 
-export function buildOverlapDeck(): OverlapQuestion[] {
-  const questions: OverlapQuestion[] = [];
+function overlapQuestion(a: HistoricalItem, b: HistoricalItem, prompt?: string): OverlapQuestion {
+  const res = checkOverlap(a, b);
+  return {
+    id: `ov-${a.id}-${b.id}`,
+    kind: 'overlap',
+    itemA: a,
+    itemB: b,
+    prompt: prompt ?? `Did ${a.title} overlap in time with ${b.title}?`,
+    answer: res.overlaps,
+    explanation: res.overlaps
+      ? `Yes! They overlapped for ${res.overlapYears === 0 ? 'the same year' : `~${res.overlapYears.toLocaleString()} years`}.`
+      : `No! They missed each other by ~${res.gapYears.toLocaleString()} years.`,
+  };
+}
 
+function closerQuestion(a: HistoricalItem, b: HistoricalItem, c: HistoricalItem, prompt?: string): OverlapQuestion {
+  const distB = Math.abs(a.year - b.year);
+  const distC = Math.abs(a.year - c.year);
+  return {
+    id: `cl-${a.id}-${b.id}-${c.id}`,
+    kind: 'closer',
+    itemA: a,
+    itemB: b,
+    itemC: c,
+    prompt: prompt ?? `Was ${a.title} closer in time to ${b.title} or ${c.title}?`,
+    answer: distB < distC,
+    explanation: `${a.title} was ${distB.toLocaleString()} years from ${b.title} vs. ${distC.toLocaleString()} years from ${c.title}.`,
+  };
+}
+
+function curatedQuestions(): OverlapQuestion[] {
+  const out: OverlapQuestion[] = [];
   for (const q of CURATED_OVERLAPS) {
     const a = ITEM_BY_ID[q.a];
     const b = ITEM_BY_ID[q.b];
+    const c = q.c ? ITEM_BY_ID[q.c] : undefined;
     if (!a || !b) continue;
+    if (q.kind === 'overlap') out.push(overlapQuestion(a, b, q.prompt));
+    else if (c) out.push(closerQuestion(a, b, c, q.prompt));
+  }
+  return out;
+}
 
-    if (q.kind === 'overlap') {
+let pairCache: { yes: OverlapQuestion[]; no: OverlapQuestion[] } | null = null;
+
+/**
+ * Pairs worth asking about, split by answer: spans that share only a short stretch
+ * (under 150 years, the surprising kind), and spans that miss each other by 10 to 280 years.
+ */
+function trickyPairs(): { yes: OverlapQuestion[]; no: OverlapQuestion[] } {
+  if (pairCache) return pairCache;
+  const yes: OverlapQuestion[] = [];
+  const no: OverlapQuestion[] = [];
+  for (let i = 0; i < SPAN_ITEMS.length; i++) {
+    for (let j = i + 1; j < SPAN_ITEMS.length; j++) {
+      const a = SPAN_ITEMS[i];
+      const b = SPAN_ITEMS[j];
+      if (isOngoing(a) && isOngoing(b)) continue;
       const res = checkOverlap(a, b);
-      const explain = res.overlaps
-        ? `Yes! They overlapped for ${res.overlapYears === 0 ? 'the same year' : `~${res.overlapYears.toLocaleString()} years`}.`
-        : `No! They missed each other by ~${res.gapYears.toLocaleString()} years.`;
-      questions.push({
-        id: `ov-${a.id}-${b.id}`,
-        kind: 'overlap',
-        itemA: a,
-        itemB: b,
-        prompt: q.prompt ?? `Did ${a.title} overlap with ${b.title}?`,
-        answer: res.overlaps,
-        explanation: explain,
-      });
-    } else if (q.c) {
-      const c = ITEM_BY_ID[q.c];
-      if (!c) continue;
-      const distB = Math.abs(a.year - b.year);
-      const distC = Math.abs(a.year - c.year);
-      const closerToB = distB < distC;
-      questions.push({
-        id: `cl-${a.id}-${b.id}-${c.id}`,
-        kind: 'closer',
-        itemA: a,
-        itemB: b,
-        itemC: c,
-        prompt: q.prompt ?? `Was ${a.title} closer in time to ${b.title} or ${c.title}?`,
-        answer: closerToB,
-        explanation: `${a.title} was ${distB.toLocaleString()} years from ${b.title} vs. ${distC.toLocaleString()} years from ${c.title}.`,
-      });
+      if (res.overlaps && res.overlapYears <= 150) yes.push(overlapQuestion(a, b));
+      else if (!res.overlaps && res.gapYears >= 10 && res.gapYears <= 280) no.push(overlapQuestion(a, b));
     }
   }
+  pairCache = { yes, no };
+  return pairCache;
+}
 
-  // Also add dynamic interesting span-vs-span pairs (within 350 years of each other so they're genuinely tricky!)
-  const used = new Set(questions.map((q) => q.id));
-  const pool = [...SPAN_ITEMS];
-  for (let i = 0; i < pool.length; i++) {
-    for (let j = i + 1; j < pool.length; j++) {
-      const a = pool[i];
-      const b = pool[j];
-      if (a.spanEnd === 2026 && b.spanEnd === 2026) continue; // skip two still-standing places
-      const key = `ov-${a.id}-${b.id}`;
-      if (used.has(key) || used.has(`ov-${b.id}-${a.id}`)) continue;
-      const res = checkOverlap(a, b);
-      // Keep tricky pairs: either overlap or miss by 10..280 years
-      if (res.overlaps || (res.gapYears >= 10 && res.gapYears <= 280)) {
-        if (questions.length < 60) {
-          used.add(key);
-          questions.push({
-            id: key,
-            kind: 'overlap',
-            itemA: a,
-            itemB: b,
-            prompt: `Did ${a.title} overlap in time with ${b.title}?`,
-            answer: res.overlaps,
-            explanation: res.overlaps
-              ? `Yes! They overlapped for ~${Math.max(1, res.overlapYears).toLocaleString()} years.`
-              : `No! They missed each other by ~${res.gapYears.toLocaleString()} years.`,
-          });
-        }
-      }
+/** A "closer in time" question from three moments (no spans, so each has one clear year). */
+function randomCloser(used: Set<string>): OverlapQuestion | null {
+  const points = CATALOG.filter((i) => typeof i.spanStart !== 'number' && !used.has(i.id));
+  for (let t = 0; t < 300; t++) {
+    const a = points[Math.floor(Math.random() * points.length)];
+    const before = points.filter((p) => p.year < a.year - 10 && p.year > a.year - 2500);
+    const after = points.filter((p) => p.year > a.year + 10 && p.year < a.year + 2500);
+    if (!before.length || !after.length) continue;
+    const b = before[Math.floor(Math.random() * before.length)];
+    const c = after[Math.floor(Math.random() * after.length)];
+    const dB = a.year - b.year;
+    const dC = c.year - a.year;
+    // Clear enough to answer, close enough to be interesting.
+    if (Math.max(dB, dC) / Math.min(dB, dC) < 1.35 || Math.max(dB, dC) / Math.min(dB, dC) > 4) continue;
+    return Math.random() < 0.5 ? closerQuestion(a, b, c) : closerQuestion(a, c, b);
+  }
+  return null;
+}
+
+/**
+ * One game of Overlap: a couple of hand-picked questions, one or two "closer in time"
+ * questions, and tricky pairs, with about as many Yes answers as No so guessing doesn't pay.
+ * No card appears twice in a game.
+ */
+export function buildOverlapRound(count: number): OverlapQuestion[] {
+  const used = new Set<string>();
+  const fits = (q: OverlapQuestion) => [q.itemA, q.itemB, q.itemC].every((it) => !it || !used.has(it.id));
+  const take = (q: OverlapQuestion) => [q.itemA, q.itemB, q.itemC].forEach((it) => it && used.add(it.id));
+  const out: OverlapQuestion[] = [];
+  const curated = randomShuffle(curatedQuestions());
+
+  const closers = Math.random() < 0.5 ? 1 : 2;
+  const overlaps = count - closers;
+  let yesLeft = Math.floor(overlaps / 2) + (overlaps % 2 && Math.random() < 0.5 ? 1 : 0);
+  let noLeft = overlaps - yesLeft;
+
+  // Hand-picked questions first (two at most), while they fit the Yes/No balance.
+  for (const q of curated.filter((x) => x.kind === 'overlap')) {
+    if (out.length >= 2) break;
+    if ((q.answer ? yesLeft : noLeft) <= 0 || !fits(q)) continue;
+    out.push(q);
+    take(q);
+    if (q.answer) yesLeft -= 1;
+    else noLeft -= 1;
+  }
+  const { yes, no } = trickyPairs();
+  for (const [pool, n] of [[randomShuffle(yes), yesLeft], [randomShuffle(no), noLeft]] as const) {
+    let left = n;
+    for (const q of pool) {
+      if (left <= 0) break;
+      if (!fits(q)) continue;
+      out.push(q);
+      take(q);
+      left -= 1;
     }
   }
-
-  return questions;
+  // Closer-in-time questions: a hand-picked one when it fits, otherwise a fresh one.
+  let closerLeft = closers;
+  for (const q of curated.filter((x) => x.kind === 'closer')) {
+    if (closerLeft <= 0) break;
+    if (Math.random() < 0.5 || !fits(q)) continue;
+    out.push(q);
+    take(q);
+    closerLeft -= 1;
+  }
+  while (closerLeft > 0) {
+    const q = randomCloser(used);
+    if (!q) break;
+    out.push(q);
+    take(q);
+    closerLeft -= 1;
+  }
+  return randomShuffle(out).slice(0, count);
 }

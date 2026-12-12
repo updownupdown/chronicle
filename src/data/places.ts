@@ -169,7 +169,7 @@ export const PLACES: HistoricalItem[] = [
     spanStart: 1096,
     spanEnd: 2026,
     coords: [51.75, -1.25],
-    clue: 'Oldest university in the English-speaking world, growing explosively after King Henry II barred English students from attending Paris in 1167.',
+    clue: 'Oldest university in the English-speaking world, growing explosively after King Henry II barred English students from attending the University of Paris.',
     hook: 'Lectures were already underway at Oxford 332 years BEFORE the Aztec Empire was founded and 354 years before Machu Picchu!',
     whyItMattered: 'Its collegiate tutorial system shaped global higher education and nurtured centuries of scientific and literary milestones.',
     wikiSlug: 'University_of_Oxford',

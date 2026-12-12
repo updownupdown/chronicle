@@ -1,9 +1,9 @@
 import type { HistoricalItem } from '../types';
-import { buildOverlapDeck, checkOverlap, getItemSpan, ITEM_BY_ID, type OverlapQuestion } from '../data/catalog';
+import { buildOverlapRound, checkOverlap, getItemSpan, ITEM_BY_ID, type OverlapQuestion } from '../data/catalog';
 import { animate, el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { outcomeFromTiming } from '../lib/progress';
-import { formatDuration, formatItemDate, formatYear, NOW_YEAR, randomShuffle, secondsSince } from '../lib/time';
+import { formatDuration, formatRangeDate, formatYear, NOW_YEAR, secondsSince } from '../lib/time';
 import { relatedHtml } from '../components/card';
 import { icon } from '../components/icons';
 import { CAT_COLOR, createLearn, openLearnSheet, timelineNames } from '../components/learn';
@@ -41,12 +41,12 @@ function showDate(c: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong'
   if (d) {
     d.hidden = false;
     d.className = `photo-date fade-in${state ? ` is-${state}` : ''}`;
-    d.innerHTML = `${state ? icon(state === 'right' ? 'check' : 'cross', 13) : ''}<span>${escapeHtml(formatItemDate(item))}</span>`;
+    d.innerHTML = `${state ? icon(state === 'right' ? 'check' : 'cross', 13) : ''}<span>${escapeHtml(formatRangeDate(item))}</span>`;
   }
   c.classList.add('is-open');
   c.classList.toggle('is-right', state === 'right');
   c.classList.toggle('is-wrong', state === 'wrong');
-  c.setAttribute('aria-label', `${item.title}, ${formatItemDate(item)}. Read about it.`);
+  c.setAttribute('aria-label', `${item.title}, ${formatRangeDate(item)}. Read about it.`);
 }
 
 const YES_SVG = '<svg width="48" height="30" viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="17" cy="15" r="12"/><circle cx="31" cy="15" r="12"/></svg>';
@@ -74,7 +74,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
   const head = modeHead('Overlap');
 
   function newGame() {
-    deck = randomShuffle(buildOverlapDeck()).slice(0, ROUNDS);
+    deck = buildOverlapRound(ROUNDS);
     index = 0;
     results = [];
     showQuestion(false);

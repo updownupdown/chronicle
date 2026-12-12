@@ -13,6 +13,8 @@ import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategor
 
 const ROUNDS = 5;
 const START: [number, number] = [1000, NOW_YEAR];
+/** Where the guess starts: a round year near the middle, not an odd one like 1513. */
+const START_GUESS = 1500;
 
 interface RoundResult {
   item: HistoricalItem;
@@ -71,7 +73,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     max: NOW_YEAR,
     lo: START[0],
     hi: START[1],
-    value: Math.round((START[0] + START[1]) / 2),
+    value: START_GUESS,
     label: 'Your guess for the year',
     onChange: (y) => {
       bigYear.innerHTML = bigYearHtml(y);
@@ -158,7 +160,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     play.hidden = false;
     tl.el.hidden = true;
     ctx.actions.set([{ label: 'Lock in', icon: 'lock', primary: true, onClick: lockIn }]);
-    slider.reset(START[0], START[1], Math.round((START[0] + START[1]) / 2));
+    slider.reset(START[0], START[1], START_GUESS);
     showLast();
     if (animateIn) {
       void animate(card, [{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], {

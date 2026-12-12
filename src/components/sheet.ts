@@ -7,6 +7,10 @@ export interface SheetHandle {
 }
 
 let openCount = 0;
+// Ids grow across reloads too, so an old entry left in history never looks newer than a fresh sheet.
+let nextId = Date.now();
+/** Open sheets, oldest first; only the top one answers Escape and the back gesture. */
+const stack: number[] = [];
 
 /**
  * Bottom sheet for deep dives and settings. Closes on the X, the backdrop,
@@ -34,14 +38,17 @@ export function openSheet(opts: { title: string; full?: boolean; onClose?: () =>
   });
 
   let closed = false;
-  const marker = { chronicleSheet: Date.now() };
+  const marker = { chronicleSheet: nextId++ };
+  stack.push(marker.chronicleSheet);
   history.pushState(marker, '');
+  const isTop = () => stack[stack.length - 1] === marker.chronicleSheet;
 
   const finish = () => {
     if (closed) return;
     closed = true;
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('popstate', onPop);
+    stack.splice(stack.indexOf(marker.chronicleSheet), 1);
     backdrop.classList.remove('is-open');
     sheet.classList.remove('is-open');
     openCount = Math.max(0, openCount - 1);
@@ -62,9 +69,13 @@ export function openSheet(opts: { title: string; full?: boolean; onClose?: () =>
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape' && isTop()) close();
   };
-  const onPop = () => finish();
+  // Going back closes the sheets opened after the history entry we land on, so the one below stays.
+  const onPop = () => {
+    const landed = (history.state as Partial<typeof marker> | null)?.chronicleSheet ?? 0;
+    if (marker.chronicleSheet > landed) finish();
+  };
 
   closeBtn.addEventListener('click', close);
   backdrop.addEventListener('click', close);

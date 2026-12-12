@@ -12,7 +12,7 @@ const LAST_CAT_KEY = 'chronicle_last_category';
 export function lastCategory(mode: string): PlayableCategory {
   try {
     const v = localStorage.getItem(`${LAST_CAT_KEY}_${mode}`);
-    if (v && (v === 'all' || ['Invention', 'Event', 'Person', 'Place'].includes(v))) return v as PlayableCategory;
+    if (v && (v === 'all' || ['Invention', 'Event', 'Person', 'Place', 'Era'].includes(v))) return v as PlayableCategory;
   } catch {
     /* ignore */
   }
@@ -64,7 +64,7 @@ export function modeHead(name: string): ModeHead {
 
 export function categoryChips(selected: PlayableCategory, onChange: (c: PlayableCategory) => void): HTMLElement {
   const wrap = el('div', { class: 'chips', role: 'group', 'aria-label': 'Which cards' });
-  const options: PlayableCategory[] = ['all', 'Invention', 'Event', 'Person', 'Place'];
+  const options: PlayableCategory[] = ['all', 'Invention', 'Event', 'Person', 'Place', 'Era'];
   for (const c of options) {
     const label = c === 'all' ? 'All cards' : CATEGORY_PLURAL[c];
     const b = el('button', {
