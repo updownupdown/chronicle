@@ -1,290 +1,305 @@
 {
- "era-abbasid": [
-  "Great Mosque of Samarra"
- ],
- "era-achaemenid": [
-  "Persepolis"
- ],
- "era-aztec": [
-  "Aztec sun stone"
- ],
- "era-byzantine": [
-  "Basilica of San Vitale"
- ],
- "era-classic-maya": [
-  "Tikal"
- ],
- "era-cold-war": [
-  "Brandenburg Gate"
- ],
- "era-gupta": [
-  "Ajanta Caves"
- ],
- "era-han": [
-  "Terracotta Army"
- ],
- "era-inca": [
-  "Saksaywaman"
- ],
- "era-indus": [
-  "Mohenjo-daro"
- ],
- "era-mali": [
-  "Great Mosque of Djenné"
- ],
- "era-maurya": [
-  "Lion Capital of Ashoka"
- ],
- "era-ming": [
-  "Ming dynasty porcelain",
-  "Blue and white pottery"
- ],
- "era-mongol": [
-  "Mongol Empire"
- ],
- "era-mughal": [
-  "Red Fort"
- ],
- "era-old-kingdom": [
-  "Giza pyramid complex"
- ],
- "era-olmec": [
-  "Olmec colossal heads"
- ],
- "era-ottoman": [
-  "File:Sultan_Ahmed_Mosque_Istanbul_Turkey_retouched.jpg",
-  "Blue Mosque, Istanbul"
- ],
- "era-qing": [
-  "Summer Palace"
- ],
- "era-roman-empire": [
-  "Pont du Gard"
- ],
- "era-roman-republic": [
-  "Roman Forum"
- ],
- "era-shang": [
-  "Houmuwu ding"
- ],
- "era-song": [
-  "Along the River During the Qingming Festival"
- ],
- "era-tang": [
-  "Sancai"
- ],
- "era-tokugawa": [
-  "Himeji Castle"
- ],
- "era-viking": [
-  "Oseberg Ship"
- ],
- "evt-black-death": [
-  "The Triumph of Death"
- ],
- "evt-bronze-collapse": [
-  "Lion Gate"
- ],
- "evt-columbus": [
-  "Santa María (ship)"
- ],
- "evt-fall-west-rome": [
-  "The Course of Empire (paintings)",
-  "Romulus Augustulus",
-  "Odoacer"
- ],
- "evt-human-genome": [
-  "Francis Collins"
- ],
- "evt-magellan": [
-  "Victoria (ship)"
- ],
- "evt-mammoths": [
-  "Woolly mammoth"
- ],
- "evt-olympics": [
-  "Olympia, Greece"
- ],
- "inv-anesthesia": [
-  "Ether Dome"
- ],
- "inv-arpanet": [
-  "Interface Message Processor",
-  "Interface Message Processor",
-  "Leonard Kleinrock"
- ],
- "inv-battery": [
-  "Voltaic pile"
- ],
- "inv-bronze": [
-  "Bronze Age sword"
- ],
- "inv-cinema": [
-  "Auguste and Louis Lumière",
-  "Workers Leaving the Lumière Factory"
- ],
- "inv-container": [
-  "Container ship"
- ],
- "inv-cuneiform": [
-  "Cuneiform"
- ],
- "inv-dynamite": [
-  "Alfred Nobel"
- ],
- "inv-eyeglasses": [
-  "Tommaso da Modena",
-  "History of glasses"
- ],
- "inv-fax": [
-  "Giovanni Caselli"
- ],
- "inv-flush-toilet": [
-  "John Harington (writer)",
-  "The Metamorphosis of Ajax"
- ],
- "inv-friction-match": [
-  "File:Matches_and_matchbox.jpg",
-  "Match"
- ],
- "inv-gps": [
-  "Global Positioning System"
- ],
- "inv-gutenberg": [
-  "File:Printing_press_reconstruction.jpg",
-  "Gutenberg Museum",
-  "Johannes Gutenberg",
-  "Gutenberg Bible"
- ],
- "inv-hindu-arabic-zero": [
-  "Bakhshali manuscript"
- ],
- "inv-hot-air-balloon": [
-  "Montgolfier brothers"
- ],
- "inv-insulin": [
-  "Frederick Banting"
- ],
- "inv-integrated-circuit": [
-  "Jack Kilby"
- ],
- "inv-iphone": [
-  "File:IPhone_2G_PSD_Mock.png",
-  "IPhone (1st generation)"
- ],
- "inv-jet": [
-  "Hans von Ohain"
- ],
- "inv-lighter": [
-  "File:Doebereiner_Feuerzeug.jpg",
-  "Döbereiner's lamp"
- ],
- "inv-lightning-rod": [
-  "Benjamin Franklin"
- ],
- "inv-lydian-coins": [
-  "Electrum"
- ],
- "inv-marine-chronometer": [
-  "John Harrison"
- ],
- "inv-mechanical-clock": [
-  "Salisbury Cathedral clock",
-  "Wells Cathedral clock",
-  "Verge escapement"
- ],
- "inv-microscope": [
-  "Antonie van Leeuwenhoek"
- ],
- "inv-paper": [
-  "Washi"
- ],
- "inv-papyrus": [
-  "Book of the Dead"
- ],
- "inv-pendulum-clock": [
-  "Christiaan Huygens"
- ],
- "inv-penicillin": [
-  "File:Penicillium_notatum.jpg",
-  "Penicillium chrysogenum"
- ],
- "inv-periodic-table": [
-  "Dmitri Mendeleev"
- ],
- "inv-phoenician-alphabet": [
-  "Ahiram sarcophagus"
- ],
- "inv-piano": [
-  "Bartolomeo Cristofori"
- ],
- "inv-polio-vaccine": [
-  "Jonas Salk"
- ],
- "inv-post-it": [
-  "File:Post-It_note_stack.jpg",
-  "Post-it Note"
- ],
- "inv-radar": [
-  "Chain Home"
- ],
- "inv-reactor": [
-  "Enrico Fermi"
- ],
- "inv-roman-concrete": [
-  "Pantheon, Rome"
- ],
- "inv-sliced-bread": [
-  "Sliced bread"
- ],
- "inv-smallpox-vaccine": [
-  "Edward Jenner"
- ],
- "inv-stainless-steel": [
-  "Harry Brearley"
- ],
- "inv-telescope": [
-  "Galileo's telescope"
- ],
- "inv-television": [
-  "Mechanical television"
- ],
- "inv-toothbrush": [
-  "File:Toothbrush_collection.jpg",
-  "Tooth brushing"
- ],
- "inv-wheel": [
-  "Standard of Ur"
- ],
- "inv-www": [
-  "NeXTcube"
- ],
- "inv-xrays": [
-  "Wilhelm Röntgen",
-  "Hand mit Ringen"
- ],
- "inv-zipper": [
-  "File:Zipper_animated.jpg"
- ],
- "plc-eiffel": [
-  "File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
-  "Eiffel Tower"
- ],
- "plc-harvard": [
-  "Harvard Yard"
- ],
- "plc-oxford": [
-  "File:Radcliffe_Camera,_Oxford_-_Oct_2006.jpg",
-  "Radcliffe Camera"
- ],
- "plc-panama": [
-  "File:Panama_Canal_Gatun_Locks.jpg",
-  "Panama Canal"
- ],
- "ppl-hypatia": [
-  "The School of Athens"
- ],
- "ppl-murasaki": [
-  "Genji Monogatari Emaki"
- ]
+  "era-abbasid": [
+    "Great Mosque of Samarra"
+  ],
+  "era-achaemenid": [
+    "Persepolis"
+  ],
+  "era-aztec": [
+    "Aztec sun stone"
+  ],
+  "era-byzantine": [
+    "Basilica of San Vitale"
+  ],
+  "era-classic-maya": [
+    "Tikal"
+  ],
+  "era-cold-war": [
+    "Brandenburg Gate"
+  ],
+  "era-gupta": [
+    "Ajanta Caves"
+  ],
+  "era-han": [
+    "Terracotta Army"
+  ],
+  "era-inca": [
+    "Saksaywaman"
+  ],
+  "era-indus": [
+    "Mohenjo-daro"
+  ],
+  "era-mali": [
+    "Great Mosque of Djenné"
+  ],
+  "era-maurya": [
+    "Lion Capital of Ashoka"
+  ],
+  "era-ming": [
+    "Ming dynasty porcelain",
+    "Blue and white pottery"
+  ],
+  "era-mongol": [
+    "Mongol Empire"
+  ],
+  "era-mughal": [
+    "Red Fort"
+  ],
+  "era-old-kingdom": [
+    "Giza pyramid complex"
+  ],
+  "era-olmec": [
+    "Olmec colossal heads"
+  ],
+  "era-ottoman": [
+    "File:Sultan_Ahmed_Mosque_Istanbul_Turkey_retouched.jpg",
+    "Blue Mosque, Istanbul"
+  ],
+  "era-qing": [
+    "Summer Palace"
+  ],
+  "era-roman-empire": [
+    "Pont du Gard"
+  ],
+  "era-roman-republic": [
+    "Roman Forum"
+  ],
+  "era-shang": [
+    "Houmuwu ding"
+  ],
+  "era-song": [
+    "Along the River During the Qingming Festival"
+  ],
+  "era-tang": [
+    "Sancai"
+  ],
+  "era-tokugawa": [
+    "Himeji Castle"
+  ],
+  "era-viking": [
+    "Oseberg Ship"
+  ],
+  "evt-black-death": [
+    "The Triumph of Death"
+  ],
+  "evt-bronze-collapse": [
+    "Lion Gate"
+  ],
+  "evt-columbus": [
+    "Santa María (ship)"
+  ],
+  "evt-fall-west-rome": [
+    "The Course of Empire (paintings)",
+    "Romulus Augustulus",
+    "Odoacer"
+  ],
+  "evt-human-genome": [
+    "Francis Collins"
+  ],
+  "evt-magellan": [
+    "Victoria (ship)"
+  ],
+  "evt-mammoths": [
+    "Woolly mammoth"
+  ],
+  "evt-olympics": [
+    "Olympia, Greece"
+  ],
+  "inv-anesthesia": [
+    "Ether Dome"
+  ],
+  "inv-arpanet": [
+    "Interface Message Processor",
+    "Interface Message Processor",
+    "Leonard Kleinrock"
+  ],
+  "inv-battery": [
+    "Voltaic pile"
+  ],
+  "inv-bronze": [
+    "Bronze Age sword"
+  ],
+  "inv-cinema": [
+    "Auguste and Louis Lumière",
+    "Workers Leaving the Lumière Factory"
+  ],
+  "inv-container": [
+    "Container ship"
+  ],
+  "inv-cuneiform": [
+    "Cuneiform"
+  ],
+  "inv-dynamite": [
+    "Alfred Nobel"
+  ],
+  "inv-eyeglasses": [
+    "Tommaso da Modena",
+    "History of glasses"
+  ],
+  "inv-fax": [
+    "Giovanni Caselli"
+  ],
+  "inv-flush-toilet": [
+    "John Harington (writer)",
+    "The Metamorphosis of Ajax"
+  ],
+  "inv-friction-match": [
+    "File:Matches_and_matchbox.jpg",
+    "Match"
+  ],
+  "inv-gps": [
+    "Global Positioning System"
+  ],
+  "inv-gutenberg": [
+    "File:Printing_press_reconstruction.jpg",
+    "Gutenberg Museum",
+    "Johannes Gutenberg",
+    "Gutenberg Bible"
+  ],
+  "inv-hindu-arabic-zero": [
+    "Bakhshali manuscript"
+  ],
+  "inv-hot-air-balloon": [
+    "Montgolfier brothers"
+  ],
+  "inv-insulin": [
+    "Frederick Banting"
+  ],
+  "inv-integrated-circuit": [
+    "Jack Kilby"
+  ],
+  "inv-iphone": [
+    "File:IPhone_2G_PSD_Mock.png",
+    "IPhone (1st generation)"
+  ],
+  "inv-jet": [
+    "Hans von Ohain"
+  ],
+  "inv-lighter": [
+    "File:Doebereiner_Feuerzeug.jpg",
+    "Döbereiner's lamp"
+  ],
+  "inv-lightning-rod": [
+    "Benjamin Franklin"
+  ],
+  "inv-lydian-coins": [
+    "Lydian lion",
+    "Croeseid",
+    "Electrum"
+  ],
+  "inv-marine-chronometer": [
+    "John Harrison"
+  ],
+  "inv-mechanical-clock": [
+    "Salisbury Cathedral clock",
+    "Wells Cathedral clock",
+    "Verge escapement"
+  ],
+  "inv-microscope": [
+    "Antonie van Leeuwenhoek"
+  ],
+  "inv-paper": [
+    "Washi"
+  ],
+  "inv-papyrus": [
+    "Book of the Dead"
+  ],
+  "inv-pendulum-clock": [
+    "Christiaan Huygens"
+  ],
+  "inv-penicillin": [
+    "File:Penicillium_notatum.jpg",
+    "Penicillium chrysogenum"
+  ],
+  "inv-periodic-table": [
+    "Dmitri Mendeleev"
+  ],
+  "inv-phoenician-alphabet": [
+    "Ahiram sarcophagus"
+  ],
+  "inv-piano": [
+    "Bartolomeo Cristofori"
+  ],
+  "inv-polio-vaccine": [
+    "Jonas Salk"
+  ],
+  "inv-post-it": [
+    "File:Post-It_note_stack.jpg",
+    "Post-it Note"
+  ],
+  "inv-radar": [
+    "Chain Home"
+  ],
+  "inv-reactor": [
+    "Enrico Fermi"
+  ],
+  "inv-roman-concrete": [
+    "Pantheon, Rome"
+  ],
+  "inv-sliced-bread": [
+    "Sliced bread"
+  ],
+  "inv-smallpox-vaccine": [
+    "Edward Jenner"
+  ],
+  "inv-stainless-steel": [
+    "Harry Brearley"
+  ],
+  "inv-telescope": [
+    "Galileo's telescope"
+  ],
+  "inv-television": [
+    "Mechanical television"
+  ],
+  "inv-toothbrush": [
+    "File:Toothbrush_collection.jpg",
+    "Tooth brushing"
+  ],
+  "inv-wheel": [
+    "Standard of Ur"
+  ],
+  "inv-www": [
+    "NeXTcube"
+  ],
+  "inv-xrays": [
+    "Wilhelm Röntgen",
+    "Hand mit Ringen"
+  ],
+  "inv-zipper": [
+    "File:Zipper_animated.jpg"
+  ],
+  "plc-eiffel": [
+    "File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+    "Eiffel Tower"
+  ],
+  "plc-harvard": [
+    "Harvard Yard"
+  ],
+  "plc-oxford": [
+    "File:Radcliffe_Camera,_Oxford_-_Oct_2006.jpg",
+    "Radcliffe Camera"
+  ],
+  "plc-panama": [
+    "File:Panama_Canal_Gatun_Locks.jpg",
+    "Panama Canal"
+  ],
+  "ppl-hypatia": [
+    "The School of Athens"
+  ],
+  "ppl-murasaki": [
+    "Genji Monogatari Emaki"
+  ],
+  "inv-glass": [
+    "Core-formed glass",
+    "Glass in Ancient Egypt",
+    "History of glass"
+  ],
+  "inv-seismoscope": [
+    "Zhang Heng",
+    "Seismometer"
+  ],
+  "evt-krakatoa": [
+    "1883 eruption of Krakatoa",
+    "File:Krakatoa eruption lithograph.jpg"
+  ]
 }
