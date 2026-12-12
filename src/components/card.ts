@@ -87,7 +87,7 @@ export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null
   const mark = state ? icon(state === 'right' ? 'check' : 'cross', 14) : '';
   return `
     <span class="tl-photo">${artHtml(item, { alt: false })}<span class="tl-fade"></span><span class="tl-name">${escapeHtml(item.title)}</span></span>
-    <span class="tl-tick" aria-hidden="true"></span>
+    <span class="tl-stem" aria-hidden="true"></span>
     <span class="tl-year">${mark}${escapeHtml(formatYearShort(item.year))}</span>`;
 }
 

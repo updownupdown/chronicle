@@ -28,7 +28,7 @@ function promptFor(q: OverlapQuestion): string {
 function photoCard(item: HistoricalItem, side: 'left' | 'right' | 'solo'): HTMLButtonElement {
   const b = el('button', {
     type: 'button',
-    class: `photo-card is-${side}`,
+    class: `photo-card side-${side}`,
     'data-item': item.id,
     html: `${artHtml(item, { alt: false })}<span class="photo-fade"></span><span class="photo-text"><span class="photo-date" hidden></span><span class="photo-name">${escapeHtml(item.title)}</span></span>`,
   });

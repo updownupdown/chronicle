@@ -865,25 +865,6 @@ p {
   50% { transform: translateY(4px); }
 }
 
-.learn-hero {
-  position: relative;
-  margin: 0 -16px;
-  background: var(--surface-2);
-}
-
-.learn-hero img,
-.learn-hero svg {
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-}
-
-.learn-hero.is-portrait img {
-  max-height: 340px;
-  object-fit: contain;
-  background: var(--bg-deep);
-}
-
 .learn-hero figcaption,
 .credit {
   font-size: 1rem;
@@ -1457,12 +1438,6 @@ p {
 
   .mini {
     width: 148px;
-  }
-
-  .learn-hero {
-    margin: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
   }
 
   .map {

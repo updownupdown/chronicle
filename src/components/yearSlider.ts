@@ -1,5 +1,5 @@
 import { el, prefersReducedMotion } from '../lib/dom';
-import { formatYearShort } from '../lib/time';
+import { NOW_YEAR, formatYearShort } from '../lib/time';
 import { icon } from './icons';
 
 export interface YearSliderOptions {
@@ -249,14 +249,18 @@ export class YearSlider {
     this.edgeL.disabled = this.lo <= this.opts.min;
     this.edgeR.disabled = this.hi >= this.opts.max;
 
-    // Year labels at round numbers, about one every 80px.
+    // The two ends of the range, plus round numbers in between, about one every 90px.
     const span = this.hi - this.lo;
-    const step = niceStep(span, Math.max(2, Math.floor(w / 80)));
+    const step = niceStep(span, Math.max(2, Math.floor(w / 90)));
     const first = Math.ceil(this.lo / step) * step;
-    const parts: string[] = [];
+    const endLabel = (y: number) => (y >= NOW_YEAR ? 'Now' : formatYearShort(Math.round(y)));
+    const parts: string[] = [
+      `<span class="is-start" style="left:0">${endLabel(this.lo)}</span>`,
+      `<span class="is-end" style="left:${w}px">${endLabel(this.hi)}</span>`,
+    ];
     for (let y = first; y <= this.hi + 1e-6; y += step) {
       const px = this.xFor(y);
-      if (px < 12 || px > w - 12) continue;
+      if (px < 52 || px > w - 52) continue;
       parts.push(`<span style="left:${px.toFixed(1)}px">${formatYearShort(y)}</span>`);
     }
     this.labels.innerHTML = parts.join('');

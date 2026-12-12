@@ -302,12 +302,15 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const gapEl = gaps()[idx];
     const tl = makeCard(item);
     const newGap = makeGap();
-    const { open } = metrics();
     const cardRect = card.getBoundingClientRect();
+    const slot = gapEl.getBoundingClientRect();
+    const slotCenter = slot.left + slot.width / 2;
     still(() => {
       gapEl.after(tl, newGap);
       applyOpen(null);
-      rail.scrollLeft += open;
+      // Measure rather than assume, so the new card lands exactly where the slot was.
+      const r = tl.getBoundingClientRect();
+      rail.scrollLeft += r.left + r.width / 2 - slotCenter;
     });
     const to = tl.getBoundingClientRect();
     const dy = cardRect.top + cardRect.height / 2 - (to.top + to.height / 2);
