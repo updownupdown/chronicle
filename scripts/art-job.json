@@ -1,1 +1,1 @@
-{"mode": "verify", "only": "b03.txt,b04.txt,b05.txt,b06.txt,b07.txt,b08.txt,b09.txt,b10.txt"}
+{"mode":"verify-build","only":""}
