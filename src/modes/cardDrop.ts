@@ -276,7 +276,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     learnSlot.innerHTML = '';
     learnSlot.append(learnMore([item]));
     const last = deck.length === 0;
-    ctx.actions.set([{ label: last ? 'See results' : 'Next card', primary: true, onClick: () => void goNext() }]);
+    ctx.actions.set([{ label: last ? 'See results' : 'Next card', icon: 'arrowRight', dark: true, onClick: () => void goNext() }]);
   }
 
   async function goNext() {

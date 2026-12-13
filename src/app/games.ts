@@ -32,7 +32,7 @@ export const GAMES: GameDef[] = [
   { id: 'six', name: 'Daily six', line: 'Six moments, one order', color: '#3A3F98', icon: 'gSix', load: () => import('../modes/dailySix').then((m) => m.mountDailySix) },
   { id: 'drop', name: 'Card Drop', line: 'Put cards on the timeline', color: '#D9482B', icon: 'gDrop', load: () => import('../modes/cardDrop').then((m) => m.mountCardDrop) },
   { id: 'pin', name: 'Pin the Year', line: 'Guess the exact year', color: '#2D5BD0', icon: 'gPin', load: () => import('../modes/pinYear').then((m) => m.mountPinYear) },
-  { id: 'overlap', name: 'Overlap', line: 'Did their times meet?', color: '#8B3FA6', icon: 'gOverlap', load: () => import('../modes/overlap').then((m) => m.mountOverlap) },
+  { id: 'overlap', name: 'Overlap', line: 'Overlaps and near misses in time', color: '#8B3FA6', icon: 'gOverlap', load: () => import('../modes/overlap').then((m) => m.mountOverlap) },
   { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', load: () => import('../modes/where').then((m) => m.mountWhere) },
   { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', load: () => import('../modes/whichEra').then((m) => m.mountWhichEra) },
   { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', load: () => import('../modes/beforeAfter').then((m) => m.mountBeforeAfter) },
