@@ -256,7 +256,7 @@
   "era-aksum": "File:Aksum obelisk.jpg",
   "plc-meroe": "File:Meroe N6.JPG",
   "plc-djinguereber": "File:Djinguereber in Timbuktu.jpg",
-  "era-songhai": "File:Askia.jpg",
+  "era-songhai": "File:2007 Sankore Mosque Timbuktu 02.jpg",
   "ppl-nzinga": "File:Ann Zingha.jpg",
   "evt-adwa": "File:Prisoner-Adwa.jpg",
   "ppl-maathai": {
@@ -264,7 +264,7 @@
     "focus": 0.47
   },
   "evt-sa-election": {
-    "file": "File:Nelson Mandela 1994.jpg",
+    "file": "File:Uniegebou.jpg",
     "focus": 0.45
   },
   "ppl-ashoka": "File:Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway.jpg",
@@ -279,5 +279,20 @@
   "era-renaissance": "File:Sunset over florence 1.jpg",
   "era-industrial": "File:Powerloom weaving in 1835.jpg",
   "plc-lalibela": "File:Lalibela, san giorgio, esterno 24.jpg",
-  "evt-partition": "File:Jawaharlal Nehru delivering his \"tryst with destiny\" speech.jpg"
+  "evt-partition": "File:Jawaharlal Nehru delivering his \"tryst with destiny\" speech.jpg",
+  "xi-roman-aqueduct": "File:Aqueduct of Segovia 01.jpg",
+  "xi-calculus": "File:Leibniz-Acta-1684-NovaMethodus.jpg",
+  "xi-lithography": "File:Luigi Verardi after Dominico Ferri - Gaetano Donizetti - Carrefour de St Jean et Paul. Dans l'Opéra Marino Faliero.jpg",
+  "xi-xerography": "File:Fuji Xerox Document Centre 505 and Taiwan Xerox Walk-In 120D at ROC National Central Library 20101211.jpg",
+  "xi-3d-printing": "File:3DBenchy created using color mixing on an FDM printer.jpg",
+  "xi-hydroelectricity": "File:Hidroelektrana na Đetinji 01.jpg",
+  "xe-hundred-years-war": "File:Battle of crecy froissart.jpg",
+  "xe-south-east-asia-campaign-of-rajendra-i": "File:GangaiKonda Cholapuram(Front View).JPG",
+  "xe-zulu-kingdom": "File:Zulu Culture, KwaZulu-Natal, South Africa (20325329170).jpg",
+  "xe-long-march": "File:Luding bridge.jpg",
+  "xe-nuremberg-trials": "File:Defendants in the dock at nuremberg trials.jpg",
+  "xe-internal-resistance-to-apartheid": "File:Drakenstein prison 5.jpg",
+  "xe-division-of-korea": "File:Panmunjeom DMZ.png",
+  "xe-things-fall-apart": "File:Igbo family in traditional attire.jpg",
+  "xe-nineteen-eighty-four": "File:Senate House, University of London.jpg"
 }
