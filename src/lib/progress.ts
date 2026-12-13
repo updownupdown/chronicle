@@ -3,40 +3,13 @@ import type { Category, HistoricalItem } from '../types';
 import { CATALOG } from '../data/catalog';
 
 const STORAGE_KEY = 'chronicle_progress_v1';
-const DAYS_KEY = 'chronicle_play_days';
-
-function dayKey(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** Older versions kept a list of days played for a day streak. Streaks are gone, so the list is cleared. */
+try {
+  localStorage.removeItem('chronicle_play_days');
+} catch {
+  /* ignore */
 }
 
-/** Note that the player played today. Kept as a short list of local dates. */
-function markPlayedToday(): void {
-  try {
-    const days = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
-    days.add(dayKey(new Date()));
-    localStorage.setItem(DAYS_KEY, JSON.stringify([...days].sort().slice(-400)));
-  } catch {
-    /* ignore */
-  }
-}
-
-/** Days played in a row, counting today, or up to yesterday if today has no play yet. */
-export function getDayStreak(): number {
-  let days: Set<string>;
-  try {
-    days = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
-  } catch {
-    return 0;
-  }
-  const d = new Date();
-  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (days.has(dayKey(d))) {
-    n += 1;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
-}
 const COLLECT_STREAK_TARGET = 3;
 
 /**
@@ -189,7 +162,6 @@ export function recordPlayResult(itemId: string, outcome: PlayOutcome, correct =
   };
   store.totalPlays += 1;
   saveProgress(store);
-  markPlayedToday();
 
   return {
     streak,
@@ -318,33 +290,22 @@ export function getCollectedItems(): HistoricalItem[] {
 }
 
 export function exportProgressJson(): string {
-  let days: string[] = [];
-  try {
-    days = JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[];
-  } catch {
-    /* ignore */
-  }
   let gameStats: unknown = {};
   try {
     gameStats = JSON.parse(localStorage.getItem('chronicle_game_stats') ?? '{}');
   } catch {
     /* ignore */
   }
-  return JSON.stringify({ ...loadProgress(), playDays: days, gameStats }, null, 2);
+  return JSON.stringify({ ...loadProgress(), gameStats }, null, 2);
 }
 
 export function importProgressJson(raw: string): boolean {
   try {
-    const parsed = JSON.parse(raw) as Partial<ProgressStore> & { playDays?: unknown; gameStats?: unknown };
+    const parsed = JSON.parse(raw) as Partial<ProgressStore> & { gameStats?: unknown };
     if (!parsed || typeof parsed.records !== 'object' || parsed.records === null) return false;
     // Every record needs a memory card, or loading it later would throw and lose everything.
     for (const rec of Object.values(parsed.records)) {
       if (!rec || typeof rec !== 'object' || !rec.card || Number.isNaN(new Date(rec.card.due).getTime())) return false;
-    }
-    if (Array.isArray(parsed.playDays)) {
-      const mine = new Set<string>(JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as string[]);
-      for (const d of parsed.playDays) if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) mine.add(d);
-      localStorage.setItem(DAYS_KEY, JSON.stringify([...mine].sort().slice(-400)));
     }
     if (parsed.gameStats && typeof parsed.gameStats === 'object' && !Array.isArray(parsed.gameStats)) {
       localStorage.setItem('chronicle_game_stats', JSON.stringify(parsed.gameStats));
@@ -365,7 +326,6 @@ export function resetAllProgress(): void {
   const settings = getSettings();
   saveProgress({ version: 1, records: {}, settings, totalPlays: 0 });
   try {
-    localStorage.removeItem(DAYS_KEY);
     localStorage.removeItem('chronicle_game_stats');
     localStorage.removeItem('chronicle_daily_six');
   } catch {

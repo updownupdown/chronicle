@@ -1,12 +1,12 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/outfit';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/gallery.css';
 import './styles/games.css';
 import './styles/r10.css';
+import './styles/r11.css';
 import { el } from './lib/dom';
-import { getCollectionStats, getDayStreak } from './lib/progress';
+import { getCollectionStats } from './lib/progress';
 import { icon, logoSvg, type IconName } from './components/icons';
 import { ActionBar, ModeActions, type ModeContext, type ModeHandle } from './components/shell';
 import { mountCollection } from './modes/collection';
@@ -14,6 +14,7 @@ import { mountHome } from './modes/home';
 import { mountRiver } from './modes/river';
 import { openSettings } from './app/settings';
 import { applyAccent, GAME_BY_ID, type GameId } from './app/games';
+import { checkOnLaunch } from './lib/update';
 
 type Tab = 'home' | 'explore' | 'progress';
 type Route = Tab | `game:${GameId}`;
@@ -29,6 +30,11 @@ const ROUTE_KEY = 'chronicle_route';
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
+    void checkOnLaunch();
+  });
+  // A PWA left open in the background counts as launched again when it comes back.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void checkOnLaunch();
   });
 }
 
@@ -38,11 +44,10 @@ const backBtn = el('button', { type: 'button', class: 'round-btn back-btn', 'ari
 const brand = el('span', { class: 'top-brand', html: logoSvg(26) });
 const gameDot = el('span', { class: 'game-dot', 'aria-hidden': 'true' });
 const title = el('h1', { class: 'page-title', text: 'Chronicle' });
-const streakCoin = el('span', { class: 'coin', role: 'img' });
 const topbar = el(
   'header',
   { class: 'topbar' },
-  el('div', { class: 'topbar-inner' }, el('div', { class: 'topbar-title' }, backBtn, brand, gameDot, title), el('div', { class: 'topbar-tools' }, streakCoin, settingsBtn))
+  el('div', { class: 'topbar-inner' }, el('div', { class: 'topbar-title' }, backBtn, brand, gameDot, title), el('div', { class: 'topbar-tools' }, settingsBtn))
 );
 const stage = el('main', { class: 'stage', id: 'main' });
 const actions = new ActionBar();
@@ -81,11 +86,6 @@ let current: Screen | null = null;
 let pushedFromHome = false;
 
 function updateCount() {
-  const days = getDayStreak();
-  streakCoin.innerHTML = `${icon('flame', 17)}<span>${days}</span>`;
-  streakCoin.setAttribute('aria-label', `${days} ${days === 1 ? 'day' : 'days'} in a row`);
-  streakCoin.title = `${days} ${days === 1 ? 'day' : 'days'} in a row`;
-  streakCoin.classList.toggle('is-cold', days === 0);
   const { collectedCount } = getCollectionStats();
   const badge = nav.querySelector<HTMLElement>('[data-count]');
   if (badge) {

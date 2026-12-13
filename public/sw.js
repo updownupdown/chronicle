@@ -27,6 +27,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The update check must always ask the site, and its answers are not worth keeping.
+  if (url.pathname.endsWith('/version.json')) return;
 
   const immutable = url.pathname.includes('/assets/') || url.pathname.includes('/art/') || url.pathname.endsWith('world.json');
   if (immutable) {

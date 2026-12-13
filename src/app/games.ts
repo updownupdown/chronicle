@@ -46,7 +46,7 @@ export const GAMES: GameDef[] = [
   { id: 'overlap', name: 'Overlap', line: 'Did their times meet?', color: '#8B3FA6', icon: 'gOverlap', mount: mountOverlap },
   { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', mount: mountWhere },
   { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', mount: mountWhichEra },
-  { id: 'beforeafter', name: 'Before or after', line: 'Keep the streak going', color: '#C0315B', icon: 'gBeforeAfter', mount: mountBeforeAfter, bestLabel: (b) => `Best ${b} in a row` },
+  { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', mount: mountBeforeAfter, bestLabel: (b) => `Best ${b} in a row` },
   { id: 'alive', name: 'Who was alive', line: 'Who lived in that year?', color: '#2F7D3A', icon: 'gAlive', mount: mountAlive },
   { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', mount: mountOddOne },
   { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', mount: mountYearsApart },

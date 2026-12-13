@@ -61,16 +61,31 @@ export function mountRiver(ctx: ModeContext): ModeHandle {
 
   const search = el('input', { type: 'search', class: 'river-search', placeholder: 'Search cards', 'aria-label': 'Search cards' }) as HTMLInputElement;
   const searchWrap = el('label', { class: 'river-search-wrap', html: icon('search', 18) }, search);
+  const filterBtn = el('button', { type: 'button', class: 'river-filter-btn', 'aria-expanded': 'false', 'aria-controls': 'river-filters', html: `${icon('sliders', 18)}<span>Filters</span><span class="river-filter-n" hidden></span>` });
   const kindChips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Kind' });
   const regionSel = el('select', { class: 'river-region', 'aria-label': 'Region' }) as HTMLSelectElement;
   regionSel.innerHTML = REGIONS.map((r) => `<option value="${r.r}">${escapeHtml(r.label)}</option>`).join('');
   const collectedBtn = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', html: `${icon('star', 15)}<span>Collected</span>` });
   const count = el('p', { class: 'river-count muted' });
-  const controls = el('div', { class: 'river-controls' }, searchWrap, kindChips, el('div', { class: 'river-row' }, regionSel, collectedBtn), count);
+  const filters = el('div', { class: 'river-filters', id: 'river-filters', hidden: '' }, kindChips, el('div', { class: 'river-row' }, regionSel, collectedBtn), count);
+  /** The dates you can jump to, one per section; the one in view is marked and kept in sight. */
+  const dates = el('div', { class: 'river-dates', role: 'navigation', 'aria-label': 'Jump to a time' });
+  const bar = el('div', { class: 'river-bar' }, el('div', { class: 'river-bar-row' }, searchWrap, filterBtn), filters, dates);
   const list = el('div', { class: 'river-list' });
-  const scrub = el('div', { class: 'river-scrub', 'aria-hidden': 'true' });
-  const bubble = el('div', { class: 'river-bubble', 'aria-hidden': 'true' });
-  root.append(controls, list, scrub, bubble);
+  root.append(bar, list);
+
+  filterBtn.addEventListener('click', () => {
+    const open = filters.hidden;
+    filters.hidden = !open;
+    filterBtn.setAttribute('aria-expanded', String(open));
+  });
+  const markFilters = () => {
+    const n = (kind !== 'all' ? 1 : 0) + (region !== 'all' ? 1 : 0) + (onlyCollected ? 1 : 0);
+    const badge = filterBtn.querySelector<HTMLElement>('.river-filter-n')!;
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
+    filterBtn.classList.toggle('is-on', n > 0);
+  };
 
   for (const k of KINDS) {
     const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(k.k === kind), html: `${k.k === 'all' ? '' : icon(CATEGORY_ICON[k.k], 15)}<span>${k.label}</span>` });
@@ -108,6 +123,7 @@ export function mountRiver(ctx: ModeContext): ModeHandle {
   let sections: Array<{ node: HTMLElement; label: string; short: string }> = [];
 
   function render() {
+    markFilters();
     const records = loadProgress().records;
     const isCollected = (id: string) => !!records[id]?.collected;
     const items = CATALOG.filter(
@@ -153,46 +169,53 @@ export function mountRiver(ctx: ModeContext): ModeHandle {
           .join('')
       : `<p class="river-empty muted">No cards match. Try fewer filters.</p>`;
     sections = [...list.querySelectorAll<HTMLElement>('.river-sec')].map((node) => ({ node, label: node.querySelector('.river-h span')!.textContent ?? '', short: node.dataset.short ?? '' }));
-    drawScrub();
+    drawDates();
   }
 
-  /** The scrubber down the right edge: a mark per section, drag to jump through time. */
-  function drawScrub() {
-    const n = sections.length;
-    scrub.hidden = n < 4;
-    const step = Math.max(1, Math.ceil(n / 9));
-    scrub.innerHTML = sections
-      .map((s, i) => (i % step === 0 || i === n - 1 ? `<span class="scrub-tick" style="top:${((i / Math.max(1, n - 1)) * 100).toFixed(2)}%">${escapeHtml(s.short)}</span>` : ''))
-      .join('');
+  function drawDates() {
+    dates.hidden = sections.length < 2;
+    dates.innerHTML = sections.map((s, i) => `<button type="button" class="river-date-chip" data-i="${i}" aria-label="${escapeHtml(s.label)}">${escapeHtml(s.short)}</button>`).join('');
+    active = -1;
+    markActive();
   }
 
-  let dragging = false;
-  const jump = (clientY: number) => {
-    const r = scrub.getBoundingClientRect();
-    const f = Math.max(0, Math.min(1, (clientY - r.top) / Math.max(1, r.height)));
-    const idx = Math.round(f * (sections.length - 1));
-    const s = sections[idx];
+  /** How far down the page the list's content starts to hide behind the header and the bar. */
+  const coverTop = () => bar.getBoundingClientRect().bottom + 8;
+
+  dates.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-i]') as HTMLElement | null;
+    const s = b ? sections[Number(b.dataset.i)] : null;
     if (!s) return;
-    const top = s.node.getBoundingClientRect().top + window.scrollY - 70;
-    window.scrollTo({ top });
-    bubble.textContent = s.label;
-    bubble.style.top = `${clientY}px`;
-    bubble.classList.add('is-on');
-  };
-  scrub.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    scrub.setPointerCapture(e.pointerId);
-    scrub.classList.add('is-active');
-    jump(e.clientY);
+    window.scrollTo({ top: s.node.getBoundingClientRect().top + window.scrollY - coverTop() + 2 });
   });
-  scrub.addEventListener('pointermove', (e) => dragging && jump(e.clientY));
-  const end = () => {
-    dragging = false;
-    scrub.classList.remove('is-active');
-    bubble.classList.remove('is-on');
+
+  let active = -1;
+  function markActive() {
+    if (!sections.length || root.offsetParent === null) return;
+    const line = coverTop() + 4;
+    let idx = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].node.getBoundingClientRect().top <= line) idx = i;
+      else break;
+    }
+    if (idx === active) return;
+    active = idx;
+    dates.querySelectorAll('.river-date-chip').forEach((c, i) => {
+      if (i === idx) c.setAttribute('aria-current', 'true');
+      else c.removeAttribute('aria-current');
+    });
+    const chip = dates.children[idx] as HTMLElement | undefined;
+    if (chip) dates.scrollTo({ left: chip.offsetLeft - dates.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
+  }
+  let raf = 0;
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      markActive();
+    });
   };
-  scrub.addEventListener('pointerup', end);
-  scrub.addEventListener('pointercancel', end);
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   render();
   return {
@@ -201,6 +224,8 @@ export function mountRiver(ctx: ModeContext): ModeHandle {
       const y = window.scrollY;
       render();
       window.scrollTo({ top: y });
+      markActive();
     },
+    destroy: () => window.removeEventListener('scroll', onScroll),
   };
 }

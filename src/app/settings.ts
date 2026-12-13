@@ -2,6 +2,7 @@ import { el } from '../lib/dom';
 import { exportProgressJson, importProgressJson, resetAllProgress } from '../lib/progress';
 import { openSheet, showToast } from '../components/sheet';
 import { icon, logoSvg } from '../components/icons';
+import { buildLabel, checkForUpdate, reloadToUpdate } from '../lib/update';
 
 let installPrompt: (Event & { prompt: () => Promise<void> }) | null = null;
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -64,6 +65,38 @@ export function openSettings(onProgressChanged: () => void) {
     });
     sheet.body.append(row('Install Chronicle', 'Add it to your home screen and play offline.', installBtn));
   }
+
+  // Version and updates: check now, and reload when a newer version is on the site.
+  const updText = el('span', { text: `Version of ${buildLabel()}` });
+  const updBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', html: `${icon('refresh', 20)}<span>Check</span>` }) as HTMLButtonElement;
+  let ready = false;
+  const check = async () => {
+    if (ready) {
+      updBtn.disabled = true;
+      updBtn.innerHTML = '<span>Reloading</span>';
+      await reloadToUpdate();
+      return;
+    }
+    updBtn.disabled = true;
+    updText.textContent = 'Checking for a new version…';
+    const state = await checkForUpdate();
+    updBtn.disabled = false;
+    if (state === 'available') {
+      ready = true;
+      updText.textContent = 'A new version is ready.';
+      updBtn.className = 'btn btn-primary btn-small';
+      updBtn.innerHTML = `${icon('refresh', 20)}<span>Reload</span>`;
+    } else if (state === 'offline') {
+      updText.textContent = 'Couldn’t reach the site. Try again when you’re online.';
+    } else {
+      updText.textContent = `You have the latest version, from ${buildLabel()}.`;
+    }
+  };
+  updBtn.addEventListener('click', () => void check());
+  sheet.body.append(
+    el('div', { class: 'setting-row set-update' }, el('div', { class: 'set-update-text' }, el('strong', { text: 'Updates' }), updText), updBtn)
+  );
+  void check();
 
   sheet.body.append(
     el(

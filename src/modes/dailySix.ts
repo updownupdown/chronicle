@@ -157,12 +157,11 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     frame.head.hide();
     const sorted = [...placed].sort((a, b) => a.year - b.year);
     const score = marks.filter(Boolean).length;
-    const streak = getDaily().streak;
     frame.body.innerHTML = `
       <div class="six-result fade-in">
         <div class="summary-head">
           <div class="summary-score">${score} of 6</div>
-          <p class="muted">in the right place${streak > 1 ? ` · ${streak} days in a row` : ''}</p>
+          <p class="muted">in the right place</p>
           <div class="six-marks" aria-hidden="true">${marks.map((m) => `<i class="${m ? 'is-right' : 'is-wrong'}"></i>`).join('')}</div>
         </div>
         <h3 class="game-sub">The right order</h3>
