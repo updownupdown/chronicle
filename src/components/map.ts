@@ -76,8 +76,8 @@ export function createMap(opts: MapOptions): HTMLElement {
   const controls = document.createElement('div');
   controls.className = 'map-controls';
   controls.innerHTML = `
-    <button type="button" data-z="in" aria-label="Zoom in">${icon('plus', 17)}</button><i aria-hidden="true"></i>
-    <button type="button" data-z="out" aria-label="Zoom out">${icon('minus', 17)}</button>`;
+    <button type="button" data-z="in" aria-label="Zoom in">${icon('plus', 14)}</button>
+    <button type="button" data-z="out" aria-label="Zoom out">${icon('minus', 14)}</button>`;
 
   void loadWorld().then((world) => {
     if (!world) {

@@ -3,7 +3,7 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, qCardHtml, type SummaryRow } from './kit';
 
 const CARDS = 12;
@@ -86,7 +86,6 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     frame.body.innerHTML = `
       <div class="ask-area">
         ${qCardHtml(it)}
-        <div class="verdict-slot"></div>
         <div class="thumb-zone">
           <p class="game-q">Which century does it belong in?</p>
           <div class="shelf-slot-wrap">${shelfHtml(null)}</div>
@@ -95,14 +94,13 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
       <div class="learn-slot"></div>`;
     frame.body.querySelector('.shelf-slot-wrap')!.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button.shelf-slot') as HTMLButtonElement | null;
-      if (!b) return;
+      if (!b || chosen !== null) return;
       e.stopPropagation();
       chosen = Number(b.dataset.c);
-      frame.body.querySelectorAll('button.shelf-slot').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-      ctx.actions.setLabel(0, `Put in the ${centuryLabel(chosen)}`);
-      ctx.actions.setEnabled(0, true);
+      answer(chosen);
     });
-    ctx.actions.set([{ label: 'Pick a century', icon: 'arrowDown', primary: true, disabled: true, onClick: () => chosen !== null && answer(chosen) }]);
+    // One tap answers.
+    ctx.actions.set(null);
   };
 
   const answer = (picked: number) => {
@@ -112,7 +110,7 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     rows.push({ item: it, ok, note: `${formatAnchorDate(it)}, the ${centuryLabel(right)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = it.id;
     frame.body.querySelector('.shelf-slot-wrap')!.innerHTML = shelfHtml({ right, picked });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, the ${centuryLabel(right)}` : `It was the ${centuryLabel(right)}`, ok ? formatAnchorDate(it) : `${formatAnchorDate(it)}. You said the ${centuryLabel(picked)}.`);
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(it)}, the ${centuryLabel(right)}`));
     frame.body.querySelector('.learn-slot')!.append(learnMore([it]));
     k++;
     frame.head.setProgress(`Card ${k} of ${shelf.cards.length}`, k / shelf.cards.length, rows.filter((r) => r.ok).length);

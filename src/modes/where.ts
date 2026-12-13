@@ -47,10 +47,12 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
 
   const card = document.createElement('div');
   const slot = document.createElement('div');
-  slot.className = 'verdict-slot';
+  // The verdict sits over the top of the map, so the card and the map stay where they were.
+  slot.className = 'verdict-slot map-verdict';
   // The card at the top, then the map filling the rest of the screen down to the footer.
-  const askArea = el('div', { class: 'ask-area is-map' }, card, slot, map.el);
-  const learnSlot = el('div');
+  const askArea = el('div', { class: 'ask-area is-map' }, card, map.el);
+  map.el.append(slot);
+  const learnSlot = el('div', { class: 'learn-slot' });
 
   const newGame = () => {
     // Cards with a real place on the map, not "Global" ideas.
@@ -95,6 +97,7 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     rows.push({ item, ok, note: `${km.toLocaleString()} km away · ${label}` });
     learnSlot.innerHTML = '';
     learnSlot.append(learnMore([item]));
+    if (!slot.isConnected) map.el.append(slot);
     slot.innerHTML = verdictHtml(state, `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;

@@ -84,9 +84,34 @@ export function categoryChips(selected: PlayableCategory, onChange: (c: Playable
 export function verdictHtml(state: 'right' | 'wrong' | 'near', title: string, sub: string): string {
   const ic = state === 'right' ? 'check' : state === 'near' ? 'minus' : 'cross';
   return `<div class="verdict is-${state} fade-in" role="status">
-    <div class="verdict-icon">${icon(ic, 24)}</div>
-    <div><div class="verdict-title">${escapeHtml(title)}</div><div class="verdict-sub">${escapeHtml(sub)}</div></div>
+    <div class="verdict-icon">${icon(ic, 14)}</div>
+    <div class="verdict-text"><div class="verdict-title">${escapeHtml(title)}</div>${sub ? `<div class="verdict-sub">${escapeHtml(sub)}</div>` : ''}</div>
   </div>`;
+}
+
+/**
+ * Show the verdict where the question was, keeping at least the question's height,
+ * so the cards and buttons around it stay where they were. Falls back to the verdict slot.
+ */
+export function showVerdict(scope: ParentNode, html: string): void {
+  const q = scope.querySelector<HTMLElement>('.game-q');
+  const slot = scope.querySelector<HTMLElement>('.verdict-slot');
+  if (q && !q.hidden) {
+    const h = q.offsetHeight;
+    const cs = getComputedStyle(q);
+    const v = document.createElement('div');
+    v.className = 'verdict-in-place';
+    if (h) v.style.minHeight = `${h}px`;
+    // Keep the question's own outer spacing so nothing below it moves.
+    v.style.marginTop = cs.marginTop;
+    v.style.marginBottom = cs.marginBottom;
+    v.innerHTML = html;
+    q.hidden = true;
+    q.after(v);
+    slot?.replaceChildren();
+    return;
+  }
+  if (slot) slot.innerHTML = html;
 }
 
 /** Smoothly bring the top of the stage back into view before swapping content. */

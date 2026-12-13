@@ -6,6 +6,7 @@ import './styles/games.css';
 import './styles/r10.css';
 import './styles/r11.css';
 import './styles/slate.css';
+import './styles/refine.css';
 import { el } from './lib/dom';
 import { icon, logoSvg } from './components/icons';
 import { ActionBar, ModeActions, type ModeHandle } from './components/shell';

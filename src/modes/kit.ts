@@ -152,13 +152,13 @@ export function qCardHtml(item: HistoricalItem, opts: { learn?: boolean; dated?:
 export function learnMore(items: HistoricalItem[], opts: { label?: string } = {}): HTMLElement {
   const list = items.filter((it, i) => items.indexOf(it) === i).slice(0, 3);
   const wrap = el('section', { class: 'dig fade-in', 'aria-label': opts.label ?? 'Dig deeper' });
-  wrap.append(el('h2', { class: 'dig-head', html: `<span>${escapeHtml(opts.label ?? 'Dig deeper')}</span>${icon('chevronDown', 16)}` }));
+  wrap.append(el('h2', { class: 'dig-head', text: opts.label ?? 'Dig deeper' }));
   for (const it of list) {
     const b = el('button', {
       type: 'button',
       class: 'dig-row',
       'aria-label': `Read about ${it.title}`,
-      html: `<span class="dig-art">${artHtml(it, { alt: false })}</span><span class="dig-text"><span class="dig-name">${escapeHtml(it.title)}</span> <span class="dig-line">${escapeHtml(it.hook)}</span></span>${icon('chevronRight', 18)}`,
+      html: `<span class="dig-art">${artHtml(it, { alt: false })}</span><span class="dig-text"><span class="dig-name">${escapeHtml(it.title)}</span><span class="dig-line">${escapeHtml(it.hook)}</span></span>${icon('chevronRight', 18)}`,
     });
     b.addEventListener('click', () => openLearnSheet(it));
     wrap.append(b);

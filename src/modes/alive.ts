@@ -4,7 +4,7 @@ import { artHtml } from '../lib/art';
 import { formatYear, formatYearShort, randomShuffle } from '../lib/time';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, PEOPLE_WITH_SPAN, pick, type SummaryRow } from './kit';
 
 const ROUNDS = 5;
@@ -66,8 +66,6 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
     frame.body.innerHTML = `
       <div class="ask-area">
       <div class="alive-year fade-in"><span class="alive-label">The year is</span><span class="alive-num">${escapeHtml(formatYear(q.year))}</span></div>
-      <div class="verdict-slot"></div>
-      <div class="alive-lives"></div>
       <div class="thumb-zone">
       <p class="game-q">Tap everyone who was alive</p>
       <div class="alive-grid">
@@ -106,6 +104,9 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
       const b = frame.body.querySelector(`.alive-person[data-id="${p.id}"]`) as HTMLButtonElement;
       b.disabled = true;
       b.classList.add(ok ? 'is-right' : 'is-wrong', truth ? 'was-alive' : 'not-alive');
+      // The badge says the truth: a tick for everyone alive, a cross on a wrong pick.
+      const badge = b.querySelector('.alive-check');
+      if (badge) badge.innerHTML = truth ? icon('check', 16) : picked ? icon('cross', 14) : '';
       // Include everyone who was alive AND anyone wrongly tapped, so summary dots match mistakes.
       if (truth || picked) {
         rows.push({
@@ -126,7 +127,10 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
     const span = hi + pad - a;
     const pct = (y: number) => (((y - a) / span) * 100).toFixed(2);
     const sorted = [...q.people].sort((x, y) => x.spanStart! - y.spanStart!);
-    frame.body.querySelector('.alive-lives')!.innerHTML = `<div class="lives fade-in" aria-hidden="true">
+    // The lives chart goes under the game, so the faces and the question stay where they were.
+    const lives = document.createElement('div');
+    lives.className = 'alive-lives';
+    lives.innerHTML = `<div class="lives fade-in" aria-hidden="true">
       ${sorted
         .map(
           (p) => `<div class="life-row"><span class="life-bar ${aliveIn(p, q.year) ? 'is-alive' : ''}" style="left:${pct(p.spanStart!)}%;width:${(((p.spanEnd! - p.spanStart!) / span) * 100).toFixed(2)}%"></span>
@@ -135,13 +139,16 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
         .join('')}
       <span class="life-line" style="left:${pct(q.year)}%"><span>${escapeHtml(formatYearShort(q.year))}</span></span>
     </div>`;
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(right === q.people.length ? 'right' : right >= 4 ? 'near' : 'wrong', `${right} of ${q.people.length} right`, `${q.people.filter((p) => aliveIn(p, q.year)).length} were alive`);
-    frame.body.querySelector('.game-q')!.textContent = 'Tap a face to read about them';
+    const alive = q.people.filter((p) => aliveIn(p, q.year)).length;
+    showVerdict(
+      frame.body,
+      verdictHtml(right === q.people.length ? 'right' : right >= 4 ? 'near' : 'wrong', `${right} of ${q.people.length} right`, `${alive} ${alive === 1 ? 'was' : 'were'} alive. Tap a face to read more.`)
+    );
     frame.body.querySelectorAll<HTMLButtonElement>('.alive-person').forEach((b) => {
       b.disabled = false;
       b.dataset.learn = b.dataset.id;
     });
-    frame.body.querySelector('.learn-slot')!.append(learnMore(sorted));
+    frame.body.querySelector('.learn-slot')!.append(lives, learnMore(sorted));
     frame.head.setProgress(`Year ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     const last = i === deck.length - 1;
