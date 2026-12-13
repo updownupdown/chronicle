@@ -1,8 +1,8 @@
 import type { HistoricalItem } from '../types';
 import { artHtml } from '../lib/art';
 import { escapeHtml } from '../lib/dom';
-import { anchorNote, formatAnchorDate, formatItemDate, formatYearShort } from '../lib/time';
-import { categoryTag, icon } from './icons';
+import { anchorNote, formatAnchorDate, formatItemDate } from '../lib/time';
+import { CATEGORY_ICON, categoryTag, icon } from './icons';
 
 export interface CardOptions {
   /** 'hand' is the tall card in Card Drop; 'short' is the shorter card in Pin the Year. */
@@ -106,13 +106,12 @@ export function revealAnchored(node: HTMLElement, item: HistoricalItem, state: '
   else revealCard(node, item, state, '', date);
 }
 
-/** A timeline card for Card Drop: the photo with its name on it, and the year on the line below. */
+/** A row card for Card Drop's timeline: a small picture, the name, and its kind or a right or wrong mark. */
 export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null = null): string {
-  const mark = state ? icon(state === 'right' ? 'check' : 'cross', 14) : '';
-  return `
-    <span class="tl-photo">${artHtml(item, { alt: false })}<span class="tl-fade"></span><span class="tl-name">${escapeHtml(item.title)}</span></span>
-    <span class="tl-stem" aria-hidden="true"></span>
-    <span class="tl-year">${mark}${item.category === 'Person' ? '<span class="tl-pre">b.</span>' : ''}${escapeHtml(formatYearShort(item.year))}</span>`;
+  const end = state
+    ? `<span class="vt-mark is-${state}" role="img" aria-label="${state === 'right' ? 'Right' : 'Wrong'}">${icon(state === 'right' ? 'check' : 'cross', 16)}</span>`
+    : `<span class="vt-kind" aria-hidden="true">${icon(CATEGORY_ICON[item.category], 15)}</span>`;
+  return `<span class="vt-card"><span class="vt-art">${artHtml(item, { alt: false })}</span><span class="vt-name">${escapeHtml(item.title)}</span>${end}</span>`;
 }
 
 export function relatedHtml(item: HistoricalItem, why: string): string {

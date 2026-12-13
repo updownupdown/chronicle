@@ -2,10 +2,9 @@ import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { dateNote } from '../lib/time';
 import { relatedHtml } from '../components/card';
 import { categoryTag, icon } from '../components/icons';
-import { createLearn, openLearnSheet } from '../components/learn';
+import { openLearnSheet } from '../components/learn';
 import type { ModeContext } from '../components/shell';
 import { getGameStat, noteGame } from '../lib/gameStats';
 import { modeHead, scrollToTop, type ModeHead } from './common';
@@ -141,46 +140,28 @@ export function qCardHtml(item: HistoricalItem, opts: { learn?: boolean; dated?:
   return `<div class="q-card fade-in"${opts.learn ? ` data-learn="${item.id}"` : ''}>
     <span class="q-art">${artHtml(item, { alt: false })}</span>
     <span class="q-text">${categoryTag(item.category)}<span class="q-name">${escapeHtml(item.title)}</span>
-      <span class="q-note">${escapeHtml(opts.dated ?? dateNote(item))}</span></span>
+      ${opts.dated ? `<span class="q-note">${escapeHtml(opts.dated)}</span>` : ''}</span>
   </div>`;
 }
 
-function shortName(item: HistoricalItem): string {
-  return item.title.replace(/\s*\([^)]*\)/g, '').trim();
-}
-
 /**
- * Learn more, under every answer: the full story of the card in play. When several
- * cards were in play, a row of their pictures switches between them.
+ * Dig deeper, under every answer: one row per card in play (three at most), each a
+ * picture, the name and one surprising line. A row opens the card's full story.
+ * It is the same band in every game, so the way to learn more never moves.
  */
 export function learnMore(items: HistoricalItem[], opts: { label?: string } = {}): HTMLElement {
-  const list = items.filter((it, i) => items.indexOf(it) === i);
-  const wrap = el('section', { class: 'learn-more fade-in' });
-  const slot = el('div', { class: 'learn-more-slot' });
-  const show = (it: HistoricalItem, btn?: HTMLElement) => {
-    wrap.querySelectorAll('.learn-pick-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    slot.innerHTML = '';
-    slot.append(createLearn(it, { inline: true }));
-  };
-  if (list.length > 1) {
-    wrap.append(el('h2', { class: 'eyebrow learn-switch-label', text: opts.label ?? 'Learn more about' }));
-    const row = el('div', { class: 'learn-pick', role: 'group', 'aria-label': opts.label ?? 'Learn more about' });
-    for (const it of list) {
-      const b = el('button', {
-        type: 'button',
-        class: 'learn-pick-btn',
-        'aria-pressed': 'false',
-        html: `<span class="learn-pick-art">${artHtml(it, { alt: false })}</span><span class="learn-pick-name">${escapeHtml(shortName(it))}</span>`,
-      });
-      b.addEventListener('click', () => show(it, b));
-      row.append(b);
-    }
-    wrap.append(row);
-    wrap.append(slot);
-    show(list[0], row.firstElementChild as HTMLElement);
-  } else if (list.length === 1) {
-    wrap.append(slot);
-    show(list[0]);
+  const list = items.filter((it, i) => items.indexOf(it) === i).slice(0, 3);
+  const wrap = el('section', { class: 'dig fade-in', 'aria-label': opts.label ?? 'Dig deeper' });
+  wrap.append(el('h2', { class: 'dig-head', html: `<span>${escapeHtml(opts.label ?? 'Dig deeper')}</span>${icon('chevronDown', 16)}` }));
+  for (const it of list) {
+    const b = el('button', {
+      type: 'button',
+      class: 'dig-row',
+      'aria-label': `Read about ${it.title}`,
+      html: `<span class="dig-art">${artHtml(it, { alt: false })}</span><span class="dig-text"><span class="dig-name">${escapeHtml(it.title)}</span> <span class="dig-line">${escapeHtml(it.hook)}</span></span>${icon('chevronRight', 18)}`,
+    });
+    b.addEventListener('click', () => openLearnSheet(it));
+    wrap.append(b);
   }
   return wrap;
 }

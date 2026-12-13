@@ -16,11 +16,11 @@ import { openSheet } from './sheet';
  */
 
 export const CAT_COLOR: Record<HistoricalItem['category'], string> = {
-  Invention: '#a4500f',
-  Event: '#a72846',
-  Person: '#4e3fb8',
-  Place: '#11705f',
-  Era: '#5f5f63',
+  Invention: '#6E7F8F',
+  Event: '#5C6B78',
+  Person: '#3E5C76',
+  Place: '#6A7A72',
+  Era: '#9AA0A6',
 };
 
 const REGION_NAME: Record<HistoricalItem['region'], string> = {
