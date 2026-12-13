@@ -54,25 +54,52 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     next = nextCard(anchor, score, used);
     used.add(next.id);
     setHead();
-    // The new card waits at the top; the line below runs from earlier on the left to later on the right.
+    // The question sits on top, the new card below it, and dashed guides run from the card
+    // down to the two places it could go on a slim line: earlier on the left, later on the right.
     frame.body.innerHTML = `
       <div class="ask-area ba-h">
-        <div class="ba-new fade-in">${photo(next, false)}</div>
         <p class="game-q">Earlier or later than <strong>${escapeHtml(anchor.title)}</strong>?</p>
-        <div class="thumb-zone">
+        <div class="ba-stage">
+          <svg class="ba-guides" aria-hidden="true"></svg>
+          <div class="ba-new fade-in">${photo(next, false)}</div>
           <div class="ba-line">
-            <div class="ba-side is-earlier"><span class="ba-side-label">${icon('chevronLeft', 18)}Earlier</span><div class="ba-drop"></div></div>
+            <div class="ba-side is-earlier"><div class="ba-drop"><span class="ba-side-label">${icon('chevronLeft', 18)}Earlier</span></div></div>
             <div class="ba-anchor">${photo(anchor, true)}</div>
-            <div class="ba-side is-later"><span class="ba-side-label">Later${icon('chevronRight', 18)}</span><div class="ba-drop"></div></div>
+            <div class="ba-side is-later"><div class="ba-drop"><span class="ba-side-label">Later${icon('chevronRight', 18)}</span></div></div>
           </div>
         </div>
       </div>
       <div class="learn-slot"></div>`;
+    drawGuides();
     ctx.actions.set([
       { label: 'Earlier', icon: 'chevronLeft', primary: true, onClick: () => answer(true) },
       { label: 'Later', icon: 'chevronRight', primary: true, onClick: () => answer(false) },
     ]);
   };
+
+  /** Dashed curves from the bottom of the new card to the top of each empty spot. */
+  const drawGuides = () => {
+    const stage = frame.body.querySelector<HTMLElement>('.ba-stage');
+    const svg = stage?.querySelector<SVGSVGElement>('.ba-guides');
+    const card = stage?.querySelector<HTMLElement>('.ba-new');
+    if (!stage || !svg || !card) return;
+    const box = stage.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    const x0 = c.left + c.width / 2 - box.left;
+    const y0 = c.bottom - box.top;
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    svg.innerHTML = [...stage.querySelectorAll<HTMLElement>('.ba-drop')]
+      .map((d) => {
+        const r = d.getBoundingClientRect();
+        const x1 = r.left + r.width / 2 - box.left;
+        const y1 = r.top - box.top;
+        const mid = (y0 + y1) / 2;
+        return `<path d="M${x0} ${y0} C${x0} ${mid} ${x1} ${mid} ${x1} ${y1}"/>`;
+      })
+      .join('');
+  };
+  const onResize = () => drawGuides();
+  window.addEventListener('resize', onResize);
 
   const answer = (saidBefore: boolean) => {
     const isBefore = next.year < anchor.year;
@@ -83,6 +110,8 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     // so nothing above the line jumps or leaves an empty gap.
     const side = frame.body.querySelector(isBefore ? '.is-earlier .ba-drop' : '.is-later .ba-drop')!;
     side.innerHTML = photo(next, true, ok ? 'is-right' : 'is-wrong');
+    side.classList.add('is-filled');
+    frame.body.querySelector('.ba-guides')?.classList.add('is-done');
     side.firstElementChild?.classList.add('fade-in');
     showVerdict(
       frame.body,
@@ -99,5 +128,5 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
   };
 
   newGame();
-  return {};
+  return { destroy: () => window.removeEventListener('resize', onResize), onShow: drawGuides };
 }

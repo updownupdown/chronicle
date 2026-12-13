@@ -1,6 +1,6 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
-import { artHtml } from '../lib/art';
+import { artHtml, preloadArt } from '../lib/art';
 import { formatYear, formatYearShort, randomShuffle } from '../lib/time';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
@@ -61,6 +61,7 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
   const ask = () => {
     const q = deck[i];
     chosen = new Set();
+    if (deck[i + 1]) preloadArt(deck[i + 1].people);
     frame.head.setProgress(`Year ${i + 1} of ${deck.length}`, i / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     frame.body.innerHTML = `
@@ -72,7 +73,7 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
         ${q.people
           .map(
             (p) => `<button type="button" class="alive-person" data-id="${p.id}" aria-pressed="false">
-              <span class="alive-art">${artHtml(p, { alt: false })}</span>
+              <span class="alive-art">${artHtml(p, { alt: false, eager: true })}</span>
               <span class="alive-name">${escapeHtml(p.title)}</span>
               <span class="alive-check">${icon('check', 16)}</span></button>`
           )

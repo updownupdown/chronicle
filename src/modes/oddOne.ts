@@ -1,6 +1,6 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
-import { artHtml } from '../lib/art';
+import { artHtml, preloadArt } from '../lib/art';
 import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml } from './common';
@@ -46,6 +46,7 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
 
   const newGame = () => {
     deck = buildDeck();
+    preloadArt(deck[0]?.cards ?? []);
     i = 0;
     rows = [];
     ask();
@@ -62,7 +63,7 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
         ${q.cards
           .map(
             (c) => `<button type="button" class="odd-card" data-id="${c.id}">
-              <span class="odd-art">${artHtml(c, { alt: false })}</span><span class="photo-fade"></span>
+              <span class="odd-art">${artHtml(c, { alt: false, eager: true })}</span><span class="photo-fade"></span>
               <span class="odd-date" hidden></span><span class="odd-badge" hidden></span>
               <span class="odd-text"><span class="odd-name">${escapeHtml(c.title)}</span></span></button>`
           )
@@ -79,6 +80,8 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
       answer(b.dataset.id!);
     });
     ctx.actions.set(null);
+    // Fetch the next set's pictures while this one is played.
+    if (deck[i + 1]) preloadArt(deck[i + 1].cards);
   };
 
   const answer = (picked: string) => {
