@@ -93,7 +93,7 @@ export function hasSpan(item: HistoricalItem): boolean {
 }
 
 export function isOngoing(item: HistoricalItem): boolean {
-  return typeof item.spanEnd === 'number' && item.spanEnd >= NOW_YEAR - 1;
+  return item.category !== 'Person' && typeof item.spanEnd === 'number' && item.spanEnd >= NOW_YEAR;
 }
 
 export function formatSpanLabel(item: HistoricalItem): string {

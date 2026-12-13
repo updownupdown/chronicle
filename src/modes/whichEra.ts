@@ -1,9 +1,8 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
-import { formatAnchorDate, formatYearShort, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatAnchorDate, formatYearShort, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { ERAS_ONLY, finishGame, gameFrame, learnMore, PLAYABLE, qCardHtml, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -15,6 +14,9 @@ interface Q {
 }
 
 const inside = (e: HistoricalItem, y: number) => e.spanStart! <= y && y <= e.spanEnd!;
+
+/** Prefix "the " unless the era name already starts with "The ". */
+const withThe = (title: string) => (/^the\s+/i.test(title) ? `the ${title.slice(4)}` : `the ${title}`);
 
 function buildRound(): Q[] {
   const out: Q[] = [];
@@ -69,7 +71,6 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
   let deck: Q[] = [];
   let i = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
 
   const newGame = () => {
     deck = buildRound();
@@ -83,7 +84,6 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
   const ask = () => {
     const q = deck[i];
     picked = null;
-    startedAt = performance.now();
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
       <div class="ask-area">
@@ -110,11 +110,10 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
   const answer = (choice: string) => {
     const q = deck[i];
     const ok = choice === q.right.id;
-    record(q.item, outcomeFromTiming(ok, secondsSince(startedAt)), ok, ctx.onProgress);
-    rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in the ${q.right.title}` });
+    rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = q.item.id;
     frame.body.querySelector('.era-slot')!.innerHTML = eraPickHtml(q, { picked: choice });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `It was the ${q.right.title}`, formatAnchorDate(q.item));
+    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `It was ${withThe(q.right.title)}`, formatAnchorDate(q.item));
     // Learn more about the card, the age it belongs to, and the other two choices.
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item, q.right, ...q.options.filter((o) => o.id !== q.right.id)]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);

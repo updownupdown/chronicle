@@ -2,15 +2,15 @@ import type { HistoricalItem } from '../types';
 import { buildOverlapRound, checkOverlap, getItemSpan, ITEM_BY_ID, type OverlapQuestion } from '../data/catalog';
 import { animate, el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { outcomeFromTiming } from '../lib/progress';
-import { formatDuration, formatRangeDate, formatYear, NOW_YEAR, secondsSince } from '../lib/time';
+import { noteGame } from '../lib/gameStats';
+import { formatDuration, formatRangeDate, formatYear, NOW_YEAR } from '../lib/time';
 import { relatedHtml } from '../components/card';
 import { icon } from '../components/icons';
 import { CAT_COLOR, openLearnSheet, timelineNames } from '../components/learn';
 import { learnMore } from './kit';
 import { frameYears, Timeline, type TimelineBar, type TimelineMarker, type TimelineSpan } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { modeHead, record, scrollToTop, verdictHtml } from './common';
+import { modeHead, scrollToTop, verdictHtml } from './common';
 
 const ROUNDS = 8;
 
@@ -66,7 +66,6 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
   let index = 0;
   let results: Result[] = [];
   let answered = false;
-  let startedAt = 0;
   let tl: Timeline | null = null;
 
   const root = el('div', { class: 'stack' });
@@ -138,7 +137,6 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
         easing: 'cubic-bezier(0.2,0.8,0.2,1)',
       });
     }
-    startedAt = performance.now();
   }
 
   function answer(choice: boolean, pair: HTMLElement, picked: HTMLElement | null) {
@@ -147,9 +145,6 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     const q = deck[index];
     const correct = choice === q.answer;
     results.push({ q, correct });
-    const outcome = correct ? outcomeFromTiming(true, secondsSince(startedAt)) : 'miss';
-    record(q.itemA, outcome, correct, ctx.onProgress);
-    if (q.kind === 'overlap') record(q.itemB, outcome, correct, ctx.onProgress);
     setHead();
 
     const body = root.lastElementChild as HTMLElement;
@@ -188,12 +183,17 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     } else {
       const res = checkOverlap(q.itemA, q.itemB);
       const both = q.itemA.category === 'Person' && q.itemB.category === 'Person';
+      const [a0, a1] = getItemSpan(q.itemA);
+      const [b0, b1] = getItemSpan(q.itemB);
+      const oneIsSpan = a1 > a0 || b1 > b0;
       title = correct
         ? `${choice ? 'Yes' : 'No'}, you got it`
-        : `Not quite: ${both ? (q.answer ? 'their lives overlapped' : 'their lives never met') : q.answer ? 'they shared some years' : 'they were years apart'}`;
+        : `Not quite: ${both ? (q.answer ? 'their lives overlapped' : 'their lives never met') : q.answer ? 'they overlapped in time' : 'they were years apart'}`;
       sub = res.overlaps
         ? res.overlapYears === 0
-          ? 'They share the same year.'
+          ? oneIsSpan
+            ? 'It happened during that time.'
+            : 'They share the same year.'
           : `They overlapped for ${formatDuration(res.overlapYears)}.`
         : `${formatDuration(res.gapYears)} separate them.`;
       [q.itemA, q.itemB].forEach((it, row) => {
@@ -205,8 +205,6 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
           bars.push({ a: a - 0.5, b: a + 0.5, color: CAT_COLOR[it.category], names: [''], row });
         }
       });
-      const [a0, a1] = getItemSpan(q.itemA);
-      const [b0, b1] = getItemSpan(q.itemB);
       if (res.overlaps && res.overlapYears > 0) {
         spans.push({ a: Math.max(a0, b0), b: Math.min(end(q.itemA), end(q.itemB)), label: `${formatDuration(res.overlapYears)} together`, color: 'var(--good)', row: 2 });
       } else if (!res.overlaps) {
@@ -259,6 +257,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     tl?.destroy();
     tl = null;
     const score = results.filter((r) => r.correct).length;
+    noteGame('overlap', score);
     root.innerHTML = '';
     head.hide();
     const list = el('div', { class: 'summary-list' });

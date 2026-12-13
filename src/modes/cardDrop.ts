@@ -1,14 +1,14 @@
 import type { HistoricalItem } from '../types';
 import { ITEM_BY_ID } from '../data/catalog';
 import { animate, el, prefersReducedMotion, wait } from '../lib/dom';
-import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
-import { anchorNote, dateNote, formatAnchorDate, lowerFirst, formatItemDate, formatYearShort, secondsSince } from '../lib/time';
+import { noteGame } from '../lib/gameStats';
+import { anchorNote, dateNote, formatAnchorDate, lowerFirst, formatItemDate, formatYearShort, randomShuffle } from '../lib/time';
 import { createCard, relatedHtml, revealAnchored, tlCardHtml, updateCard } from '../components/card';
 import { openLearnSheet } from '../components/learn';
 import { learnMore } from './kit';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
+import { categoryChips, lastCategory, modeHead, poolFor, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 
 const ROUND_CARDS = 10;
 
@@ -33,13 +33,13 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   let results: DropResult[] = [];
   let activeGap = 0;
   let phase: 'choose' | 'reveal' | 'summary' = 'choose';
-  let startedAt = 0;
 
   const root = el('div', { class: 'stack drop' });
   ctx.stage.append(root);
 
   const head = modeHead('Card Drop');
-  const card = createCard(poolFor('all')[0], { size: 'hand' }, openLearnSheet);
+  let card: HTMLElement | null = null;
+  const cardSlot = el('div');
   const verdict = el('div', { class: 'verdict-slot' });
   const railCount = el('span', { class: 'rail-count' });
   const railHead = el('div', { class: 'section-head' }, el('span', { text: 'Your timeline' }), railCount);
@@ -48,7 +48,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   const learnSlot = el('div');
   // The card stays at the top; the timeline sits low, where a thumb can swipe it.
   const thumbZone = el('div', { class: 'thumb-zone' }, railHead, railShell);
-  const askArea = el('div', { class: 'ask-area' }, card, verdict, thumbZone);
+  const askArea = el('div', { class: 'ask-area' }, cardSlot, verdict, thumbZone);
   const spacerL = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
   const spacerR = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
 
@@ -222,7 +222,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
 
   function newGame() {
     const pool = poolFor(category);
-    const drawn = drawWeightedCards(pool, Math.min(pool.length, ROUND_CARDS + 3));
+    const drawn = randomShuffle(pool).slice(0, Math.min(pool.length, ROUND_CARDS + 3));
     const seeds = drawn.slice(0, 5).sort((a, b) => a.year - b.year);
     const anchors = seeds.length >= 5 ? [seeds[0], seeds[2], seeds[4]] : seeds.slice(0, 3);
     const ids = new Set(anchors.map((a) => a.id));
@@ -247,7 +247,12 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const wasReveal = phase === 'reveal';
     phase = 'choose';
     setHead();
-    updateCard(card, current, { size: 'hand', note: dateNote(current) });
+    if (!card) {
+      card = createCard(current, { size: 'hand', note: dateNote(current) }, openLearnSheet);
+      cardSlot.replaceWith(card);
+    } else {
+      updateCard(card, current, { size: 'hand', note: dateNote(current) });
+    }
     verdict.innerHTML = '';
     learnSlot.innerHTML = '';
     railCount.textContent = `${number - 1} of ${ROUND_CARDS} placed`;
@@ -291,7 +296,6 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
         easing: 'cubic-bezier(0.2,0.8,0.2,1)',
       });
     }
-    startedAt = performance.now();
   }
 
   /** Move the slot one place earlier or later along the timeline. */
@@ -301,10 +305,9 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   }
 
   async function insert() {
-    if (phase !== 'choose' || !current) return;
+    if (phase !== 'choose' || !current || !card) return;
     phase = 'reveal';
     const item = current;
-    const seconds = secondsSince(startedAt);
     ctx.actions.setDisabled(true);
     rail.classList.add('is-locked');
 
@@ -313,7 +316,6 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const nextYear = idx < placed.length ? placed[idx].year : Infinity;
     const correct = item.year >= prevYear && item.year <= nextYear;
     results.push({ item, correct });
-    record(item, correct ? outcomeFromTiming(true, seconds) : 'miss', correct, ctx.onProgress);
 
     // 1. The card drops into the slot. Swap the gap for gap + card + gap and move the
     //    scroll by the slide distance, in one frame, so every card stays where it was.
@@ -407,6 +409,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   function showSummary() {
     phase = 'summary';
     const score = results.filter((r) => r.correct).length;
+    noteGame('drop', score);
     root.innerHTML = '';
     head.hide();
     const list = el('div', { class: 'summary-list' });

@@ -1,12 +1,11 @@
 import type { HistoricalItem } from '../types';
 import { el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { randomShuffle, secondsSince } from '../lib/time';
-import type { PlayOutcome } from '../lib/progress';
+import { randomShuffle } from '../lib/time';
 import { categoryTag } from '../components/icons';
 import { createPickMap, distanceKm } from '../components/pickMap';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 5;
@@ -27,11 +26,10 @@ function promptFor(item: HistoricalItem): string {
 /** 1,000 points for a pin on the spot, falling away with distance. */
 const pointsFor = (km: number) => Math.round(1000 * Math.exp(-km / 1400));
 
-function outcomeFor(km: number): PlayOutcome {
-  if (km <= 250) return 'perfect';
-  if (km <= 800) return 'good';
-  if (km <= 2000) return 'close';
-  return 'miss';
+function gradeFor(km: number): 'right' | 'near' | 'wrong' {
+  if (km <= 800) return 'right';
+  if (km <= 2000) return 'near';
+  return 'wrong';
 }
 
 export function mountWhere(ctx: ModeContext): ModeHandle {
@@ -41,7 +39,11 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
   let i = 0;
   let points = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
+  let asking = false;
+
+  map.onReady(() => {
+    if (asking) ctx.actions.setEnabled(0, true);
+  });
 
   const card = document.createElement('div');
   const slot = document.createElement('div');
@@ -64,37 +66,36 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
 
   const ask = () => {
     const item = deck[i];
+    asking = true;
     map.reset();
     slot.innerHTML = '';
     learnSlot.innerHTML = '';
-    startedAt = performance.now();
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, i / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;
     card.className = 'q-card fade-in';
     delete card.dataset.learn;
     card.innerHTML = `<span class="q-art">${artHtml(item, { alt: false })}</span>
       <span class="q-text">${categoryTag(item.category)}<span class="q-name">${escapeHtml(item.title)}</span><span class="q-ask">${promptFor(item)}</span></span>`;
-    ctx.actions.set([{ label: 'Drop the pin here', icon: 'pin', primary: true, onClick: lock }]);
+    ctx.actions.set([{ label: 'Drop the pin here', icon: 'pin', primary: true, disabled: !map.ready(), onClick: lock }]);
   };
 
   const lock = () => {
     const item = deck[i];
     const g = map.guess();
     if (!g) return;
+    asking = false;
     const km = Math.round(distanceKm(g, item.coords));
     const got = pointsFor(km);
     points += got;
-    const outcome = outcomeFor(km);
-    const ok = outcome === 'perfect' || outcome === 'good';
-    record(item, outcome, ok, ctx.onProgress);
-    void secondsSince(startedAt);
+    const state = gradeFor(km);
+    const ok = state === 'right';
     const label = item.place ?? item.title;
     map.reveal(item.coords, label);
     card.dataset.learn = item.id;
     rows.push({ item, ok, note: `${km.toLocaleString()} km away · ${label}` });
     learnSlot.innerHTML = '';
     learnSlot.append(learnMore([item]));
-    slot.innerHTML = verdictHtml(ok ? 'right' : outcome === 'close' ? 'near' : 'wrong', `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
+    slot.innerHTML = verdictHtml(state, `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;
     const last = i === deck.length - 1;

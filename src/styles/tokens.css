@@ -9,10 +9,10 @@
   --line-strong: #d4d4d2;
   --axis: #d4d4d2;
 
-  --ink: #111111;
-  --ink-2: #5f5f63;
-  --ink-3: #8c8c91;
-  --icon: #7a7a7f;
+  --ink: #24262b;
+  --ink-2: #585b63;
+  --ink-3: #7f838c;
+  --icon: #72757e;
 
   /* The accent (vermilion) and its soft tint */
   --accent: #d9482b;
@@ -61,7 +61,7 @@
   --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.14);
 
   --header-h: 60px;
-  --nav-h: 96px;
+  --nav-h: 0px;
   --action-h: 76px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --content-w: 560px;

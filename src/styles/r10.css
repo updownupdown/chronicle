@@ -264,7 +264,7 @@
 
 .era-row-name {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -380,7 +380,7 @@
   align-items: center;
   gap: 2px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -433,7 +433,7 @@
   align-items: center;
   gap: 6px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -514,7 +514,7 @@
 .apart-num {
   font-family: var(--font-display);
   font-size: 44px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -623,7 +623,7 @@
   background: var(--good);
   color: #fff;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -701,7 +701,7 @@
 
 .shelf-name {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   white-space: nowrap;
 }
@@ -745,7 +745,7 @@
   border-radius: 10px;
   background: var(--surface-2);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
 }

@@ -25,6 +25,7 @@ const DATA = path.join(ROOT, 'src', 'data');
 const OUT = path.join(ROOT, 'public', 'art');
 const REVIEW = path.join(ROOT, 'art-review');
 const MANIFEST = path.join(DATA, 'art-manifest.json');
+const ART_META = path.join(ROOT, 'public', 'art-meta.json');
 const HINTS = path.join(ROOT, 'scripts', 'art-hints.json');
 const PICKS = path.join(ROOT, 'scripts', 'art-picks.json');
 const AUTO = path.join(ROOT, 'scripts', 'art-picks-auto.json');
@@ -176,13 +177,13 @@ async function drawSheets(rows, prefix, tileW, tileH, perSheet) {
 
 async function candidates() {
   const cards = await readCards();
-  const manifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8'));
+  const artMeta = JSON.parse(await fs.readFile(ART_META, 'utf8').catch(() => '{}'));
   const hints = JSON.parse(await fs.readFile(HINTS, 'utf8').catch(() => '{}'));
   await fs.mkdir(REVIEW, { recursive: true });
 
   const lists = new Map();
   for (const card of cards) {
-    const current = fileFromUrl(manifest[card.id]?.originalUrl);
+    const current = fileFromUrl(artMeta[card.id]?.originalUrl);
     const extra = [];
     for (const h of hints[card.id] ?? []) {
       if (h.startsWith('File:')) extra.push(h);
@@ -217,6 +218,7 @@ async function build() {
   const auto = JSON.parse(await fs.readFile(AUTO, 'utf8').catch(() => '{}'));
   const picks = { ...auto, ...JSON.parse(await fs.readFile(PICKS, 'utf8')) };
   const manifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8'));
+  const artMeta = JSON.parse(await fs.readFile(ART_META, 'utf8').catch(() => '{}'));
   await fs.mkdir(REVIEW, { recursive: true });
   await fs.mkdir(OUT, { recursive: true });
 
@@ -272,21 +274,26 @@ async function build() {
       .webp({ quality: 74, effort: 5 })
       .toBuffer();
     await fs.writeFile(path.join(OUT, `${card.id}.webp`), out);
+    const prev = manifest[card.id] ?? {};
     manifest[card.id] = {
       file: `art/${card.id}.webp`,
+      v: 4,
+      ...(typeof prev.fy === 'number' ? { fy: prev.fy } : {}),
+      ...(prev.pf ? { pf: prev.pf } : {}),
+    };
+    artMeta[card.id] = {
       originalUrl: f.thumb,
       sourcePage: f.page,
       credit: [f.artist, f.license].filter(Boolean).join(' · ').slice(0, 140),
-      width: W,
-      height: H,
-      v: 4,
     };
     rows.push({ id: card.id, label: `${card.title} — ${f.license}`, tiles: [{ buffer: out, caption: s.file.slice(5, 40), fit: 'cover' }] });
     console.log('built', card.id, f.license);
     await sleep(120);
   }
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
-  await fs.writeFile(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
+  const sortedMeta = Object.fromEntries(Object.entries(artMeta).sort(([a], [b]) => a.localeCompare(b)));
+  await fs.writeFile(MANIFEST, JSON.stringify(sorted) + '\n');
+  await fs.writeFile(ART_META, JSON.stringify(sortedMeta) + '\n');
   // Four pictures per row keeps the review sheets readable.
   const grid = [];
   for (let i = 0; i < rows.length; i += 4) {

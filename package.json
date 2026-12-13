@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "art:build": "node scripts/build-art.mjs"
+    "art:build": "node scripts/art.mjs build"
   },
   "devDependencies": {
     "sharp": "^0.35.6",
@@ -15,7 +15,6 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "^5.3.1",
-    "ts-fsrs": "^5.4.2"
+    "@fontsource-variable/outfit": "^5.3.1"
   }
 }

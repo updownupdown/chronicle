@@ -3,8 +3,6 @@ import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { GAMES, softOf, type GameId } from '../app/games';
 import { getDaily } from '../lib/daily';
-import { getCollectionStats } from '../lib/progress';
-import { CATALOG } from '../data/catalog';
 
 /** The home page: today's Daily six on top, then a tile for every other game. */
 export function mountHome(ctx: ModeContext, open: (id: GameId) => void): ModeHandle {
@@ -15,8 +13,6 @@ export function mountHome(ctx: ModeContext, open: (id: GameId) => void): ModeHan
   const render = () => {
     const daily = getDaily();
     const six = GAMES.find((g) => g.id === 'six')!;
-    const { collectedCount } = getCollectionStats();
-    const total = CATALOG.length;
     const dateText = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
     const status = daily.done
       ? `Done today: ${daily.score} of 6 in place`
@@ -41,10 +37,6 @@ export function mountHome(ctx: ModeContext, open: (id: GameId) => void): ModeHan
             </button>`
           )
           .join('')}
-      </div>
-      <div class="home-coll">
-        <span class="home-coll-text"><strong>${collectedCount.toLocaleString()}</strong> of ${total.toLocaleString()} cards collected</span>
-        <span class="home-coll-track"><span style="width:${Math.min(100, (collectedCount / total) * 100).toFixed(2)}%"></span></span>
       </div>`;
   };
   root.addEventListener('click', (e) => {

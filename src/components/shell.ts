@@ -163,11 +163,10 @@ export class ModeActions implements ActionsLike {
 export interface ModeContext {
   stage: HTMLElement;
   actions: ActionsLike;
-  onProgress: () => void;
 }
 
 export interface ModeHandle {
   destroy?: () => void;
-  /** Called when the screen is shown again after another tab. */
+  /** Called when the screen is shown again after another screen. */
   onShow?: () => void;
 }

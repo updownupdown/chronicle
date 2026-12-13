@@ -1,10 +1,9 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -43,7 +42,6 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
   let deck: Q[] = [];
   let i = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
 
   const newGame = () => {
     deck = buildDeck();
@@ -54,7 +52,6 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
 
   const ask = () => {
     const q = deck[i];
-    startedAt = performance.now();
     frame.head.setProgress(`Set ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
       <div class="ask-area">
@@ -89,8 +86,6 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
   const answer = (picked: string) => {
     const q = deck[i];
     const ok = picked === q.odd.id;
-    const secs = secondsSince(startedAt);
-    record(q.odd, outcomeFromTiming(ok, secs), ok, ctx.onProgress);
     rows.push({ item: q.odd, ok, note: `${formatAnchorDate(q.odd)}, the others in the ${centuryLabel(q.c)}` });
     frame.body.querySelectorAll<HTMLButtonElement>('.odd-card').forEach((b) => {
       const it = q.cards.find((c) => c.id === b.dataset.id)!;

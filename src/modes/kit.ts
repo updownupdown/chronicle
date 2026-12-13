@@ -97,6 +97,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
       list
     )
   );
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   ctx.actions.set([{ label: 'Play again', icon: 'refresh', primary: true, onClick: () => void scrollToTop().then(o.onAgain) }]);
 }
 

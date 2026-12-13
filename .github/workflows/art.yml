@@ -38,6 +38,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A -f art-review public/art src/data/art-manifest.json scripts/art-picks-auto.json
+          git add -A -f art-review public/art public/art-meta.json src/data/art-manifest.json scripts/art-picks-auto.json
           git commit -m "Card art: $(node -p "require('./scripts/art-job.json').mode")" || echo "nothing to commit"
           git push

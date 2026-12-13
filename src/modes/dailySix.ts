@@ -3,13 +3,11 @@ import { ITEM_BY_ID } from '../data/catalog';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, seededShuffle } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
 import { daySeed, getDaily, saveDaily } from '../lib/daily';
 import { noteGame } from '../lib/gameStats';
 import { icon } from '../components/icons';
 import { showToast } from '../components/sheet';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record } from './common';
 import { gameFrame, learnMore, PLAYABLE, spreadPick } from './kit';
 
 /** Today's six: well-known cards, spread out in time, the same for everyone on the day. */
@@ -25,7 +23,6 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
   const frame = gameFrame(ctx, 'Daily six');
   let deck: HistoricalItem[] = [];
   let placed: HistoricalItem[] = [];
-  let startedAt = 0;
 
   const start = () => {
     const today = getDaily();
@@ -33,14 +30,13 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     deck = todaysSix();
     if (today.done && today.order.length === 6 && today.order.every((id) => ITEM_BY_ID[id])) {
       placed = today.order.map((id) => ITEM_BY_ID[id]);
-      showResult(today.marks, false);
+      showResult(today.marks);
       return;
     }
     // Today's six, shuffled the same way for everyone, and never already in order.
     let order = seededShuffle(deck, daySeed() + 7);
     for (let k = 1; k < 6 && order.every((it, j) => j === 0 || order[j - 1].year <= it.year); k++) order = seededShuffle(deck, daySeed() + 7 + k);
     placed = order;
-    startedAt = performance.now();
     draw();
   };
 
@@ -141,11 +137,9 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     const sorted = [...placed].sort((a, b) => a.year - b.year);
     const marks = placed.map((p, i) => (p.year === sorted[i].year ? 1 : 0));
     const score = marks.reduce<number>((a, b) => a + b, 0);
-    const secs = (performance.now() - startedAt) / 1000;
-    placed.forEach((p, i) => record(p, outcomeFromTiming(!!marks[i], secs / 6), !!marks[i], ctx.onProgress));
     saveDaily(score, marks, placed.map((p) => p.id));
     noteGame('six', score);
-    showResult(marks, true);
+    showResult(marks);
   };
 
   const shareText = (marks: number[]) => {
@@ -153,7 +147,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     return `Chronicle Daily six ${day}\n${marks.map((m) => (m ? '🟩' : '🟥')).join('')} ${marks.filter(Boolean).length}/6`;
   };
 
-  const showResult = (marks: number[], fresh: boolean) => {
+  const showResult = (marks: number[]) => {
     frame.head.hide();
     const sorted = [...placed].sort((a, b) => a.year - b.year);
     const score = marks.filter(Boolean).length;
@@ -197,7 +191,6 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
         },
       },
     ]);
-    if (fresh) ctx.onProgress();
   };
 
   start();

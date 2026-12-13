@@ -1,10 +1,9 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatAnchorDate } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, pick, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -52,24 +51,29 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
   let deck: Q[] = [];
   let i = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
 
   const newGame = () => {
     deck = [];
+    const seen = new Set<string>();
     let guard = 0;
     while (deck.length < ROUNDS && guard++ < 200) {
       const q = makeQ();
-      if (q && !deck.some((d) => d.a === q.a || d.b === q.b)) deck.push(q);
+      if (q && !seen.has(q.a.id) && !seen.has(q.b.id)) {
+        deck.push(q);
+        seen.add(q.a.id);
+        seen.add(q.b.id);
+      }
     }
     i = 0;
     rows = [];
     ask();
   };
 
+  // Only allow opening the Learn sheet after answering so dates never leak early.
   const pair = (q: Q, dated: boolean) =>
     [q.a, q.b]
       .map(
-        (it) => `<div class="apart-card" data-learn="${it.id}"><span class="apart-art">${artHtml(it, { alt: false })}</span>
+        (it) => `<div class="apart-card${dated ? ' is-open' : ''}"${dated ? ` data-learn="${it.id}"` : ''}><span class="apart-art">${artHtml(it, { alt: false })}</span>
           <span class="apart-name">${escapeHtml(it.title)}</span>${dated ? `<span class="apart-date fade-in">${escapeHtml(formatAnchorDate(it))}</span>` : ''}</div>`
       )
       .join('<span class="apart-gap" aria-hidden="true"></span>');
@@ -96,7 +100,6 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
 
   const ask = () => {
     const q = deck[i];
-    startedAt = performance.now();
     frame.head.setProgress(`Pair ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
       <div class="ask-area">
@@ -107,7 +110,7 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
           <div class="apart-readout" aria-hidden="true"><span class="apart-num"></span><span class="apart-unit">years</span></div>
           <div class="apart-slider">
             <input type="range" class="apart-range" min="0" max="${STEPS}" step="1" aria-label="Years apart" />
-            <div class="apart-ticks" aria-hidden="true">${[10, 50, 100, 500, 1000].map((t) => `<span style="left:${pctOf(t)}%">${t.toLocaleString()}</span>`).join('')}</div>
+            <div class="apart-ticks" aria-hidden="true">${[10, 50, 250, 1500].map((t) => `<span style="left:${pctOf(t)}%">${t.toLocaleString()}</span>`).join('')}</div>
           </div>
         </div>
       </div>
@@ -126,8 +129,6 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     const q = deck[i];
     const state = judge(picked, q.gap);
     const ok = state === 'right';
-    const secs = secondsSince(startedAt);
-    record(q.b, ok ? outcomeFromTiming(true, secs) : state === 'near' ? 'close' : 'miss', ok, ctx.onProgress);
     rows.push({ item: q.b, ok, note: `${q.gap.toLocaleString()} years after ${q.a.title}` });
     frame.body.querySelector('.apart-pair')!.innerHTML = pair(q, true);
     const range = frame.body.querySelector('.apart-range') as HTMLInputElement;

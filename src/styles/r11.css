@@ -1,189 +1,52 @@
-/* Round 11: labels always in the nav, Explore's sticky bar, one game per row, Outfit everywhere. */
+/* Typography refinement, one-game-per-row Home, action bar layout without bottom nav, and visual fixes. */
 
-/* Outfit runs a little narrower than the old faces, so headings get a touch more weight. */
 body {
   font-feature-settings: normal;
+  color: var(--ink);
 }
 
+/* Lighter, calmer heading weights across the app (avoid heavy black Outfit). */
 h1,
 h2,
 h3,
 .page-title,
 .hero-title,
-.tile-name {
+.tile-name,
+.home-h,
+.question,
+.section-head,
+.verdict-title,
+.q-name,
+.game-q,
+.summary-score {
   letter-spacing: -0.01em;
+  font-weight: 560;
 }
 
-/* Bottom nav: every tab shows its icon and its name, the current one filled. */
-.bottom-nav-inner {
-  justify-content: stretch;
-  gap: 4px;
-  padding: 0 6px;
+.page-title,
+.home-h,
+.tile-name {
+  font-weight: 550;
 }
 
-.nav-item,
-.nav-item[aria-current='page'] {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 0 10px;
-  gap: 6px;
-  justify-content: center;
+.btn,
+.choice-name,
+.era-row-name,
+.tl-bar-out {
+  font-weight: 560;
 }
 
-.nav-item .nav-label {
-  display: inline;
-  font-size: 16px;
-  font-weight: 600;
+/* Without a bottom navigation bar, the action bar always sits comfortably at the bottom. */
+.action-bar {
+  bottom: calc(10px + var(--safe-bottom));
 }
 
-.nav-item[aria-current='page'] .nav-label {
-  font-weight: 700;
+.stage {
+  padding-bottom: calc(var(--action-h) + var(--safe-bottom) + 40px);
 }
 
-.nav-item[aria-current='page'] .nav-count {
-  position: static;
-}
-
-/* Explore: one bar under the header holds search, filters and the dates to jump to. */
-.river {
-  padding-top: 0;
-}
-
-.river-bar {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 5;
-  margin: 0 -16px 4px;
-  padding: 6px 16px 10px;
-  background: rgba(250, 250, 249, 0.95);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  box-shadow: 0 1px 0 var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.river-bar-row {
-  display: flex;
-  gap: 8px;
-}
-
-.river-bar .river-search-wrap {
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-}
-
-.river-filter-btn {
-  flex: none;
-  height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.river-filter-btn[aria-expanded='true'],
-.river-filter-btn.is-on {
-  background: var(--ink);
-  color: #fff;
-}
-
-.river-filter-n {
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
-}
-
-.river-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.river-filters[hidden] {
-  display: none;
-}
-
-.river-filters .chips {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -16px;
-  padding: 0 16px;
-}
-
-.river-filters .chips::-webkit-scrollbar,
-.river-dates::-webkit-scrollbar {
-  display: none;
-}
-
-.river-dates {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -16px;
-  padding: 0 16px;
-  scroll-padding: 0 16px;
-}
-
-.river-dates[hidden] {
-  display: none;
-}
-
-.river-date-chip {
-  flex: none;
-  height: 34px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 17px;
-  background: var(--surface-2);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.river-date-chip[aria-current='true'] {
-  background: var(--ink);
-  color: #fff;
-}
-
-/* The bar carries the dates now, so section headings scroll with their cards. */
-.river-list {
-  padding-right: 0;
-}
-
-.river-h {
-  position: static;
-  margin: 0;
-  padding: 18px 0 8px;
-  background: none;
-  backdrop-filter: none;
-}
-
-.river-scrub,
-.river-bubble {
-  display: none;
+.stage.no-action {
+  padding-bottom: calc(var(--safe-bottom) + 32px);
 }
 
 /* Home: one game per row, icon, name and line, and a chevron. */
@@ -199,7 +62,7 @@ h3,
   flex-direction: row;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px 12px 14px;
+  padding: 12px 14px;
   text-align: left;
 }
 
@@ -227,6 +90,15 @@ h3,
   display: inline-flex;
 }
 
+.game-tile .tile-name {
+  font-size: 18px;
+}
+
+.game-tile .tile-line {
+  font-size: 16px;
+  line-height: 20px;
+}
+
 /* Settings: the app version and update check. */
 .set-update {
   display: flex;
@@ -243,7 +115,7 @@ h3,
 }
 
 .set-update-text strong {
-  font-weight: 600;
+  font-weight: 560;
 }
 
 .set-update-text span {
@@ -283,44 +155,13 @@ h3,
   background: #fff;
   color: var(--ink);
   font: inherit;
-  font-weight: 700;
-}
-
-.game-tile .tile-name {
-  font-size: 18px;
-}
-
-.game-tile .tile-line {
-  font-size: 16px;
-  line-height: 20px;
-}
-
-/* No coloured marks stuck to the left edge of Explore's rows. */
-.river-item::before {
-  display: none;
-}
-
-/* The date bar replaces the vertical line beside the cards. */
-.river-items {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.river-n,
-.river-era {
-  font-size: 16px;
-}
-
-.river-date,
-.river-count {
-  font-size: 16px;
+  font-weight: 580;
 }
 
 /* A name set beside a bar that is too short to hold it. */
 .tl-bar-out {
   height: 28px;
   font-size: 16px;
-  font-weight: 700;
   line-height: 28px;
   white-space: nowrap;
   pointer-events: none;
@@ -337,10 +178,49 @@ h3,
 }
 
 /* Logo: stardust glass. */
-.logo .logo-sand { fill: var(--accent); }
+.logo .logo-sand {
+  fill: var(--accent);
+}
 
-/* Which era: once answered, make room above the rows so the year chip never covers a row's dates */
-.era-pick { transition: padding-top 220ms var(--ease-out); }
-.era-pick:has(.era-marker) { padding-top: 46px; }
-.era-pick .era-marker { top: 6px; }
-.era-pick .era-marker > span { top: 0; }
+/* Which era: room above rows for the year chip, and keep date labels clean above the vertical line. */
+.era-pick {
+  transition: padding-top 220ms var(--ease-out);
+}
+.era-pick:has(.era-marker) {
+  padding-top: 46px;
+}
+.era-pick .era-marker {
+  top: 6px;
+  z-index: 1;
+}
+.era-pick .era-marker > span {
+  top: 0;
+  z-index: 4;
+}
+.era-pick .era-row-label {
+  position: relative;
+  z-index: 2;
+}
+.era-pick .era-row-dates {
+  background: var(--bg);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* Century sort: clickable thumbnails inside non-disabled post-answer slots. */
+button.shelf-thumb {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Years apart: cards are only interactive after answering. */
+.apart-card:not([data-learn]) {
+  cursor: default;
+}
+
+/* Card Drop: ensure breathing room above the floating action bar on desktop & short viewports. */
+.drop .ask-area {
+  padding-bottom: 18px;
+}

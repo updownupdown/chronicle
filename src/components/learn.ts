@@ -1,20 +1,18 @@
 import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
-import { artHtml, focusY, getArtEntry, getImageCredit, getLargeImageUrl } from '../lib/art';
+import { artHtml, cleanCredit, focusY, getPortraitUrl, largeImageUrl, loadArtMeta } from '../lib/art';
 import { el, escapeHtml } from '../lib/dom';
 import { fetchArticle, fetchMedia, type WikiArticle, type WikiSection } from '../lib/wiki';
-import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, NOW_YEAR, yearsAgo } from '../lib/time';
+import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, MIN_YEAR, NOW_YEAR, yearsAgo } from '../lib/time';
 import { relatedHtml, wikiUrl } from './card';
 import { CATEGORY_LABEL, categoryTag, icon } from './icons';
-import { getCardProgress } from '../lib/progress';
 import { createMap } from './map';
 import { Timeline, windowAround } from './timeline';
 import { openSheet } from './sheet';
 
 /**
  * The deep dive: everything about one card, laid out to be scrolled through
- * rather than opened from a small icon. Used below every answer and in a sheet
- * from the collection.
+ * rather than opened from a small icon. Used below every answer and in a sheet.
  */
 
 export const CAT_COLOR: Record<HistoricalItem['category'], string> = {
@@ -41,9 +39,20 @@ function factHtml(iconName: Parameters<typeof icon>[0], label: string, value: st
 
 function factsHtml(item: HistoricalItem): string {
   const out: string[] = [];
-  const when = hasSpan(item) ? formatSpanLabel(item) : formatItemDate(item);
-  out.push(factHtml('calendar', item.category === 'Person' ? 'Lived' : 'When', when));
-  out.push(factHtml('hourglass', 'How long ago', yearsAgo(item.year).replace(/ years ago$/, ' years').replace(/^About /, 'About ')));
+  let whenLabel = 'When';
+  let whenValue = hasSpan(item) ? formatSpanLabel(item) : formatItemDate(item);
+  if (item.category === 'Person') {
+    if (hasSpan(item)) {
+      whenLabel = 'Lived';
+    } else if (item.year >= 1920) {
+      whenLabel = 'Born';
+      whenValue = `${formatItemDate(item)} (living)`;
+    } else {
+      whenLabel = 'Flourished';
+    }
+  }
+  out.push(factHtml('calendar', whenLabel, whenValue));
+  out.push(factHtml('hourglass', 'How long ago', yearsAgo(item.year).replace(/ years ago$/, ' years')));
   if (hasSpan(item)) {
     const len = (isOngoing(item) ? NOW_YEAR : (item.spanEnd as number)) - (item.spanStart as number);
     const label = item.category === 'Person' ? 'Lifetime' : isOngoing(item) ? 'Standing for' : 'Lasted';
@@ -54,13 +63,29 @@ function factsHtml(item: HistoricalItem): string {
   return `<dl class="facts panel">${out.join('')}</dl>`;
 }
 
+function matchesPerson(who: string, person: HistoricalItem, itemYear: number): boolean {
+  const name = person.title.split(' (')[0].trim();
+  if (!name) return false;
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Require word boundaries and temporal plausibility so "Muhammad" (570) never matches "Muhammad Ali Jinnah" (1947).
+  if (!new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(who)) return false;
+  // Single-word names need an exact segment match (e.g. "Muhammad" in "Askia Muhammad" is a different person).
+  if (!name.includes(' ')) {
+    const segments = who.split(/[;,/&]|\band\b/i).map((s) => s.trim());
+    if (!segments.some((s) => s === name)) return false;
+  }
+  const start = (person.spanStart ?? person.year) - 10;
+  const end = (person.spanEnd ?? person.year + 80) + 15;
+  return itemYear >= start && itemYear <= end;
+}
+
 function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: string }> {
   const out: Array<{ item: HistoricalItem; why: string }> = [];
   const used = new Set([item.id]);
   // The person behind an invention or event, when we have their card.
   if (item.who) {
     for (const p of CATALOG) {
-      if (p.category === 'Person' && !used.has(p.id) && item.who.includes(p.title.split(' (')[0])) {
+      if (p.category === 'Person' && !used.has(p.id) && matchesPerson(item.who, p, item.year)) {
         out.push({ item: p, why: 'The person behind it' });
         used.add(p.id);
       }
@@ -70,7 +95,7 @@ function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: 
   if (item.category === 'Person') {
     const name = item.title.split(' (')[0];
     for (const c of CATALOG) {
-      if (!used.has(c.id) && c.who && c.who.includes(name)) {
+      if (!used.has(c.id) && c.who && matchesPerson(c.who, item, c.year)) {
         out.push({ item: c, why: `${CATEGORY_LABEL[c.category]} by ${name.split(' ').slice(-1)[0]}` });
         used.add(c.id);
       }
@@ -154,7 +179,6 @@ export interface LearnOptions {
 
 export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTMLElement {
   const root = el('section', { class: 'learn', 'aria-label': `About ${item.title}` });
-  const credit = getImageCredit(item);
 
   if (opts.inline) {
     const cue = el('button', { class: 'learn-cue', type: 'button', html: `<span>The story of ${escapeHtml(item.title)}</span>${icon('arrowDown', 20)}` });
@@ -166,16 +190,10 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   }
 
   const hero = el('figure', { class: 'learn-hero' });
-  const creditText = escapeHtml(credit.credit ? `Picture: ${credit.credit}` : 'Picture: Wikimedia Commons');
-  const creditHtml = credit.sourcePage
-    ? `<a href="${escapeHtml(credit.sourcePage)}" target="_blank" rel="noopener">${creditText}</a>`
-    : creditText;
   const meta = [formatSpanLabel(item), item.place?.split(',')[0]].filter(Boolean).join(' · ');
-  const collected = Boolean(getCardProgress(item.id)?.collected);
   hero.innerHTML = `<div class="learn-photo">${artHtml(item, { eager: true })}<span class="poster-fade"></span>
-      ${collected ? `<span class="collected-pill">${icon('star', 15)}Collected</span>` : ''}
       <div class="poster-text">${categoryTag(item.category, true)}<h2 class="learn-name">${escapeHtml(item.title)}</h2><p class="learn-meta">${escapeHtml(meta)}</p></div>
-    </div><figcaption>${creditHtml}</figcaption>`;
+    </div><figcaption>Picture: Wikimedia Commons</figcaption>`;
   root.append(hero);
 
   root.append(
@@ -204,32 +222,34 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     root.append(where);
   }
 
-  // When
-  const when = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head', text: 'When' }));
-  const color = CAT_COLOR[item.category];
-  const content = hasSpan(item)
-    ? {
-        bars: [
-          {
-            a: item.spanStart as number,
-            b: Math.min(NOW_YEAR, item.spanEnd as number),
-            color,
-            names: timelineNames(item),
-            row: 0,
-          },
-        ],
-        markers: [
-          { year: item.spanStart as number, color: 'var(--ink)' },
-          ...(isOngoing(item) ? [] : [{ year: item.spanEnd as number, color: 'var(--ink)' }]),
-        ],
-        rows: 1,
-      }
-    : { markers: [{ year: item.year, color: 'var(--brass)' }], rows: 0 };
-  const span = hasSpan(item) ? ((item.spanEnd as number) - (item.spanStart as number)) * 1.6 + 20 : undefined;
-  const mid = hasSpan(item) ? ((item.spanStart as number) + Math.min(NOW_YEAR, item.spanEnd as number)) / 2 : item.year;
-  const tl = new Timeline({ window: windowAround(mid, span), ...content });
-  when.append(tl.el);
-  root.append(when);
+  // When (only for items inside the 10,000 BC – present timeline scale)
+  if (item.year >= MIN_YEAR) {
+    const when = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head', text: 'When' }));
+    const color = CAT_COLOR[item.category];
+    const content = hasSpan(item)
+      ? {
+          bars: [
+            {
+              a: item.spanStart as number,
+              b: Math.min(NOW_YEAR, item.spanEnd as number),
+              color,
+              names: timelineNames(item),
+              row: 0,
+            },
+          ],
+          markers: [
+            { year: item.spanStart as number, color: 'var(--ink)' },
+            ...(isOngoing(item) ? [] : [{ year: item.spanEnd as number, color: 'var(--ink)' }]),
+          ],
+          rows: 1,
+        }
+      : { markers: [{ year: item.year, color: 'var(--brass)' }], rows: 0 };
+    const span = hasSpan(item) ? ((item.spanEnd as number) - (item.spanStart as number)) * 1.6 + 20 : undefined;
+    const mid = hasSpan(item) ? ((item.spanStart as number) + Math.min(NOW_YEAR, item.spanEnd as number)) / 2 : item.year;
+    const tl = new Timeline({ window: windowAround(mid, span), ...content });
+    when.append(tl.el);
+    root.append(when);
+  }
 
   // Story from Wikipedia
   const storyState = el('span', { class: 'story-state', text: 'Reading the article…' });
@@ -262,28 +282,42 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
 
   root.append(el('p', { class: 'credit', text: 'Text and pictures from Wikipedia and Wikimedia Commons, under Creative Commons licences.' }));
 
-  // A sharper copy of the card picture when it was chosen by hand; otherwise the article's lead picture.
-  const curatedLarge = (getArtEntry(item))?.v === 4 ? getLargeImageUrl(item) : null;
-  function swapHero(url: string, caption?: string) {
+  const hasPortrait = Boolean(getPortraitUrl(item));
+  function swapHero(url: string) {
+    // Keep whole-face portraits intact instead of cropping them into a wide cover frame.
+    if (hasPortrait) return;
     const img = new Image();
     img.alt = item.title;
     img.decoding = 'async';
     img.style.objectPosition = `50% ${focusY(item)}%`;
     img.onload = () => {
+      if (!hero.isConnected) return;
       const portrait = img.naturalHeight > img.naturalWidth * 1.05;
       hero.classList.toggle('is-portrait', portrait);
-      const old = hero.querySelector('.learn-photo > img, .learn-photo > svg, .learn-photo > .art-pf');
+      const old = hero.querySelector('.learn-photo > img, .learn-photo > svg');
       if (old) old.replaceWith(img);
       img.classList.add('fade-in');
-      const cap = hero.querySelector('figcaption');
-      if (cap && caption) cap.textContent = caption;
     };
     img.src = url;
   }
-  if (curatedLarge) swapHero(curatedLarge);
+
+  // Lazy-load attribution credit & high-res Commons URL.
+  void loadArtMeta(item).then((artMeta) => {
+    if (!artMeta || !hero.isConnected) return;
+    const cap = hero.querySelector('figcaption');
+    if (cap) {
+      const creditText = escapeHtml(artMeta.credit ? `Picture: ${cleanCredit(artMeta.credit)}` : 'Picture: Wikimedia Commons');
+      cap.innerHTML = artMeta.sourcePage
+        ? `<a href="${escapeHtml(artMeta.sourcePage)}" target="_blank" rel="noopener">${creditText}</a>`
+        : creditText;
+    }
+    const large = largeImageUrl(artMeta);
+    if (large) swapHero(large);
+  });
 
   // Load the article and pictures in the background.
   void fetchArticle(item.wikiSlug).then((article) => {
+    if (!hero.isConnected) return;
     if (!article) {
       storyDone('Not available');
       storyBody.innerHTML = `<p class="muted">The Wikipedia article could not be loaded just now. You can still open it on Wikipedia.</p>`;
@@ -291,9 +325,9 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     }
     storyDone('');
     renderStory(storyBody, article);
-    if (!curatedLarge && article.image) swapHero(article.image.url, 'Picture from the Wikipedia article');
   });
   void fetchMedia(item.wikiSlug).then((media) => {
+    if (!hero.isConnected) return;
     const pics = media.slice(1, 11);
     if (pics.length < 2) return;
     const strip = el('div', { class: 'gallery' });
@@ -315,4 +349,3 @@ export function openLearnSheet(item: HistoricalItem) {
   const sheet = openSheet({ title: item.title, full: true });
   sheet.body.append(createLearn(item));
 }
-

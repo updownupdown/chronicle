@@ -1,11 +1,10 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatYear, formatYearShort, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatYear, formatYearShort, randomShuffle } from '../lib/time';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, PEOPLE_WITH_SPAN, pick, type SummaryRow } from './kit';
 
 const ROUNDS = 5;
@@ -20,7 +19,9 @@ interface Q {
 function makeQuestion(): Q | null {
   const p = pick(PEOPLE);
   const life = p.spanEnd! - p.spanStart!;
-  const year = Math.round(p.spanStart! + 12 + Math.random() * Math.max(1, life - 12));
+  let year = Math.round(p.spanStart! + 12 + Math.random() * Math.max(1, life - 12));
+  // Year 0 does not exist historically; bump to AD 1 so the displayed year and alive check always agree.
+  if (year === 0) year = 1;
   const alive = randomShuffle(PEOPLE.filter((x) => aliveIn(x, year)));
   if (alive.length < 2) return null;
   const nAlive = Math.min(alive.length, 2 + Math.floor(Math.random() * 3));
@@ -39,7 +40,6 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
   let points = 0;
   let rows: SummaryRow[] = [];
   let chosen = new Set<string>();
-  let startedAt = 0;
 
   const newGame = () => {
     deck = [];
@@ -61,7 +61,6 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
   const ask = () => {
     const q = deck[i];
     chosen = new Set();
-    startedAt = performance.now();
     frame.head.setProgress(`Year ${i + 1} of ${deck.length}`, i / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     frame.body.innerHTML = `
@@ -91,25 +90,34 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
       if (chosen.has(id)) chosen.delete(id);
       else chosen.add(id);
       b.setAttribute('aria-pressed', String(chosen.has(id)));
+      ctx.actions.setEnabled(0, chosen.size > 0);
     });
-    ctx.actions.set([{ label: 'Check my picks', icon: 'check', primary: true, onClick: check }]);
+    ctx.actions.set([{ label: 'Check my picks', icon: 'check', primary: true, disabled: true, onClick: check }]);
   };
 
   const check = () => {
     const q = deck[i];
-    const secs = secondsSince(startedAt) / q.people.length;
     let right = 0;
     for (const p of q.people) {
       const truth = aliveIn(p, q.year);
-      const ok = chosen.has(p.id) === truth;
+      const picked = chosen.has(p.id);
+      const ok = picked === truth;
       if (ok) right++;
-      record(p, outcomeFromTiming(ok, secs), ok, ctx.onProgress);
       const b = frame.body.querySelector(`.alive-person[data-id="${p.id}"]`) as HTMLButtonElement;
       b.disabled = true;
       b.classList.add(ok ? 'is-right' : 'is-wrong', truth ? 'was-alive' : 'not-alive');
+      // Include everyone who was alive AND anyone wrongly tapped, so summary dots match mistakes.
+      if (truth || picked) {
+        rows.push({
+          item: p,
+          ok,
+          note: truth
+            ? `Alive in ${formatYear(q.year)} (${formatYear(p.spanStart!)} – ${formatYear(p.spanEnd!)})`
+            : `Not alive in ${formatYear(q.year)} (${formatYear(p.spanStart!)} – ${formatYear(p.spanEnd!)})`,
+        });
+      }
     }
     points += right;
-    rows.push(...q.people.filter((p) => aliveIn(p, q.year)).map((p) => ({ item: p, ok: chosen.has(p.id), note: `Alive in ${formatYear(q.year)}, ${formatYearShort(p.spanStart!)} to ${formatYearShort(p.spanEnd!)}` })));
     // Each life as a bar, with a line at the year asked.
     const lo = Math.min(q.year, ...q.people.map((p) => p.spanStart!));
     const hi = Math.max(q.year, ...q.people.map((p) => p.spanEnd!));
@@ -122,7 +130,7 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
       ${sorted
         .map(
           (p) => `<div class="life-row"><span class="life-bar ${aliveIn(p, q.year) ? 'is-alive' : ''}" style="left:${pct(p.spanStart!)}%;width:${(((p.spanEnd! - p.spanStart!) / span) * 100).toFixed(2)}%"></span>
-          <span class="life-label">${escapeHtml(p.title)} · ${escapeHtml(formatYearShort(p.spanStart!))} to ${escapeHtml(formatYearShort(p.spanEnd!))}</span></div>`
+          <span class="life-label">${escapeHtml(p.title)} · ${escapeHtml(formatYear(p.spanStart!))} – ${escapeHtml(formatYear(p.spanEnd!))}</span></div>`
         )
         .join('')}
       <span class="life-line" style="left:${pct(q.year)}%"><span>${escapeHtml(formatYearShort(q.year))}</span></span>

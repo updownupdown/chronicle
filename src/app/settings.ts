@@ -1,5 +1,5 @@
 import { el } from '../lib/dom';
-import { exportProgressJson, importProgressJson, resetAllProgress } from '../lib/progress';
+import { exportSaveJson, importSaveJson, resetAllSaves } from '../lib/gameStats';
 import { openSheet, showToast } from '../components/sheet';
 import { icon, logoSvg } from '../components/icons';
 import { buildLabel, checkForUpdate, reloadToUpdate } from '../lib/update';
@@ -19,13 +19,28 @@ function row(label: string, desc: string, control: HTMLElement): HTMLElement {
   );
 }
 
-export function openSettings(onProgressChanged: () => void) {
+function confirmReset(onConfirm: () => void) {
+  const dialog = openSheet({ title: 'Reset scores?' });
+  const cancelBtn = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Cancel' });
+  const eraseBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-danger', text: 'Erase scores' });
+  cancelBtn.addEventListener('click', () => dialog.close());
+  eraseBtn.addEventListener('click', () => {
+    dialog.close();
+    onConfirm();
+  });
+  dialog.body.append(
+    el('p', { class: 'muted', text: 'This erases your best scores and today’s Daily six result. It can’t be undone.' }),
+    el('div', { class: 'btn-pair', style: 'margin-top:16px' }, cancelBtn, eraseBtn)
+  );
+}
+
+export function openSettings(onDataChanged: () => void) {
   const sheet = openSheet({ title: 'Settings' });
 
   const exportBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', html: `${icon('arrowDown', 20)}<span>Save</span>` });
   exportBtn.addEventListener('click', () => {
-    const blob = new Blob([exportProgressJson()], { type: 'application/json' });
-    const a = el('a', { href: URL.createObjectURL(blob), download: `chronicle-progress-${new Date().toISOString().slice(0, 10)}.json` });
+    const blob = new Blob([exportSaveJson()], { type: 'application/json' });
+    const a = el('a', { href: URL.createObjectURL(blob), download: `chronicle-scores-${new Date().toISOString().slice(0, 10)}.json` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
@@ -36,24 +51,24 @@ export function openSettings(onProgressChanged: () => void) {
   file.addEventListener('change', async () => {
     const f = file.files?.[0];
     if (!f) return;
-    const ok = importProgressJson(await f.text());
+    const ok = importSaveJson(await f.text());
     file.value = '';
-    showToast(ok ? 'Progress loaded.' : 'That file isn’t a Chronicle progress file.');
-    if (ok) onProgressChanged();
+    showToast(ok ? 'Scores loaded.' : 'That file isn’t a Chronicle save file.');
+    if (ok) onDataChanged();
   });
 
   const resetBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small btn-danger', text: 'Reset' });
   resetBtn.addEventListener('click', () => {
-    if (confirm('Erase all your progress and collected cards? This can’t be undone.')) {
-      resetAllProgress();
-      onProgressChanged();
-      showToast('Progress erased.');
-    }
+    confirmReset(() => {
+      resetAllSaves();
+      onDataChanged();
+      showToast('Scores erased.');
+    });
   });
 
   sheet.body.append(
-    row('Save your progress', 'Download a file you can load on another device.', el('div', { class: 'btn-pair' }, exportBtn, importBtn, file)),
-    row('Start over', 'Erase what you’ve played and collected.', resetBtn)
+    row('Save your scores', 'Download a file you can load on another device.', el('div', { class: 'btn-pair' }, exportBtn, importBtn, file)),
+    row('Start over', 'Erase your best scores and today’s Daily six.', resetBtn)
   );
 
   if (installPrompt) {

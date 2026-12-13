@@ -1,9 +1,7 @@
 import type { Category, HistoricalItem } from '../types';
 import { CATALOG } from '../data/catalog';
 import { el, escapeHtml } from '../lib/dom';
-import { recordPlayResult, type PlayOutcome } from '../lib/progress';
 import { categoryBadge, CATEGORY_PLURAL, icon } from '../components/icons';
-import { showToast } from '../components/sheet';
 
 export type PlayableCategory = Category | 'all';
 
@@ -81,16 +79,6 @@ export function categoryChips(selected: PlayableCategory, onChange: (c: Playable
     wrap.append(b);
   }
   return wrap;
-}
-
-/** Record a play, and celebrate when it completes a card. */
-export function record(item: HistoricalItem, outcome: PlayOutcome, correct: boolean, onProgress: () => void) {
-  const res = recordPlayResult(item.id, outcome, correct);
-  if (res.newlyCollected) {
-    showToast(`${icon('star', 22)}<span>Collected: <strong>${escapeHtml(item.title)}</strong></span>`);
-  }
-  onProgress();
-  return res;
 }
 
 export function verdictHtml(state: 'right' | 'wrong' | 'near', title: string, sub: string): string {

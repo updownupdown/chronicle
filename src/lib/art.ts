@@ -1,8 +1,9 @@
 import manifestData from '../data/art-manifest.json';
-import type { ArtManifest, ArtManifestEntry, HistoricalItem } from '../types';
+import type { ArtManifest, ArtManifestEntry, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
 import { escapeHtml } from './dom';
 
 const manifest = manifestData as ArtManifest;
+let metaPromise: Promise<ArtMetaMap> | null = null;
 
 const PALETTE: Record<HistoricalItem['category'], [string, string, string]> = {
   Invention: ['#f3e9e1', '#e8d6c8', '#b5541c'],
@@ -21,6 +22,19 @@ export function getArtEntry(item: HistoricalItem): ArtManifestEntry | null {
   return manifest[item.id] ?? null;
 }
 
+/** Lazily loads full Wikimedia URLs and attribution credits only when Learn More opens. */
+export function loadArtMeta(item: HistoricalItem): Promise<ArtMetaEntry | null> {
+  if (!metaPromise) {
+    metaPromise = fetch(`${base()}art-meta.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<ArtMetaMap>) : {}))
+      .catch(() => {
+        metaPromise = null;
+        return {};
+      });
+  }
+  return metaPromise.then((map) => map[item.id] ?? null);
+}
+
 /** The bundled card image (small, works offline). */
 export function getArtUrl(item: HistoricalItem): string | null {
   const entry = manifest[item.id];
@@ -29,23 +43,19 @@ export function getArtUrl(item: HistoricalItem): string | null {
   return `${base()}${entry.file}${v ? `?v=${v}` : ''}`;
 }
 
-/** A large version from Wikimedia Commons, loaded only when online. */
-export function getLargeImageUrl(item: HistoricalItem): string | null {
-  const url = manifest[item.id]?.originalUrl;
+/** Normalise a Wikimedia Commons URL from art-meta.json for sharp hero display. */
+export function largeImageUrl(meta: ArtMetaEntry | null): string | null {
+  const url = meta?.originalUrl;
   if (!url) return null;
   return url.replace('://thumb.wikimedia.org/', '://upload.wikimedia.org/').replace(/\?.*$/, '');
 }
 
-export function getImageCredit(item: HistoricalItem): { credit?: string; sourcePage?: string } {
-  const e = manifest[item.id];
-  return { credit: e?.credit ? cleanCredit(e.credit) : undefined, sourcePage: e?.sourcePage };
-}
-
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
 
-/** Commons credits arrive as HTML text, sometimes with the name written twice ("Unknown authorUnknown author"). */
+/** Commons credits arrive as HTML text, sometimes with footnotes or doubled names. */
 export function cleanCredit(text: string): string {
   let t = text.replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (_, k: string) => ENTITIES[k]);
+  t = t.replace(/\[\d+\]/g, '').replace(/unknown>/gi, 'Unknown');
   t = t.replace(/^(.{3,}?)\1(?= ·|$)/, '$1');
   return t.replace(/\s+/g, ' ').trim();
 }

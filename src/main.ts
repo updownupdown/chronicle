@@ -6,26 +6,14 @@ import './styles/games.css';
 import './styles/r10.css';
 import './styles/r11.css';
 import { el } from './lib/dom';
-import { getCollectionStats } from './lib/progress';
-import { icon, logoSvg, type IconName } from './components/icons';
-import { ActionBar, ModeActions, type ModeContext, type ModeHandle } from './components/shell';
-import { mountCollection } from './modes/collection';
+import { icon, logoSvg } from './components/icons';
+import { ActionBar, ModeActions, type ModeHandle } from './components/shell';
 import { mountHome } from './modes/home';
-import { mountRiver } from './modes/river';
 import { openSettings } from './app/settings';
-import { applyAccent, GAME_BY_ID, type GameId } from './app/games';
+import { applyAccent, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
 import { checkOnLaunch } from './lib/update';
 
-type Tab = 'home' | 'explore' | 'progress';
-type Route = Tab | `game:${GameId}`;
-
-const TABS: Array<{ id: Tab; label: string; title: string; icon: IconName; mount: (ctx: ModeContext) => ModeHandle; keep?: boolean }> = [
-  { id: 'home', label: 'Play', title: 'Chronicle', icon: 'home', mount: (ctx) => mountHome(ctx, (id) => openRoute(`game:${id}`)) },
-  { id: 'explore', label: 'Explore', title: 'Explore', icon: 'explore', mount: mountRiver, keep: true },
-  { id: 'progress', label: 'Progress', title: 'Progress', icon: 'progress', mount: mountCollection },
-];
-
-const ROUTE_KEY = 'chronicle_route';
+type Route = 'home' | `game:${GameId}`;
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
@@ -51,24 +39,8 @@ const topbar = el(
 );
 const stage = el('main', { class: 'stage', id: 'main' });
 const actions = new ActionBar();
-const nav = el('nav', { class: 'bottom-nav', 'aria-label': 'Sections' });
-const navInner = el('div', { class: 'bottom-nav-inner' });
-nav.append(navInner);
 
-const navButtons = new Map<Tab, HTMLButtonElement>();
-for (const t of TABS) {
-  const b = el('button', {
-    type: 'button',
-    class: 'nav-item',
-    'aria-label': t.label,
-    html: `${icon(t.icon, 22)}<span class="nav-label">${t.label}</span>${t.id === 'progress' ? '<span class="nav-count" data-count hidden></span>' : ''}`,
-  });
-  b.addEventListener('click', () => openRoute(t.id, true));
-  navButtons.set(t.id, b);
-  navInner.append(b);
-}
-
-app.append(topbar, stage, actions.el, nav);
+app.append(topbar, stage, actions.el);
 
 interface Screen {
   route: Route;
@@ -79,38 +51,35 @@ interface Screen {
   keep: boolean;
 }
 
-/** Games and Explore stay mounted while you go elsewhere, so a game in progress is still there when you come back. */
+/** Games stay mounted while you go back to home, so a game in progress is still there when you return. */
 const screens = new Map<Route, Screen>();
 let current: Screen | null = null;
+let targetRoute: Route = 'home';
 /** True while the entry under the current game is the home page, so Back can simply go back. */
 let pushedFromHome = false;
 
-function updateCount() {
-  const { collectedCount } = getCollectionStats();
-  const badge = nav.querySelector<HTMLElement>('[data-count]');
-  if (badge) {
-    badge.textContent = String(collectedCount);
-    badge.hidden = collectedCount === 0;
-  }
-}
-
 function isRoute(r: unknown): r is Route {
   if (typeof r !== 'string') return false;
-  if (r === 'home' || r === 'explore' || r === 'progress') return true;
+  if (r === 'home') return true;
   return r.startsWith('game:') && r.slice(5) in GAME_BY_ID;
 }
 
-function defFor(route: Route): { title: string; color: string | null; keep: boolean; mount: (ctx: ModeContext) => ModeHandle } {
+function defFor(route: Route): { title: string; color: string | null; keep: boolean; load: () => Promise<ModeMount> } {
   if (route.startsWith('game:')) {
     const g = GAME_BY_ID[route.slice(5) as GameId];
-    return { title: g.name, color: g.color, keep: true, mount: g.mount };
+    return { title: g.name, color: g.color, keep: true, load: g.load };
   }
-  const t = TABS.find((x) => x.id === route)!;
-  return { title: t.title, color: null, keep: !!t.keep, mount: t.mount };
+  return {
+    title: 'Chronicle',
+    color: null,
+    keep: false,
+    load: async () => (ctx) => mountHome(ctx, (id) => openRoute(`game:${id}`)),
+  };
 }
 
-function show(route: Route, force = false) {
-  if (!force && current?.route === route) return;
+async function show(route: Route, force = false) {
+  if (!force && current?.route === route && targetRoute === route) return;
+  targetRoute = route;
   const def = defFor(route);
   if (current) {
     current.scrollY = window.scrollY;
@@ -128,18 +97,7 @@ function show(route: Route, force = false) {
   gameDot.style.background = def.color ?? '';
   backBtn.hidden = !inGame;
   gameDot.hidden = !inGame;
-  brand.hidden = route !== 'home';
-  const tab: Tab = inGame ? 'home' : (route as Tab);
-  for (const [id, b] of navButtons) {
-    if (id === tab) b.setAttribute('aria-current', 'page');
-    else b.removeAttribute('aria-current');
-  }
-  nav.inert = inGame;
-  try {
-    localStorage.setItem(ROUTE_KEY, route);
-  } catch {
-    /* ignore */
-  }
+  brand.hidden = inGame;
   title.textContent = def.title;
   document.title = route === 'home' ? 'Chronicle' : `${def.title} · Chronicle`;
 
@@ -149,26 +107,32 @@ function show(route: Route, force = false) {
     screen.actions.show();
     window.scrollTo({ top: screen.scrollY });
     screen.handle.onShow?.();
-  } else {
-    const pane = el('div', { class: 'stage-pane' });
-    stage.append(pane);
-    const modeActions = new ModeActions(actions);
-    modeActions.active = true;
-    actions.set(null);
-    window.scrollTo({ top: 0 });
-    const handle = def.mount({ stage: pane, actions: modeActions, onProgress: updateCount });
-    screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep };
-    screens.set(route, screen);
+    current = screen;
+    return;
   }
+
+  const pane = el('div', { class: 'stage-pane' });
+  stage.append(pane);
+  const modeActions = new ModeActions(actions);
+  modeActions.active = true;
+  actions.set(null);
+  window.scrollTo({ top: 0 });
+
+  const mount = await def.load();
+  // User navigated elsewhere while the game chunk was loading.
+  if (targetRoute !== route) {
+    pane.remove();
+    return;
+  }
+  const handle = mount({ stage: pane, actions: modeActions });
+  screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep };
+  screens.set(route, screen);
   current = screen;
 }
 
 /** Go to a screen. Opening a game from home leaves a history entry, so the phone's back gesture returns home. */
-function openRoute(route: Route, fromNav = false) {
-  if (current?.route === route) {
-    if (fromNav) window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
+function openRoute(route: Route) {
+  if (targetRoute === route && current?.route === route) return;
   if (route.startsWith('game:') && current?.route === 'home') {
     history.pushState({ route }, '');
     pushedFromHome = true;
@@ -176,7 +140,7 @@ function openRoute(route: Route, fromNav = false) {
     history.replaceState({ route }, '');
     pushedFromHome = false;
   }
-  show(route);
+  void show(route);
 }
 
 backBtn.addEventListener('click', () => {
@@ -190,14 +154,12 @@ window.addEventListener('popstate', (e) => {
   if (!st || !('route' in st)) return;
   if (isRoute(st.route)) {
     if (!String(st.route).startsWith('game:')) pushedFromHome = false;
-    show(st.route);
+    void show(st.route);
   }
 });
 
 settingsBtn.addEventListener('click', () =>
   openSettings(() => {
-    // Progress was loaded or erased: screens kept in the background start fresh.
-    updateCount();
     const route = current?.route ?? 'home';
     for (const sc of screens.values()) {
       sc.handle.destroy?.();
@@ -205,21 +167,19 @@ settingsBtn.addEventListener('click', () =>
     }
     screens.clear();
     current = null;
-    show(route, true);
+    void show(route, true);
   })
 );
 
-function startRoute(): Route {
-  try {
-    const saved = localStorage.getItem(ROUTE_KEY);
-    if (saved === 'explore' || saved === 'progress') return saved;
-  } catch {
-    /* ignore */
-  }
-  return 'home';
-}
+history.replaceState({ route: 'home' }, '');
+void show('home');
 
-updateCount();
-const first = startRoute();
-history.replaceState({ route: first }, '');
-show(first);
+// Warm the shared card catalog in the background once Home has painted, so tapping any game feels instant.
+const warm = () => {
+  void import('./data/catalog');
+};
+if ('requestIdleCallback' in window) {
+  (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(warm, { timeout: 2500 });
+} else {
+  setTimeout(warm, 800);
+}

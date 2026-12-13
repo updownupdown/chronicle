@@ -1,6 +1,6 @@
 import { todayKey } from './gameStats';
 
-/** Today's Daily six and the run of days it has been played. */
+/** Today's Daily six result. */
 export interface DailyState {
   date: string;
   done: boolean;
@@ -9,39 +9,27 @@ export interface DailyState {
   marks: number[];
   /** The card ids in the order placed. */
   order: string[];
-  streak: number;
-  lastDone?: string;
 }
 
-const KEY = 'chronicle_daily_six';
-
-function yesterdayKey(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return todayKey(d);
-}
+export const DAILY_KEY = 'chronicle_daily_six';
 
 export function getDaily(): DailyState {
   let s: Partial<DailyState> = {};
   try {
-    s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<DailyState>;
+    s = JSON.parse(localStorage.getItem(DAILY_KEY) ?? '{}') as Partial<DailyState>;
   } catch {
     /* ignore */
   }
   const today = todayKey();
-  const lastDone = s.lastDone;
-  const streak = lastDone === today || lastDone === yesterdayKey() ? (s.streak ?? 0) : 0;
-  if (s.date !== today) return { date: today, done: false, score: 0, marks: [], order: [], streak, lastDone };
-  return { date: today, done: !!s.done, score: s.score ?? 0, marks: s.marks ?? [], order: s.order ?? [], streak, lastDone };
+  if (s.date !== today) return { date: today, done: false, score: 0, marks: [], order: [] };
+  return { date: today, done: !!s.done, score: s.score ?? 0, marks: s.marks ?? [], order: s.order ?? [] };
 }
 
 export function saveDaily(score: number, marks: number[], order: string[]): DailyState {
-  const prev = getDaily();
   const today = todayKey();
-  const streak = prev.lastDone === today ? prev.streak : prev.streak + 1;
-  const next: DailyState = { date: today, done: true, score, marks, order, streak, lastDone: today };
+  const next: DailyState = { date: today, done: true, score, marks, order };
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(DAILY_KEY, JSON.stringify(next));
   } catch {
     /* ignore */
   }

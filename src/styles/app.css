@@ -176,7 +176,7 @@ p {
   background: var(--brass);
   color: var(--on-brass);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 22px;
   text-align: center;
 }
@@ -466,7 +466,7 @@ p {
 .card-date {
   font-family: var(--font-display);
   font-size: 1.875rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   color: var(--ink);
@@ -520,7 +520,7 @@ p {
 
 .verdict-title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -740,7 +740,7 @@ p {
 .pin-year {
   font-family: var(--font-display);
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -1170,7 +1170,7 @@ p {
 .map-pin-label {
   fill: var(--ink);
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--font-ui);
   paint-order: stroke;
   stroke: #ffffff;
@@ -1322,7 +1322,7 @@ p {
 .summary-score {
   font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 

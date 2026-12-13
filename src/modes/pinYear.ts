@@ -1,8 +1,8 @@
 import type { HistoricalItem } from '../types';
 import { el, escapeHtml, animate } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
-import { formatDuration, formatYear, formatYearShort, hasSpan, MIN_YEAR, NOW_YEAR, scoreYearGuess, secondsSince, type YearGuessScore } from '../lib/time';
+import { noteGame } from '../lib/gameStats';
+import { formatDuration, formatYear, formatYearShort, hasSpan, MIN_YEAR, NOW_YEAR, randomShuffle, scoreYearGuess, type YearGuessScore } from '../lib/time';
 import { createCard, relatedHtml, revealAnchored, updateCard } from '../components/card';
 import { openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
 import { learnMore } from './kit';
@@ -10,7 +10,7 @@ import { frameYears, Timeline } from '../components/timeline';
 import { YearSlider } from '../components/yearSlider';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
+import { categoryChips, lastCategory, modeHead, poolFor, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 
 const ROUNDS = 5;
 const START: [number, number] = [1000, NOW_YEAR];
@@ -51,14 +51,14 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   let deck: HistoricalItem[] = [];
   let round = 0;
   let results: RoundResult[] = [];
-  let startedAt = 0;
   let locked = false;
 
   const root = el('div', { class: 'stack pin' });
   ctx.stage.append(root);
 
   const head = modeHead('Pin the Year');
-  const card = createCard(poolFor('all')[0], { size: 'short' }, openLearnSheet);
+  let card: HTMLElement | null = null;
+  const cardSlot = el('div');
 
   // Your guess: big numerals between minus and plus.
   const bigYear = el('div', { class: 'guess-year', 'aria-live': 'polite' });
@@ -89,13 +89,13 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
 
   // The − and + in the footer: one year a tap; held down, the steps grow.
   let lastNudge = 0;
-  let streak = 0;
+  let holdCount = 0;
   function nudge(dir: -1 | 1) {
     if (locked) return;
     const now = performance.now();
-    streak = now - lastNudge < 260 ? streak + 1 : 0;
+    holdCount = now - lastNudge < 260 ? holdCount + 1 : 0;
     lastNudge = now;
-    const size = streak < 8 ? 1 : streak < 20 ? 5 : streak < 40 ? 25 : 100;
+    const size = holdCount < 8 ? 1 : holdCount < 20 ? 5 : holdCount < 40 ? 25 : 100;
     slider.setValue(slider.value + dir * size);
   }
 
@@ -105,10 +105,12 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   tl.el.hidden = true;
   const learnSlot = el('div');
   // The card at the top; your guess and the ruler low, where a thumb can reach them.
-  const askArea = el('div', { class: 'ask-area' }, card, verdict, el('div', { class: 'thumb-zone' }, play, tl.el));
+  const askArea = el('div', { class: 'ask-area' }, cardSlot, verdict, el('div', { class: 'thumb-zone' }, play, tl.el));
 
   function newGame() {
-    deck = drawWeightedCards(poolFor(category), ROUNDS);
+    // Only draw cards within the slider's reachable range (10,000 BC to present).
+    const pool = poolFor(category).filter((item) => item.year >= MIN_YEAR);
+    deck = randomShuffle(pool).slice(0, ROUNDS);
     round = 0;
     results = [];
     root.innerHTML = '';
@@ -137,7 +139,12 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     const item = deck[round];
     locked = false;
     setHead(round);
-    updateCard(card, item, { size: 'short', prompt: promptFor(item) });
+    if (!card) {
+      card = createCard(item, { size: 'short', prompt: promptFor(item) }, openLearnSheet);
+      cardSlot.replaceWith(card);
+    } else {
+      updateCard(card, item, { size: 'short', prompt: promptFor(item) });
+    }
     verdict.innerHTML = '';
     learnSlot.innerHTML = '';
     play.hidden = false;
@@ -155,23 +162,16 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
         easing: 'cubic-bezier(0.2,0.8,0.2,1)',
       });
     }
-    startedAt = performance.now();
   }
 
   function lockIn() {
-    if (locked) return;
+    if (locked || !card) return;
     locked = true;
     const item = deck[round];
     const guess = slider.value;
     const actual = item.year;
     const score = scoreYearGuess(guess, actual);
     results.push({ item, guess, score });
-    const outcome = score.correct
-      ? outcomeFromTiming(true, secondsSince(startedAt))
-      : score.grade === 'era'
-        ? 'close'
-        : 'miss';
-    record(item, outcome, score.correct, ctx.onProgress);
 
     const guessColor = score.correct ? 'var(--good)' : score.grade === 'era' ? 'var(--accent)' : 'var(--miss)';
     const markers = [
@@ -219,6 +219,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
 
   function showSummary() {
     const total = results.reduce((s, r) => s + r.score.points, 0);
+    noteGame('pin', total);
     root.innerHTML = '';
     head.hide();
     const list = el('div', { class: 'summary-list' });
@@ -251,5 +252,10 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   }
 
   newGame();
-  return { destroy: () => tl.destroy() };
+  return {
+    destroy: () => {
+      tl.destroy();
+      slider.destroy();
+    },
+  };
 }

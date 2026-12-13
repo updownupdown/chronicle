@@ -246,7 +246,12 @@ export class Timeline {
 
   setPick(pick: boolean) {
     this.pick = pick;
-    if (!pick) {
+    if (pick) {
+      this.ruler.tabIndex = 0;
+      this.ruler.setAttribute('role', 'slider');
+      this.ruler.setAttribute('aria-valuemin', String(MIN_YEAR));
+      this.ruler.setAttribute('aria-valuemax', String(YMAX));
+    } else {
       this.ruler.removeAttribute('tabindex');
       this.ruler.setAttribute('role', 'img');
     }
@@ -504,6 +509,7 @@ export class Timeline {
     const majors: LabelItem[] = [];
     const tickParts: string[] = [];
     for (let y = Math.ceil(Math.max(a, MIN_YEAR) / minor) * minor; y <= Math.min(b, YMAX) + 1e-6; y += minor) {
+      if (Math.round(y) === 0 && minor === 1) continue;
       const major = Math.round(y) % step === 0;
       tickParts.push(
         `<div class="tl-tick${major ? ' is-major' : ''}" style="left:${(X(y) - 0.75).toFixed(1)}px;top:${axisY + 1}px"></div>`

@@ -1,17 +1,5 @@
 import type { IconName } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { mountCardDrop } from '../modes/cardDrop';
-import { mountPinYear } from '../modes/pinYear';
-import { mountOverlap } from '../modes/overlap';
-import { mountWhere } from '../modes/where';
-import { mountWhichEra } from '../modes/whichEra';
-import { mountBeforeAfter } from '../modes/beforeAfter';
-import { mountAlive } from '../modes/alive';
-import { mountDailySix } from '../modes/dailySix';
-import { mountOddOne } from '../modes/oddOne';
-import { mountYearsApart } from '../modes/yearsApart';
-import { mountCenturySort } from '../modes/centurySort';
-import { mountClueLadder } from '../modes/clueLadder';
 
 export type GameId =
   | 'drop'
@@ -27,6 +15,8 @@ export type GameId =
   | 'sort'
   | 'clue';
 
+export type ModeMount = (ctx: ModeContext) => ModeHandle;
+
 export interface GameDef {
   id: GameId;
   name: string;
@@ -34,24 +24,23 @@ export interface GameDef {
   line: string;
   color: string;
   icon: IconName;
-  mount: (ctx: ModeContext) => ModeHandle;
-  /** How the best score reads on the tile, e.g. "Best 7 in a row". */
-  bestLabel?: (best: number) => string;
+  /** Lazy-loaded so the Home screen boots fast without parsing all 12 games and 2,000 cards first. */
+  load: () => Promise<ModeMount>;
 }
 
 export const GAMES: GameDef[] = [
-  { id: 'six', name: 'Daily six', line: 'Six moments, one order', color: '#3A3F98', icon: 'gSix', mount: mountDailySix },
-  { id: 'drop', name: 'Card Drop', line: 'Put cards on the timeline', color: '#D9482B', icon: 'gDrop', mount: mountCardDrop },
-  { id: 'pin', name: 'Pin the Year', line: 'Guess the exact year', color: '#2D5BD0', icon: 'gPin', mount: mountPinYear },
-  { id: 'overlap', name: 'Overlap', line: 'Did their times meet?', color: '#8B3FA6', icon: 'gOverlap', mount: mountOverlap },
-  { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', mount: mountWhere },
-  { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', mount: mountWhichEra },
-  { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', mount: mountBeforeAfter, bestLabel: (b) => `Best ${b} in a row` },
-  { id: 'alive', name: 'Who was alive', line: 'Who lived in that year?', color: '#2F7D3A', icon: 'gAlive', mount: mountAlive },
-  { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', mount: mountOddOne },
-  { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', mount: mountYearsApart },
-  { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', mount: mountCenturySort },
-  { id: 'clue', name: 'Clue ladder', line: 'Name it in the fewest clues', color: '#7A5230', icon: 'gClue', mount: mountClueLadder },
+  { id: 'six', name: 'Daily six', line: 'Six moments, one order', color: '#3A3F98', icon: 'gSix', load: () => import('../modes/dailySix').then((m) => m.mountDailySix) },
+  { id: 'drop', name: 'Card Drop', line: 'Put cards on the timeline', color: '#D9482B', icon: 'gDrop', load: () => import('../modes/cardDrop').then((m) => m.mountCardDrop) },
+  { id: 'pin', name: 'Pin the Year', line: 'Guess the exact year', color: '#2D5BD0', icon: 'gPin', load: () => import('../modes/pinYear').then((m) => m.mountPinYear) },
+  { id: 'overlap', name: 'Overlap', line: 'Did their times meet?', color: '#8B3FA6', icon: 'gOverlap', load: () => import('../modes/overlap').then((m) => m.mountOverlap) },
+  { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', load: () => import('../modes/where').then((m) => m.mountWhere) },
+  { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', load: () => import('../modes/whichEra').then((m) => m.mountWhichEra) },
+  { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', load: () => import('../modes/beforeAfter').then((m) => m.mountBeforeAfter) },
+  { id: 'alive', name: 'Who was alive', line: 'Who lived in that year?', color: '#2F7D3A', icon: 'gAlive', load: () => import('../modes/alive').then((m) => m.mountAlive) },
+  { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', load: () => import('../modes/oddOne').then((m) => m.mountOddOne) },
+  { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', load: () => import('../modes/yearsApart').then((m) => m.mountYearsApart) },
+  { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', load: () => import('../modes/centurySort').then((m) => m.mountCenturySort) },
+  { id: 'clue', name: 'Clue ladder', line: 'Name it in the fewest clues', color: '#7A5230', icon: 'gClue', load: () => import('../modes/clueLadder').then((m) => m.mountClueLadder) },
 ];
 
 export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameDef>;
@@ -66,7 +55,7 @@ function mix(hex: string, other: number, share: number): string {
 /** Point the accent at one game's colour, or back to ink outside the games. */
 export function applyAccent(color: string | null): void {
   const root = document.documentElement.style;
-  const c = color ?? '#111111';
+  const c = color ?? '#202226';
   root.setProperty('--accent', c);
   root.setProperty('--accent-press', mix(c, 0, 0.85));
   root.setProperty('--soft', mix(c, 255, 0.14));

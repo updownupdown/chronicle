@@ -1,21 +1,20 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, formatDuration, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatAnchorDate, formatDuration, randomShuffle } from '../lib/time';
 import { getGameStat } from '../lib/gameStats';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
 import { icon } from '../components/icons';
 
-/** How far apart the next card may be: wide at first, closer as the streak grows. */
-function windowFor(streak: number): number {
-  return Math.max(25, Math.round(700 / (1 + streak * 0.35)));
+/** How far apart the next card may be: wide at first, closer as the run grows. */
+function windowFor(count: number): number {
+  return Math.max(25, Math.round(700 / (1 + count * 0.35)));
 }
 
-function nextCard(anchor: HistoricalItem, streak: number, used: Set<string>): HistoricalItem {
-  const w = windowFor(streak);
+function nextCard(anchor: HistoricalItem, count: number, used: Set<string>): HistoricalItem {
+  const w = windowFor(count);
   const near = PLAYABLE.filter((i) => !used.has(i.id) && i.year !== anchor.year && Math.abs(i.year - anchor.year) <= w);
   const pool = near.length >= 3 ? near : PLAYABLE.filter((i) => !used.has(i.id) && i.year !== anchor.year);
   return pool[Math.floor(Math.random() * pool.length)];
@@ -32,13 +31,18 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
   const frame = gameFrame(ctx, 'Before or after');
   let anchor: HistoricalItem;
   let next: HistoricalItem;
-  let streak = 0;
+  let score = 0;
   let used = new Set<string>();
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
+
+  const setHead = () => {
+    const best = Math.max(getGameStat('beforeafter').best, score);
+    frame.head.setProgress(`${score} in a row`, Math.min(1, score / Math.max(best, 1)), score);
+    frame.head.node.querySelector('.progress-right')!.textContent = best ? `Best ${best}` : '';
+  };
 
   const newGame = () => {
-    streak = 0;
+    score = 0;
     rows = [];
     used = new Set();
     anchor = randomShuffle(PLAYABLE.filter((i) => i.tier === 1))[0] ?? PLAYABLE[0];
@@ -47,12 +51,9 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
   };
 
   const ask = () => {
-    next = nextCard(anchor, streak, used);
+    next = nextCard(anchor, score, used);
     used.add(next.id);
-    startedAt = performance.now();
-    const best = getGameStat('beforeafter').best;
-    frame.head.setProgress(`Streak ${streak}`, Math.min(1, streak / Math.max(best, streak, 1)), streak);
-    frame.head.node.querySelector('.progress-right')!.textContent = best ? `Best ${best}` : '';
+    setHead();
     // The new card waits at the top; the line below runs from earlier on the left to later on the right.
     frame.body.innerHTML = `
       <div class="ask-area ba-h">
@@ -78,7 +79,6 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const isBefore = next.year < anchor.year;
     const ok = saidBefore === isBefore;
     const gap = Math.abs(next.year - anchor.year);
-    record(next, outcomeFromTiming(ok, secondsSince(startedAt)), ok, ctx.onProgress);
     rows.push({ item: next, ok, note: `${formatDuration(gap)} ${isBefore ? 'before' : 'after'} ${anchor.title}` });
     // The card moves to the side where it belongs, with its date.
     frame.body.querySelector('.ba-new')!.classList.add('is-gone');
@@ -92,12 +92,11 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     );
     frame.body.querySelector('.learn-slot')!.append(learnMore([next, anchor]));
     if (ok) {
-      streak++;
-      const top = Math.max(getGameStat('beforeafter').best, streak);
-      frame.head.setProgress(`Streak ${streak}`, Math.min(1, streak / Math.max(top, 1)), streak);
+      score++;
+      setHead();
       ctx.actions.set([{ label: 'Next card', icon: 'arrowRight', dark: true, onClick: () => { anchor = next; ask(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }]);
     } else {
-      ctx.actions.set([{ label: 'See how you did', icon: 'arrowRight', dark: true, onClick: () => finishGame(ctx, frame, { gameId: 'beforeafter', score: streak, caption: streak === 1 ? 'card in a row' : 'cards in a row', rows, onAgain: newGame }) }]);
+      ctx.actions.set([{ label: 'See how you did', icon: 'arrowRight', dark: true, onClick: () => finishGame(ctx, frame, { gameId: 'beforeafter', score, caption: score === 1 ? 'card in a row' : 'cards in a row', rows, onAgain: newGame }) }]);
     }
   };
 

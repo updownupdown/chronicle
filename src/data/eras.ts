@@ -139,7 +139,7 @@ export const ERAS: HistoricalItem[] = [
     spanEnd: 220,
     coords: [34.26, 108.94],
     clue: 'China’s classical golden age that opened the Silk Road, standardized Confucian civil exams, and invented paper.',
-    hook: 'The Han Dynasty and the Roman Empire existed side by side at opposite ends of Eurasia for over 400 years—trading silk without ever directly meeting.',
+    hook: 'The Han Dynasty and Rome (Republic and Empire) existed side by side at opposite ends of Eurasia for over 400 years—trading silk without ever directly meeting.',
     whyItMattered: 'So foundational to Chinese identity that China’s majority ethnic group and writing system still bear the Han name.',
     wikiSlug: 'Han_dynasty',
     tier: 1,

@@ -1,11 +1,10 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatItemDate, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming, type PlayOutcome } from '../lib/progress';
+import { formatItemDate, randomShuffle } from '../lib/time';
 import { CATEGORY_LABEL, icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { choiceButton, finishGame, gameFrame, learnMore, markChoices, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 6;
@@ -21,13 +20,19 @@ const REGION_TEXT: Record<string, string> = {
   Global: 'many places at once',
 };
 
-/** The clue with the card's own name hidden, so it doesn't give the answer away. */
+const STOP_WORDS = new Set([
+  'the', 'and', 'with', 'from', 'first', 'of', 'in', 'on', 'at', 'to', 'by', 'an', 'as', 'or', 'for',
+  'de', 'la', 'le', 'el', 'al', 'da', 'di', 'du', 'van', 'von', 'st', 'ii', 'iii', 'iv', 'vi', 'vii', 'viii',
+  'new', 'old', 'war', 'age', 'era', 'day', 'man', 'men', 'one', 'two',
+]);
+
+/** The clue with the card's own name hidden (including short key words like Qin, Han, Ur, Tea, Air). */
 function maskedClue(item: HistoricalItem): string {
   let text = item.clue;
   const words = item.title
     .replace(/\(.*?\)/g, '')
     .split(/[\s\-–,.'’]+/)
-    .filter((w) => w.length >= 4 && !/^(the|and|with|from|first)$/i.test(w));
+    .filter((w) => w.length >= 2 && !STOP_WORDS.has(w.toLowerCase()));
   for (const w of words) text = text.replace(new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\w*`, 'gi'), '▁▁▁');
   return text;
 }
@@ -54,7 +59,6 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
   let hints = 1;
   let points = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
 
   const newGame = () => {
     deck = buildDeck();
@@ -85,7 +89,6 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
   const ask = () => {
     const q = deck[i];
     hints = 1;
-    startedAt = performance.now();
     frame.body.innerHTML = `
       <div class="ask-area">
         <ol class="clue-list"></ol>
@@ -123,8 +126,6 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     const ok = picked === q.item.id;
     const got = ok ? MAX_HINTS + 1 - hints : 0;
     points += got;
-    const outcome: PlayOutcome = ok ? (hints <= 2 ? outcomeFromTiming(true, secondsSince(startedAt)) : 'good') : 'miss';
-    record(q.item, outcome, ok, ctx.onProgress);
     rows.push({ item: q.item, ok, note: ok ? `${got} ${got === 1 ? 'point' : 'points'}, after ${hints} ${hints === 1 ? 'clue' : 'clues'}` : 'Missed' });
     markChoices(frame.body.querySelector('.choices') as HTMLElement, q.item.id, picked);
     frame.body.querySelector('.clue-list')!.innerHTML = hintHtml(q, MAX_HINTS);

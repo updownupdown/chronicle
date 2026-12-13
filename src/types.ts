@@ -34,11 +34,6 @@ export interface HistoricalItem {
 
 export interface ArtManifestEntry {
   file: string;
-  originalUrl?: string;
-  sourcePage?: string;
-  credit?: string;
-  width?: number;
-  height?: number;
   /** Picture version, bumped when the picture changes. */
   v?: number;
   /** Where the face is, in % from the top, when the picture has one. */
@@ -47,7 +42,14 @@ export interface ArtManifestEntry {
   pf?: string;
 }
 
+export interface ArtMetaEntry {
+  originalUrl?: string;
+  sourcePage?: string;
+  credit?: string;
+}
+
 export type ArtManifest = Record<string, ArtManifestEntry>;
+export type ArtMetaMap = Record<string, ArtMetaEntry>;
 
 
 

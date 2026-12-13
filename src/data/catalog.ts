@@ -78,7 +78,7 @@ const CURATED_OVERLAPS: Array<{
   { kind: 'overlap', a: 'ppl-darwin', b: 'ppl-lincoln', prompt: 'Were Darwin and Lincoln alive at the same time?' },
   { kind: 'overlap', a: 'era-han', b: 'era-roman-empire', prompt: 'Did China’s Han dynasty rule at the same time as imperial Rome?' },
   { kind: 'overlap', a: 'plc-harvard', b: 'ppl-newton', prompt: 'Did Harvard exist during Isaac Newton’s lifetime?' },
-  { kind: 'overlap', a: 'era-qing', b: 'evt-titanic', prompt: 'Was China’s Qing dynasty still ruling when the Titanic sank?' },
+  { kind: 'overlap', a: 'era-qing', b: 'inv-airplane', prompt: 'Was China’s Qing dynasty still ruling when the Wright brothers first flew?' },
   { kind: 'overlap', a: 'era-mali', b: 'era-aztec', prompt: 'Did the Mali Empire and the Aztec Empire exist at the same time?' },
   { kind: 'overlap', a: 'plc-machu-picchu', b: 'ppl-leonardo', prompt: 'Was Machu Picchu in use during Leonardo da Vinci’s lifetime?' },
   { kind: 'overlap', a: 'era-indus', b: 'era-old-kingdom', prompt: 'Did the Indus Valley cities thrive at the same time as Egypt’s Old Kingdom?' },

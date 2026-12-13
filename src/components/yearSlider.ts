@@ -50,6 +50,8 @@ export class YearSlider {
   private raf = 0;
   private lastT = 0;
 
+  private ro: ResizeObserver;
+
   constructor(opts: YearSliderOptions) {
     this.opts = opts;
     this.lo = opts.lo;
@@ -79,9 +81,15 @@ export class YearSlider {
     this.track.addEventListener('pointerup', (e) => this.up(e));
     this.track.addEventListener('pointercancel', (e) => this.up(e));
     this.track.addEventListener('keydown', (e) => this.key(e));
-    const ro = new ResizeObserver(() => (this.track.isConnected ? this.render() : ro.disconnect()));
-    ro.observe(this.track);
+    this.ro = new ResizeObserver(() => (this.track.isConnected ? this.render() : this.ro.disconnect()));
+    this.ro.observe(this.track);
     this.render();
+  }
+
+  destroy() {
+    this.ro.disconnect();
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
   }
 
   /** Start again on a fresh range. */
@@ -128,7 +136,7 @@ export class YearSlider {
     const move = span * 0.3;
     if (dir < 0) this.setRange(this.lo - move, this.hi - move * 0.5);
     else this.setRange(this.lo + move * 0.5, this.hi + move);
-    this.value = Math.max(this.lo, Math.min(this.hi, this.value));
+    this.value = Math.round(Math.max(this.lo, Math.min(this.hi, this.value)));
     this.render();
     this.opts.onChange(this.value);
   }

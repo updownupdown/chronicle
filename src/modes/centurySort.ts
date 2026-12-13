@@ -1,10 +1,9 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, randomShuffle, secondsSince } from '../lib/time';
-import { outcomeFromTiming } from '../lib/progress';
+import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { record, verdictHtml } from './common';
+import { verdictHtml } from './common';
 import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, qCardHtml, type SummaryRow } from './kit';
 
 const CARDS = 12;
@@ -18,9 +17,8 @@ interface Shelf {
 
 const nextC = (c: number) => (c === -1 ? 1 : c + 1);
 
-/** "1400s" for the 15th century; BC and the first century keep their names. */
+/** Consistent ordinal century label ("19th c.", "1st c. BC") so xx00 boundary years always match century(year). */
 export function shelfLabel(c: number): string {
-  if (c >= 2) return `${((c - 1) * 100).toString()}s`;
   return centuryLabel(c).replace(' century', ' c.');
 }
 
@@ -46,7 +44,6 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
   let shelf: Shelf = { centuries: [], cards: [] };
   let k = 0;
   let rows: SummaryRow[] = [];
-  let startedAt = 0;
   let chosen: number | null = null;
 
   const newGame = () => {
@@ -56,14 +53,28 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     ask();
   };
 
+  // Use a non-disabled container after answering so tapping sorted thumbnails can open Learn.
   const shelfHtml = (answer: { right: number; picked: number } | null) =>
     `<div class="shelf" role="radiogroup" aria-label="Which century">${shelf.centuries
       .map((c) => {
         const inIt = shelf.cards.slice(0, answer ? k + 1 : k).filter((x) => century(x.year) === c);
         const state = answer ? (c === answer.right ? ' is-right' : c === answer.picked ? ' is-wrong' : '') : '';
-        return `<button type="button" class="shelf-slot${state}" role="radio" aria-checked="${chosen === c}" data-c="${c}" aria-label="${escapeHtml(centuryLabel(c))}, ${inIt.length} so far"${answer ? ' disabled' : ''}>
+        const thumbs = inIt
+          .map((x) =>
+            answer
+              ? `<button type="button" class="shelf-thumb" data-learn="${x.id}" aria-label="${escapeHtml(x.title)}. Read about it.">${artHtml(x, { alt: false })}</button>`
+              : `<span class="shelf-thumb">${artHtml(x, { alt: false })}</span>`
+          )
+          .join('');
+        if (answer) {
+          return `<div class="shelf-slot${state}" aria-label="${escapeHtml(centuryLabel(c))}, ${inIt.length} so far">
+            <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span>
+            <span class="shelf-items">${thumbs}</span>
+          </div>`;
+        }
+        return `<button type="button" class="shelf-slot" role="radio" aria-checked="${chosen === c}" data-c="${c}" aria-label="${escapeHtml(centuryLabel(c))}, ${inIt.length} so far">
           <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span>
-          <span class="shelf-items">${inIt.map((x) => `<span class="shelf-thumb" data-learn="${x.id}">${artHtml(x, { alt: false })}</span>`).join('')}</span>
+          <span class="shelf-items">${thumbs}</span>
         </button>`;
       })
       .join('')}</div>`;
@@ -71,7 +82,6 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
   const ask = () => {
     const it = shelf.cards[k];
     chosen = null;
-    startedAt = performance.now();
     frame.head.setProgress(`Card ${k + 1} of ${shelf.cards.length}`, k / shelf.cards.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
       <div class="ask-area">
@@ -84,12 +94,12 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
       </div>
       <div class="learn-slot"></div>`;
     frame.body.querySelector('.shelf-slot-wrap')!.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest('.shelf-slot') as HTMLButtonElement | null;
-      if (!b || b.disabled) return;
+      const b = (e.target as HTMLElement).closest('button.shelf-slot') as HTMLButtonElement | null;
+      if (!b) return;
       e.stopPropagation();
       chosen = Number(b.dataset.c);
-      frame.body.querySelectorAll('.shelf-slot').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-      ctx.actions.setLabel(0, `Put in the ${shelfLabel(chosen)}`);
+      frame.body.querySelectorAll('button.shelf-slot').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      ctx.actions.setLabel(0, `Put in the ${centuryLabel(chosen)}`);
       ctx.actions.setEnabled(0, true);
     });
     ctx.actions.set([{ label: 'Pick a century', icon: 'arrowDown', primary: true, disabled: true, onClick: () => chosen !== null && answer(chosen) }]);
@@ -99,11 +109,10 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     const it = shelf.cards[k];
     const right = century(it.year);
     const ok = picked === right;
-    record(it, outcomeFromTiming(ok, secondsSince(startedAt)), ok, ctx.onProgress);
     rows.push({ item: it, ok, note: `${formatAnchorDate(it)}, the ${centuryLabel(right)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = it.id;
     frame.body.querySelector('.shelf-slot-wrap')!.innerHTML = shelfHtml({ right, picked });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `The ${shelfLabel(right)}`, `${formatAnchorDate(it)}, the ${centuryLabel(right)}`);
+    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `The ${centuryLabel(right)}`, `${formatAnchorDate(it)}, the ${centuryLabel(right)}`);
     frame.body.querySelector('.learn-slot')!.append(learnMore([it]));
     k++;
     frame.head.setProgress(`Card ${k} of ${shelf.cards.length}`, k / shelf.cards.length, rows.filter((r) => r.ok).length);
