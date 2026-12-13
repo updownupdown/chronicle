@@ -8,7 +8,7 @@ import { MORE } from './more';
 import { WORLD } from './world';
 import { META } from './meta';
 import { EXTRA } from './extra';
-import { isOngoing, NOW_YEAR, randomShuffle } from '../lib/time';
+import { isOngoing, NOW_YEAR, randomShuffle, yearsBetween } from '../lib/time';
 
 /** The year the card data was written; a span ending then means "still standing". */
 const DATA_YEAR = 2026;
@@ -109,9 +109,9 @@ export function checkOverlap(a: HistoricalItem, b: HistoricalItem): {
   const start = Math.max(a0, b0);
   const end = Math.min(a1, b1);
   if (start <= end) {
-    return { overlaps: true, overlapYears: end - start, gapYears: 0 };
+    return { overlaps: true, overlapYears: yearsBetween(end, start), gapYears: 0 };
   }
-  return { overlaps: false, overlapYears: 0, gapYears: start - end };
+  return { overlaps: false, overlapYears: 0, gapYears: yearsBetween(start, end) };
 }
 
 function overlapQuestion(a: HistoricalItem, b: HistoricalItem, prompt?: string): OverlapQuestion {

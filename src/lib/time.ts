@@ -117,6 +117,17 @@ export function formatRangeDate(item: HistoricalItem): string {
   return hasSpan(item) && !/[–-]/.test(own) ? formatSpanLabel(item) : own;
 }
 
+/**
+ * Whole years between two years, where negative years are BC. There is no year 0
+ * (1 BC is followed by AD 1), so a stretch that crosses from BC to AD is one year shorter
+ * than plain subtraction says. A stray 0 reads as AD 1, the way formatYear shows it.
+ */
+export function yearsBetween(a: number, b: number): number {
+  const x = Math.round(a) || 1;
+  const y = Math.round(b) || 1;
+  return Math.abs(x - y) - ((x < 0) !== (y < 0) ? 1 : 0);
+}
+
 /** "61 years", "1 year", "4,500 years" for long stretches. */
 export function formatDuration(years: number): string {
   const n = Math.abs(Math.round(years));
@@ -126,7 +137,7 @@ export function formatDuration(years: number): string {
 }
 
 export function yearsAgo(year: number): string {
-  const n = NOW_YEAR - Math.round(year);
+  const n = Math.round(year) >= NOW_YEAR ? 0 : yearsBetween(NOW_YEAR, year);
   if (n <= 0) return 'This year';
   if (n >= 1000) return `About ${(Math.round(n / 100) * 100).toLocaleString('en-US')} years ago`;
   return `${n.toLocaleString('en-US')} years ago`;
@@ -152,7 +163,7 @@ export function toleranceFor(actual: number): { close: number; era: number } {
 
 /** Era-aware scoring so antiquity and modern years both feel fair. */
 export function scoreYearGuess(guess: number, actual: number): YearGuessScore {
-  const diff = Math.abs(Math.round(guess) - Math.round(actual));
+  const diff = yearsBetween(guess, actual);
   const tol = toleranceFor(actual);
   const direction = guess > actual ? 'too late' : 'too early';
 
