@@ -46,8 +46,11 @@ function buildDeck(): Q[] {
   const items = randomShuffle(PLAYABLE.filter((p) => p.clue && p.clue.length > 30)).slice(0, ROUNDS);
   return items.map((item) => {
     const same = PLAYABLE.filter((p) => p.id !== item.id && p.category === item.category);
+    // The first clue names the kind and the region, so wrong answers share both where they can;
+    // otherwise that clue alone gives the answer away.
+    const local = same.filter((p) => p.region === item.region);
     const near = randomShuffle(same.filter((p) => Math.abs(p.year - item.year) < 400));
-    const others = [...near, ...randomShuffle(same)].filter((p, i, a) => a.indexOf(p) === i).slice(0, 3);
+    const others = [...randomShuffle(local), ...near, ...randomShuffle(same)].filter((p, i, a) => a.indexOf(p) === i).slice(0, 3);
     return { item, options: randomShuffle([item, ...others]) };
   });
 }

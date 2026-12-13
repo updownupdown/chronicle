@@ -157,7 +157,7 @@ html.slate .round-btn:hover {
 html.slate .action-bar,
 html.slate body.in-game .action-bar {
   bottom: 0;
-  background: rgba(243, 243, 241, 0.78);
+  background: rgba(243, 243, 241, 0.94);
   backdrop-filter: blur(22px) saturate(1.3);
   -webkit-backdrop-filter: blur(22px) saturate(1.3);
   border-top: 1px solid var(--line);
@@ -300,7 +300,7 @@ html.slate .home {
 }
 
 html.slate .home-date {
-  margin: -6px 2px 2px;
+  margin: 4px 2px 2px;
   font-size: 13px;
   color: var(--ink-3);
 }
@@ -802,8 +802,8 @@ html.slate .vt-rule {
   gap: 8px;
   align-items: flex-start;
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 22px;
   color: var(--ink-3);
 }
 
@@ -832,8 +832,8 @@ html.slate .dig-head {
   align-items: center;
   gap: 4px;
   margin: 0 0 4px;
-  font-size: 14px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 20px;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-transform: none;
@@ -907,7 +907,6 @@ html.slate .odd-card,
 html.slate .ba-card,
 html.slate .apart-card,
 html.slate .alive-person,
-html.slate .era-opt,
 html.slate .six-row-item,
 html.slate .six-row,
 html.slate .shelf-slot,
@@ -1011,13 +1010,13 @@ html.slate .related-thumb {
 }
 
 html.slate .related-why {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--ink-3);
 }
 
 html.slate .best-line {
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 /* ------------------------------------------------------------------ the full story, in its sheet */
@@ -1111,4 +1110,164 @@ html.slate .toast {
 
 html.slate .logo {
   color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ once answered, the answer and Dig deeper sit together, no gap */
+html.slate .stage:has(.dig) .ask-area,
+html.slate .ask-area:has(~ .learn-slot .dig) {
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------------ the story sheet's photo keeps its own caption on a soft fade */
+html.slate .learn-photo {
+  height: 300px;
+  border-radius: 14px;
+}
+
+html.slate .learn-photo .poster-fade {
+  display: block;
+  height: 60%;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.7));
+}
+
+html.slate .learn-photo .poster-text {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  padding: 0;
+  color: #fff;
+}
+
+html.slate .learn-photo .learn-name {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: 400;
+  color: #fff;
+}
+
+html.slate .learn-photo .learn-meta {
+  margin-top: 2px;
+  color: #fff;
+  opacity: 0.9;
+}
+
+html.slate .learn-hero figcaption {
+  font-weight: 400;
+}
+
+/* a hook alone needs no divider above it */
+html.slate .blurb-hook:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ------------------------------------------------------------------ Pin the Year: a white card and light numerals, like the rest */
+html.slate .guess-panel {
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  padding: 12px 12px 10px;
+}
+
+html.slate .guess-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+html.slate .guess-year {
+  height: 68px;
+  font-weight: 300;
+}
+
+html.slate .big-num {
+  font-size: 56px;
+  line-height: 68px;
+}
+
+html.slate .guess-year.is-long .big-num {
+  font-size: 42px;
+}
+
+html.slate .big-era {
+  font-weight: 400;
+}
+
+html.slate .ys-bubble {
+  background: var(--accent);
+  font-weight: 500;
+}
+
+html.slate .ys-fill {
+  background: var(--accent);
+}
+
+html.slate .ys-rest {
+  background: var(--surface-2);
+}
+
+html.slate .ys-handle {
+  background: var(--ink);
+}
+
+html.slate .ys-labels span {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------ Which era: flat rows inside one card, labels above their bars */
+html.slate .era-pick .era-opt {
+  border-radius: 10px;
+}
+html.slate .era-pick .era-row-label {
+  top: 0;
+}
+html.slate .era-pick .era-row-dates {
+  background: var(--surface);
+}
+html.slate .era-pick .era-opt[aria-checked='true'] .era-row-dates {
+  background: var(--surface-2);
+}
+html.slate .era-track {
+  border-radius: 5px;
+}
+html.slate .era-pick .era-bar {
+  border-radius: 5px;
+}
+
+/* ------------------------------------------------------------------ Who was alive: lighter year, each name sits with its own bar */
+html.slate .alive-num {
+  font-weight: 300;
+}
+html.slate .alive-label,
+html.slate .alive-name {
+  font-weight: 500;
+}
+html.slate .lives {
+  gap: 18px;
+}
+
+/* ------------------------------------------------------------------ Years apart: light number like Pin the Year */
+html.slate .apart-num {
+  font-weight: 300;
+  font-size: 52px;
+}
+html.slate .apart-unit {
+  font-weight: 400;
+}
+html.slate .apart-name {
+  font-weight: 500;
+}
+html.slate .shelf-name {
+  font-weight: 500;
+}
+html.slate .six-row-name,
+html.slate .six-name {
+  font-weight: 500;
 }
