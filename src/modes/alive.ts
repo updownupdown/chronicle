@@ -6,7 +6,7 @@ import { outcomeFromTiming } from '../lib/progress';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { record, verdictHtml } from './common';
-import { finishGame, gameFrame, PEOPLE_WITH_SPAN, pick, type SummaryRow } from './kit';
+import { finishGame, gameFrame, learnMore, PEOPLE_WITH_SPAN, pick, type SummaryRow } from './kit';
 
 const ROUNDS = 5;
 const PEOPLE = PEOPLE_WITH_SPAN.filter((p) => p.spanEnd !== undefined);
@@ -65,7 +65,11 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
     frame.head.setProgress(`Year ${i + 1} of ${deck.length}`, i / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     frame.body.innerHTML = `
+      <div class="ask-area">
       <div class="alive-year fade-in"><span class="alive-label">The year is</span><span class="alive-num">${escapeHtml(formatYear(q.year))}</span></div>
+      <div class="verdict-slot"></div>
+      <div class="alive-lives"></div>
+      <div class="thumb-zone">
       <p class="game-q">Tap everyone who was alive</p>
       <div class="alive-grid">
         ${q.people
@@ -77,17 +81,18 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
           )
           .join('')}
       </div>
-      <div class="alive-lives"></div>
-      <div class="verdict-slot"></div>`;
+      </div>
+      </div>
+      <div class="learn-slot"></div>`;
     frame.body.querySelector('.alive-grid')!.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('.alive-person') as HTMLButtonElement | null;
-      if (!b || b.disabled) return;
+      if (!b || b.disabled || b.dataset.learn) return;
       const id = b.dataset.id!;
       if (chosen.has(id)) chosen.delete(id);
       else chosen.add(id);
       b.setAttribute('aria-pressed', String(chosen.has(id)));
     });
-    ctx.actions.set([{ label: 'Check', icon: 'check', primary: true, onClick: check }]);
+    ctx.actions.set([{ label: 'Check my picks', icon: 'check', primary: true, onClick: check }]);
   };
 
   const check = () => {
@@ -123,6 +128,12 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
       <span class="life-line" style="left:${pct(q.year)}%"><span>${escapeHtml(formatYearShort(q.year))}</span></span>
     </div>`;
     frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(right === q.people.length ? 'right' : right >= 4 ? 'near' : 'wrong', `${right} of ${q.people.length} right`, `${q.people.filter((p) => aliveIn(p, q.year)).length} were alive`);
+    frame.body.querySelector('.game-q')!.textContent = 'Tap a face to read about them';
+    frame.body.querySelectorAll<HTMLButtonElement>('.alive-person').forEach((b) => {
+      b.disabled = false;
+      b.dataset.learn = b.dataset.id;
+    });
+    frame.body.querySelector('.learn-slot')!.append(learnMore(sorted));
     frame.head.setProgress(`Year ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     const last = i === deck.length - 1;

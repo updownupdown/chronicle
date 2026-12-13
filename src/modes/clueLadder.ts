@@ -6,7 +6,7 @@ import { outcomeFromTiming, type PlayOutcome } from '../lib/progress';
 import { CATEGORY_LABEL, icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { record, verdictHtml } from './common';
-import { choiceButton, finishGame, gameFrame, markChoices, PLAYABLE, type SummaryRow } from './kit';
+import { choiceButton, finishGame, gameFrame, learnMore, markChoices, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 6;
 const MAX_HINTS = 4;
@@ -71,11 +71,14 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
       `${icon('calendar', 18)}<span>${escapeHtml(formatItemDate(it))}</span>`,
       `${icon('book', 18)}<span>${escapeHtml(maskedClue(it))}</span>`,
     ];
+    // Each rung shows what a right guess is worth once it's open; the rungs still to come wait below.
+    const worth = (k: number) => `<span class="clue-pts">${MAX_HINTS - k} ${MAX_HINTS - k === 1 ? 'pt' : 'pts'}</span>`;
     let html = list
       .slice(0, Math.min(n, 3))
-      .map((h, k) => `<li class="clue-step fade-in"><span class="clue-n">${k + 1}</span>${h}</li>`)
+      .map((h, k) => `<li class="clue-step fade-in"><span class="clue-n">${k + 1}</span>${h}${worth(k)}</li>`)
       .join('');
-    if (n >= 4) html += `<li class="clue-step clue-photo fade-in"><span class="clue-n">4</span><span class="clue-art">${artHtml(it, { alt: false })}</span></li>`;
+    if (n >= 4) html += `<li class="clue-step clue-photo fade-in"><span class="clue-n">4</span><span class="clue-art">${artHtml(it, { alt: false })}</span>${worth(3)}</li>`;
+    for (let k = n; k < MAX_HINTS; k++) html += `<li class="clue-step is-locked" aria-hidden="true"><span class="clue-n">${k + 1}</span><span>${k === 3 ? 'A picture' : 'Another clue'}</span>${worth(k)}</li>`;
     return html;
   };
 
@@ -84,10 +87,15 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     hints = 1;
     startedAt = performance.now();
     frame.body.innerHTML = `
-      <ol class="clue-list"></ol>
-      <p class="game-q">What is it?</p>
-      <div class="choices"></div>
-      <div class="verdict-slot"></div>`;
+      <div class="ask-area">
+        <ol class="clue-list"></ol>
+        <div class="verdict-slot"></div>
+        <div class="thumb-zone">
+          <p class="game-q">What is it?</p>
+          <div class="choices clue-guesses"></div>
+        </div>
+      </div>
+      <div class="learn-slot"></div>`;
     const wrap = frame.body.querySelector('.choices') as HTMLElement;
     for (const o of q.options) wrap.append(choiceButton(`<span class="choice-name">${escapeHtml(o.title)}</span>`, o.id));
     wrap.addEventListener('click', (e) => {
@@ -105,7 +113,7 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     const worth = MAX_HINTS + 1 - hints;
     ctx.actions.set(
       hints < MAX_HINTS
-        ? [{ label: `Another clue (now ${worth} ${worth === 1 ? 'point' : 'points'})`, icon: 'plus', onClick: () => { hints++; showHints(); } }]
+        ? [{ label: `Another clue, for ${worth - 1} ${worth - 1 === 1 ? 'point' : 'points'}`, icon: 'plus', onClick: () => { hints++; showHints(); } }]
         : null
     );
   };
@@ -123,6 +131,7 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     const list = frame.body.querySelector('.clue-list') as HTMLElement;
     list.dataset.learn = q.item.id;
     frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, ${got} ${got === 1 ? 'point' : 'points'}` : `It was ${q.item.title}`, formatItemDate(q.item));
+    frame.body.querySelector('.learn-slot')!.append(learnMore([q.item]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;
     const last = i === deck.length - 1;

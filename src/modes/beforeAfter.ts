@@ -6,7 +6,8 @@ import { outcomeFromTiming } from '../lib/progress';
 import { getGameStat } from '../lib/gameStats';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { record, verdictHtml } from './common';
-import { finishGame, gameFrame, PLAYABLE, type SummaryRow } from './kit';
+import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
+import { icon } from '../components/icons';
 
 /** How far apart the next card may be: wide at first, closer as the streak grows. */
 function windowFor(streak: number): number {
@@ -52,16 +53,24 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const best = getGameStat('beforeafter').best;
     frame.head.setProgress(`Streak ${streak}`, best > 0 ? Math.min(1, streak / Math.max(best, 1)) : 0, streak);
     frame.head.node.querySelector('.progress-right')!.textContent = best ? `Best ${best}` : '';
+    // The new card waits at the top; the line below runs from earlier on the left to later on the right.
     frame.body.innerHTML = `
-      <div class="ba fade-in">
-        ${photo(anchor, true)}
-        <p class="game-q">Did <strong>${escapeHtml(next.title)}</strong> come before or after?</p>
-        ${photo(next, false)}
+      <div class="ask-area ba-h">
+        <div class="ba-new fade-in">${photo(next, false)}</div>
+        <p class="game-q">Earlier or later than <strong>${escapeHtml(anchor.title)}</strong>?</p>
         <div class="verdict-slot"></div>
-      </div>`;
+        <div class="thumb-zone">
+          <div class="ba-line">
+            <div class="ba-side is-earlier"><span class="ba-side-label">${icon('chevronLeft', 18)}Earlier</span><div class="ba-drop"></div></div>
+            <div class="ba-anchor">${photo(anchor, true)}</div>
+            <div class="ba-side is-later"><span class="ba-side-label">Later${icon('chevronRight', 18)}</span><div class="ba-drop"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="learn-slot"></div>`;
     ctx.actions.set([
-      { label: 'Before', icon: 'arrowUp', primary: true, onClick: () => answer(true) },
-      { label: 'After', icon: 'arrowDown', primary: true, onClick: () => answer(false) },
+      { label: 'Earlier', icon: 'chevronLeft', primary: true, onClick: () => answer(true) },
+      { label: 'Later', icon: 'chevronRight', primary: true, onClick: () => answer(false) },
     ]);
   };
 
@@ -71,16 +80,20 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const gap = Math.abs(next.year - anchor.year);
     record(next, outcomeFromTiming(ok, secondsSince(startedAt)), ok, ctx.onProgress);
     rows.push({ item: next, ok, note: `${formatDuration(gap)} ${isBefore ? 'before' : 'after'} ${anchor.title}` });
-    const cards = frame.body.querySelectorAll('.ba-card');
-    cards[1].outerHTML = photo(next, true, ok ? 'is-right' : 'is-wrong');
+    // The card moves to the side where it belongs, with its date.
+    frame.body.querySelector('.ba-new')!.classList.add('is-gone');
+    const side = frame.body.querySelector(isBefore ? '.is-earlier .ba-drop' : '.is-later .ba-drop')!;
+    side.innerHTML = photo(next, true, ok ? 'is-right' : 'is-wrong');
+    side.firstElementChild?.classList.add('fade-in');
     frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
       ok ? 'right' : 'wrong',
-      ok ? `Right, ${isBefore ? 'before' : 'after'}` : `It came ${isBefore ? 'before' : 'after'}`,
+      ok ? `Right, ${isBefore ? 'earlier' : 'later'}` : `It came ${isBefore ? 'earlier' : 'later'}`,
       `${formatDuration(gap)} apart`
     );
+    frame.body.querySelector('.learn-slot')!.append(learnMore([next, anchor]));
     if (ok) {
       streak++;
-      ctx.actions.set([{ label: 'Next card', icon: 'arrowRight', dark: true, onClick: () => { anchor = next; ask(); } }]);
+      ctx.actions.set([{ label: 'Next card', icon: 'arrowRight', dark: true, onClick: () => { anchor = next; ask(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }]);
     } else {
       ctx.actions.set([{ label: 'See how you did', icon: 'arrowRight', dark: true, onClick: () => finishGame(ctx, frame, { gameId: 'beforeafter', score: streak, caption: streak === 1 ? 'card in a row' : 'cards in a row', rows, onAgain: newGame }) }]);
     }

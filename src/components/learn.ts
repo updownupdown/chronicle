@@ -272,7 +272,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     img.onload = () => {
       const portrait = img.naturalHeight > img.naturalWidth * 1.05;
       hero.classList.toggle('is-portrait', portrait);
-      const old = hero.querySelector('.learn-photo > img, .learn-photo > svg');
+      const old = hero.querySelector('.learn-photo > img, .learn-photo > svg, .learn-photo > .art-pf');
       if (old) old.replaceWith(img);
       img.classList.add('fade-in');
       const cap = hero.querySelector('figcaption');

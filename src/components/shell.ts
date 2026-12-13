@@ -9,6 +9,11 @@ export interface ActionSpec {
   dark?: boolean;
   onClick: () => void;
   ariaLabel?: string;
+  /** A small round button that shows only its icon; the label is read out instead. */
+  compact?: boolean;
+  /** Repeats while held down, for nudging a value. */
+  repeat?: boolean;
+  disabled?: boolean;
 }
 
 /** The sticky footer above the nav that holds a screen's main buttons. */
@@ -44,12 +49,40 @@ export class ActionBar {
     }
     specs.forEach((spec, i) => {
       const b = this.buttons[i];
-      b.className = `btn${spec.dark ? ' btn-dark' : spec.primary ? ' btn-primary' : ' btn-quiet'}`;
-      b.innerHTML = `${spec.icon ? icon(spec.icon, 22) : ''}<span>${spec.label.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
+      b.className = `btn${spec.dark ? ' btn-dark' : spec.primary ? ' btn-primary' : ' btn-quiet'}${spec.compact ? ' btn-compact' : ''}`;
+      const text = spec.label.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      b.innerHTML = `${spec.icon ? icon(spec.icon, 22) : ''}<span${spec.compact ? ' class="visually-hidden"' : ''}>${text}</span>`;
       if (spec.ariaLabel) b.setAttribute('aria-label', spec.ariaLabel);
       else b.removeAttribute('aria-label');
-      b.disabled = false;
-      b.onclick = () => spec.onClick();
+      b.disabled = Boolean(spec.disabled);
+      b.onpointerdown = null;
+      if (spec.repeat) {
+        // Press and hold to keep going: slow at first, then faster.
+        let timer = 0;
+        let fired = false;
+        const stop = () => {
+          window.clearTimeout(timer);
+          window.removeEventListener('pointerup', stop);
+          window.removeEventListener('pointercancel', stop);
+        };
+        b.onpointerdown = () => {
+          fired = false;
+          let delay = 380;
+          const tick = () => {
+            fired = true;
+            spec.onClick();
+            delay = Math.max(60, delay * 0.8);
+            timer = window.setTimeout(tick, delay);
+          };
+          timer = window.setTimeout(tick, delay);
+          window.addEventListener('pointerup', stop);
+          window.addEventListener('pointercancel', stop);
+        };
+        b.onclick = () => {
+          if (!fired) spec.onClick();
+          fired = false;
+        };
+      } else b.onclick = () => spec.onClick();
     });
   }
 
@@ -62,9 +95,15 @@ export class ActionBar {
   setDisabled(disabled: boolean) {
     this.buttons.forEach((b) => (b.disabled = disabled));
   }
+
+  /** Turn one button on or off, such as Lock in before anything is picked. */
+  setEnabled(index: number, enabled: boolean) {
+    const b = this.buttons[index];
+    if (b) b.disabled = !enabled;
+  }
 }
 
-type ActionsLike = Pick<ActionBar, 'set' | 'setLabel' | 'setDisabled'>;
+type ActionsLike = Pick<ActionBar, 'set' | 'setLabel' | 'setDisabled' | 'setEnabled'>;
 
 /**
  * A screen's own handle on the shared action bar. Games stay alive in the background
@@ -75,6 +114,7 @@ export class ModeActions implements ActionsLike {
   private specs: ActionSpec[] | null = null;
   private labels = new Map<number, string>();
   private disabled = false;
+  private enabled = new Map<number, boolean>();
   active = false;
 
   private bar: ActionBar;
@@ -86,6 +126,7 @@ export class ModeActions implements ActionsLike {
   set(specs: ActionSpec[] | null) {
     this.specs = specs;
     this.labels.clear();
+    this.enabled.clear();
     this.disabled = false;
     if (this.active) this.bar.set(specs);
   }
@@ -100,12 +141,18 @@ export class ModeActions implements ActionsLike {
     if (this.active) this.bar.setDisabled(disabled);
   }
 
+  setEnabled(index: number, enabled: boolean) {
+    this.enabled.set(index, enabled);
+    if (this.active) this.bar.setEnabled(index, enabled);
+  }
+
   /** Put this screen's buttons on the bar. */
   show() {
     this.active = true;
     this.bar.set(this.specs);
     for (const [i, l] of this.labels) this.bar.setLabel(i, l);
     if (this.disabled) this.bar.setDisabled(true);
+    for (const [i, on] of this.enabled) this.bar.setEnabled(i, on);
   }
 
   hide() {

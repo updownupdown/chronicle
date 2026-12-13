@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/app.css';
 import './styles/gallery.css';
 import './styles/games.css';
+import './styles/r10.css';
 import { el } from './lib/dom';
 import { getCollectionStats, getDayStreak } from './lib/progress';
 import { icon, logoSvg, type IconName } from './components/icons';

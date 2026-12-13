@@ -22,10 +22,19 @@ export interface PickMap {
   onPick: (cb: (at: [number, number]) => void) => void;
 }
 
+export interface PickMapOptions {
+  /** A pin fixed in the middle: move the map under it, then drop it from the footer. A tap moves that spot to the pin. */
+  centrePin?: boolean;
+}
+
 /** A world map to tap on: drag to move, pinch or the buttons to zoom, tap to drop a pin. */
-export function createPickMap(): PickMap {
+export function createPickMap(opts: PickMapOptions = {}): PickMap {
   const wrap = document.createElement('div');
-  wrap.className = 'map pick-map';
+  wrap.className = `map pick-map${opts.centrePin ? ' has-centre-pin' : ''}`;
+  const centre = document.createElement('span');
+  centre.className = 'pick-centre';
+  centre.setAttribute('aria-hidden', 'true');
+  centre.innerHTML = `<svg viewBox="0 0 32 44" width="32" height="44"><path d="M16 43 C16 43 2 26 2 16 a14 14 0 0 1 28 0 C30 26 16 43 16 43z" fill="var(--ink)" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="5.5" fill="#fff"/></svg><i></i>`;
   wrap.innerHTML = `<div class="skeleton" style="position:absolute;inset:0;height:auto;border-radius:0"></div>`;
   const controls = document.createElement('div');
   controls.className = 'map-controls';
@@ -34,7 +43,7 @@ export function createPickMap(): PickMap {
   let guess: [number, number] | null = null;
   let truth: { at: [number, number]; label: string } | null = null;
   let pickCb: ((at: [number, number]) => void) | null = null;
-  let api: { draw: () => void; fit: (pts: Array<[number, number]>) => void; home: () => void } | null = null;
+  let api: { draw: () => void; fit: (pts: Array<[number, number]>) => void; home: () => void; centre: () => [number, number] } | null = null;
   let locked = false;
 
   void loadWorld().then((w) => {
@@ -54,6 +63,7 @@ export function createPickMap(): PickMap {
     svg.innerHTML = `<g><path class="map-land" d="${p.land}"/><path class="map-lake" d="${p.lakes}"/><path class="map-border" d="${p.borders}"/></g><g class="map-labels"></g>`;
     wrap.innerHTML = '';
     wrap.append(svg, controls);
+    if (opts.centrePin) wrap.append(centre);
     const labels = svg.querySelector('.map-labels') as SVGGElement;
     let vw = 250 * S;
     let cx = 15 * S;
@@ -82,7 +92,7 @@ export function createPickMap(): PickMap {
         const [tx, ty] = xy(truth.at);
         parts.push(`<line class="pick-line" x1="${gx}" y1="${gy}" x2="${tx}" y2="${ty}" stroke-width="${2.5 * u}" stroke-dasharray="${6 * u} ${5 * u}"/>`);
       }
-      if (guess) {
+      if (guess && (!opts.centrePin || truth)) {
         const [gx, gy] = xy(guess);
         parts.push(pin(gx, gy, u, 'pick-guess'));
       }
@@ -105,6 +115,12 @@ export function createPickMap(): PickMap {
       vw = Math.max(14 * S, Math.min(maxW, Math.max(bw * 1.6, ((bh * 1.8) * w) / h)));
       draw();
     };
+    const toLatLon = (x: number, y: number): [number, number] => {
+      let lon = x / S;
+      lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+      return [Math.max(-85, Math.min(85, -y / S)), lon];
+    };
+    const centreAt = (): [number, number] => toLatLon(cx, cy);
     const home = () => {
       vw = 250 * S;
       cx = 15 * S;
@@ -170,12 +186,25 @@ export function createPickMap(): PickMap {
         const vh = (vw * h) / w;
         const x = cx - vw / 2 + (e.clientX - left) * u;
         const y = cy - vh / 2 + (e.clientY - top) * u;
-        let lon = x / S;
-        lon = ((((lon + 180) % 360) + 360) % 360) - 180;
-        const lat = Math.max(-85, Math.min(85, -y / S));
-        guess = [lat, lon];
-        draw();
-        pickCb?.(guess);
+        if (opts.centrePin) {
+          // Glide the tapped spot under the pin.
+          const [x0, y0] = [cx, cy];
+          const t0 = performance.now();
+          const stepTo = (t: number) => {
+            const k = Math.min(1, (t - t0) / 240);
+            const ease = 1 - (1 - k) ** 3;
+            cx = x0 + (x - x0) * ease;
+            cy = y0 + (y - y0) * ease;
+            draw();
+            if (k < 1) requestAnimationFrame(stepTo);
+            else pickCb?.(centreAt());
+          };
+          requestAnimationFrame(stepTo);
+        } else {
+          guess = toLatLon(x, y);
+          draw();
+          pickCb?.(guess);
+        }
       }
       if (pointers.size === 0) {
         last = null;
@@ -187,18 +216,21 @@ export function createPickMap(): PickMap {
     const ro = new ResizeObserver(() => (wrap.isConnected ? draw() : ro.disconnect()));
     ro.observe(wrap);
     draw();
-    return { draw, fit, home };
+    return { draw, fit, home, centre: centreAt };
   }
 
   return {
     el: wrap,
-    guess: () => guess,
+    guess: () => (opts.centrePin && !locked ? (api ? api.centre() : null) : guess),
     reveal(at, label) {
+      if (opts.centrePin && api && !locked) guess = api.centre();
+      centre.hidden = true;
       truth = { at, label };
       locked = true;
       if (api) api.fit(guess ? [guess, at] : [at]);
     },
     reset() {
+      centre.hidden = false;
       guess = null;
       truth = null;
       locked = false;

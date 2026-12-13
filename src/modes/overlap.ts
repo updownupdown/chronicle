@@ -6,7 +6,8 @@ import { outcomeFromTiming } from '../lib/progress';
 import { formatDuration, formatRangeDate, formatYear, NOW_YEAR, secondsSince } from '../lib/time';
 import { relatedHtml } from '../components/card';
 import { icon } from '../components/icons';
-import { CAT_COLOR, createLearn, openLearnSheet, timelineNames } from '../components/learn';
+import { CAT_COLOR, openLearnSheet, timelineNames } from '../components/learn';
+import { learnMore } from './kit';
 import { frameYears, Timeline, type TimelineBar, type TimelineMarker, type TimelineSpan } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { modeHead, record, scrollToTop, verdictHtml } from './common';
@@ -50,8 +51,6 @@ function showDate(c: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong'
   c.setAttribute('aria-label', `${item.title}, ${formatRangeDate(item)}. Read about it.`);
 }
 
-const YES_SVG = '<svg width="48" height="30" viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="17" cy="15" r="12"/><circle cx="31" cy="15" r="12"/></svg>';
-const NO_SVG = '<svg width="48" height="30" viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="15" r="10"/><circle cx="36" cy="15" r="10"/></svg>';
 
 function answerTiles(q: OverlapQuestion): { yesSub: string; noSub: string } {
   if (q.itemA.category === 'Person' && q.itemB.category === 'Person') return { yesSub: 'Their lives overlapped', noSub: 'Their lives never met' };
@@ -125,11 +124,12 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       const pair = el('div', { class: 'photo-pair' }, photoCard(q.itemA, 'left'), el('span', { class: 'pair-q', 'aria-hidden': 'true', text: '?' }), photoCard(q.itemB, 'right'));
       pair.addEventListener('click', openCard);
       const subs = answerTiles(q);
-      const yes = el('button', { type: 'button', class: 'answer-tile is-yes', html: `${YES_SVG}<span class="tile-word">Yes</span><span class="tile-sub">${subs.yesSub}</span>` });
-      const no = el('button', { type: 'button', class: 'answer-tile is-no', html: `${NO_SVG}<span class="tile-word">No</span><span class="tile-sub">${subs.noSub}</span>` });
-      yes.addEventListener('click', () => answer(true, pair, yes));
-      no.addEventListener('click', () => answer(false, pair, no));
-      body.append(pair, el('div', { class: 'answer-tiles' }, yes, no));
+      // The two answers sit in the footer, under your thumb, with what each one means.
+      body.append(pair, el('div', { class: 'answer-key', html: `<span>${icon('separate', 20)}${escapeHtml(subs.noSub)}</span><span>${icon('overlap', 20)}${escapeHtml(subs.yesSub)}</span>` }));
+      ctx.actions.set([
+        { label: 'No', icon: 'separate', onClick: () => answer(false, pair, null) },
+        { label: 'Yes', icon: 'overlap', primary: true, onClick: () => answer(true, pair, null) },
+      ]);
     }
     root.append(head.node, body);
     if (animateIn) {
@@ -141,7 +141,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     startedAt = performance.now();
   }
 
-  function answer(choice: boolean, pair: HTMLElement, picked: HTMLElement) {
+  function answer(choice: boolean, pair: HTMLElement, picked: HTMLElement | null) {
     if (answered) return;
     answered = true;
     const q = deck[index];
@@ -167,11 +167,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     });
     pair.classList.add('is-answered');
     // The tile you chose shows whether it was right; the other steps back.
-    body.querySelectorAll<HTMLButtonElement>('.answer-tile').forEach((t) => {
-      t.disabled = true;
-      if (t === picked) t.classList.add(correct ? 'is-right' : 'is-wrong', 'is-picked');
-      else t.classList.add(correct ? 'is-dim' : 'is-answer');
-    });
+    body.querySelector('.answer-key')?.remove();
 
     // Verdict
     let title: string;
@@ -242,20 +238,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     body.append(verdictNode, tl.el);
 
     // Learn more: one deep dive at a time, switchable.
-    const learnSlot = el('div');
-    const seg = el('div', { class: 'segmented', role: 'group', 'aria-label': 'Read about' });
-    const show = (it: HistoricalItem, btn: HTMLButtonElement) => {
-      seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      learnSlot.innerHTML = '';
-      learnSlot.append(createLearn(it, { inline: true }));
-    };
-    items.forEach((it) => {
-      const b = el('button', { type: 'button', 'aria-pressed': 'false', text: it.title });
-      b.addEventListener('click', () => show(it, b));
-      seg.append(b);
-    });
-    body.append(el('h2', { class: 'eyebrow learn-switch-label', text: 'Read more about' }), seg, learnSlot);
-    show(items[0], seg.querySelector('button') as HTMLButtonElement);
+    body.append(learnMore(items));
 
     const last = index + 1 >= deck.length;
     ctx.actions.set([{ label: last ? 'See results' : 'Next question', icon: 'arrowRight', dark: true, onClick: () => void next() }]);

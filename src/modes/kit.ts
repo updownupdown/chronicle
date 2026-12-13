@@ -1,9 +1,11 @@
 import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { el, escapeHtml } from '../lib/dom';
+import { artHtml } from '../lib/art';
+import { dateNote } from '../lib/time';
 import { relatedHtml } from '../components/card';
-import { icon } from '../components/icons';
-import { openLearnSheet } from '../components/learn';
+import { categoryTag, icon } from '../components/icons';
+import { createLearn, openLearnSheet } from '../components/learn';
 import type { ModeContext } from '../components/shell';
 import { getGameStat, noteGame } from '../lib/gameStats';
 import { modeHead, scrollToTop, type ModeHead } from './common';
@@ -124,3 +126,60 @@ export function markChoices(wrap: HTMLElement, right: string, picked: string | n
 }
 
 export { escapeHtml };
+
+/**
+ * While a question is open, the game fills the screen and its controls sit at the
+ * bottom, just above the action bar, where a thumb can reach them.
+ */
+export function asking(frame: GameFrame, on: boolean) {
+  frame.root.classList.toggle('is-asking', on);
+}
+
+/** A card at the top of a question: picture, kind, what its date stands for, and name. */
+export function qCardHtml(item: HistoricalItem, opts: { learn?: boolean; dated?: string } = {}): string {
+  return `<div class="q-card fade-in"${opts.learn ? ` data-learn="${item.id}"` : ''}>
+    <span class="q-art">${artHtml(item, { alt: false })}</span>
+    <span class="q-text">${categoryTag(item.category)}<span class="q-name">${escapeHtml(item.title)}</span>
+      <span class="q-note">${escapeHtml(opts.dated ?? dateNote(item))}</span></span>
+  </div>`;
+}
+
+function shortName(item: HistoricalItem): string {
+  return item.title.replace(/\s*\([^)]*\)/g, '').trim();
+}
+
+/**
+ * Learn more, under every answer: the full story of the card in play. When several
+ * cards were in play, a row of their pictures switches between them.
+ */
+export function learnMore(items: HistoricalItem[], opts: { label?: string } = {}): HTMLElement {
+  const list = items.filter((it, i) => items.indexOf(it) === i);
+  const wrap = el('section', { class: 'learn-more fade-in' });
+  const slot = el('div', { class: 'learn-more-slot' });
+  const show = (it: HistoricalItem, btn?: HTMLElement) => {
+    wrap.querySelectorAll('.learn-pick-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    slot.innerHTML = '';
+    slot.append(createLearn(it, { inline: true }));
+  };
+  if (list.length > 1) {
+    wrap.append(el('h2', { class: 'eyebrow learn-switch-label', text: opts.label ?? 'Learn more about' }));
+    const row = el('div', { class: 'learn-pick', role: 'group', 'aria-label': opts.label ?? 'Learn more about' });
+    for (const it of list) {
+      const b = el('button', {
+        type: 'button',
+        class: 'learn-pick-btn',
+        'aria-pressed': 'false',
+        html: `<span class="learn-pick-art">${artHtml(it, { alt: false })}</span><span class="learn-pick-name">${escapeHtml(shortName(it))}</span>`,
+      });
+      b.addEventListener('click', () => show(it, b));
+      row.append(b);
+    }
+    wrap.append(row);
+    wrap.append(slot);
+    show(list[0], row.firstElementChild as HTMLElement);
+  } else if (list.length === 1) {
+    wrap.append(slot);
+    show(list[0]);
+  }
+  return wrap;
+}

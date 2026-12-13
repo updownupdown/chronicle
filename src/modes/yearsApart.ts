@@ -1,11 +1,11 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, randomShuffle, secondsSince } from '../lib/time';
+import { formatAnchorDate, secondsSince } from '../lib/time';
 import { outcomeFromTiming } from '../lib/progress';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { record, verdictHtml } from './common';
-import { choiceButton, finishGame, gameFrame, markChoices, pick, PLAYABLE, type SummaryRow } from './kit';
+import { finishGame, gameFrame, learnMore, pick, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
 
@@ -21,23 +21,30 @@ interface Q {
   a: HistoricalItem;
   b: HistoricalItem;
   gap: number;
-  options: number[];
 }
 
 function makeQ(): Q | null {
   const a = pick(PLAYABLE);
   const b = pick(PLAYABLE.filter((x) => x.id !== a.id && Math.abs(x.year - a.year) >= 15 && Math.abs(x.year - a.year) <= 2500));
   if (!b) return null;
-  const gap = roundGap(Math.abs(a.year - b.year));
-  const set = new Set<number>([gap]);
-  for (const f of randomShuffle([0.4, 0.6, 1.5, 1.8, 2.4, 3])) {
-    const v = roundGap(gap * f);
-    if (v > 0 && !set.has(v) && Math.abs(v - gap) >= unitFor(gap)) set.add(v);
-    if (set.size === 4) break;
-  }
-  if (set.size < 4) return null;
   const [first, second] = a.year < b.year ? [a, b] : [b, a];
-  return { a: first, b: second, gap, options: [...set].sort((x, y) => x - y) };
+  return { a: first, b: second, gap: Math.abs(a.year - b.year) };
+}
+
+// The slider runs on a log scale, so 20 years and 2,000 years both get room.
+const MIN_GAP = 5;
+const MAX_GAP = 3000;
+const STEPS = 1000;
+const toGap = (v: number) => roundGap(Math.exp(Math.log(MIN_GAP) + (v / STEPS) * (Math.log(MAX_GAP) - Math.log(MIN_GAP))));
+const toPos = (g: number) => Math.round(((Math.log(Math.max(MIN_GAP, Math.min(MAX_GAP, g))) - Math.log(MIN_GAP)) / (Math.log(MAX_GAP) - Math.log(MIN_GAP))) * STEPS);
+const pctOf = (g: number) => (toPos(g) / STEPS) * 100;
+
+/** Right within a quarter of the gap (or one step for short gaps); close within a half. */
+function judge(guess: number, gap: number): 'right' | 'near' | 'wrong' {
+  const ratio = Math.max(guess, gap) / Math.max(1, Math.min(guess, gap));
+  if (ratio <= 1.25 || Math.abs(guess - gap) <= unitFor(gap)) return 'right';
+  if (ratio <= 1.6) return 'near';
+  return 'wrong';
 }
 
 export function mountYearsApart(ctx: ModeContext): ModeHandle {
@@ -67,34 +74,74 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
       )
       .join('<span class="apart-gap" aria-hidden="true"></span>');
 
+  let guess = 100;
+
+  const setGuess = (g: number) => {
+    guess = Math.max(MIN_GAP, Math.min(MAX_GAP, g));
+    const range = frame.body.querySelector('.apart-range') as HTMLInputElement | null;
+    if (range) {
+      range.value = String(toPos(guess));
+      range.style.setProperty('--fill', `${pctOf(guess)}%`);
+      range.setAttribute('aria-valuetext', `${guess.toLocaleString()} years`);
+    }
+    const out = frame.body.querySelector('.apart-num');
+    if (out) out.textContent = guess.toLocaleString();
+    ctx.actions.setLabel(1, `Lock in ${guess.toLocaleString()} years`);
+  };
+
+  const nudge = (dir: -1 | 1) => {
+    const u = unitFor(guess);
+    setGuess(dir > 0 ? roundGap(guess + u) : Math.max(MIN_GAP, roundGap(guess - u)));
+  };
+
   const ask = () => {
     const q = deck[i];
     startedAt = performance.now();
     frame.head.setProgress(`Pair ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
-      <div class="apart-pair fade-in">${pair(q, false)}</div>
-      <p class="game-q">How many years apart are they?</p>
-      <div class="choices is-grid"></div>
-      <div class="verdict-slot"></div>`;
-    const wrap = frame.body.querySelector('.choices') as HTMLElement;
-    for (const o of q.options) wrap.append(choiceButton(`<span class="choice-num">${o.toLocaleString()}</span><span class="choice-unit">years</span>`, String(o)));
-    wrap.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest('.choice') as HTMLButtonElement | null;
-      if (b && !b.disabled) answer(Number(b.dataset.value));
-    });
-    ctx.actions.set(null);
+      <div class="ask-area">
+        <div class="apart-pair fade-in">${pair(q, false)}</div>
+        <div class="verdict-slot"></div>
+        <div class="thumb-zone">
+          <p class="game-q">How many years apart are they?</p>
+          <div class="apart-readout" aria-hidden="true"><span class="apart-num"></span><span class="apart-unit">years</span></div>
+          <div class="apart-slider">
+            <input type="range" class="apart-range" min="0" max="${STEPS}" step="1" aria-label="Years apart" />
+            <div class="apart-ticks" aria-hidden="true">${[10, 50, 100, 500, 1000].map((t) => `<span style="left:${pctOf(t)}%">${t.toLocaleString()}</span>`).join('')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="learn-slot"></div>`;
+    const range = frame.body.querySelector('.apart-range') as HTMLInputElement;
+    range.addEventListener('input', () => setGuess(toGap(Number(range.value))));
+    ctx.actions.set([
+      { label: 'Fewer years', icon: 'minus', compact: true, repeat: true, onClick: () => nudge(-1) },
+      { label: 'Lock in', icon: 'lock', primary: true, onClick: () => answer(guess) },
+      { label: 'More years', icon: 'plus', compact: true, repeat: true, onClick: () => nudge(1) },
+    ]);
+    setGuess(100);
   };
 
   const answer = (picked: number) => {
     const q = deck[i];
-    const ok = picked === q.gap;
-    const exact = Math.abs(q.a.year - q.b.year);
+    const state = judge(picked, q.gap);
+    const ok = state === 'right';
     const secs = secondsSince(startedAt);
-    record(q.b, outcomeFromTiming(ok, secs), ok, ctx.onProgress);
-    rows.push({ item: q.b, ok, note: `${exact.toLocaleString()} years after ${q.a.title}` });
-    markChoices(frame.body.querySelector('.choices') as HTMLElement, String(q.gap), String(picked));
+    record(q.b, ok ? outcomeFromTiming(true, secs) : state === 'near' ? 'close' : 'miss', ok, ctx.onProgress);
+    rows.push({ item: q.b, ok, note: `${q.gap.toLocaleString()} years after ${q.a.title}` });
     frame.body.querySelector('.apart-pair')!.innerHTML = pair(q, true);
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `About ${q.gap.toLocaleString()} years`, `Exactly ${exact.toLocaleString()} years`);
+    const range = frame.body.querySelector('.apart-range') as HTMLInputElement;
+    range.disabled = true;
+    const slider = frame.body.querySelector('.apart-slider')!;
+    slider.classList.add('is-answered', `is-${state}`);
+    slider.insertAdjacentHTML('beforeend', `<span class="apart-truth fade-in" style="left:${pctOf(q.gap)}%"><span>${q.gap.toLocaleString()}</span></span>`);
+    frame.body.querySelector('.game-q')!.textContent = `You said ${picked.toLocaleString()} years`;
+    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
+      state,
+      ok ? 'Right' : state === 'near' ? 'Close' : `${q.gap.toLocaleString()} years apart`,
+      ok || state === 'near' ? `Exactly ${q.gap.toLocaleString()} years` : `You said ${picked.toLocaleString()}`
+    );
+    frame.body.querySelector('.learn-slot')!.append(learnMore([q.a, q.b]));
     frame.head.setProgress(`Pair ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);
     const last = i === deck.length - 1;
     ctx.actions.set([

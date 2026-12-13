@@ -43,6 +43,8 @@ export interface ArtManifestEntry {
   v?: number;
   /** Where the face is, in % from the top, when the picture has one. */
   fy?: number;
+  /** A 4:5 portrait that keeps the whole face, for people. */
+  pf?: string;
 }
 
 export type ArtManifest = Record<string, ArtManifestEntry>;

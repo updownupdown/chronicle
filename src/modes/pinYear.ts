@@ -4,7 +4,8 @@ import { artHtml } from '../lib/art';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
 import { formatDuration, formatYear, formatYearShort, hasSpan, MIN_YEAR, NOW_YEAR, scoreYearGuess, secondsSince, type YearGuessScore } from '../lib/time';
 import { createCard, relatedHtml, revealAnchored, updateCard } from '../components/card';
-import { createLearn, openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
+import { openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
+import { learnMore } from './kit';
 import { frameYears, Timeline } from '../components/timeline';
 import { YearSlider } from '../components/yearSlider';
 import { icon } from '../components/icons';
@@ -61,9 +62,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
 
   // Your guess: big numerals between minus and plus.
   const bigYear = el('div', { class: 'guess-year', 'aria-live': 'polite' });
-  const minus = el('button', { type: 'button', class: 'guess-step', 'aria-label': 'One year earlier', html: icon('minus', 24) });
-  const plus = el('button', { type: 'button', class: 'guess-step', 'aria-label': 'One year later', html: icon('plus', 24) });
-  const panel = el('div', { class: 'guess-panel' }, minus, el('div', { class: 'guess-mid' }, el('div', { class: 'guess-label', text: 'Your guess' }), bigYear), plus);
+  const panel = el('div', { class: 'guess-panel' }, el('div', { class: 'guess-mid' }, el('div', { class: 'guess-label', text: 'Your guess' }), bigYear));
 
   const showing = el('div', { class: 'range-chip', hidden: true });
   const lastRow = el('div', { class: 'last-round', hidden: true });
@@ -78,7 +77,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     onChange: (y) => {
       bigYear.innerHTML = bigYearHtml(y);
       bigYear.classList.toggle('is-long', Math.abs(y) >= 10000 || y < 0);
-      if (!locked) ctx.actions.setLabel(0, `Lock in ${formatYear(y)}`);
+      if (!locked) ctx.actions.setLabel(1, `Pin ${formatYear(y)}`);
     },
     onRange: (lo, hi) => {
       const moved = lo !== START[0] || hi !== START[1];
@@ -88,48 +87,32 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     },
   });
 
-  // Hold +/- to keep going; the steps grow the longer you hold.
-  function holdRepeat(btn: HTMLButtonElement, dir: -1 | 1) {
-    let timer = 0;
-    let count = 0;
-    const stop = () => {
-      window.clearTimeout(timer);
-      timer = 0;
-    };
-    const go = () => {
-      const size = count < 8 ? 1 : count < 20 ? 5 : count < 40 ? 25 : 100;
-      slider.setValue(slider.value + dir * size);
-      count += 1;
-      timer = window.setTimeout(go, count === 1 ? 420 : 70);
-    };
-    btn.addEventListener('pointerdown', (e) => {
-      if (locked) return;
-      e.preventDefault();
-      count = 0;
-      go();
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, stop));
-    // A keyboard press or a screen reader sends a click with no pointer: step once.
-    btn.addEventListener('click', (e) => {
-      if (locked || e.detail !== 0) return;
-      slider.setValue(slider.value + dir);
-    });
+  // The − and + in the footer: one year a tap; held down, the steps grow.
+  let lastNudge = 0;
+  let streak = 0;
+  function nudge(dir: -1 | 1) {
+    if (locked) return;
+    const now = performance.now();
+    streak = now - lastNudge < 260 ? streak + 1 : 0;
+    lastNudge = now;
+    const size = streak < 8 ? 1 : streak < 20 ? 5 : streak < 40 ? 25 : 100;
+    slider.setValue(slider.value + dir * size);
   }
-  holdRepeat(minus, -1);
-  holdRepeat(plus, 1);
 
   const play = el('div', { class: 'pin-play' }, panel, slider.el, el('div', { class: 'pin-under' }, showing, lastRow));
   const verdict = el('div', { class: 'verdict-slot' });
   const tl = new Timeline({ window: START, rows: 0 });
   tl.el.hidden = true;
   const learnSlot = el('div');
+  // The card at the top; your guess and the ruler low, where a thumb can reach them.
+  const askArea = el('div', { class: 'ask-area' }, card, verdict, el('div', { class: 'thumb-zone' }, play, tl.el));
 
   function newGame() {
     deck = drawWeightedCards(poolFor(category), ROUNDS);
     round = 0;
     results = [];
     root.innerHTML = '';
-    root.append(head.node, card, play, verdict, tl.el, learnSlot);
+    root.append(head.node, askArea, learnSlot);
     showRound(false);
   }
 
@@ -159,7 +142,11 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     learnSlot.innerHTML = '';
     play.hidden = false;
     tl.el.hidden = true;
-    ctx.actions.set([{ label: 'Lock in', icon: 'lock', primary: true, onClick: lockIn }]);
+    ctx.actions.set([
+      { label: 'One year earlier', icon: 'minus', compact: true, repeat: true, onClick: () => nudge(-1) },
+      { label: `Pin ${formatYear(START_GUESS)}`, icon: 'pin', primary: true, onClick: lockIn },
+      { label: 'One year later', icon: 'plus', compact: true, repeat: true, onClick: () => nudge(1) },
+    ]);
     slider.reset(START[0], START[1], START_GUESS);
     showLast();
     if (animateIn) {
@@ -209,7 +196,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     verdict.innerHTML = verdictHtml(state, score.headline, score.diff === 0 ? `It was ${formatYear(actual)}.` : `You said ${formatYear(guess)}. It was ${formatYear(actual)}.`);
     revealAnchored(card, item, state === 'near' ? 'near' : score.correct ? 'right' : 'wrong');
     learnSlot.innerHTML = '';
-    learnSlot.append(createLearn(item, { inline: true }));
+    learnSlot.append(learnMore([item]));
     const last = round + 1 >= ROUNDS;
     ctx.actions.set([{ label: last ? 'See results' : 'Next card', icon: 'arrowRight', dark: true, onClick: next }]);
   }

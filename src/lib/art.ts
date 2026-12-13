@@ -66,11 +66,26 @@ export function fallbackArtSvg(item: HistoricalItem): string {
   </svg>`;
 }
 
-/** <img> for the bundled art, or the placeholder. */
+/** The whole-face portrait of a person, when one was built. */
+export function getPortraitUrl(item: HistoricalItem): string | null {
+  const entry = manifest[item.id];
+  if (item.category !== 'Person' || !entry?.pf) return null;
+  return `${base()}${entry.pf}${entry.v ? `?v=${entry.v}` : ''}`;
+}
+
+/**
+ * <img> for the bundled art, or the placeholder. A person with a whole-face portrait is
+ * shown whole in any frame: the portrait in the middle on a soft blur of itself.
+ */
 export function artHtml(item: HistoricalItem, opts: { eager?: boolean; alt?: boolean } = {}): string {
+  const alt = opts.alt === false ? '' : escapeHtml(item.title);
+  const portrait = getPortraitUrl(item);
+  if (portrait) {
+    const lazy = opts.eager ? '' : 'loading="lazy"';
+    return `<span class="art-pf"><img class="art-pf-bg" src="${escapeHtml(portrait)}" alt="" aria-hidden="true" ${lazy} decoding="async" /><img class="art-pf-img" src="${escapeHtml(portrait)}" alt="${alt}" ${lazy} decoding="async" /></span>`;
+  }
   const src = getArtUrl(item);
   if (!src) return fallbackArtSvg(item);
-  const alt = opts.alt === false ? '' : escapeHtml(item.title);
   return `<img src="${escapeHtml(src)}" alt="${alt}" style="object-position:50% ${focusY(item)}%" ${opts.eager ? '' : 'loading="lazy"'} decoding="async" />`;
 }
 

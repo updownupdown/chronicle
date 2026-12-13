@@ -2,9 +2,10 @@ import type { HistoricalItem } from '../types';
 import { ITEM_BY_ID } from '../data/catalog';
 import { animate, el, prefersReducedMotion, wait } from '../lib/dom';
 import { drawWeightedCards, outcomeFromTiming } from '../lib/progress';
-import { anchorNote, formatAnchorDate, lowerFirst, formatItemDate, formatYearShort, secondsSince } from '../lib/time';
+import { anchorNote, dateNote, formatAnchorDate, lowerFirst, formatItemDate, formatYearShort, secondsSince } from '../lib/time';
 import { createCard, relatedHtml, revealAnchored, tlCardHtml, updateCard } from '../components/card';
-import { createLearn, openLearnSheet } from '../components/learn';
+import { openLearnSheet } from '../components/learn';
+import { learnMore } from './kit';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { categoryChips, lastCategory, modeHead, poolFor, record, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
@@ -45,6 +46,9 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   const rail = el('div', { class: 'rail', role: 'list', 'aria-label': 'Your timeline' });
   const railShell = el('div', { class: 'rail-shell' }, el('div', { class: 'rail-axis', 'aria-hidden': 'true' }), rail);
   const learnSlot = el('div');
+  // The card stays at the top; the timeline sits low, where a thumb can swipe it.
+  const thumbZone = el('div', { class: 'thumb-zone' }, railHead, railShell);
+  const askArea = el('div', { class: 'ask-area' }, card, verdict, thumbZone);
   const spacerL = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
   const spacerR = el('div', { class: 'rail-spacer', 'aria-hidden': 'true' });
 
@@ -132,7 +136,11 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       const r = g.querySelector('.gap-range');
       if (r) r.textContent = range;
     });
-    if (phase === 'choose') applyOpen(activeGap);
+    if (phase === 'choose') {
+      applyOpen(activeGap);
+      ctx.actions.setEnabled(0, activeGap > 0);
+      ctx.actions.setEnabled(2, activeGap < placed.length);
+    }
   }
 
   function sizeSpacers() {
@@ -224,7 +232,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     number = 0;
     activeGap = 1;
     root.innerHTML = '';
-    root.append(head.node, card, railHead, railShell, verdict, learnSlot);
+    root.append(head.node, askArea, learnSlot);
     buildRail();
     nextCard(false);
   }
@@ -239,7 +247,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const wasReveal = phase === 'reveal';
     phase = 'choose';
     setHead();
-    updateCard(card, current, { size: 'hand', note: anchorNote(current) });
+    updateCard(card, current, { size: 'hand', note: dateNote(current) });
     verdict.innerHTML = '';
     learnSlot.innerHTML = '';
     railCount.textContent = `${number - 1} of ${ROUND_CARDS} placed`;
@@ -250,7 +258,11 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       m.classList.remove('is-right', 'is-wrong');
       if (item) m.innerHTML = tlCardHtml(item);
     });
-    ctx.actions.set([{ label: 'Place it here', icon: 'arrowDown', primary: true, onClick: () => void insert() }]);
+    ctx.actions.set([
+      { label: 'Earlier', icon: 'chevronLeft', compact: true, onClick: () => step(-1) },
+      { label: 'Place it here', icon: 'arrowDown', primary: true, onClick: () => void insert() },
+      { label: 'Later', icon: 'chevronRight', compact: true, onClick: () => step(1) },
+    ]);
 
     // Open the slot just after the card that was placed last, gliding the row as one.
     const idx = Math.min(activeGap, placed.length);
@@ -280,6 +292,12 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       });
     }
     startedAt = performance.now();
+  }
+
+  /** Move the slot one place earlier or later along the timeline. */
+  function step(dir: -1 | 1) {
+    if (phase !== 'choose') return;
+    centerGap(Math.max(0, Math.min(placed.length, activeGap + dir)), true);
   }
 
   async function insert() {
@@ -374,7 +392,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     );
     setHead();
     learnSlot.innerHTML = '';
-    learnSlot.append(createLearn(item, { inline: true }));
+    learnSlot.append(learnMore([item]));
     const last = deck.length === 0;
     ctx.actions.set([{ label: last ? 'See results' : 'Next card', icon: 'arrowRight', primary: true, dark: true, onClick: () => void goNext() }]);
   }
