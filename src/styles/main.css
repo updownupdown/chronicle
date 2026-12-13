@@ -6572,7 +6572,7 @@ html.slate .ba-stage {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 48px;
 }
 html.slate .ba-guides {
   position: absolute;
@@ -6588,8 +6588,11 @@ html.slate .ba-guides {
   transition: opacity 200ms var(--ease-out);
 }
 html.slate .ba-guides.is-done { opacity: 0; }
+html.slate .ba-guides circle { fill: var(--line-strong); stroke: none; }
+/* the question and the verdict that replaces it take the same room, so nothing below moves */
+html.slate .ba-h > .game-q { min-height: 52px; }
 html.slate .ba-new { max-height: none; }
-html.slate .ba-new .ba-card { height: 200px; }
+html.slate .ba-new .ba-card { height: clamp(200px, calc(100svh - 560px), 320px); }
 html.slate .ba-line { align-items: stretch; }
 html.slate .ba-side { gap: 0; }
 html.slate .ba-drop {
@@ -6618,3 +6621,43 @@ html.slate .ba-anchor .ba-name {
 }
 html.slate .ba-drop .ba-date,
 html.slate .ba-anchor .ba-date { font-size: 14px; padding: 1px 7px; }
+
+/* ------------------------------------------------------------------ tall phones: Pin the Year's card shows its picture large */
+@media (min-height: 760px) {
+  html.slate .poster.is-short {
+    grid-template-columns: 1fr;
+    padding: 0;
+    overflow: hidden;
+  }
+  html.slate .poster.is-short .poster-media {
+    grid-row: auto;
+    width: 100%;
+    height: clamp(150px, calc(100svh - 640px), 240px);
+    border-radius: 0;
+  }
+  html.slate .poster.is-short .poster-text {
+    padding: 14px 16px 16px;
+  }
+  html.slate .poster.is-short .poster-title {
+    margin-right: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ tall phones: Which era's card shows its picture large */
+@media (min-height: 760px) {
+  html.slate .ask-area:has(.era-slot) .q-card {
+    flex-direction: column;
+  }
+  html.slate .ask-area:has(.era-slot) .q-art {
+    width: 100%;
+    max-width: none;
+    height: clamp(150px, calc(100svh - 660px), 240px);
+  }
+}
+
+/* ------------------------------------------------------------------ tall phones: Years apart's pictures stand taller */
+@media (min-height: 780px) {
+  html.slate .apart-art {
+    aspect-ratio: 4 / 5;
+  }
+}
