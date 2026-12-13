@@ -1,7 +1,7 @@
 // Network first for pages and metadata, so new versions appear right away;
 // cache first for hashed assets and pictures, with a cap on cached pictures.
-const CACHE_NAME = 'chronicle-v13';
-const ART_CACHE = 'chronicle-art-v1';
+const CACHE_NAME = 'chronicle-v14';
+const ART_CACHE = 'chronicle-art-v2';
 const MAX_ART_ENTRIES = 200;
 
 self.addEventListener('install', (event) => {
