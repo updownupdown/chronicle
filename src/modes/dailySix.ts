@@ -140,6 +140,8 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     showResult(marks);
   };
 
+  const ordinal = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n] ?? 'th'}`;
+
   const showResult = (marks: number[]) => {
     frame.head.hide();
     const sorted = [...placed].sort((a, b) => b.year - a.year);
@@ -153,12 +155,13 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
         <h3 class="game-sub">The right order, newest on top</h3>
         <ol class="six-answer">
           ${sorted
-            .map((it) => {
+            .map((it, k) => {
               const yourIndex = placed.indexOf(it);
               const ok = !!marks[yourIndex];
               return `<li><button type="button" class="six-row ${ok ? 'is-right' : 'is-wrong'}" data-learn="${it.id}">
+                <span class="six-pos" aria-hidden="true">${k + 1}</span>
                 <span class="six-thumb">${artHtml(it, { alt: false })}</span>
-                <span class="six-row-text"><span class="six-name">${escapeHtml(it.title)}</span><span class="six-year">${escapeHtml(formatAnchorDate(it))}${ok ? '' : ` · you put it ${yourIndex + 1}`}</span></span>
+                <span class="six-row-text"><span class="six-name">${escapeHtml(it.title)}</span><span class="six-year">${escapeHtml(formatAnchorDate(it))}${ok ? '' : ` · you had it ${ordinal(yourIndex + 1)}`}</span></span>
                 ${icon(ok ? 'check' : 'cross', 18)}</button></li>`;
             })
             .join('')}

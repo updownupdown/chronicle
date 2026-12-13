@@ -112,3 +112,14 @@ export function focusY(item: HistoricalItem): number {
   if (typeof fy === 'number') return Math.max(0, Math.min(100, Math.round(fy - 12)));
   return item.category === 'Person' ? 28 : 50;
 }
+
+/** Start fetching pictures before they're shown, so the next round appears with its pictures in place. */
+export function preloadArt(items: HistoricalItem[]): void {
+  for (const it of items) {
+    const src = getPortraitUrl(it) ?? getArtUrl(it);
+    if (!src) continue;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+  }
+}

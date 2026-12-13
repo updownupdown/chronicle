@@ -1,6 +1,6 @@
 // Network first for pages and metadata, so new versions appear right away;
 // cache first for hashed assets and pictures, with a cap on cached pictures.
-const CACHE_NAME = 'chronicle-v11';
+const CACHE_NAME = 'chronicle-v12';
 const ART_CACHE = 'chronicle-art-v1';
 const MAX_ART_ENTRIES = 200;
 
