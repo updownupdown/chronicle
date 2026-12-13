@@ -898,8 +898,10 @@ html.slate .era-pick .era-bar {
   border-radius: 4px;
 }
 
-html.slate .era-pick .era-opt:hover:not(:disabled) .era-row-dates {
-  background: var(--surface-2);
+@media (hover: hover) {
+  html.slate .era-pick .era-opt:hover:not(:disabled) .era-row-dates {
+    background: var(--surface-2);
+  }
 }
 
 html.slate .era-pick .era-marker {

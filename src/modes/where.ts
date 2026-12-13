@@ -73,7 +73,7 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     slot.innerHTML = '';
     learnSlot.innerHTML = '';
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, i / deck.length, points);
-    frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;
+    frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} ${points === 1 ? 'pt' : 'pts'}`;
     card.className = 'q-card fade-in';
     delete card.dataset.learn;
     card.innerHTML = `<span class="q-art">${artHtml(item, { alt: false })}</span>
@@ -100,7 +100,7 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     if (!slot.isConnected) map.el.append(slot);
     slot.innerHTML = verdictHtml(state, `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
     frame.head.setProgress(`Place ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
-    frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} pts`;
+    frame.head.node.querySelector('.progress-right')!.textContent = `${points.toLocaleString()} ${points === 1 ? 'pt' : 'pts'}`;
     const last = i === deck.length - 1;
     ctx.actions.set([
       {

@@ -79,8 +79,8 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const ok = saidBefore === isBefore;
     const gap = yearsBetween(next.year, anchor.year);
     rows.push({ item: next, ok, note: `${formatDuration(gap)} ${isBefore ? 'before' : 'after'} ${anchor.title}` });
-    // The card moves to the side where it belongs, with its date.
-    frame.body.querySelector('.ba-new')!.classList.add('is-gone');
+    // A dated copy of the card lands on the side where it belongs. The big card stays put,
+    // so nothing above the line jumps or leaves an empty gap.
     const side = frame.body.querySelector(isBefore ? '.is-earlier .ba-drop' : '.is-later .ba-drop')!;
     side.innerHTML = photo(next, true, ok ? 'is-right' : 'is-wrong');
     side.firstElementChild?.classList.add('fade-in');

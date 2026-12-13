@@ -140,7 +140,7 @@ function closerQuestion(a: HistoricalItem, b: HistoricalItem, c: HistoricalItem,
     itemC: c,
     prompt: prompt ?? `Was ${a.title} closer in time to ${b.title} or ${c.title}?`,
     answer: distB < distC,
-    explanation: `${a.title} was ${distB.toLocaleString()} years from ${b.title} vs. ${distC.toLocaleString()} years from ${c.title}.`,
+    explanation: `${a.title} was ${distB.toLocaleString()} years from ${b.title} vs. ${distC.toLocaleString()} years from ${c.title}.`.replace(/\.\.$/, '.'),
   };
 }
 

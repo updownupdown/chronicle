@@ -16,7 +16,7 @@ const REGION_TEXT: Record<string, string> = {
   MENA: 'the Middle East or North Africa',
   Africa: 'Africa',
   'South Asia': 'South Asia',
-  'East Asia': 'East Asia',
+  'East Asia': 'East or Southeast Asia',
   Global: 'many places at once',
 };
 

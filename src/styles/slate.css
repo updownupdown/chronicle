@@ -149,8 +149,10 @@ html.slate .round-btn {
   color: var(--ink-2);
 }
 
-html.slate .round-btn:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  html.slate .round-btn:hover {
+    background: var(--surface-2);
+  }
 }
 
 /* ------------------------------------------------------------------ bottom bar: frosted, nothing shows through clearly */
@@ -211,10 +213,12 @@ html.slate .btn-dark {
   box-shadow: none;
 }
 
-html.slate .btn-primary:hover,
-html.slate .btn-dark:hover {
-  background: var(--accent-press);
-  border-color: var(--accent-press);
+@media (hover: hover) {
+  html.slate .btn-primary:hover,
+  html.slate .btn-dark:hover {
+    background: var(--accent-press);
+    border-color: var(--accent-press);
+  }
 }
 
 html.slate .btn-quiet {

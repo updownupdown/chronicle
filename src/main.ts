@@ -12,7 +12,7 @@ import { icon, logoSvg } from './components/icons';
 import { ActionBar, ModeActions, type ModeHandle } from './components/shell';
 import { mountHome } from './modes/home';
 import { openSettings } from './app/settings';
-import { applyAccent, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
+import { applyAccent, GAMES, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
 import { checkOnLaunch } from './lib/update';
 
 type Route = 'home' | `game:${GameId}`;
@@ -21,6 +21,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
     void checkOnLaunch();
+    // Ask the browser to keep scores and streaks even when the phone runs low on space.
+    void navigator.storage?.persist?.().catch(() => false);
   });
   // A PWA left open in the background counts as launched again when it comes back.
   document.addEventListener('visibilitychange', () => {
@@ -177,8 +179,11 @@ history.replaceState({ route: 'home' }, '');
 void show('home');
 
 // Warm the shared card catalog in the background once Home has painted, so tapping any game feels instant.
+// Then fetch every game's code once, so the service worker keeps it and each game opens offline too.
 const warm = () => {
-  void import('./data/catalog');
+  void import('./data/catalog').then(() => {
+    for (const g of GAMES) void g.load().catch(() => undefined);
+  });
 };
 if ('requestIdleCallback' in window) {
   (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(warm, { timeout: 2500 });
