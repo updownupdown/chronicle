@@ -1,7 +1,7 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate } from '../lib/time';
+import { formatAnchorDate, formatDuration, yearsBetween } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, pick, PLAYABLE, type SummaryRow } from './kit';
@@ -27,7 +27,7 @@ function makeQ(): Q | null {
   const b = pick(PLAYABLE.filter((x) => x.id !== a.id && Math.abs(x.year - a.year) >= 15 && Math.abs(x.year - a.year) <= 2500));
   if (!b) return null;
   const [first, second] = a.year < b.year ? [a, b] : [b, a];
-  return { a: first, b: second, gap: Math.abs(a.year - b.year) };
+  return { a: first, b: second, gap: yearsBetween(a.year, b.year) };
 }
 
 // The slider runs on a log scale, so 20 years and 2,000 years both get room.
@@ -129,7 +129,7 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     const q = deck[i];
     const state = judge(picked, q.gap);
     const ok = state === 'right';
-    rows.push({ item: q.b, ok, note: `${q.gap.toLocaleString()} years after ${q.a.title}` });
+    rows.push({ item: q.b, ok, note: `${formatDuration(q.gap)} after ${q.a.title}` });
     frame.body.querySelector('.apart-pair')!.innerHTML = pair(q, true);
     const range = frame.body.querySelector('.apart-range') as HTMLInputElement;
     range.disabled = true;
@@ -141,8 +141,8 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     frame.body.querySelector<HTMLElement>('.apart-readout')!.hidden = true;
     frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
       state,
-      ok ? 'Right' : state === 'near' ? 'Close' : `${q.gap.toLocaleString()} years apart`,
-      ok || state === 'near' ? `Exactly ${q.gap.toLocaleString()} years` : `You said ${picked.toLocaleString()}`
+      `${ok ? 'Right, ' : state === 'near' ? 'Close, ' : ''}${formatDuration(q.gap)} apart`,
+      `You said ${picked.toLocaleString()}`
     );
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.a, q.b]));
     frame.head.setProgress(`Pair ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);

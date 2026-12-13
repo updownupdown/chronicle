@@ -3,7 +3,7 @@ import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { artHtml, cleanCredit, focusY, getPortraitUrl, largeImageUrl, loadArtMeta } from '../lib/art';
 import { el, escapeHtml } from '../lib/dom';
 import { fetchArticle, fetchMedia, type WikiArticle, type WikiSection } from '../lib/wiki';
-import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, MIN_YEAR, NOW_YEAR, yearsAgo } from '../lib/time';
+import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, MIN_YEAR, NOW_YEAR, yearsAgo, yearsBetween } from '../lib/time';
 import { relatedHtml, wikiUrl } from './card';
 import { CATEGORY_LABEL, categoryTag, icon } from './icons';
 import { createMap } from './map';
@@ -54,7 +54,7 @@ function factsHtml(item: HistoricalItem): string {
   out.push(factHtml('calendar', whenLabel, whenValue));
   out.push(factHtml('hourglass', 'How long ago', yearsAgo(item.year).replace(/ years ago$/, ' years')));
   if (hasSpan(item)) {
-    const len = (isOngoing(item) ? NOW_YEAR : (item.spanEnd as number)) - (item.spanStart as number);
+    const len = yearsBetween(isOngoing(item) ? NOW_YEAR : (item.spanEnd as number), item.spanStart as number);
     const label = item.category === 'Person' ? 'Lifetime' : isOngoing(item) ? 'Standing for' : 'Lasted';
     out.push(factHtml(item.category === 'Person' ? 'age' : 'clock', label, formatDuration(len)));
   }
@@ -106,8 +106,8 @@ function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: 
   const before = same.filter((c) => c.year <= item.year).sort((a, b) => b.year - a.year)[0];
   const after = same.filter((c) => c.year > item.year).sort((a, b) => a.year - b.year)[0];
   const kind = CATEGORY_LABEL[item.category].toLowerCase();
-  if (before) out.push({ item: before, why: `Previous ${kind}, ${formatDuration(item.year - before.year)} earlier` });
-  if (after) out.push({ item: after, why: `Next ${kind}, ${formatDuration(after.year - item.year)} later` });
+  if (before) out.push({ item: before, why: `Previous ${kind}, ${formatDuration(yearsBetween(item.year, before.year))} earlier` });
+  if (after) out.push({ item: after, why: `Next ${kind}, ${formatDuration(yearsBetween(after.year, item.year))} later` });
   return out.slice(0, 4);
 }
 

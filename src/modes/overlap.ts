@@ -3,7 +3,7 @@ import { buildOverlapRound, checkOverlap, getItemSpan, ITEM_BY_ID, type OverlapQ
 import { animate, el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { noteGame } from '../lib/gameStats';
-import { formatDuration, formatRangeDate, formatYear, NOW_YEAR } from '../lib/time';
+import { formatDuration, formatRangeDate, formatYear, NOW_YEAR, yearsBetween } from '../lib/time';
 import { relatedHtml } from '../components/card';
 import { icon } from '../components/icons';
 import { CAT_COLOR, openLearnSheet, timelineNames } from '../components/learn';
@@ -173,8 +173,8 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     if (q.kind === 'closer' && q.itemC) {
       const near = q.answer ? q.itemB : q.itemC;
       const far = q.answer ? q.itemC : q.itemB;
-      const dNear = Math.abs(q.itemA.year - near.year);
-      const dFar = Math.abs(q.itemA.year - far.year);
+      const dNear = yearsBetween(q.itemA.year, near.year);
+      const dFar = yearsBetween(q.itemA.year, far.year);
       title = correct ? `Yes, closer to ${near.title}` : `It's closer to ${near.title}`;
       sub = `${formatDuration(dNear)} from ${near.title}, ${formatDuration(dFar)} from ${far.title}.`;
       for (const it of items) markers.push({ year: it.year, color: CAT_COLOR[it.category], label: formatYear(it.year) });

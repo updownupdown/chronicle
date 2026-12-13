@@ -1,7 +1,7 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { formatAnchorDate, formatDuration, randomShuffle } from '../lib/time';
+import { formatAnchorDate, formatDuration, randomShuffle, yearsBetween } from '../lib/time';
 import { getGameStat } from '../lib/gameStats';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { verdictHtml } from './common';
@@ -78,7 +78,7 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
   const answer = (saidBefore: boolean) => {
     const isBefore = next.year < anchor.year;
     const ok = saidBefore === isBefore;
-    const gap = Math.abs(next.year - anchor.year);
+    const gap = yearsBetween(next.year, anchor.year);
     rows.push({ item: next, ok, note: `${formatDuration(gap)} ${isBefore ? 'before' : 'after'} ${anchor.title}` });
     // The card moves to the side where it belongs, with its date.
     frame.body.querySelector('.ba-new')!.classList.add('is-gone');

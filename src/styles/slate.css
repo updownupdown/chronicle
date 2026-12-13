@@ -987,9 +987,22 @@ html.slate .summary-row .dot {
   display: none;
 }
 
-html.slate .summary-row:has(.dot.is-wrong) .related-item {
-  background-color: var(--miss-soft);
-  box-shadow: 0 0 0 1px rgba(162, 74, 58, 0.25);
+/* White rows like every other card; a short bar on the left says right or wrong. */
+html.slate .summary-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--good);
+  z-index: 1;
+  pointer-events: none;
+}
+
+html.slate .summary-row:has(.dot.is-wrong)::before {
+  background: var(--miss);
 }
 
 html.slate .summary-row:has(.dot.is-wrong) .related-why {
@@ -1015,8 +1028,21 @@ html.slate .related-why {
 }
 
 html.slate .best-line {
+  align-self: flex-start;
+  margin: 2px 0 0;
+  padding: 0;
+  background: none;
   color: var(--ink-3);
   font-size: 16px;
+  font-weight: 400;
+}
+
+html.slate .best-line.is-new {
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
 }
 
 /* ------------------------------------------------------------------ the full story, in its sheet */
