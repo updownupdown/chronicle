@@ -47,7 +47,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   const rail = el('div', { class: 'vt', role: 'list', 'aria-label': 'Your timeline, newest on top' });
   const rule = el('p', {
     class: 'vt-rule',
-    html: `${icon('catEvent', 15)}<span>Every card sits at the year it began: born, built, founded or first made.</span>`,
+    html: `${icon('catEvent', 15)}<span>People go by birth year. Everything else goes by the year it was made, founded or happened.</span>`,
   });
   const learnSlot = el('div');
   const thumbZone = el('div', { class: 'thumb-zone' }, railHead, rail, rule);
@@ -56,7 +56,10 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   // ------------------------------------------------------------ the list
 
   function yearText(item: HistoricalItem): string {
-    return `${item.category === 'Person' ? 'b. ' : ''}${formatYearShort(item.year)}`;
+    // A person's year is their birth year, unless all we know is roughly when they lived.
+    const label = item.yearLabel ?? '';
+    const born = item.category === 'Person' && !/century|legend/i.test(label) && (item.spanStart !== undefined || item.year >= 1900);
+    return `${born ? 'b. ' : ''}${formatYearShort(item.year)}`;
   }
 
   function rangeLabel(idx: number): string {
