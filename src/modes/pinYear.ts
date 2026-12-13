@@ -103,7 +103,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   const verdict = el('div', { class: 'verdict-slot' });
   const tl = new Timeline({ window: START, rows: 0 });
   tl.el.hidden = true;
-  const learnSlot = el('div');
+  const learnSlot = el('div', { class: 'learn-slot' });
   // The card at the top; your guess and the ruler low, where a thumb can reach them.
   const askArea = el('div', { class: 'ask-area' }, cardSlot, verdict, el('div', { class: 'thumb-zone' }, play, tl.el));
 

@@ -2,9 +2,9 @@ import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatItemDate, randomShuffle } from '../lib/time';
-import { CATEGORY_LABEL, icon } from '../components/icons';
+import { CATEGORY_LABEL } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { choiceButton, finishGame, gameFrame, learnMore, markChoices, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 6;
@@ -74,9 +74,9 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
   const hintHtml = (q: Q, n: number): string => {
     const it = q.item;
     const list: string[] = [
-      `${icon('info', 18)}<span>${escapeHtml(CATEGORY_LABEL[it.category])} from ${escapeHtml(REGION_TEXT[it.region] ?? it.region)}</span>`,
-      `${icon('calendar', 18)}<span>${escapeHtml(formatItemDate(it))}</span>`,
-      `${icon('book', 18)}<span>${escapeHtml(maskedClue(it))}</span>`,
+      `<span class="clue-text">${escapeHtml(CATEGORY_LABEL[it.category])} from ${escapeHtml(REGION_TEXT[it.region] ?? it.region)}</span>`,
+      `<span class="clue-text">${escapeHtml(formatItemDate(it))}</span>`,
+      `<span class="clue-text">${escapeHtml(maskedClue(it))}</span>`,
     ];
     // Each rung shows what a right guess is worth once it's open; the rungs still to come wait below.
     const worth = (k: number) => `<span class="clue-pts">${MAX_HINTS - k} ${MAX_HINTS - k === 1 ? 'pt' : 'pts'}</span>`;
@@ -95,7 +95,6 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     frame.body.innerHTML = `
       <div class="ask-area">
         <ol class="clue-list"></ol>
-        <div class="verdict-slot"></div>
         <div class="thumb-zone">
           <p class="game-q">What is it?</p>
           <div class="choices clue-guesses"></div>
@@ -131,10 +130,9 @@ export function mountClueLadder(ctx: ModeContext): ModeHandle {
     points += got;
     rows.push({ item: q.item, ok, note: ok ? `${got} ${got === 1 ? 'point' : 'points'}, after ${hints} ${hints === 1 ? 'clue' : 'clues'}` : 'Missed' });
     markChoices(frame.body.querySelector('.choices') as HTMLElement, q.item.id, picked);
-    frame.body.querySelector('.clue-list')!.innerHTML = hintHtml(q, MAX_HINTS);
     const list = frame.body.querySelector('.clue-list') as HTMLElement;
     list.dataset.learn = q.item.id;
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, ${got} ${got === 1 ? 'point' : 'points'}` : `It was ${q.item.title}`, formatItemDate(q.item));
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, ${got} ${got === 1 ? 'point' : 'points'}` : 'Not quite', formatItemDate(q.item)));
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, points);
     frame.head.node.querySelector('.progress-right')!.textContent = `${points} points`;

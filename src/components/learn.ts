@@ -106,8 +106,12 @@ function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: 
   const before = same.filter((c) => c.year <= item.year).sort((a, b) => b.year - a.year)[0];
   const after = same.filter((c) => c.year > item.year).sort((a, b) => a.year - b.year)[0];
   const kind = CATEGORY_LABEL[item.category].toLowerCase();
-  if (before) out.push({ item: before, why: `Previous ${kind}, ${formatDuration(yearsBetween(item.year, before.year))} earlier` });
-  if (after) out.push({ item: after, why: `Next ${kind}, ${formatDuration(yearsBetween(after.year, item.year))} later` });
+  const gap = (a: number, b: number, word: string) => {
+    const y = yearsBetween(a, b);
+    return y === 0 ? 'the same year' : `${formatDuration(y)} ${word}`;
+  };
+  if (before) out.push({ item: before, why: `Previous ${kind}, ${gap(item.year, before.year, 'earlier')}` });
+  if (after) out.push({ item: after, why: `Next ${kind}, ${gap(after.year, item.year, 'later')}` });
   return out.slice(0, 4);
 }
 
@@ -122,10 +126,9 @@ const CLAMP = 5;
 function chapterNode(chapter: WikiSection[], open: boolean): HTMLElement {
   const det = el('details', { class: 'chapter' });
   det.open = open;
-  const count = chapter.reduce((n, s) => n + s.paragraphs.length, 0);
   det.append(
     el('summary', {
-      html: `<span class="chapter-title">${escapeHtml(chapter[0].title)}</span><span class="chapter-meta">${count} paragraph${count === 1 ? '' : 's'}</span>${icon('chevronDown', 22)}`,
+      html: `<span class="chapter-title">${escapeHtml(chapter[0].title)}</span>${icon('chevronDown', 18)}`,
     })
   );
   const prose = el('div', { class: 'prose' });
@@ -217,14 +220,15 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
 
   // Where
   if (item.coords && (item.coords[0] !== 0 || item.coords[1] !== 0)) {
-    const where = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head', text: 'Where' }));
+    // The map on its own, no heading or frame: it shows where.
+    const where = el('div', { class: 'learn-block learn-where' });
     where.append(createMap({ lat: item.coords[0], lon: item.coords[1], label: item.place?.split(',')[0] ?? item.title.replace(/\s*\([^)]*\)/g, '') }));
     root.append(where);
   }
 
   // When (only for items inside the 10,000 BC – present timeline scale)
   if (item.year >= MIN_YEAR) {
-    const when = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head', text: 'When' }));
+    const when = el('div', { class: 'learn-block' }, el('h3', { class: 'section-head', text: 'When' }));
     const color = CAT_COLOR[item.category];
     const content = hasSpan(item)
       ? {
@@ -254,7 +258,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   // Story from Wikipedia
   const storyState = el('span', { class: 'story-state', text: 'Reading the article…' });
   const storyBar = el('div', { class: 'story-bar', 'aria-hidden': 'true' }, el('i'));
-  const story = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head' }, el('span', { text: 'From Wikipedia' }), storyState), storyBar);
+  const story = el('div', { class: 'learn-block' }, el('h3', { class: 'section-head' }, el('span', { text: 'From Wikipedia' }), storyState), storyBar);
   const storyBody = el('div', { class: 'panel story' });
   storyBody.innerHTML = `<p class="story-lede">${escapeHtml(item.clue)}</p><div class="skeleton" style="width:100%"></div><div class="skeleton" style="width:96%"></div><div class="skeleton" style="width:99%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:55%"></div>`;
   story.append(storyBody);
@@ -264,12 +268,12 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     storyBar.remove();
   };
 
-  const gallery = el('div', { class: 'learn-section', hidden: true }, el('h3', { class: 'section-head', text: 'Pictures' }));
+  const gallery = el('div', { class: 'learn-block', hidden: true }, el('h3', { class: 'section-head', text: 'Pictures' }));
   root.append(gallery);
 
   const related = relatedItems(item);
   if (related.length) {
-    const rel = el('div', { class: 'learn-section' }, el('h3', { class: 'section-head', text: 'Keep exploring' }));
+    const rel = el('div', { class: 'learn-block' }, el('h3', { class: 'section-head', text: 'Keep exploring' }));
     const list = el('div', { class: 'related', html: related.map((r) => relatedHtml(r.item, r.why)).join('') });
     list.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest('[data-item]') as HTMLElement | null;

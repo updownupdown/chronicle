@@ -40,7 +40,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
   wrap.innerHTML = `<div class="skeleton" style="position:absolute;inset:0;height:auto;border-radius:0"></div>`;
   const controls = document.createElement('div');
   controls.className = 'map-controls';
-  controls.innerHTML = `<button type="button" data-z="in" aria-label="Zoom in">${icon('plus', 17)}</button><i aria-hidden="true"></i><button type="button" data-z="out" aria-label="Zoom out">${icon('minus', 17)}</button>`;
+  controls.innerHTML = `<button type="button" data-z="in" aria-label="Zoom in">${icon('plus', 14)}</button><button type="button" data-z="out" aria-label="Zoom out">${icon('minus', 14)}</button>`;
 
   let guess: [number, number] | null = null;
   let truth: { at: [number, number]; label: string } | null = null;

@@ -1,8 +1,8 @@
 import type { HistoricalItem } from '../types';
 import { artHtml } from '../lib/art';
 import { escapeHtml } from '../lib/dom';
-import { anchorNote, formatAnchorDate, formatItemDate } from '../lib/time';
-import { CATEGORY_ICON, categoryTag, icon } from './icons';
+import { anchorNote, formatAnchorDate, formatItemDate, formatYearShort } from '../lib/time';
+import { categoryTag, icon } from './icons';
 
 export interface CardOptions {
   /** 'hand' is the tall card in Card Drop; 'short' is the shorter card in Pin the Year. */
@@ -86,8 +86,6 @@ export function revealCard(
     const date = dateText ?? formatItemDate(item);
     tag.innerHTML = `<span class="result-pill is-${state ?? 'plain'} fade-in">${icon(ic, 15)}<span>${escapeHtml(word ? (state === 'right' ? `${word}, ${date}` : `${word} ${date}`) : date)}</span></span>`;
   }
-  const line = node.querySelector('.poster-line');
-  if (line && item.hook) line.textContent = item.hook;
 }
 
 /**
@@ -107,11 +105,19 @@ export function revealAnchored(node: HTMLElement, item: HistoricalItem, state: '
 }
 
 /** A row card for Card Drop's timeline: a small picture, the name, and its kind or a right or wrong mark. */
+/** A person goes by birth year, unless all we know is roughly when they lived. */
+function bornPrefix(item: HistoricalItem): boolean {
+  const label = item.yearLabel ?? '';
+  return item.category === 'Person' && !/century|legend/i.test(label) && (item.spanStart !== undefined || item.year >= 1900);
+}
+
+/** A small photo card on Card Drop's timeline, with its year under a short stem. */
 export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null = null): string {
-  const end = state
-    ? `<span class="vt-mark is-${state}" role="img" aria-label="${state === 'right' ? 'Right' : 'Wrong'}">${icon(state === 'right' ? 'check' : 'cross', 16)}</span>`
-    : `<span class="vt-kind" aria-hidden="true">${icon(CATEGORY_ICON[item.category], 15)}</span>`;
-  return `<span class="vt-card"><span class="vt-art">${artHtml(item, { alt: false })}</span><span class="vt-name">${escapeHtml(item.title)}</span>${end}</span>`;
+  const mark = state ? icon(state === 'right' ? 'check' : 'cross', 12) : '';
+  return `
+    <span class="tl-photo">${artHtml(item, { alt: false })}<span class="tl-fade"></span><span class="tl-name">${escapeHtml(item.title)}</span></span>
+    <span class="tl-stem" aria-hidden="true"></span>
+    <span class="tl-year">${mark}${bornPrefix(item) ? '<span class="tl-pre">b.</span>' : ''}${escapeHtml(formatYearShort(item.year))}</span>`;
 }
 
 export function relatedHtml(item: HistoricalItem, why: string): string {

@@ -2,7 +2,7 @@ import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
 import { formatAnchorDate, formatYearShort, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { ERAS_ONLY, finishGame, gameFrame, learnMore, PLAYABLE, qCardHtml, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -51,6 +51,8 @@ function eraPickHtml(q: Q, answered: { picked: string } | null): string {
   const span = hi + pad - a;
   const pct = (y: number) => (((y - a) / span) * 100).toFixed(2);
   const ticks = [lo, Math.round((lo + hi) / 2), hi];
+  // The axis runs inside the rows' 14px side padding, so the bars, ticks and marker line up with the labels.
+  const pos = (y: number) => `calc(14px + (100% - 28px) * ${(Number(pct(y)) / 100).toFixed(4)})`;
   return `<div class="era-axis era-pick" role="radiogroup" aria-label="Which age">
     ${q.options
       .map((o) => {
@@ -61,8 +63,8 @@ function eraPickHtml(q: Q, answered: { picked: string } | null): string {
         </button>`;
       })
       .join('')}
-    <div class="era-ticks" aria-hidden="true">${ticks.map((t) => `<span style="left:${pct(t)}%">${escapeHtml(formatYearShort(t))}</span>`).join('')}</div>
-    ${answered ? `<span class="era-marker fade-in" style="left:${pct(q.item.year)}%" aria-hidden="true"><span>${escapeHtml(formatYearShort(q.item.year))}</span></span>` : ''}
+    <div class="era-ticks" aria-hidden="true">${ticks.map((t) => `<span style="left:${pos(t)}">${escapeHtml(formatYearShort(t))}</span>`).join('')}</div>
+    ${answered ? `<span class="era-marker fade-in" style="left:${pos(q.item.year)}" aria-hidden="true"><span>${escapeHtml(formatYearShort(q.item.year))}</span></span>` : ''}
   </div>`;
 }
 
@@ -88,7 +90,6 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
     frame.body.innerHTML = `
       <div class="ask-area">
         ${qCardHtml(q.item)}
-        <div class="verdict-slot"></div>
         <div class="thumb-zone">
           <p class="game-q">Which age does it belong to?</p>
           <div class="era-slot">${eraPickHtml(q, null)}</div>
@@ -97,14 +98,12 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
       <div class="learn-slot"></div>`;
     frame.body.querySelector('.era-slot')!.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('.era-opt') as HTMLButtonElement | null;
-      if (!b || b.disabled) return;
+      if (!b || b.disabled || picked) return;
       picked = b.dataset.value!;
-      frame.body.querySelectorAll('.era-opt').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
-      const era = q.options.find((o) => o.id === picked)!;
-      ctx.actions.setLabel(0, `Lock in ${era.title.replace(/\s*\([^)]*\)/g, '')}`);
-      ctx.actions.setEnabled(0, true);
+      answer(picked);
     });
-    ctx.actions.set([{ label: 'Pick an age', icon: 'check', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
+    // One tap answers.
+    ctx.actions.set(null);
   };
 
   const answer = (choice: string) => {
@@ -113,7 +112,7 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
     rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = q.item.id;
     frame.body.querySelector('.era-slot')!.innerHTML = eraPickHtml(q, { picked: choice });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `It was ${withThe(q.right.title)}`, formatAnchorDate(q.item));
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}`));
     // Learn more about the card, the age it belongs to, and the other two choices.
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item, q.right, ...q.options.filter((o) => o.id !== q.right.id)]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);

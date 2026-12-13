@@ -3,7 +3,8 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
+import { icon } from '../components/icons';
 import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -55,32 +56,29 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
     frame.head.setProgress(`Set ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
     frame.body.innerHTML = `
       <div class="ask-area">
-      <p class="game-q">Three are from the same century. Which one isn't?</p>
-      <div class="verdict-slot"></div>
+      <p class="game-q">Three are from the same century. Tap the one that isn’t.</p>
       <div class="thumb-zone">
       <div class="odd-grid">
         ${q.cards
           .map(
             (c) => `<button type="button" class="odd-card" data-id="${c.id}">
               <span class="odd-art">${artHtml(c, { alt: false })}</span><span class="photo-fade"></span>
-              <span class="odd-text"><span class="odd-date" hidden></span><span class="odd-name">${escapeHtml(c.title)}</span></span></button>`
+              <span class="odd-date" hidden></span><span class="odd-badge" hidden></span>
+              <span class="odd-text"><span class="odd-name">${escapeHtml(c.title)}</span></span></button>`
           )
           .join('')}
       </div>
       </div>
       </div>
       <div class="learn-slot"></div>`;
-    let picked: string | null = null;
+    // One tap answers: no confirm button.
     frame.body.querySelector('.odd-grid')!.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('.odd-card') as HTMLButtonElement | null;
       if (!b || b.dataset.done) return;
       e.stopPropagation();
-      picked = b.dataset.id!;
-      frame.body.querySelectorAll('.odd-card').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
-      ctx.actions.setLabel(0, `Lock in ${q.cards.find((c) => c.id === picked)!.title.replace(/\s*\([^)]*\)/g, '')}`);
-      ctx.actions.setEnabled(0, true);
+      answer(b.dataset.id!);
     });
-    ctx.actions.set([{ label: 'Pick the odd one out', icon: 'check', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
+    ctx.actions.set(null);
   };
 
   const answer = (picked: string) => {
@@ -90,17 +88,23 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
     frame.body.querySelectorAll<HTMLButtonElement>('.odd-card').forEach((b) => {
       const it = q.cards.find((c) => c.id === b.dataset.id)!;
       b.dataset.done = '1';
-      b.removeAttribute('aria-pressed');
       b.dataset.learn = it.id;
       const d = b.querySelector('.odd-date') as HTMLElement;
       d.hidden = false;
       d.textContent = formatAnchorDate(it);
-      if (it.id === q.odd.id) b.classList.add('is-odd');
-      else if (it.id === picked) b.classList.add('is-wrong');
-      else b.classList.add('is-dim');
+      const badge = b.querySelector('.odd-badge') as HTMLElement;
+      if (it.id === q.odd.id) {
+        b.classList.add('is-odd');
+        badge.innerHTML = icon('check', 16);
+        badge.hidden = false;
+      } else if (it.id === picked) {
+        b.classList.add('is-wrong');
+        badge.innerHTML = icon('cross', 16);
+        badge.hidden = false;
+      } else b.classList.add('is-dim');
       b.setAttribute('aria-label', `${it.title}, ${formatAnchorDate(it)}. Read about it.`);
     });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `It was ${q.odd.title}`, `The other three are from the ${centuryLabel(q.c)}`);
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `The other three are from the ${centuryLabel(q.c)}.`));
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.odd, ...q.cards.filter((c) => c.id !== q.odd.id)]));
     frame.head.setProgress(`Set ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);
     const last = i === deck.length - 1;

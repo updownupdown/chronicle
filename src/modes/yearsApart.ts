@@ -3,7 +3,7 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, formatDuration, yearsBetween } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, pick, PLAYABLE, type SummaryRow } from './kit';
 
 const ROUNDS = 8;
@@ -74,7 +74,7 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     [q.a, q.b]
       .map(
         (it) => `<div class="apart-card${dated ? ' is-open' : ''}"${dated ? ` data-learn="${it.id}"` : ''}><span class="apart-art">${artHtml(it, { alt: false })}</span>
-          <span class="apart-name">${escapeHtml(it.title)}</span>${dated ? `<span class="apart-date fade-in">${escapeHtml(formatAnchorDate(it))}</span>` : ''}</div>`
+          <span class="apart-name">${escapeHtml(it.title)}</span>${dated ? `<span class="apart-date fade-in">${escapeHtml(formatAnchorDate(it))}</span>` : '<span class="apart-date is-placeholder" aria-hidden="true">&nbsp;</span>'}</div>`
       )
       .join('<span class="apart-gap" aria-hidden="true"></span>');
 
@@ -104,7 +104,6 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     frame.body.innerHTML = `
       <div class="ask-area">
         <div class="apart-pair fade-in">${pair(q, false)}</div>
-        <div class="verdict-slot"></div>
         <div class="thumb-zone">
           <p class="game-q">How many years apart are they?</p>
           <div class="apart-readout" aria-hidden="true"><span class="apart-num"></span><span class="apart-unit">years</span></div>
@@ -136,14 +135,12 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     const slider = frame.body.querySelector('.apart-slider')!;
     slider.classList.add('is-answered', `is-${state}`);
     slider.insertAdjacentHTML('beforeend', `<span class="apart-truth fade-in" style="left:${pctOf(q.gap)}%"><span>${q.gap.toLocaleString()}</span></span>`);
-    // The verdict already says what they guessed; the slider shows both marks.
-    frame.body.querySelector<HTMLElement>('.game-q')!.hidden = true;
-    frame.body.querySelector<HTMLElement>('.apart-readout')!.hidden = true;
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
-      state,
-      `${ok ? 'Right, ' : state === 'near' ? 'Close, ' : ''}${formatDuration(q.gap)} apart`,
-      `You said ${picked.toLocaleString()}`
+    // The verdict takes the question's place; your number stays in the readout, the slider shows both marks.
+    showVerdict(
+      frame.body,
+      verdictHtml(state, `${ok ? 'Right, ' : state === 'near' ? 'Close, ' : 'Not quite, '}${formatDuration(q.gap)} apart`, '')
     );
+    frame.body.querySelector('.apart-unit')!.textContent = 'years, your guess';
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.a, q.b]));
     frame.head.setProgress(`Pair ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);
     const last = i === deck.length - 1;

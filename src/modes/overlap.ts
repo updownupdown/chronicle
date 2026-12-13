@@ -155,8 +155,11 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
       if (!item) return;
       c.classList.remove('is-pickable');
       let state: 'right' | 'wrong' | null = null;
-      if (q.kind === 'closer') {
+      if (q.kind === 'closer' && q.itemC) {
+        // Your pick shows right or wrong; the right answer always shows green.
+        const near = q.answer ? q.itemB : q.itemC;
         if (c === picked) state = correct ? 'right' : 'wrong';
+        else if (item.id === near.id) state = 'right';
       }
       showDate(c, item, state);
     });

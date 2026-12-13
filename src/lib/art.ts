@@ -61,13 +61,16 @@ export function cleanCredit(text: string): string {
 }
 
 /** Quiet painted placeholder for cards without a picture. */
+let fallbackSeq = 0;
+
 export function fallbackArtSvg(item: HistoricalItem): string {
   const [c1, c2, accent] = PALETTE[item.category];
   let h = 0;
   for (let i = 0; i < item.id.length; i++) h = (h * 31 + item.id.charCodeAt(i)) >>> 0;
   const cx = 60 + (h % 200);
   const cy = 40 + ((h >> 5) % 100);
-  const gid = `g-${item.id}`;
+  // A fresh id each time: the same card can be drawn twice, and a gradient hidden with its first copy would leave the second blank.
+  const gid = `g-${item.id}-${++fallbackSeq}`;
   return `<svg class="art-fallback" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${escapeHtml(item.title)}" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
     <rect width="320" height="200" fill="url(#${gid})"/>

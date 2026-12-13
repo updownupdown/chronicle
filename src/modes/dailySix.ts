@@ -6,7 +6,6 @@ import { formatAnchorDate, seededShuffle } from '../lib/time';
 import { daySeed, getDaily, saveDaily } from '../lib/daily';
 import { noteGame } from '../lib/gameStats';
 import { icon } from '../components/icons';
-import { showToast } from '../components/sheet';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { gameFrame, learnMore, PLAYABLE, spreadPick } from './kit';
 
@@ -49,12 +48,12 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     </li>`;
 
   const draw = () => {
-    frame.head.setProgress('Put them in order', 0, 0);
+    frame.head.setProgress(new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric' }), 0, 0);
     frame.head.node.querySelector('.progress-right')!.textContent = '';
     frame.body.innerHTML = `
       <div class="ask-area">
-        <h2 class="game-q">Put them in order</h2>
-        <p class="game-hint">Newest on top, oldest at the bottom. Hold and drag to move.</p>
+        <h2 class="game-q">Put them in order, newest on top.</h2>
+        <p class="game-hint">Hold a row and drag it to move it.</p>
         <div class="thumb-zone">
           <ol class="six-list" aria-label="Your order, newest on top">${placed.map(rowHtml).join('')}</ol>
         </div>
@@ -141,11 +140,6 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     showResult(marks);
   };
 
-  const shareText = (marks: number[]) => {
-    const day = getDaily().date;
-    return `Chronicle Daily six ${day}\n${marks.map((m) => (m ? '🟩' : '🟥')).join('')} ${marks.filter(Boolean).length}/6`;
-  };
-
   const showResult = (marks: number[]) => {
     frame.head.hide();
     const sorted = [...placed].sort((a, b) => b.year - a.year);
@@ -155,7 +149,6 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
         <div class="summary-head">
           <div class="summary-score">${score} of 6</div>
           <p class="muted">in the right place</p>
-          <div class="six-marks" aria-hidden="true">${marks.map((m) => `<i class="${m ? 'is-right' : 'is-wrong'}"></i>`).join('')}</div>
         </div>
         <h3 class="game-sub">The right order, newest on top</h3>
         <ol class="six-answer">
@@ -173,23 +166,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
         <p class="muted six-next">A new six comes tomorrow.</p>
       </div>`;
     frame.body.append(learnMore(sorted));
-    ctx.actions.set([
-      {
-        label: 'Share result',
-        icon: 'share',
-        primary: true,
-        onClick: () => {
-          const text = shareText(marks);
-          const nav = navigator as Navigator & { share?: (d: { text: string }) => Promise<void> };
-          if (nav.share) void nav.share({ text }).catch(() => {});
-          else
-            void navigator.clipboard
-              ?.writeText(text)
-              .then(() => showToast(`${icon('check', 20)}<span>Copied your result</span>`))
-              .catch(() => {});
-        },
-      },
-    ]);
+    ctx.actions.set(null);
   };
 
   start();

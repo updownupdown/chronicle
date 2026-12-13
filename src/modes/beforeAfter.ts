@@ -4,7 +4,7 @@ import { artHtml } from '../lib/art';
 import { formatAnchorDate, formatDuration, randomShuffle, yearsBetween } from '../lib/time';
 import { getGameStat } from '../lib/gameStats';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
+import { showVerdict, verdictHtml } from './common';
 import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
 import { icon } from '../components/icons';
 
@@ -59,7 +59,6 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
       <div class="ask-area ba-h">
         <div class="ba-new fade-in">${photo(next, false)}</div>
         <p class="game-q">Earlier or later than <strong>${escapeHtml(anchor.title)}</strong>?</p>
-        <div class="verdict-slot"></div>
         <div class="thumb-zone">
           <div class="ba-line">
             <div class="ba-side is-earlier"><span class="ba-side-label">${icon('chevronLeft', 18)}Earlier</span><div class="ba-drop"></div></div>
@@ -85,10 +84,9 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const side = frame.body.querySelector(isBefore ? '.is-earlier .ba-drop' : '.is-later .ba-drop')!;
     side.innerHTML = photo(next, true, ok ? 'is-right' : 'is-wrong');
     side.firstElementChild?.classList.add('fade-in');
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
-      ok ? 'right' : 'wrong',
-      ok ? `Right, ${isBefore ? 'earlier' : 'later'}` : `It came ${isBefore ? 'earlier' : 'later'}`,
-      `${formatDuration(gap)} apart`
+    showVerdict(
+      frame.body,
+      verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, ${isBefore ? 'earlier' : 'later'}` : `Not quite, it came ${isBefore ? 'earlier' : 'later'}`, `${formatDuration(gap)} apart`)
     );
     frame.body.querySelector('.learn-slot')!.append(learnMore([next, anchor]));
     if (ok) {
