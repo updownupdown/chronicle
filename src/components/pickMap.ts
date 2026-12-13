@@ -66,6 +66,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
     if (opts.centrePin) wrap.append(centre);
     const labels = svg.querySelector('.map-labels') as SVGGElement;
     let vw = 250 * S;
+    let touched = false;
     let cx = 15 * S;
     let cy = -22 * S;
     const minW = 3 * S;
@@ -73,6 +74,11 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
     const size = () => {
       const r = wrap.getBoundingClientRect();
       return { w: Math.max(1, r.width), h: Math.max(1, r.height), left: r.left, top: r.top };
+    };
+    // A tall map would show empty space past the poles, so it starts zoomed in enough to fill its height.
+    const homeW = () => {
+      const { w, h } = size();
+      return Math.min(250 * S, (140 * S * w) / h);
     };
     const xy = (at: [number, number]) => [at[1] * S, -at[0] * S];
 
@@ -122,7 +128,8 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
     };
     const centreAt = (): [number, number] => toLatLon(cx, cy);
     const home = () => {
-      vw = 250 * S;
+      touched = false;
+      vw = homeW();
       cx = 15 * S;
       cy = -22 * S;
       draw();
@@ -142,6 +149,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
     let pinch0 = 0;
     let vw0 = vw;
     wrap.addEventListener('pointerdown', (e) => {
+      touched = true;
       if ((e.target as HTMLElement).closest('.map-controls')) return;
       wrap.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -213,8 +221,14 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
     };
     wrap.addEventListener('pointerup', up);
     wrap.addEventListener('pointercancel', up);
-    const ro = new ResizeObserver(() => (wrap.isConnected ? draw() : ro.disconnect()));
+    // Until the player moves the map, it keeps the starting view that fills its box.
+    const ro = new ResizeObserver(() => {
+      if (!wrap.isConnected) return ro.disconnect();
+      if (!touched) vw = homeW();
+      draw();
+    });
     ro.observe(wrap);
+    vw = homeW();
     draw();
     return { draw, fit, home, centre: centreAt };
   }

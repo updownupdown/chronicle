@@ -388,7 +388,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     verdict.innerHTML = verdictHtml(
       correct ? 'right' : 'wrong',
       correct ? 'Right where it belongs' : 'Not quite',
-      `${item.title}: ${anchorNote(item) ? `${lowerFirst(formatAnchorDate(item))} (${formatItemDate(item)})` : formatItemDate(item)}${where ? `, ${where}` : ''}.`
+      `${item.title}: ${anchorNote(item) && formatItemDate(item) !== String(item.year) && !formatAnchorDate(item).includes(formatItemDate(item)) ? `${lowerFirst(formatAnchorDate(item))} (${formatItemDate(item)})` : anchorNote(item) ? lowerFirst(formatAnchorDate(item)) : formatItemDate(item)}${where ? `, ${where}` : ''}.`
     );
     setHead();
     learnSlot.innerHTML = '';

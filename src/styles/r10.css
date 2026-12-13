@@ -249,7 +249,7 @@
 
 .era-pick .era-opt[aria-checked='true'] {
   background: var(--surface-2);
-  box-shadow: inset 0 0 0 2px var(--ink);
+  box-shadow: inset 4px 0 0 var(--ink);
 }
 
 .era-pick .era-row-label {
@@ -332,15 +332,6 @@
   white-space: nowrap;
 }
 
-.era-ticks > span:first-child {
-  transform: none;
-  padding-left: 6px;
-}
-
-.era-ticks > span:last-child {
-  transform: translateX(-100%);
-  padding-right: 6px;
-}
 
 .era-pick .era-marker {
   top: 8px;
