@@ -91,7 +91,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
         { class: 'summary-head' },
         el('div', { class: 'summary-score', text: scoreText }),
         el('p', { class: 'muted', text: o.caption }),
-        el('p', { class: `best-line${beat ? ' is-new' : ''}`, html: beat ? `${icon('star', 16)}<span>New best</span>` : `<span>Best ${escapeHtml(String(best))}</span>` })
+        el('p', { class: `best-line${beat ? ' is-new' : ''}`, html: beat ? `${icon('star', 16)}<span>New best</span>` : `<span>Your best: ${escapeHtml(String(best))}</span>` })
       ),
       list
     )
