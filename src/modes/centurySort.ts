@@ -112,7 +112,7 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     rows.push({ item: it, ok, note: `${formatAnchorDate(it)}, the ${centuryLabel(right)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = it.id;
     frame.body.querySelector('.shelf-slot-wrap')!.innerHTML = shelfHtml({ right, picked });
-    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `The ${centuryLabel(right)}`, `${formatAnchorDate(it)}, the ${centuryLabel(right)}`);
+    frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, the ${centuryLabel(right)}` : `It was the ${centuryLabel(right)}`, ok ? formatAnchorDate(it) : `${formatAnchorDate(it)}. You said the ${centuryLabel(picked)}.`);
     frame.body.querySelector('.learn-slot')!.append(learnMore([it]));
     k++;
     frame.head.setProgress(`Card ${k} of ${shelf.cards.length}`, k / shelf.cards.length, rows.filter((r) => r.ok).length);
