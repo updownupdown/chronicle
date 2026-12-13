@@ -22,6 +22,7 @@ const PATHS = {
   minus: '<line x1="5" y1="12" x2="19" y2="12"/>',
   star: '<polygon points="12 3.5 14.6 9 20.5 9.6 16 13.6 17.3 19.5 12 16.5 6.7 19.5 8 13.6 3.5 9.6 9.4 9"/>',
   chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+  chevronUp: '<polyline points="6 15 12 9 18 15"/>',
   chevronLeft: '<polyline points="15 6 9 12 15 18"/>',
   chevronRight: '<polyline points="9 6 15 12 9 18"/>',
   flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.3 2.3-5.4 3.6-7.6.5 1.7 1.3 2.8 2.5 3.4C11.8 7.4 13 5 15.2 3c.2 3.2 3.3 5.7 3.3 10.4 0 4.6-2.7 7.6-6.5 7.6z"/>',
@@ -95,9 +96,9 @@ export const CATEGORY_PLURAL: Record<Category, string> = {
   Era: 'Eras',
 };
 
-/** A category name with its icon, on a soft pill (or a white one on a photo). */
+/** A card's kind as one small icon in a ring, named for screen readers. */
 export function categoryTag(cat: Category, onPhoto = false): string {
-  return `<span class="tag cat-${cat}${onPhoto ? ' on-photo' : ''}">${icon(CATEGORY_ICON[cat], 14)}<span>${CATEGORY_LABEL[cat]}</span></span>`;
+  return `<span class="tag tag-icon cat-${cat}${onPhoto ? ' on-photo' : ''}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], 15)}</span>`;
 }
 
 /** White icon on a coloured circle, labelled for screen readers. */
@@ -106,7 +107,7 @@ export function categoryBadge(cat: Category, size: 'sm' | 'md' | 'lg' = 'md'): s
   return `<span class="cat-badge cat-badge-${size} cat-${cat}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], px)}</span>`;
 }
 
-/** Stardust glass: an hourglass with a star falling through it. */
+/** The trilithon: two standing stones and a lintel over a ground line, in slate. */
 export function logoSvg(size = 28): string {
-  return `<svg class="logo" role="img" aria-label="Chronicle" width="${Math.round(size * 268 / 348)}" height="${size}" viewBox="122 82 268 348"><path d="M174.1,346 C171.5,356.2 170,368.1 170,382 L342,382 C342,368.1 340.5,356.2 337.9,346 Q256,290 174.1,346 Z" class="logo-sand"/><circle cx="256" cy="280" r="7" class="logo-sand"/><circle cx="256" cy="301" r="6" class="logo-sand"/><path d="M256,146 Q261,183 292,188 Q261,193 256,230 Q251,193 220,188 Q251,183 256,146 Z" class="logo-sand"/><path d="M170,130 C170,226 242,224 242,256 C242,288 170,286 170,382 M342,130 C342,226 270,224 270,256 C270,288 342,286 342,382" fill="none" stroke="#4e3fb8" stroke-width="24" stroke-linecap="round"/><path d="M149,88 H363 A21,21 0 0 1 363,130 H149 A21,21 0 0 1 149,88 Z" fill="#4e3fb8"/><path d="M149,382 H363 A21,21 0 0 1 363,424 H149 A21,21 0 0 1 149,382 Z" fill="#4e3fb8"/></svg>`;
+  return `<svg class="logo" role="img" aria-label="Chronicle" width="${size}" height="${size}" viewBox="0 0 32 32"><g fill="currentColor"><rect x="4" y="4" width="24" height="5" rx="1"/><rect x="7" y="10" width="5" height="13" rx="1"/><rect x="20" y="10" width="5" height="13" rx="1"/></g><path d="M2 25.5h28M5 28.5h22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 }

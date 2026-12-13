@@ -13,6 +13,21 @@ const KIND: Record<string, Category> = { I: 'Invention', E: 'Event', P: 'Person'
 const VERB: Record<Category, string> = { Invention: 'Invented', Event: 'Happened', Person: 'Born', Place: 'Built', Era: 'Began' };
 const REGIONS = new Set<Region>(['Americas', 'Europe', 'MENA', 'Africa', 'South Asia', 'East Asia', 'Global']);
 
+/** A date label that starts with words ("from 1506", "first climbed 1865") says what the year marks. */
+const LABEL_VERB: [RegExp, string][] = [
+  [/^from\b/i, 'Begun'],
+  [/^first climbed\b/i, 'First climbed'],
+  [/^park from\b/i, 'Made a park'],
+  [/^prison from\b/i, 'Opened as a prison'],
+  [/^museum\b/i, 'Opened as a museum'],
+  [/^darwin's visit\b/i, 'Visited by Darwin'],
+];
+
+function verbFor(category: Category, label: string): string {
+  for (const [re, verb] of LABEL_VERB) if (re.test(label)) return verb;
+  return VERB[category];
+}
+
 function idFor(kind: string, slug: string): string {
   const base = slug
     .normalize('NFD')
@@ -43,7 +58,7 @@ function parse(text: string): HistoricalItem[] {
       region: region as Region,
       year: y,
       ...(label ? { yearLabel: label } : {}),
-      anchorVerb: VERB[category],
+      anchorVerb: verbFor(category, label),
       ...(e !== undefined && Number.isFinite(e) ? { spanStart: y, spanEnd: e } : {}),
       coords: [Number(lat), Number(lon)],
       ...(place ? { place } : {}),

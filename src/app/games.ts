@@ -52,10 +52,13 @@ function mix(hex: string, other: number, share: number): string {
   return `#${out.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** Point the accent at one game's colour, or back to ink outside the games. */
-export function applyAccent(color: string | null): void {
+/** Slate's one accent, the same in every game, so the app reads as one calm place. */
+export const SLATE = '#3E5C76';
+
+/** Set the accent. Every game shares Slate's blue; the per-game colours are kept only as names. */
+export function applyAccent(_color: string | null): void {
   const root = document.documentElement.style;
-  const c = color ?? '#202226';
+  const c = SLATE;
   root.setProperty('--accent', c);
   root.setProperty('--accent-press', mix(c, 0, 0.85));
   root.setProperty('--soft', mix(c, 255, 0.14));
@@ -63,7 +66,7 @@ export function applyAccent(color: string | null): void {
   root.setProperty('--brass-bright', mix(c, 0, 0.85));
   root.setProperty('--brass-soft', mix(c, 255, 0.1));
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', '#fafaf9');
+  meta?.setAttribute('content', '#F3F3F1');
 }
 
 export const softOf = (c: string) => mix(c, 255, 0.13);

@@ -150,7 +150,7 @@ function mount(wrap: HTMLElement, controls: HTMLElement, world: WorldData, opts:
     const r = 9 * u;
     parts.push(
       `<circle cx="${px}" cy="${py}" r="${r * 2.4}" fill="rgba(217,72,43,0.16)"/>`,
-      `<path d="M${px} ${py} l${-r} ${-r * 1.5} a${r} ${r} 0 1 1 ${2 * r} 0 z" fill="#d9482b" stroke="#ffffff" stroke-width="${2 * u}"/>`,
+      `<path d="M${px} ${py} l${-r} ${-r * 1.5} a${r} ${r} 0 1 1 ${2 * r} 0 z" fill="#3E5C76" stroke="#ffffff" stroke-width="${2 * u}"/>`,
       `<circle cx="${px}" cy="${py - r * 1.75}" r="${r * 0.38}" fill="#ffffff"/>`
     );
     const labelW = opts.label.length * 9.5 * u;

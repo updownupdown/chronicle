@@ -35,7 +35,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     }
     // Today's six, shuffled the same way for everyone, and never already in order.
     let order = seededShuffle(deck, daySeed() + 7);
-    for (let k = 1; k < 6 && order.every((it, j) => j === 0 || order[j - 1].year <= it.year); k++) order = seededShuffle(deck, daySeed() + 7 + k);
+    for (let k = 1; k < 6 && order.every((it, j) => j === 0 || order[j - 1].year >= it.year); k++) order = seededShuffle(deck, daySeed() + 7 + k);
     placed = order;
     draw();
   };
@@ -53,15 +53,14 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     frame.head.node.querySelector('.progress-right')!.textContent = '';
     frame.body.innerHTML = `
       <div class="ask-area">
-        <p class="game-q">Drag them into order: oldest at the top, newest at the bottom</p>
+        <h2 class="game-q">Put them in order</h2>
+        <p class="game-hint">Newest on top, oldest at the bottom. Hold and drag to move.</p>
         <div class="thumb-zone">
-          <span class="six-end">${icon('arrowUp', 16)}Oldest</span>
-          <ol class="six-list" aria-label="Your order">${placed.map(rowHtml).join('')}</ol>
-          <span class="six-end">${icon('arrowDown', 16)}Newest</span>
+          <ol class="six-list" aria-label="Your order, newest on top">${placed.map(rowHtml).join('')}</ol>
         </div>
       </div>`;
     sortable(frame.body.querySelector('.six-list') as HTMLElement);
-    ctx.actions.set([{ label: 'Lock in my order', icon: 'check', primary: true, onClick: check }]);
+    ctx.actions.set([{ label: 'Check order', primary: true, onClick: check }]);
   };
 
   const syncOrder = (list: HTMLElement) => {
@@ -134,7 +133,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
   };
 
   const check = () => {
-    const sorted = [...placed].sort((a, b) => a.year - b.year);
+    const sorted = [...placed].sort((a, b) => b.year - a.year);
     const marks = placed.map((p, i) => (p.year === sorted[i].year ? 1 : 0));
     const score = marks.reduce<number>((a, b) => a + b, 0);
     saveDaily(score, marks, placed.map((p) => p.id));
@@ -149,7 +148,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
 
   const showResult = (marks: number[]) => {
     frame.head.hide();
-    const sorted = [...placed].sort((a, b) => a.year - b.year);
+    const sorted = [...placed].sort((a, b) => b.year - a.year);
     const score = marks.filter(Boolean).length;
     frame.body.innerHTML = `
       <div class="six-result fade-in">
@@ -158,7 +157,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
           <p class="muted">in the right place</p>
           <div class="six-marks" aria-hidden="true">${marks.map((m) => `<i class="${m ? 'is-right' : 'is-wrong'}"></i>`).join('')}</div>
         </div>
-        <h3 class="game-sub">The right order</h3>
+        <h3 class="game-sub">The right order, newest on top</h3>
         <ol class="six-answer">
           ${sorted
             .map((it) => {
