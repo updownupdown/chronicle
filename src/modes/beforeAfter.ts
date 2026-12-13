@@ -51,7 +51,7 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     used.add(next.id);
     startedAt = performance.now();
     const best = getGameStat('beforeafter').best;
-    frame.head.setProgress(`Streak ${streak}`, best > 0 ? Math.min(1, streak / Math.max(best, 1)) : 0, streak);
+    frame.head.setProgress(`Streak ${streak}`, Math.min(1, streak / Math.max(best, streak, 1)), streak);
     frame.head.node.querySelector('.progress-right')!.textContent = best ? `Best ${best}` : '';
     // The new card waits at the top; the line below runs from earlier on the left to later on the right.
     frame.body.innerHTML = `

@@ -135,7 +135,7 @@ export function fetchMedia(slug: string): Promise<WikiMedia[]> {
         const url = src.startsWith('//') ? `https:${src}` : src;
         if (seen.has(url)) continue;
         seen.add(url);
-        const caption = String(it.caption?.text ?? '').replace(/\[(?:\d+|[a-z]|note \d+|citation needed)\]/gi, '').replace(/\s+([,.;:])/g, '$1').trim();
+        const caption = String(it.caption?.text ?? '').replace(/\[(?:\d+|[a-z]|note \d+|[a-z ]{0,24}needed|circular reference|dubious|verification)\]/gi, '').replace(/\s+([,.;:])/g, '$1').trim();
         out.push({ url, caption });
         if (out.length >= 12) break;
       }

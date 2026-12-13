@@ -1028,7 +1028,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-sputnik',
-    title: 'Sputnik 1 Artificial Satellite',
+    title: 'Sputnik 1',
     category: 'Invention',
     region: 'Europe',
     year: 1957,
