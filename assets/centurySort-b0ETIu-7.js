@@ -1,0 +1,15 @@
+import{m as e}from"./index-DsJE5Uir.js";import{t}from"./art-CZ-G3Sqt.js";import{b as n,u as r}from"./catalog-DuOg2zZz.js";import{M as i,N as a,a as o,c as s,f as c,i as l,l as u,r as d,s as f}from"./kit-CLKWpH89.js";var p=12,m=5,h=e=>e===-1?1:e+1;function g(e){return o(e).replace(` century`,` c.`)}function _(){let e=new Map;for(let t of d)e.set(l(t.year),[...e.get(l(t.year))??[],t]);let t=[];for(let n of e.keys()){let r=[n];for(;r.length<m;)r.push(h(r[r.length-1]));r.every(t=>(e.get(t)?.length??0)>=2)&&t.push(r)}let r=n(t)[0]??[16,17,18,19,20],i=r.map(t=>n(e.get(t)??[])),a=i.map(e=>e[0]).filter(Boolean),o=n(i.flatMap(e=>e.slice(1)));return{centuries:r,cards:n([...a,...o.slice(0,p-a.length)])}}function v(n){let d=s(n,`Century sort`),p={centuries:[],cards:[]},m=0,h=[],v=null,y=()=>{p=_(),m=0,h=[],x()},b=n=>`<div class="shelf" role="radiogroup" aria-label="Which century">${p.centuries.map(r=>{let i=p.cards.slice(0,n?m+1:m).filter(e=>l(e.year)===r),a=n?r===n.right?` is-right`:r===n.picked?` is-wrong`:``:``,s=i.map(r=>n?`<button type="button" class="shelf-thumb" data-learn="${r.id}" aria-label="${e(r.title)}. Read about it.">${t(r,{alt:!1})}</button>`:`<span class="shelf-thumb">${t(r,{alt:!1})}</span>`).join(``);return n?`<div class="shelf-slot${a}" aria-label="${e(o(r))}, ${i.length} so far">
+            <span class="shelf-name">${e(g(r))}</span>
+            <span class="shelf-items">${s}</span>
+          </div>`:`<button type="button" class="shelf-slot" role="radio" aria-checked="${v===r}" data-c="${r}" aria-label="${e(o(r))}, ${i.length} so far">
+          <span class="shelf-name">${e(g(r))}</span>
+          <span class="shelf-items">${s}</span>
+        </button>`}).join(``)}</div>`,x=()=>{let e=p.cards[m];v=null,d.head.setProgress(`Card ${m+1} of ${p.cards.length}`,m/p.cards.length,h.filter(e=>e.ok).length),d.body.innerHTML=`
+      <div class="ask-area">
+        ${c(e)}
+        <div class="thumb-zone">
+          <p class="game-q">Which century does it belong in?</p>
+          <div class="shelf-slot-wrap">${b(null)}</div>
+        </div>
+      </div>
+      <div class="learn-slot"></div>`,d.body.querySelector(`.shelf-slot-wrap`).addEventListener(`click`,e=>{let t=e.target.closest(`button.shelf-slot`);t&&v===null&&(e.stopPropagation(),v=Number(t.dataset.c),S(v))}),n.actions.set(null)},S=e=>{let t=p.cards[m],s=l(t.year),c=e===s;h.push({item:t,ok:c,note:`${r(t)}, the ${o(s)}`}),d.body.querySelector(`.q-card`).dataset.learn=t.id,d.body.querySelector(`.shelf-slot-wrap`).innerHTML=b({right:s,picked:e}),i(d.body,a(c?`right`:`wrong`,c?`Right`:`Not quite`,`${r(t)}, the ${o(s)}`)),d.body.querySelector(`.learn-slot`).append(u([t])),m++,d.head.setProgress(`Card ${m} of ${p.cards.length}`,m/p.cards.length,h.filter(e=>e.ok).length);let g=m===p.cards.length;n.actions.set([{label:g?`See how you did`:`Next card`,icon:`arrowRight`,dark:!0,onClick:()=>{g?f(n,d,{gameId:`sort`,score:h.filter(e=>e.ok).length,max:p.cards.length,caption:`sorted into the right century`,rows:h,onAgain:y}):(x(),window.scrollTo({top:0,behavior:`smooth`}))}}])};return y(),{}}export{v as mountCenturySort};
