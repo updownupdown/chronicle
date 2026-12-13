@@ -136,7 +136,9 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     const slider = frame.body.querySelector('.apart-slider')!;
     slider.classList.add('is-answered', `is-${state}`);
     slider.insertAdjacentHTML('beforeend', `<span class="apart-truth fade-in" style="left:${pctOf(q.gap)}%"><span>${q.gap.toLocaleString()}</span></span>`);
-    frame.body.querySelector('.game-q')!.textContent = `You said ${picked.toLocaleString()} years`;
+    // The verdict already says what they guessed; the slider shows both marks.
+    frame.body.querySelector<HTMLElement>('.game-q')!.hidden = true;
+    frame.body.querySelector<HTMLElement>('.apart-readout')!.hidden = true;
     frame.body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(
       state,
       ok ? 'Right' : state === 'near' ? 'Close' : `${q.gap.toLocaleString()} years apart`,

@@ -1252,3 +1252,15 @@ html.slate .alive-name {
 html.slate .lives {
   gap: 18px;
 }
+
+/* ------------------------------------------------------------------ Years apart: light number like Pin the Year */
+html.slate .apart-num {
+  font-weight: 300;
+  font-size: 52px;
+}
+html.slate .apart-unit {
+  font-weight: 400;
+}
+html.slate .apart-name {
+  font-weight: 500;
+}
