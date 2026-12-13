@@ -65,7 +65,7 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
         </div>
       </div>`;
     sortable(frame.body.querySelector('.six-list') as HTMLElement);
-    ctx.actions.set([{ label: 'Lock in my order', icon: 'lock', primary: true, onClick: check }]);
+    ctx.actions.set([{ label: 'Lock in my order', icon: 'check', primary: true, onClick: check }]);
   };
 
   const syncOrder = (list: HTMLElement) => {

@@ -105,7 +105,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       if (truth) {
         const [tx, ty] = xy(truth.at);
         parts.push(`<circle cx="${tx}" cy="${ty}" r="${20 * u}" class="pick-halo"/>`, pin(tx, ty, u, 'pick-truth'));
-        parts.push(`<text class="map-pin-label" x="${tx}" y="${ty + 22 * u}" text-anchor="middle" style="font-size:${15 * u}px;stroke-width:${5 * u}px">${escapeHtml(truth.label)}</text>`);
+        parts.push(`<text class="map-pin-label" x="${tx}" y="${ty + 22 * u}" text-anchor="middle" style="font-size:${16 * u}px;stroke-width:${5 * u}px">${escapeHtml(truth.label)}</text>`);
       }
       labels.innerHTML = parts.join('');
     };

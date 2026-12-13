@@ -83,7 +83,7 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
       ctx.actions.setLabel(0, `Lock in ${q.cards.find((c) => c.id === picked)!.title.replace(/\s*\([^)]*\)/g, '')}`);
       ctx.actions.setEnabled(0, true);
     });
-    ctx.actions.set([{ label: 'Pick the odd one out', icon: 'lock', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
+    ctx.actions.set([{ label: 'Pick the odd one out', icon: 'check', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
   };
 
   const answer = (picked: string) => {

@@ -48,7 +48,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -133,7 +133,7 @@ h1, h2, h3 {
   flex-direction: row;
   gap: 8px;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   transition: background-color 200ms var(--ease-out), color 200ms;
@@ -166,7 +166,7 @@ h1, h2, h3 {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 16px;
   line-height: 18px;
   background: var(--ink);
   color: #fff;
@@ -248,7 +248,7 @@ h1, h2, h3 {
   gap: 12px;
   height: 30px;
   padding: 0 4px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
@@ -295,7 +295,7 @@ h1, h2, h3 {
   gap: 12px;
   margin: 8px 4px 0;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -305,7 +305,7 @@ h1, h2, h3 {
 .section-head > span + span {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .stack {
@@ -320,7 +320,7 @@ h1, h2, h3 {
   height: 26px;
   padding: 0 10px 0 8px;
   border-radius: 13px;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -339,7 +339,7 @@ h1, h2, h3 {
   height: 30px;
   padding: 0 13px 0 10px;
   border-radius: 15px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: #fff;
   background: rgba(0, 0, 0, 0.55);
@@ -425,7 +425,7 @@ h1, h2, h3 {
 
 .poster-line {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 19px;
   opacity: 0.88;
   display: -webkit-box;
@@ -573,7 +573,7 @@ h1, h2, h3 {
   left: 50%;
   top: calc(var(--tl-h) + 28px);
   transform: translateX(-50%);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
@@ -664,7 +664,7 @@ h1, h2, h3 {
   right: 8px;
   bottom: 8px;
   color: #fff;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 15px;
   font-weight: 600;
   display: -webkit-box;
@@ -684,7 +684,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
@@ -694,7 +694,7 @@ h1, h2, h3 {
 .tl-card.is-right .tl-photo { box-shadow: 0 0 0 2.5px var(--good); }
 .tl-card.is-right .tl-stem { background: var(--good); }
 .tl-pre {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink-3);
 }
@@ -779,7 +779,7 @@ h1, h2, h3 {
 }
 
 .guess-label {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -843,7 +843,7 @@ h1, h2, h3 {
   border-radius: 16px;
   background: var(--ink);
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -904,7 +904,7 @@ h1, h2, h3 {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
@@ -958,7 +958,7 @@ h1, h2, h3 {
   border-radius: 15px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -999,7 +999,7 @@ h1, h2, h3 {
 }
 
 .last-label {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1010,7 +1010,7 @@ h1, h2, h3 {
 .last-label.is-missed { color: var(--miss); }
 
 .last-line {
-  font-size: 14px;
+  font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1113,7 +1113,7 @@ h1, h2, h3 {
   border-radius: 13px;
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1214,7 +1214,7 @@ h1, h2, h3 {
 }
 
 .tile-sub {
-  font-size: 13px;
+  font-size: 16px;
   opacity: 0.8;
 }
 
@@ -1296,7 +1296,7 @@ h1, h2, h3 {
 
 .learn-meta {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: 16px;
   opacity: 0.88;
 }
 
@@ -1312,7 +1312,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -1323,7 +1323,7 @@ h1, h2, h3 {
 
 .learn-hero figcaption {
   padding: 8px 6px 0;
-  font-size: 12px;
+  font-size: 16px;
   color: var(--ink-3);
 }
 
@@ -1342,7 +1342,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -1399,7 +1399,7 @@ h1, h2, h3 {
 }
 
 .facts .fact dt {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink-2);
   font-weight: 400;
   text-transform: none;
@@ -1408,7 +1408,7 @@ h1, h2, h3 {
 
 .facts .fact dd {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   text-align: right;
 }
@@ -1428,7 +1428,7 @@ h1, h2, h3 {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 20px;
   color: var(--ink-2);
 }
@@ -1564,11 +1564,11 @@ h1, h2, h3 {
 }
 
 .chapter-meta {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .credit {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--ink-3);
   padding: 0 6px;
 }
@@ -1608,7 +1608,7 @@ h1, h2, h3 {
 
 .ring text {
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   fill: var(--ink);
 }
@@ -1621,7 +1621,7 @@ h1, h2, h3 {
 
 .coll-sub {
   margin-top: 2px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink-2);
 }
 
@@ -1707,7 +1707,7 @@ h1, h2, h3 {
 }
 
 .wall-title {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 18px;
   font-weight: 700;
   display: -webkit-box;
@@ -1717,7 +1717,7 @@ h1, h2, h3 {
 }
 
 .wall-meta {
-  font-size: 12.5px;
+  font-size: 16px;
   opacity: 0.85;
 }
 
@@ -1856,7 +1856,7 @@ h1, h2, h3 {
 
 .tl-ov-label,
 .tl-label {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -1868,12 +1868,12 @@ h1, h2, h3 {
 
 .tl-bar {
   border-radius: 14px;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .tl-span-label,
 .tl-mlabel {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .tl-axis {
@@ -1900,7 +1900,7 @@ h1, h2, h3 {
 .learn-switch-label {
   margin: 12px 4px -4px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-2);
@@ -1917,7 +1917,7 @@ h1, h2, h3 {
 .segmented button {
   min-height: 40px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .segmented button[aria-pressed='true'] {

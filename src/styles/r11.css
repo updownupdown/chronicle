@@ -32,7 +32,7 @@ h3,
 
 .nav-item .nav-label {
   display: inline;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -85,7 +85,7 @@ h3,
   box-shadow: var(--shadow-card);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -105,7 +105,7 @@ h3,
   border-radius: 10px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 20px;
   text-align: center;
@@ -157,7 +157,7 @@ h3,
   background: var(--surface-2);
   color: var(--ink-2);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -247,7 +247,7 @@ h3,
 }
 
 .set-update-text span {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink-2);
 }
 
@@ -270,7 +270,7 @@ h3,
   border-radius: 24px;
   background: var(--ink);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   box-shadow: var(--shadow-lift);
 }
@@ -291,7 +291,7 @@ h3,
 }
 
 .game-tile .tile-line {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 20px;
 }
 
@@ -308,18 +308,18 @@ h3,
 
 .river-n,
 .river-era {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .river-date,
 .river-count {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* A name set beside a bar that is too short to hold it. */
 .tl-bar-out {
   height: 28px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 28px;
   white-space: nowrap;
@@ -335,3 +335,6 @@ h3,
   overflow: hidden;
   border-radius: inherit;
 }
+
+/* Logo: stardust glass. */
+.logo .logo-sand { fill: var(--accent); }

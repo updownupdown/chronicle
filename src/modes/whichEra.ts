@@ -104,7 +104,7 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
       ctx.actions.setLabel(0, `Lock in ${era.title.replace(/\s*\([^)]*\)/g, '')}`);
       ctx.actions.setEnabled(0, true);
     });
-    ctx.actions.set([{ label: 'Pick an age', icon: 'lock', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
+    ctx.actions.set([{ label: 'Pick an age', icon: 'check', primary: true, disabled: true, onClick: () => picked && answer(picked) }]);
   };
 
   const answer = (choice: string) => {

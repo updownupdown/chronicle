@@ -89,7 +89,7 @@ function overviewYear(u: number): number {
 }
 
 function textWidth(text: string, bold: boolean): number {
-  return Math.ceil(text.length * (bold ? 9 : 8.6));
+  return Math.ceil(text.length * (bold ? 9.4 : 8.9));
 }
 
 /**

@@ -116,7 +116,7 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     range.addEventListener('input', () => setGuess(toGap(Number(range.value))));
     ctx.actions.set([
       { label: 'Fewer years', icon: 'minus', compact: true, repeat: true, onClick: () => nudge(-1) },
-      { label: 'Lock in', icon: 'lock', primary: true, onClick: () => answer(guess) },
+      { label: 'Lock in', icon: 'check', primary: true, onClick: () => answer(guess) },
       { label: 'More years', icon: 'plus', compact: true, repeat: true, onClick: () => nudge(1) },
     ]);
     setGuess(100);
