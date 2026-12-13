@@ -88,13 +88,13 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     const x0 = c.left + c.width / 2 - box.left;
     const y0 = c.bottom - box.top;
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    svg.innerHTML = [...stage.querySelectorAll<HTMLElement>('.ba-drop')]
+    svg.innerHTML = `<circle cx="${x0}" cy="${y0 + 3}" r="3"/>` + [...stage.querySelectorAll<HTMLElement>('.ba-drop')]
       .map((d) => {
         const r = d.getBoundingClientRect();
         const x1 = r.left + r.width / 2 - box.left;
         const y1 = r.top - box.top;
         const mid = (y0 + y1) / 2;
-        return `<path d="M${x0} ${y0} C${x0} ${mid} ${x1} ${mid} ${x1} ${y1}"/>`;
+        return `<path d="M${x0} ${y0} C${x0} ${mid} ${x1} ${mid} ${x1} ${y1 - 4}"/><circle cx="${x1}" cy="${y1 - 3}" r="3"/>`;
       })
       .join('');
   };
