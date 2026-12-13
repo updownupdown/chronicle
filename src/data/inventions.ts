@@ -3,7 +3,7 @@ import type { HistoricalItem } from '../types';
 export const INVENTIONS: HistoricalItem[] = [
   {
     id: 'inv-wheel',
-    title: 'The Potter’s & Chariot Wheel',
+    title: 'Potter’s wheel and chariot wheel',
     category: 'Invention',
     region: 'MENA',
     year: -3500,
@@ -19,7 +19,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-cuneiform',
-    title: 'Cuneiform Writing',
+    title: 'Cuneiform writing',
     category: 'Invention',
     region: 'MENA',
     year: -3200,
@@ -35,7 +35,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-bronze',
-    title: 'Tin-Copper Bronze Smelting',
+    title: 'Bronze',
     category: 'Invention',
     region: 'MENA',
     year: -3000,
@@ -51,7 +51,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-papyrus',
-    title: 'Papyrus Scrolls',
+    title: 'Papyrus scrolls',
     category: 'Invention',
     region: 'MENA',
     year: -2900,
@@ -67,7 +67,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-indus-drains',
-    title: 'Indus Covered Street Sewers',
+    title: 'Covered street drains of the Indus',
     category: 'Invention',
     region: 'South Asia',
     year: -2400,
@@ -83,7 +83,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-glass',
-    title: 'Core-Formed Glassmaking',
+    title: 'Glassmaking',
     category: 'Invention',
     region: 'MENA',
     year: -1550,
@@ -99,7 +99,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-phoenician-alphabet',
-    title: 'The Phoenician Alphabet',
+    title: 'Phoenician alphabet',
     category: 'Invention',
     region: 'MENA',
     year: -1050,
@@ -115,7 +115,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-lydian-coins',
-    title: 'Stamped Metal Coins (Lydia)',
+    title: 'First coins (Lydia)',
     category: 'Invention',
     region: 'MENA',
     year: -600,
@@ -131,7 +131,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-crossbow',
-    title: 'Bronze-Trigger Crossbow',
+    title: 'Crossbow trigger',
     category: 'Invention',
     region: 'East Asia',
     year: -450,
@@ -147,7 +147,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-roman-concrete',
-    title: 'Roman Pozzolana Concrete',
+    title: 'Roman concrete',
     category: 'Invention',
     region: 'Europe',
     year: -150,
@@ -163,7 +163,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-antikythera',
-    title: 'Antikythera Mechanism',
+    title: 'Antikythera mechanism',
     category: 'Invention',
     region: 'Europe',
     year: -100,
@@ -179,7 +179,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-glassblowing',
-    title: 'Glassblowing Pipe',
+    title: 'Glassblowing',
     category: 'Invention',
     region: 'MENA',
     year: -50,
@@ -195,7 +195,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-paper',
-    title: 'Papermaking (Cai Lun)',
+    title: 'Paper (Cai Lun)',
     category: 'Invention',
     region: 'East Asia',
     year: 105,
@@ -210,7 +210,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-seismoscope',
-    title: 'Zhang Heng’s Seismoscope',
+    title: 'Zhang Heng’s earthquake detector',
     category: 'Invention',
     region: 'East Asia',
     year: 132,
@@ -225,7 +225,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-stirrup',
-    title: 'Paired Metal Stirrups',
+    title: 'Stirrups',
     category: 'Invention',
     region: 'East Asia',
     year: 322,
@@ -241,7 +241,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-hindu-arabic-zero',
-    title: 'Positional Zero & Decimal Numerals',
+    title: 'Zero and decimal numerals',
     category: 'Invention',
     region: 'South Asia',
     year: 628,
@@ -256,7 +256,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-woodblock',
-    title: 'Woodblock Printing',
+    title: 'Woodblock printing',
     category: 'Invention',
     region: 'East Asia',
     year: 704,
@@ -272,7 +272,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-algebra',
-    title: 'Algebra (Al-Khwarizmi’s Treatise)',
+    title: 'Algebra (al-Khwarizmi)',
     category: 'Invention',
     region: 'MENA',
     year: 820,
@@ -288,7 +288,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-gunpowder',
-    title: 'Gunpowder Formula Recorded',
+    title: 'Gunpowder recipe written down',
     category: 'Invention',
     region: 'East Asia',
     year: 850,
@@ -304,7 +304,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-paper-money',
-    title: 'Jiaozi Paper Currency',
+    title: 'Paper money (jiaozi)',
     category: 'Invention',
     region: 'East Asia',
     year: 1024,
@@ -319,7 +319,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-compass',
-    title: 'Magnetic Navigation Compass',
+    title: 'Magnetic compass for navigation',
     category: 'Invention',
     region: 'East Asia',
     year: 1088,
@@ -334,7 +334,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-eyeglasses',
-    title: 'Wearable Eyeglasses',
+    title: 'Eyeglasses',
     category: 'Invention',
     region: 'Europe',
     year: 1286,
@@ -350,7 +350,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-mechanical-clock',
-    title: 'Verge-Escapement Mechanical Clock',
+    title: 'Mechanical clock',
     category: 'Invention',
     region: 'Europe',
     year: 1300,
@@ -366,7 +366,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-jikji',
-    title: 'Jikji Movable Metal Type',
+    title: 'Jikji, printed with metal type',
     category: 'Invention',
     region: 'East Asia',
     year: 1377,
@@ -381,7 +381,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-gutenberg',
-    title: 'Gutenberg Printing Press',
+    title: 'Gutenberg printing press',
     category: 'Invention',
     region: 'Europe',
     year: 1440,
@@ -397,7 +397,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-toothbrush',
-    title: 'Bristle Toothbrush',
+    title: 'Bristle toothbrush',
     category: 'Invention',
     region: 'East Asia',
     year: 1498,
@@ -412,7 +412,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-flush-toilet',
-    title: 'Valve Flush Toilet (Harington)',
+    title: 'Flush toilet (Harington)',
     category: 'Invention',
     region: 'Europe',
     year: 1596,
@@ -427,7 +427,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-telescope',
-    title: 'Refracting Telescope',
+    title: 'Telescope',
     category: 'Invention',
     region: 'Europe',
     year: 1608,
@@ -442,7 +442,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-microscope',
-    title: 'Single-Lens Microbial Microscope',
+    title: 'Leeuwenhoek’s microscope',
     category: 'Invention',
     region: 'Europe',
     year: 1676,
@@ -457,7 +457,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-piano',
-    title: 'The Pianoforte (Cristofori)',
+    title: 'Piano (Cristofori)',
     category: 'Invention',
     region: 'Europe',
     year: 1700,
@@ -473,7 +473,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-newcomen-steam',
-    title: 'Newcomen Steam Engine',
+    title: 'Newcomen steam engine',
     category: 'Invention',
     region: 'Europe',
     year: 1712,
@@ -488,7 +488,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-marine-chronometer',
-    title: 'Marine Chronometer (H4)',
+    title: 'Harrison’s sea clock (H4)',
     category: 'Invention',
     region: 'Europe',
     year: 1759,
@@ -503,7 +503,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-watt-steam',
-    title: 'Watt Separate-Condenser Steam Engine',
+    title: 'Watt’s steam engine',
     category: 'Invention',
     region: 'Europe',
     year: 1776,
@@ -518,7 +518,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-hot-air-balloon',
-    title: 'First Crewed Hot Air Balloon Flight',
+    title: 'First crewed hot air balloon flight',
     category: 'Invention',
     region: 'Europe',
     year: 1783,
@@ -533,7 +533,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-smallpox-vaccine',
-    title: 'Smallpox Vaccination (Jenner)',
+    title: 'Smallpox vaccine (Jenner)',
     category: 'Invention',
     region: 'Europe',
     year: 1796,
@@ -548,7 +548,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-battery',
-    title: 'Voltaic Pile (Electric Battery)',
+    title: 'Electric battery (Volta)',
     category: 'Invention',
     region: 'Europe',
     year: 1800,
@@ -563,7 +563,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-canned-food',
-    title: 'Tin-Canned Food Preservation',
+    title: 'Tin can',
     category: 'Invention',
     region: 'Europe',
     year: 1810,
@@ -578,7 +578,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-stethoscope',
-    title: 'The Stethoscope',
+    title: 'Stethoscope',
     category: 'Invention',
     region: 'Europe',
     year: 1816,
@@ -593,7 +593,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-bicycle',
-    title: 'Two-Wheeled Draisine (Proto-Bicycle)',
+    title: 'Draisine, the first bicycle',
     category: 'Invention',
     region: 'Europe',
     year: 1817,
@@ -608,7 +608,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-lighter',
-    title: 'Döbereiner’s Lamp (First Lighter)',
+    title: 'Döbereiner’s lamp, the first lighter',
     category: 'Invention',
     region: 'Europe',
     year: 1823,
@@ -623,7 +623,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-braille',
-    title: 'Braille Tactile Reading System',
+    title: 'Braille',
     category: 'Invention',
     region: 'Europe',
     year: 1824,
@@ -638,7 +638,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-friction-match',
-    title: 'Friction Match',
+    title: 'Friction match',
     category: 'Invention',
     region: 'Europe',
     year: 1826,
@@ -653,7 +653,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-photography',
-    title: 'First Permanent Photograph',
+    title: 'First lasting photograph',
     category: 'Invention',
     region: 'Europe',
     year: 1826,
@@ -668,7 +668,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-telegraph',
-    title: 'Electric Telegraph & Morse Code',
+    title: 'Telegraph and Morse code',
     category: 'Invention',
     region: 'Americas',
     year: 1837,
@@ -683,7 +683,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-anesthesia',
-    title: 'Public Ether Surgical Anesthesia',
+    title: 'Ether for surgery',
     category: 'Invention',
     region: 'Americas',
     year: 1846,
@@ -698,7 +698,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-can-opener',
-    title: 'Lever Can Opener',
+    title: 'Can opener',
     category: 'Invention',
     region: 'Americas',
     year: 1858,
@@ -713,7 +713,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-fax',
-    title: 'Commercial Fax Service (Pantelegraph)',
+    title: 'First fax service',
     category: 'Invention',
     region: 'Europe',
     year: 1865,
@@ -728,7 +728,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-dynamite',
-    title: 'Dynamite (Alfred Nobel)',
+    title: 'Dynamite (Nobel)',
     category: 'Invention',
     region: 'Europe',
     year: 1867,
@@ -743,7 +743,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-telephone',
-    title: 'The Telephone',
+    title: 'Telephone',
     category: 'Invention',
     region: 'Americas',
     year: 1876,
@@ -758,7 +758,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-phonograph',
-    title: 'Tin-Foil Phonograph',
+    title: 'Phonograph',
     category: 'Invention',
     region: 'Americas',
     year: 1877,
@@ -773,7 +773,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-lightbulb',
-    title: 'Long-Life Incandescent Light Bulb',
+    title: 'Edison’s light bulb',
     category: 'Invention',
     region: 'Americas',
     year: 1879,
@@ -788,7 +788,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-automobile',
-    title: 'Benz Patent-Motorwagen',
+    title: 'Benz Motorwagen, the first car',
     category: 'Invention',
     region: 'Europe',
     year: 1886,
@@ -803,7 +803,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-cinema',
-    title: 'Lumière Cinématographe Screening',
+    title: 'First film screening (Lumière)',
     category: 'Invention',
     region: 'Europe',
     year: 1895,
@@ -818,7 +818,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-xrays',
-    title: 'Discovery of X-Rays',
+    title: 'X-rays discovered',
     category: 'Invention',
     region: 'Europe',
     year: 1895,
@@ -833,7 +833,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-aspirin',
-    title: 'Aspirin (Acetylsalicylic Acid)',
+    title: 'Aspirin',
     category: 'Invention',
     region: 'Europe',
     year: 1897,
@@ -848,7 +848,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-radio',
-    title: 'Transatlantic Wireless Radio Signal',
+    title: 'First radio signal across the Atlantic',
     category: 'Invention',
     region: 'Europe',
     year: 1901,
@@ -863,7 +863,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-airplane',
-    title: 'Wright Flyer Powered Flight',
+    title: 'Wright brothers’ first flight',
     category: 'Invention',
     region: 'Americas',
     year: 1903,
@@ -878,7 +878,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-haber-bosch',
-    title: 'Haber-Bosch Ammonia Synthesis',
+    title: 'Haber–Bosch ammonia process',
     category: 'Invention',
     region: 'Europe',
     year: 1909,
@@ -893,7 +893,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-stainless-steel',
-    title: 'Stainless Steel',
+    title: 'Stainless steel',
     category: 'Invention',
     region: 'Europe',
     year: 1913,
@@ -908,7 +908,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-zipper',
-    title: 'Modern Hookless Zipper',
+    title: 'Zipper',
     category: 'Invention',
     region: 'Americas',
     year: 1913,
@@ -923,7 +923,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-penicillin',
-    title: 'Discovery of Penicillin',
+    title: 'Penicillin discovered',
     category: 'Invention',
     region: 'Europe',
     year: 1928,
@@ -938,7 +938,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-sliced-bread',
-    title: 'Machine-Sliced Bread',
+    title: 'Sliced bread',
     category: 'Invention',
     region: 'Americas',
     year: 1928,
@@ -953,7 +953,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-ballpoint',
-    title: 'Modern Ballpoint Pen (Bíró)',
+    title: 'Ballpoint pen (Bíró)',
     category: 'Invention',
     region: 'Europe',
     year: 1938,
@@ -968,7 +968,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-velcro',
-    title: 'Velcro Hook-and-Loop Fastener',
+    title: 'Velcro',
     category: 'Invention',
     region: 'Europe',
     year: 1941,
@@ -983,7 +983,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-microwave',
-    title: 'Microwave Oven',
+    title: 'Microwave oven',
     category: 'Invention',
     region: 'Americas',
     year: 1945,
@@ -998,7 +998,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-transistor',
-    title: 'The Transistor (Bell Labs)',
+    title: 'Transistor',
     category: 'Invention',
     region: 'Americas',
     year: 1947,
@@ -1013,7 +1013,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-container',
-    title: 'Intermodal Shipping Container',
+    title: 'Shipping container',
     category: 'Invention',
     region: 'Americas',
     year: 1956,
@@ -1043,7 +1043,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-laser',
-    title: 'First Working Laser',
+    title: 'First laser',
     category: 'Invention',
     region: 'Americas',
     year: 1960,
@@ -1058,7 +1058,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-arpanet',
-    title: 'First ARPANET Host-to-Host Message',
+    title: 'First message on ARPANET',
     category: 'Invention',
     region: 'Americas',
     year: 1969,
@@ -1073,7 +1073,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-wheeled-suitcase',
-    title: 'Wheeled Suitcase (Rollaboard)',
+    title: 'Wheeled suitcase',
     category: 'Invention',
     region: 'Americas',
     year: 1970,
@@ -1088,7 +1088,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-post-it',
-    title: 'Post-it Sticky Note',
+    title: 'Post-it note',
     category: 'Invention',
     region: 'Americas',
     year: 1974,
@@ -1103,7 +1103,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-www',
-    title: 'World Wide Web Proposal (Berners-Lee)',
+    title: 'World Wide Web proposed',
     category: 'Invention',
     region: 'Europe',
     year: 1989,
@@ -1118,7 +1118,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-gps',
-    title: 'GPS Fully Operational (24 Satellites)',
+    title: 'GPS fully working',
     category: 'Invention',
     region: 'Americas',
     year: 1995,
@@ -1133,7 +1133,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-iphone',
-    title: 'First iPhone Announced',
+    title: 'First iPhone',
     category: 'Invention',
     region: 'Americas',
     year: 2007,
@@ -1148,7 +1148,7 @@ export const INVENTIONS: HistoricalItem[] = [
   },
   {
     id: 'inv-crispr',
-    title: 'CRISPR-Cas9 Programmable Gene Editing',
+    title: 'CRISPR gene editing',
     category: 'Invention',
     region: 'Americas',
     year: 2012,
