@@ -284,7 +284,7 @@
   "Panama Canal"
  ],
  "ppl-hypatia": [
-  "The School of Athens"
+  "Hypatia"
  ],
  "ppl-murasaki": [
   "Genji Monogatari Emaki"
@@ -371,5 +371,148 @@
  ],
  "xi-lithography": [
   "Alois_Senefelder"
+ ],
+ "xe-dead-sea-scrolls": [
+  "Great Isaiah Scroll",
+  "Qumran Caves"
+ ],
+ "xl-my-son": [
+  "Mỹ Sơn",
+  "Champa"
+ ],
+ "xe-althing": [
+  "Þingvellir",
+  "Lögberg"
+ ],
+ "xe-history-of-cairo": [
+  "Al-Azhar Mosque",
+  "Bab Zuweila"
+ ],
+ "xi-navigation": [
+  "Compass",
+  "Mariner's astrolabe"
+ ],
+ "xl-chartres-cathedral": [
+  "Chartres Cathedral"
+ ],
+ "xi-rocket": [
+  "Robert H. Goddard",
+  "V-2 rocket"
+ ],
+ "xi-watch": [
+  "Pocket watch",
+  "Peter Henlein"
+ ],
+ "xi-submarine": [
+  "Turtle (submersible)",
+  "Cornelis Drebbel"
+ ],
+ "xi-vacuum-pump": [
+  "Magdeburg hemispheres",
+  "Otto von Guericke"
+ ],
+ "xi-kodak": [
+  "George Eastman",
+  "Brownie (camera)"
+ ],
+ "xe-les-demoiselles-d-avignon": [
+  "Bateau-Lavoir"
+ ],
+ "xe-amundsen-s-south-pole-expedition": [
+  "Roald Amundsen",
+  "Polheim"
+ ],
+ "xi-continental-drift": [
+  "Alfred Wegener"
+ ],
+ "xe-united-nations": [
+  "United Nations Charter",
+  "Headquarters of the United Nations"
+ ],
+ "xe-the-diary-of-a-young-girl": [
+  "Anne Frank",
+  "Anne Frank House"
+ ],
+ "xi-green-revolution": [
+  "Norman Borlaug"
+ ],
+ "xe-smallpox": [
+  "Smallpox vaccine",
+  "Edward Jenner"
+ ],
+ "xe-2016-united-kingdom-european-union-membership-re": [
+  "Palace of Westminster"
+ ],
+ "xe-russian-invasion-of-ukraine": [
+  "Siege of Mariupol",
+  "Kyiv"
+ ],
+ "xp-sun-tzu": [
+  "Sun Tzu"
+ ],
+ "xp-harun-al-rashid": [
+  "Harun al-Rashid"
+ ],
+ "xp-maimonides": [
+  "Maimonides"
+ ],
+ "xp-rani-durgavati": [
+  "Rani Durgavati"
+ ],
+ "xp-carl-linnaeus": [
+  "Carl Linnaeus"
+ ],
+ "ppl-hokusai": [
+  "Hokusai"
+ ],
+ "xp-mary-shelley": [
+  "Mary Shelley"
+ ],
+ "xp-elizabeth-blackwell": [
+  "Elizabeth Blackwell"
+ ],
+ "xp-rani-of-jhansi": [
+  "Rani of Jhansi"
+ ],
+ "xp-samori-ture": [
+  "Samori Ture"
+ ],
+ "xp-oscar-wilde": [
+  "Oscar Wilde"
+ ],
+ "xp-edwin-hubble": [
+  "Edwin Hubble"
+ ],
+ "xp-funmilayo-ransome-kuti": [
+  "Funmilayo Ransome-Kuti"
+ ],
+ "xp-john-von-neumann": [
+  "John von Neumann"
+ ],
+ "xp-stephen-hawking": [
+  "Stephen Hawking"
+ ],
+ "ppl-sejong": [
+  "Sejong the Great"
+ ],
+ "xp-osei-kofi-tutu-i": [
+  "Osei Kofi Tutu I",
+  "Golden Stool"
+ ],
+ "xp-paul-cezanne": [
+  "Paul Cézanne"
+ ],
+ "xp-idris-alooma": [
+  "Bornu Empire"
+ ],
+ "xp-zera-yacob-philosopher": [
+  "Zera Yacob (philosopher)"
+ ],
+ "xp-sundiata-keita": [
+  "Mali Empire",
+  "Epic of Sundiata"
+ ],
+ "xp-eleanor-of-aquitaine": [
+  "Eleanor of Aquitaine"
  ]
 }
