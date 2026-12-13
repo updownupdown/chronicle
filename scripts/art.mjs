@@ -296,8 +296,65 @@ async function build() {
   await drawSheets(grid.slice(0, 120), 'final', 360, 240, 6);
 }
 
+/**
+ * Whole-face portraits for people. Card pictures are 3:2 bands, which cut the top of
+ * the head off tall portraits. For every person whose source picture is tall or square,
+ * this keeps a 4:5 crop that holds nearly the whole picture, so the app can show the
+ * face whole in any frame. Writes public/art/<id>-p.webp and `pf` in the manifest.
+ */
+async function portraits() {
+  const PW = 480;
+  const PH = 600;
+  const cards = (await readCards()).filter((c) => c.category === 'Person');
+  const auto = JSON.parse(await fs.readFile(AUTO, 'utf8').catch(() => '{}'));
+  const picks = { ...auto, ...JSON.parse(await fs.readFile(PICKS, 'utf8')) };
+  const manifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8'));
+  await fs.mkdir(REVIEW, { recursive: true });
+  const spec = (id) => (typeof picks[id] === 'string' ? { file: picks[id] } : picks[id]);
+  const chosen = cards.filter((c) => picks[c.id] && manifest[c.id] && !spec(c.id).trim && spec(c.id).fit !== 'contain');
+  console.log('portraits for', chosen.length);
+  const info = await imageInfo(chosen.map((c) => spec(c.id).file), 1280);
+  const rows = [];
+  for (const card of chosen) {
+    const s = spec(card.id);
+    const f = info.get(s.file);
+    if (!f || f.height < f.width * 0.9) continue;
+    const src = await get(f.thumb, 'buffer');
+    if (!src) continue;
+    const upright = await sharp(src).rotate().toBuffer();
+    const meta = await sharp(upright).metadata();
+    const w = meta.width;
+    const h = meta.height;
+    const boxH = Math.min(h, Math.round(w * 1.25));
+    const boxW = Math.min(w, Math.round(boxH * 0.8));
+    // Keep the top of the head: start near the top unless the face sits low.
+    const centre = h * Math.max(0.3, s.focus ?? 0.33);
+    const top = Math.max(0, Math.min(h - boxH, Math.round(centre - boxH * 0.42)));
+    const left = Math.max(0, Math.round((w - boxW) / 2));
+    const out = await sharp(upright)
+      .extract({ left, top, width: boxW, height: boxH })
+      .resize(PW, PH, { fit: 'cover', position: 'north' })
+      .modulate({ saturation: 0.96 })
+      .webp({ quality: 74, effort: 5 })
+      .toBuffer();
+    await fs.writeFile(path.join(OUT, `${card.id}-p.webp`), out);
+    manifest[card.id].pf = `art/${card.id}-p.webp`;
+    rows.push({ id: card.id, buffer: out });
+    console.log('portrait', card.id);
+    await sleep(120);
+  }
+  await fs.writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+  const grid = [];
+  for (let i = 0; i < rows.length; i += 6) {
+    const group = rows.slice(i, i + 6);
+    grid.push({ id: group[0].id, label: '', tiles: group.map((r) => ({ buffer: r.buffer, caption: r.id.slice(0, 18), fit: 'cover' })) });
+  }
+  await drawSheets(grid, 'portrait', 160, 200, 8);
+}
+
 if (MODE === 'candidates') await candidates();
 else if (MODE === 'build') await build();
+else if (MODE === 'portraits') await portraits();
 else {
   console.error('usage: node scripts/art.mjs candidates|build [--only=ids]');
   process.exit(1);

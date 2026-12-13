@@ -32,6 +32,8 @@ jobs:
             node scripts/art.mjs build --missing
           elif [ -n "$ONLY" ]; then node scripts/art.mjs "$MODE" "--only=$ONLY"
           else node scripts/art.mjs "$MODE" --missing; fi
+          THEN=$(node -p "require('./scripts/art-job.json').then || ''")
+          if [ "$THEN" = "portraits" ]; then node scripts/art.mjs portraits; fi
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
