@@ -299,3 +299,19 @@ h3,
 .river-item::before {
   display: none;
 }
+
+/* The date bar replaces the vertical line beside the cards. */
+.river-items {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.river-n,
+.river-era {
+  font-size: 15px;
+}
+
+.river-date,
+.river-count {
+  font-size: 15px;
+}
