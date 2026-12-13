@@ -9,9 +9,12 @@ export const MIN_YEAR = -10000;
  * Plain year label: "1759", "AD 476", "2,560 BC".
  * Years before 1000 get "AD" so a bare "476" is not mistaken for a count.
  */
+/** Four-digit years read as years (2560 BC); only longer ones get commas (10,000 BC). */
+const bcNum = (n: number) => (n >= 10000 ? n.toLocaleString('en-US') : String(n));
+
 export function formatYear(year: number): string {
   const y = Math.round(year);
-  if (y < 0) return `${Math.abs(y).toLocaleString('en-US')} BC`;
+  if (y < 0) return `${bcNum(Math.abs(y))} BC`;
   if (y < 1000) return `AD ${Math.max(1, y)}`;
   return String(y);
 }
@@ -19,11 +22,11 @@ export function formatYear(year: number): string {
 /** Compact form for tight spaces (gap labels, tick labels). */
 export function formatYearShort(year: number): string {
   const y = Math.round(year);
-  if (y < 0) return `${Math.abs(y).toLocaleString('en-US')} BC`;
+  if (y < 0) return `${bcNum(Math.abs(y))} BC`;
   return String(Math.max(1, y));
 }
 
-const commas = (t: string) => t.replace(/\d{4,}/g, (n) => Number(n).toLocaleString('en-US'));
+const commas = (t: string) => t.replace(/\d{5,}/g, (n) => Number(n).toLocaleString('en-US'));
 
 /**
  * One date style everywhere: "1643–1727", "AD 748–814", "c. 2,560 BC", "202 BC – AD 220".

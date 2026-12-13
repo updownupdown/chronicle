@@ -1267,3 +1267,7 @@ html.slate .apart-name {
 html.slate .shelf-name {
   font-weight: 500;
 }
+html.slate .six-row-name,
+html.slate .six-name {
+  font-weight: 500;
+}
