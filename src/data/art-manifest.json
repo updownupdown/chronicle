@@ -5707,13 +5707,14 @@
     "v": 4
   },
   "xe-smallpox": {
-    "file": "art/xe-smallpox.webp",
-    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Child_with_Smallpox_Bangladesh.jpg/1280px-Child_with_Smallpox_Bangladesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Child_with_Smallpox_Bangladesh.jpg",
-    "credit": "Photo Credit: Content Providers(s): CDC/James Hicks · Public domain",
+    "file": "art/inv-smallpox-vaccine.webp",
+    "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Vaccination%3B_%22Dr_Jenner_performing_his_first_vaccination%2C_17_Wellcome_V0018142.jpg/1280px-Vaccination%3B_%22Dr_Jenner_performing_his_first_vaccination%2C_17_Wellcome_V0018142.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Vaccination;_%22Dr_Jenner_performing_his_first_vaccination,_17_Wellcome_V0018142.jpg",
+    "credit": "CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "fy": 37
   },
   "xe-sokoto-caliphate": {
     "file": "art/xe-sokoto-caliphate.webp",

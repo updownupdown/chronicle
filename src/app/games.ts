@@ -51,7 +51,7 @@ export const GAMES: GameDef[] = [
   { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', mount: mountOddOne },
   { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', mount: mountYearsApart },
   { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', mount: mountCenturySort },
-  { id: 'clue', name: 'Clue ladder', line: 'Name it in as few clues', color: '#7A5230', icon: 'gClue', mount: mountClueLadder },
+  { id: 'clue', name: 'Clue ladder', line: 'Name it in the fewest clues', color: '#7A5230', icon: 'gClue', mount: mountClueLadder },
 ];
 
 export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameDef>;

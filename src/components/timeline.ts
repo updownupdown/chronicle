@@ -567,6 +567,17 @@ export class Timeline {
       parts.push(
         `<div class="tl-bar" style="left:${x1.toFixed(1)}px;width:${w.toFixed(1)}px;top:${top}px;background:${br.color};border-radius:${L} ${R} ${R} ${L}">${escapeHtml(name)}</div>`
       );
+      // A bar too short for its name gets the name beside it, so no bar is left unnamed.
+      const outside = name ? '' : [...br.names].filter(Boolean).sort((p, q) => p.length - q.length)[0] ?? '';
+      if (outside) {
+        const tw = textWidth(outside, true) + 4;
+        const lx = x1 + w + 6 + tw <= W ? x1 + w + 6 : x1 - 6 - tw >= 0 ? x1 - 6 - tw : -1;
+        if (lx >= 0) {
+          parts.push(
+            `<div class="tl-bar-out" style="left:${lx.toFixed(1)}px;width:${tw.toFixed(1)}px;top:${top}px;color:${br.color}">${escapeHtml(outside)}</div>`
+          );
+        }
+      }
     }
     if (this.pick) {
       parts.push(`<div class="tl-pointer-head" style="left:${(W / 2 - 8).toFixed(1)}px"></div>`);

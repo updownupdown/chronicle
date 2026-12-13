@@ -52,14 +52,14 @@ L | Masjid al-Haram | 638 |  | from AD 638 | MENA | Mecca, Saudi Arabia | 21.42 
 L | Valley of the Kings | -1539 |  | c. 1539 BC | Africa | Luxor, Egypt | 25.74 | 32.60 |  | Valley_of_the_Kings | A desert valley where pharaohs were buried in tombs cut deep into rock. | More than 60 tombs have been found.
 L | Leptis Magna | -1000 |  | c. 1000 BC | Africa | Khoms, Libya | 32.64 | 14.29 |  | Leptis_Magna | A grand Roman city in Libya, birthplace of an emperor. | Sand buried and protected much of it.
 L | Timgad | 100 |  | AD 100 | Africa | Batna, Algeria | 35.48 | 6.47 |  | Timgad | A Roman town laid out in a perfect grid for retired soldiers. | It had a public library.
-L | Aksum stelae | 300 |  | c. 4th century | Africa | Aksum, Ethiopia | 14.13 | 38.72 |  | Obelisk_of_Axum | Tall carved granite pillars marking royal tombs. | One was taken to Rome and returned in 2005.
+L | Aksum stelae | 350 |  | c. 4th century | Africa | Aksum, Ethiopia | 14.13 | 38.72 |  | Obelisk_of_Axum | Tall carved granite pillars marking royal tombs. | One was taken to Rome and returned in 2005.
 L | Gondar castles | 1636 |  | 1636 | Africa | Gondar, Ethiopia | 12.61 | 37.47 |  | Fasil_Ghebbi | A royal compound of castles built by Ethiopian emperors. | It is sometimes called the Camelot of Africa.
 L | Kilwa Kisiwani | 900 |  | c. 9th century | Africa | Lindi, Tanzania | -8.96 | 39.51 |  | Kilwa_Kisiwani | A Swahili trading island with a great mosque and a palace. | Ibn Battuta called it one of the most beautiful towns.
 L | Lamu Old Town | 1370 |  | 14th century | Africa | Lamu, Kenya | -2.27 | 40.90 |  | Lamu_Old_Town | A Swahili town of coral stone houses where donkeys still carry goods. | There are almost no cars on the island.
-L | Stone Town | 1800 |  | 19th century | Africa | Zanzibar, Tanzania | -6.16 | 39.19 |  | Stone_Town | A maze of narrow streets with carved wooden doors. | Freddie Mercury was born here.
-L | Ruins of Gedi | 1100 |  | c. 12th century | Africa | Kilifi, Kenya | -3.31 | 40.02 |  | Gedi_Ruins | A Swahili town hidden in the forest, abandoned in the 1600s. | Chinese coins and Venetian beads have been found there.
+L | Stone Town | 1850 |  | 19th century | Africa | Zanzibar, Tanzania | -6.16 | 39.19 |  | Stone_Town | A maze of narrow streets with carved wooden doors. | Freddie Mercury was born here.
+L | Ruins of Gedi | 1150 |  | c. 12th century | Africa | Kilifi, Kenya | -3.31 | 40.02 |  | Gedi_Ruins | A Swahili town hidden in the forest, abandoned in the 1600s. | Chinese coins and Venetian beads have been found there.
 L | Great Mosque of Djenné | 1907 |  | 1907 | Africa | Djenné, Mali | 13.91 | -4.56 |  | Great_Mosque_of_Djenné | The largest mud-brick building in the world. | Townspeople replaster it every year in a festival.
-L | Sankore Madrasah | 1300 |  | c. 14th century | Africa | Timbuktu, Mali | 16.78 | -3.01 |  | Sankore_Madrasah | A mosque and centre of learning in Timbuktu. | Families hid manuscripts for centuries.
+L | Sankore Madrasah | 1350 |  | c. 14th century | Africa | Timbuktu, Mali | 16.78 | -3.01 |  | Sankore_Madrasah | A mosque and centre of learning in Timbuktu. | Families hid manuscripts for centuries.
 L | Elmina Castle | 1482 |  | 1482 | Africa | Elmina, Ghana | 5.08 | -1.35 |  | Elmina_Castle | A Portuguese fort that became a centre of the Atlantic slave trade. | Captives left through the door of no return.
 L | Gorée Island | 1536 |  | 16th century | Africa | Dakar, Senegal | 14.67 | -17.40 |  | Gorée | A small island off Dakar that became a symbol of the slave trade. | Its House of Slaves is now a museum.
 L | Robben Island | 1652 |  | from 1652 | Africa | Cape Town, South Africa | -33.81 | 18.37 |  | Robben_Island | An island prison where Nelson Mandela was held for 18 years. | Prisoners broke lime in a quarry that hurt their eyes.
@@ -86,7 +86,7 @@ L | Westminster Abbey | 1245 |  | 1245 | Europe | London, England | 51.50 | -0.1
 L | Edinburgh Castle | 1103 |  | 12th century | Europe | Edinburgh, Scotland | 55.95 | -3.20 |  | Edinburgh_Castle | A castle on an old volcanic rock above Edinburgh. | A cannon is fired from it at one o'clock every day except Sunday.
 L | Alcázar of Seville | 1364 |  | 1364 | Europe | Seville, Spain | 37.38 | -5.99 |  | Alcázar_of_Seville | A royal palace of tiled courtyards and gardens. | It is still used by the Spanish royal family.
 L | Charles Bridge | 1357 |  | 1357 | Europe | Prague, Czech Republic | 50.09 | 14.41 |  | Charles_Bridge | A stone bridge lined with 30 statues over the Vltava. | Legend says egg yolks were mixed into its mortar.
-L | Wawel Castle | 1300 |  | 14th century | Europe | Kraków, Poland | 50.05 | 19.94 |  | Wawel_Castle | A royal castle on a hill above the Vistula River. | A dragon is said to have lived in a cave under the hill.
+L | Wawel Castle | 1350 |  | 14th century | Europe | Kraków, Poland | 50.05 | 19.94 |  | Wawel_Castle | A royal castle on a hill above the Vistula River. | A dragon is said to have lived in a cave under the hill.
 L | Hallstatt | -800 |  | c. 800 BC | Europe | Upper Austria | 47.56 | 13.65 |  | Hallstatt | A lakeside village with one of the world's oldest salt mines. | A copy of the village was built in China.
 L | Venice | 421 |  | AD 421 | Europe | Veneto, Italy | 45.44 | 12.33 |  | Venice | A city built on islands in a lagoon, with canals for streets. | It stands on millions of wooden piles driven into the mud.
 L | Dubrovnik | 700 |  | 7th century | Europe | Dalmatia, Croatia | 42.65 | 18.09 |  | Dubrovnik | A walled sea port called the pearl of the Adriatic. | Its walls are almost 2 km long.
@@ -100,7 +100,7 @@ L | Nazca Lines | -500 |  | c. 500 BC | Americas | Nazca Desert, Peru | -14.74 |
 L | Sacsayhuamán | 1440 |  | 15th century | Americas | Cusco, Peru | -13.51 | -71.98 |  | Sacsayhuamán | Inca walls of huge stones fitted so tightly no blade can slide between them. | One stone weighs over 100 tonnes.
 L | Tiwanaku | 500 |  | c. AD 500 | Americas | La Paz, Bolivia | -16.55 | -68.67 |  | Tiwanaku | An ancient city near Lake Titicaca with a carved stone Gate of the Sun. | It stood almost 4,000 m above sea level.
 L | Monte Albán | -500 |  | c. 500 BC | Americas | Oaxaca, Mexico | 17.04 | -96.77 |  | Monte_Albán | A Zapotec city built on a flattened mountaintop. | Carvings show figures once called the dancers.
-L | Palenque | 600 |  | 7th century | Americas | Chiapas, Mexico | 17.48 | -92.05 |  | Palenque | A Maya city with temples set in the rainforest. | A king's tomb was found inside a pyramid with a jade mask.
+L | Palenque | 650 |  | 7th century | Americas | Chiapas, Mexico | 17.48 | -92.05 |  | Palenque | A Maya city with temples set in the rainforest. | A king's tomb was found inside a pyramid with a jade mask.
 L | Copán | 426 |  | AD 426 | Americas | Copán, Honduras | 14.84 | -89.14 |  | Copán | A Maya city famous for its carved stelae and a stairway of glyphs. | Its stairway carries the longest known Maya text.
 L | Cahokia | 1050 |  | c. 1050 | Americas | Illinois | 38.66 | -90.06 |  | Cahokia | A great city of earth mounds near the Mississippi. | Monks Mound is the largest earthwork in the Americas.
 L | Mesa Verde | 1190 |  | c. 1190 | Americas | Colorado | 37.18 | -108.49 |  | Mesa_Verde_National_Park | Stone villages built into cliff alcoves by Ancestral Puebloans. | Cliff Palace has about 150 rooms.

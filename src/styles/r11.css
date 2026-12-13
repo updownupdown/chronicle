@@ -315,3 +315,23 @@ h3,
 .river-count {
   font-size: 15px;
 }
+
+/* A name set beside a bar that is too short to hold it. */
+.tl-bar-out {
+  height: 28px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* These picture wrappers were bare spans, so a whole-face portrait inside them had no size. */
+.ba-art,
+.odd-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+}

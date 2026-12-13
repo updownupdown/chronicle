@@ -93,6 +93,8 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     frame.body.querySelector('.learn-slot')!.append(learnMore([next, anchor]));
     if (ok) {
       streak++;
+      const top = Math.max(getGameStat('beforeafter').best, streak);
+      frame.head.setProgress(`Streak ${streak}`, Math.min(1, streak / Math.max(top, 1)), streak);
       ctx.actions.set([{ label: 'Next card', icon: 'arrowRight', dark: true, onClick: () => { anchor = next; ask(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }]);
     } else {
       ctx.actions.set([{ label: 'See how you did', icon: 'arrowRight', dark: true, onClick: () => finishGame(ctx, frame, { gameId: 'beforeafter', score: streak, caption: streak === 1 ? 'card in a row' : 'cards in a row', rows, onAgain: newGame }) }]);
