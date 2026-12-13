@@ -1240,3 +1240,15 @@ html.slate .era-track {
 html.slate .era-pick .era-bar {
   border-radius: 5px;
 }
+
+/* ------------------------------------------------------------------ Who was alive: lighter year, each name sits with its own bar */
+html.slate .alive-num {
+  font-weight: 300;
+}
+html.slate .alive-label,
+html.slate .alive-name {
+  font-weight: 500;
+}
+html.slate .lives {
+  gap: 18px;
+}
