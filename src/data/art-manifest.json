@@ -1751,7 +1751,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 33
+    "fy": 33,
+    "pf": "art/ppl-ada-lovelace-p.webp"
   },
   "ppl-alexander": {
     "file": "art/ppl-alexander.webp",
@@ -1760,7 +1761,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-alexander-p.webp"
   },
   "ppl-archimedes": {
     "file": "art/ppl-archimedes.webp",
@@ -1769,7 +1771,8 @@
     "credit": "Domenico Fetti · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-archimedes-p.webp"
   },
   "ppl-aristotle": {
     "file": "art/ppl-aristotle.webp",
@@ -1778,7 +1781,8 @@
     "credit": "After Lysippos · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-aristotle-p.webp"
   },
   "ppl-aryabhata": {
     "file": "art/ppl-aryabhata.webp",
@@ -1787,7 +1791,8 @@
     "credit": "Cpjha13 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-aryabhata-p.webp"
   },
   "ppl-ashoka": {
     "file": "art/ppl-ashoka.webp",
@@ -1796,7 +1801,8 @@
     "credit": "Photo Dharma from Sadao, Thailand · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-ashoka-p.webp"
   },
   "ppl-babbage": {
     "file": "art/ppl-babbage.webp",
@@ -1806,7 +1812,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 38
+    "fy": 38,
+    "pf": "art/ppl-babbage-p.webp"
   },
   "ppl-beethoven": {
     "file": "art/ppl-beethoven.webp",
@@ -1816,7 +1823,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 47
+    "fy": 47,
+    "pf": "art/ppl-beethoven-p.webp"
   },
   "ppl-charlemagne": {
     "file": "art/ppl-charlemagne.webp",
@@ -1834,7 +1842,8 @@
     "credit": "Sailko · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-cleopatra-p.webp"
   },
   "ppl-confucius": {
     "file": "art/ppl-confucius.webp",
@@ -1843,7 +1852,8 @@
     "credit": "Anonymous Chinese painter of the Western Han period · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-confucius-p.webp"
   },
   "ppl-copernicus": {
     "file": "art/ppl-copernicus.webp",
@@ -1853,7 +1863,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 65
+    "fy": 65,
+    "pf": "art/ppl-copernicus-p.webp"
   },
   "ppl-curie": {
     "file": "art/ppl-curie.webp",
@@ -1863,7 +1874,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 59
+    "fy": 59,
+    "pf": "art/ppl-curie-p.webp"
   },
   "ppl-darwin": {
     "file": "art/ppl-darwin.webp",
@@ -1873,7 +1885,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 25
+    "fy": 25,
+    "pf": "art/ppl-darwin-p.webp"
   },
   "ppl-edison": {
     "file": "art/ppl-edison.webp",
@@ -1883,7 +1896,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 21
+    "fy": 21,
+    "pf": "art/ppl-edison-p.webp"
   },
   "ppl-einstein": {
     "file": "art/ppl-einstein.webp",
@@ -1893,7 +1907,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 58
+    "fy": 58,
+    "pf": "art/ppl-einstein-p.webp"
   },
   "ppl-euclid": {
     "file": "art/ppl-euclid.webp",
@@ -1912,7 +1927,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 47
+    "fy": 47,
+    "pf": "art/ppl-faraday-p.webp"
   },
   "ppl-franklin": {
     "file": "art/ppl-franklin.webp",
@@ -1921,7 +1937,8 @@
     "credit": "MRC Laboratory of Molecular Biology · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-franklin-p.webp"
   },
   "ppl-galileo": {
     "file": "art/ppl-galileo.webp",
@@ -1931,7 +1948,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 41
+    "fy": 41,
+    "pf": "art/ppl-galileo-p.webp"
   },
   "ppl-gandhi": {
     "file": "art/ppl-gandhi.webp",
@@ -1941,7 +1959,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 24
+    "fy": 24,
+    "pf": "art/ppl-gandhi-p.webp"
   },
   "ppl-genghis": {
     "file": "art/ppl-genghis.webp",
@@ -1975,7 +1994,8 @@
     "credit": "Adolph Boÿ, engraved by Jeremias Falck. Used as the frontispiece to Johannes Hev · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-ibn-al-haytham-p.webp"
   },
   "ppl-ibn-battuta": {
     "file": "art/ppl-ibn-battuta.webp",
@@ -1984,7 +2004,8 @@
     "credit": "Léon Benett · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-ibn-battuta-p.webp"
   },
   "ppl-ibn-sina": {
     "file": "art/ppl-ibn-sina.webp",
@@ -1994,7 +2015,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 74
+    "fy": 74,
+    "pf": "art/ppl-ibn-sina-p.webp"
   },
   "ppl-joan-of-arc": {
     "file": "art/ppl-joan-of-arc.webp",
@@ -2004,7 +2026,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 25
+    "fy": 25,
+    "pf": "art/ppl-joan-of-arc-p.webp"
   },
   "ppl-john-harrison": {
     "file": "art/ppl-john-harrison.webp",
@@ -2014,7 +2037,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 32
+    "fy": 32,
+    "pf": "art/ppl-john-harrison-p.webp"
   },
   "ppl-kahlo": {
     "file": "art/ppl-kahlo.webp",
@@ -2024,7 +2048,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 47
+    "fy": 47,
+    "pf": "art/ppl-kahlo-p.webp"
   },
   "ppl-kepler": {
     "file": "art/ppl-kepler.webp",
@@ -2034,7 +2059,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 40
+    "fy": 40,
+    "pf": "art/ppl-kepler-p.webp"
   },
   "ppl-leonardo": {
     "file": "art/ppl-leonardo.webp",
@@ -2043,7 +2069,8 @@
     "credit": "Attributed to Francesco Melzi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-leonardo-p.webp"
   },
   "ppl-lincoln": {
     "file": "art/ppl-lincoln.webp",
@@ -2053,7 +2080,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 59
+    "fy": 59,
+    "pf": "art/ppl-lincoln-p.webp"
   },
   "ppl-maathai": {
     "file": "art/ppl-maathai.webp",
@@ -2062,7 +2090,8 @@
     "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel Maryland, USA · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-maathai-p.webp"
   },
   "ppl-mandela": {
     "file": "art/ppl-mandela.webp",
@@ -2072,7 +2101,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 54
+    "fy": 54,
+    "pf": "art/ppl-mandela-p.webp"
   },
   "ppl-mansa-musa": {
     "file": "art/ppl-mansa-musa.webp",
@@ -2081,7 +2111,8 @@
     "credit": "attributed to Abraham Cresques · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-mansa-musa-p.webp"
   },
   "ppl-marco-polo": {
     "file": "art/ppl-marco-polo.webp",
@@ -2100,7 +2131,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 44
+    "fy": 44,
+    "pf": "art/ppl-mendel-p.webp"
   },
   "ppl-michelangelo": {
     "file": "art/ppl-michelangelo.webp",
@@ -2109,7 +2141,8 @@
     "credit": "Attributed to Daniele da Volterra · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-michelangelo-p.webp"
   },
   "ppl-mozart": {
     "file": "art/ppl-mozart.webp",
@@ -2119,7 +2152,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 50
+    "fy": 50,
+    "pf": "art/ppl-mozart-p.webp"
   },
   "ppl-murasaki": {
     "file": "art/ppl-murasaki.webp",
@@ -2138,7 +2172,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 9
+    "fy": 9,
+    "pf": "art/ppl-napoleon-p.webp"
   },
   "ppl-newton": {
     "file": "art/ppl-newton.webp",
@@ -2148,7 +2183,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 32
+    "fy": 32,
+    "pf": "art/ppl-newton-p.webp"
   },
   "ppl-nightingale": {
     "file": "art/ppl-nightingale.webp",
@@ -2158,7 +2194,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 55
+    "fy": 55,
+    "pf": "art/ppl-nightingale-p.webp"
   },
   "ppl-nzinga": {
     "file": "art/ppl-nzinga.webp",
@@ -2167,7 +2204,8 @@
     "credit": "Achille Devéria · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-nzinga-p.webp"
   },
   "ppl-pasteur": {
     "file": "art/ppl-pasteur.webp",
@@ -2177,7 +2215,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 37
+    "fy": 37,
+    "pf": "art/ppl-pasteur-p.webp"
   },
   "ppl-qin-shi-huang": {
     "file": "art/ppl-qin-shi-huang.webp",
@@ -2186,7 +2225,8 @@
     "credit": "Anonymous artist of the Qing dynasty · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-qin-shi-huang-p.webp"
   },
   "ppl-sejong": {
     "file": "art/ppl-sejong.webp",
@@ -2205,7 +2245,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 50
+    "fy": 50,
+    "pf": "art/ppl-shakespeare-p.webp"
   },
   "ppl-socrates": {
     "file": "art/ppl-socrates.webp",
@@ -2215,7 +2256,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 60
+    "fy": 60,
+    "pf": "art/ppl-socrates-p.webp"
   },
   "ppl-tagore": {
     "file": "art/ppl-tagore.webp",
@@ -2224,7 +2266,8 @@
     "credit": "Georges Chevalier · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/ppl-tagore-p.webp"
   },
   "ppl-tesla": {
     "file": "art/ppl-tesla.webp",
@@ -2234,7 +2277,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 49
+    "fy": 49,
+    "pf": "art/ppl-tesla-p.webp"
   },
   "ppl-tubman": {
     "file": "art/ppl-tubman.webp",
@@ -2244,7 +2288,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 29
+    "fy": 29,
+    "pf": "art/ppl-tubman-p.webp"
   },
   "ppl-turing": {
     "file": "art/ppl-turing.webp",
@@ -2254,7 +2299,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 63
+    "fy": 63,
+    "pf": "art/ppl-turing-p.webp"
   },
   "ppl-van-gogh": {
     "file": "art/ppl-van-gogh.webp",
@@ -2264,7 +2310,8 @@
     "width": 720,
     "height": 480,
     "v": 4,
-    "fy": 65
+    "fy": 65,
+    "pf": "art/ppl-van-gogh-p.webp"
   },
   "xe-1755-lisbon-earthquake": {
     "file": "art/xe-1755-lisbon-earthquake.webp",
@@ -11687,7 +11734,8 @@
     "credit": "Niccolò Caranti · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-14th-dalai-lama-p.webp"
   },
   "xp-a-p-j-abdul-kalam": {
     "file": "art/xp-a-p-j-abdul-kalam.webp",
@@ -11696,7 +11744,8 @@
     "credit": "Government of India · GODL-India",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-a-p-j-abdul-kalam-p.webp"
   },
   "xp-abbas-the-great": {
     "file": "art/xp-abbas-the-great.webp",
@@ -11705,7 +11754,8 @@
     "credit": "Bishandas (attribution) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-abbas-the-great-p.webp"
   },
   "xp-abd-al-rahman-i": {
     "file": "art/xp-abd-al-rahman-i.webp",
@@ -11723,7 +11773,8 @@
     "credit": "Anefo Derivative work MagentaGreen · CC BY-SA 3.0 nl",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-abebe-bikila-p.webp"
   },
   "xp-abu-bakr-al-razi": {
     "file": "art/xp-abu-bakr-al-razi.webp",
@@ -11732,7 +11783,8 @@
     "credit": "Hossein Behzad · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-abu-bakr-al-razi-p.webp"
   },
   "xp-abu-nuwas": {
     "file": "art/xp-abu-nuwas.webp",
@@ -11741,7 +11793,8 @@
     "credit": "Kahlil Gibran · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-abu-nuwas-p.webp"
   },
   "xp-adam-smith": {
     "file": "art/xp-adam-smith.webp",
@@ -11750,7 +11803,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-adam-smith-p.webp"
   },
   "xp-adi-shankara": {
     "file": "art/xp-adi-shankara.webp",
@@ -11759,7 +11813,8 @@
     "credit": "Raja Ravi Varma · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-adi-shankara-p.webp"
   },
   "xp-aesop": {
     "file": "art/xp-aesop.webp",
@@ -11768,7 +11823,8 @@
     "credit": "user:shakko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-aesop-p.webp"
   },
   "xp-afonso-i-of-kongo": {
     "file": "art/xp-afonso-i-of-kongo.webp",
@@ -11777,7 +11833,8 @@
     "credit": "Affricoll9 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-afonso-i-of-kongo-p.webp"
   },
   "xp-ahilya-bai-holkar": {
     "file": "art/xp-ahilya-bai-holkar.webp",
@@ -11786,7 +11843,8 @@
     "credit": "India Post, Government of India · GODL-India",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ahilya-bai-holkar-p.webp"
   },
   "xp-ahmad-ibn-majid": {
     "file": "art/xp-ahmad-ibn-majid.webp",
@@ -11795,7 +11853,8 @@
     "credit": "Ahmad ibn Majid · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ahmad-ibn-majid-p.webp"
   },
   "xp-akbar": {
     "file": "art/xp-akbar.webp",
@@ -11804,7 +11863,8 @@
     "credit": "Govardhan / Mir Ali Heravi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-akbar-p.webp"
   },
   "xp-akhenaten": {
     "file": "art/xp-akhenaten.webp",
@@ -11813,7 +11873,8 @@
     "credit": "CC BY-SA 2.5",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-akhenaten-p.webp"
   },
   "xp-akira-kurosawa": {
     "file": "art/xp-akira-kurosawa.webp",
@@ -11822,7 +11883,8 @@
     "credit": "映画の友 (Eiga no tomo) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-akira-kurosawa-p.webp"
   },
   "xp-al-biruni": {
     "file": "art/xp-al-biruni.webp",
@@ -11831,7 +11893,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-al-biruni-p.webp"
   },
   "xp-al-farabi": {
     "file": "art/xp-al-farabi.webp",
@@ -11840,7 +11903,8 @@
     "credit": "Mr.Nostalgic · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-al-farabi-p.webp"
   },
   "xp-al-ghazali": {
     "file": "art/xp-al-ghazali.webp",
@@ -11849,7 +11913,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-al-ghazali-p.webp"
   },
   "xp-al-jahiz": {
     "file": "art/xp-al-jahiz.webp",
@@ -11867,7 +11932,8 @@
     "credit": "Iraq Post · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-al-kindi-p.webp"
   },
   "xp-al-mansur": {
     "file": "art/xp-al-mansur.webp",
@@ -11885,7 +11951,8 @@
     "credit": "السيف ذو الوشاح · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-al-tabari-p.webp"
   },
   "xp-albert-camus": {
     "file": "art/xp-albert-camus.webp",
@@ -11894,7 +11961,8 @@
     "credit": "Photograph by United Press International · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-albert-camus-p.webp"
   },
   "xp-albert-luthuli": {
     "file": "art/xp-albert-luthuli.webp",
@@ -11903,7 +11971,8 @@
     "credit": "Unknown authorUnknown author · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-albert-luthuli-p.webp"
   },
   "xp-albert-namatjira": {
     "file": "art/xp-albert-namatjira.webp",
@@ -11921,7 +11990,8 @@
     "credit": "José Rosael/Hélio Nobre/Museu Paulista da USP · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alberto-santos-dumont-p.webp"
   },
   "xp-albrecht-durer": {
     "file": "art/xp-albrecht-durer.webp",
@@ -11930,7 +12000,8 @@
     "credit": "Albrecht Dürer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-albrecht-durer-p.webp"
   },
   "xp-alexander-fleming": {
     "file": "art/xp-alexander-fleming.webp",
@@ -11939,7 +12010,8 @@
     "credit": "Official photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexander-fleming-p.webp"
   },
   "xp-alexander-graham-bell": {
     "file": "art/xp-alexander-graham-bell.webp",
@@ -11948,7 +12020,8 @@
     "credit": "Unknown authorUnknown author · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexander-graham-bell-p.webp"
   },
   "xp-alexander-pushkin": {
     "file": "art/xp-alexander-pushkin.webp",
@@ -11957,7 +12030,8 @@
     "credit": "Orest Kiprensky · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexander-pushkin-p.webp"
   },
   "xp-alexander-von-humboldt": {
     "file": "art/xp-alexander-von-humboldt.webp",
@@ -11966,7 +12040,8 @@
     "credit": "Joseph Karl Stieler · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexander-von-humboldt-p.webp"
   },
   "xp-alexandre-dumas": {
     "file": "art/xp-alexandre-dumas.webp",
@@ -11975,7 +12050,8 @@
     "credit": "Nadar · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexandre-dumas-p.webp"
   },
   "xp-alexis-de-tocqueville": {
     "file": "art/xp-alexis-de-tocqueville.webp",
@@ -11984,7 +12060,8 @@
     "credit": "Théodore Chassériau · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alexis-de-tocqueville-p.webp"
   },
   "xp-alfred-nobel": {
     "file": "art/xp-alfred-nobel.webp",
@@ -11993,7 +12070,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alfred-nobel-p.webp"
   },
   "xp-alfred-russel-wallace": {
     "file": "art/xp-alfred-russel-wallace.webp",
@@ -12002,7 +12080,8 @@
     "credit": "London Stereoscopic and Photographic Company (active 1855-1922) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alfred-russel-wallace-p.webp"
   },
   "xp-alfred-the-great": {
     "file": "art/xp-alfred-the-great.webp",
@@ -12011,7 +12090,8 @@
     "credit": "CNG - Classical Numismatic Group · CC BY-SA 2.5",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-alfred-the-great-p.webp"
   },
   "xp-ali-ibn-abi-talib": {
     "file": "art/xp-ali-ibn-abi-talib.webp",
@@ -12020,7 +12100,8 @@
     "credit": "Josep Renalias · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ali-ibn-abi-talib-p.webp"
   },
   "xp-amanirenas": {
     "file": "art/xp-amanirenas.webp",
@@ -12029,7 +12110,8 @@
     "credit": "Following Hadrian · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-amanirenas-p.webp"
   },
   "xp-amelia-earhart": {
     "file": "art/xp-amelia-earhart.webp",
@@ -12038,7 +12120,8 @@
     "credit": "Underwood &amp; Underwood (active 1880 – c. 1950)[1] · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-amelia-earhart-p.webp"
   },
   "xp-amina-of-zazzau": {
     "file": "art/xp-amina-of-zazzau.webp",
@@ -12047,7 +12130,8 @@
     "credit": "Sidhant Bendre · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-amina-of-zazzau-p.webp"
   },
   "xp-ananda": {
     "file": "art/xp-ananda.webp",
@@ -12056,7 +12140,8 @@
     "credit": "Daderot · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ananda-p.webp"
   },
   "xp-andreas-vesalius": {
     "file": "art/xp-andreas-vesalius.webp",
@@ -12065,7 +12150,8 @@
     "credit": "Jan van Calcar · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-andreas-vesalius-p.webp"
   },
   "xp-anne-frank": {
     "file": "art/xp-anne-frank.webp",
@@ -12074,7 +12160,8 @@
     "credit": "Unknown photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-anne-frank-p.webp"
   },
   "xp-antoine-lavoisier": {
     "file": "art/xp-antoine-lavoisier.webp",
@@ -12083,7 +12170,8 @@
     "credit": "Jacques-Louis David · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-antoine-lavoisier-p.webp"
   },
   "xp-anton-chekhov": {
     "file": "art/xp-anton-chekhov.webp",
@@ -12092,7 +12180,8 @@
     "credit": "V. Chekhovskii, Moscow · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-anton-chekhov-p.webp"
   },
   "xp-antoni-gaudi": {
     "file": "art/xp-antoni-gaudi.webp",
@@ -12101,7 +12190,8 @@
     "credit": "Pau Audouard Deglaire · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-antoni-gaudi-p.webp"
   },
   "xp-antonio-vivaldi": {
     "file": "art/xp-antonio-vivaldi.webp",
@@ -12110,7 +12200,8 @@
     "credit": "Unidentified painter · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-antonio-vivaldi-p.webp"
   },
   "xp-aristarchus-of-samos": {
     "file": "art/xp-aristarchus-of-samos.webp",
@@ -12128,7 +12219,8 @@
     "credit": "Alexander Mayatsky · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-aristophanes-p.webp"
   },
   "xp-artemisia-gentileschi": {
     "file": "art/xp-artemisia-gentileschi.webp",
@@ -12137,7 +12229,8 @@
     "credit": "Artemisia Gentileschi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-artemisia-gentileschi-p.webp"
   },
   "xp-arthur-conan-doyle": {
     "file": "art/xp-arthur-conan-doyle.webp",
@@ -12146,7 +12239,8 @@
     "credit": "Walter Benington · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-arthur-conan-doyle-p.webp"
   },
   "xp-ashurbanipal": {
     "file": "art/xp-ashurbanipal.webp",
@@ -12155,7 +12249,8 @@
     "credit": "KeyolTranslater · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ashurbanipal-p.webp"
   },
   "xp-askia-the-great": {
     "file": "art/xp-askia-the-great.webp",
@@ -12173,7 +12268,8 @@
     "credit": "Ranoutofusername · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-atahualpa-p.webp"
   },
   "xp-attila": {
     "file": "art/xp-attila.webp",
@@ -12191,7 +12287,8 @@
     "credit": "George Charles Beresford · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-auguste-rodin-p.webp"
   },
   "xp-augustine-of-hippo": {
     "file": "art/xp-augustine-of-hippo.webp",
@@ -12200,7 +12297,8 @@
     "credit": "Philippe de Champaigne · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-augustine-of-hippo-p.webp"
   },
   "xp-augustus": {
     "file": "art/xp-augustus.webp",
@@ -12209,7 +12307,8 @@
     "credit": "Justin Benttinen · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-augustus-p.webp"
   },
   "xp-augustus-de-morgan": {
     "file": "art/xp-augustus-de-morgan.webp",
@@ -12218,7 +12317,8 @@
     "credit": "Sophia Elizabeth De Morgan · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-augustus-de-morgan-p.webp"
   },
   "xp-aung-san-suu-kyi": {
     "file": "art/xp-aung-san-suu-kyi.webp",
@@ -12227,7 +12327,8 @@
     "credit": "Cabinet Public Relations Office of the Cabinet Secretariat · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-aung-san-suu-kyi-p.webp"
   },
   "xp-aurangzeb": {
     "file": "art/xp-aurangzeb.webp",
@@ -12236,7 +12337,8 @@
     "credit": "Mughal · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-aurangzeb-p.webp"
   },
   "xp-averroes": {
     "file": "art/xp-averroes.webp",
@@ -12245,7 +12347,8 @@
     "credit": "Sailko · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-averroes-p.webp"
   },
   "xp-b-r-ambedkar": {
     "file": "art/xp-b-r-ambedkar.webp",
@@ -12254,7 +12357,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-b-r-ambedkar-p.webp"
   },
   "xp-babur": {
     "file": "art/xp-babur.webp",
@@ -12263,7 +12367,8 @@
     "credit": "c.1650 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-babur-p.webp"
   },
   "xp-ban-zhao": {
     "file": "art/xp-ban-zhao.webp",
@@ -12272,7 +12377,8 @@
     "credit": "Gai Qi (改琦), 1773–1828 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ban-zhao-p.webp"
   },
   "xp-barbara-mcclintock": {
     "file": "art/xp-barbara-mcclintock.webp",
@@ -12290,7 +12396,8 @@
     "credit": "anonymous / Unidentified painter · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bartolome-de-las-casas-p.webp"
   },
   "xp-bartolomeu-dias": {
     "file": "art/xp-bartolomeu-dias.webp",
@@ -12299,7 +12406,8 @@
     "credit": "Bartolomeu_Dias,_South_Africa_House.JPG: RedCoat (en:User:RedCoat10) derivative  · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bartolomeu-dias-p.webp"
   },
   "xp-baruch-spinoza": {
     "file": "art/xp-baruch-spinoza.webp",
@@ -12308,7 +12416,8 @@
     "credit": "anonymous · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-baruch-spinoza-p.webp"
   },
   "xp-baybars": {
     "file": "art/xp-baybars.webp",
@@ -12317,7 +12426,8 @@
     "credit": "14th century artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-baybars-p.webp"
   },
   "xp-bede": {
     "file": "art/xp-bede.webp",
@@ -12326,7 +12436,8 @@
     "credit": "http://www.e-codices.unifr.ch/de/bke/0047/1v · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bede-p.webp"
   },
   "xp-benazir-bhutto": {
     "file": "art/xp-benazir-bhutto.webp",
@@ -12335,7 +12446,8 @@
     "credit": "CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-benazir-bhutto-p.webp"
   },
   "xp-benedict-of-nursia": {
     "file": "art/xp-benedict-of-nursia.webp",
@@ -12344,7 +12456,8 @@
     "credit": "Hans Memling · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-benedict-of-nursia-p.webp"
   },
   "xp-benito-juarez": {
     "file": "art/xp-benito-juarez.webp",
@@ -12353,7 +12466,8 @@
     "credit": "Unknown photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-benito-juarez-p.webp"
   },
   "xp-benjamin-franklin": {
     "file": "art/xp-benjamin-franklin.webp",
@@ -12362,7 +12476,8 @@
     "credit": "Joseph-Siffred Duplessis · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-benjamin-franklin-p.webp"
   },
   "xp-bennelong": {
     "file": "art/xp-bennelong.webp",
@@ -12371,7 +12486,8 @@
     "credit": "The original uploader was Pjamescowie at English Wikipedia. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bennelong-p.webp"
   },
   "xp-bernardo-o-higgins": {
     "file": "art/xp-bernardo-o-higgins.webp",
@@ -12380,7 +12496,8 @@
     "credit": "José Gil de Castro · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bernardo-o-higgins-p.webp"
   },
   "xp-bhagat-singh": {
     "file": "art/xp-bhagat-singh.webp",
@@ -12389,7 +12506,8 @@
     "credit": "UnknownUnknown · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bhagat-singh-p.webp"
   },
   "xp-bhaskara-ii": {
     "file": "art/xp-bhaskara-ii.webp",
@@ -12407,7 +12525,8 @@
     "credit": "Bogdan Hoyaux / European Union · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bill-gates-p.webp"
   },
   "xp-billie-holiday": {
     "file": "art/xp-billie-holiday.webp",
@@ -12416,7 +12535,8 @@
     "credit": "William P. Gottlieb · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-billie-holiday-p.webp"
   },
   "xp-blaise-pascal": {
     "file": "art/xp-blaise-pascal.webp",
@@ -12425,7 +12545,8 @@
     "credit": "unknown; a copy of the painting of François II Quesnel, which was made for Gérar · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-blaise-pascal-p.webp"
   },
   "xp-bob-marley": {
     "file": "art/xp-bob-marley.webp",
@@ -12434,7 +12555,8 @@
     "credit": "Not credited · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bob-marley-p.webp"
   },
   "xp-boethius": {
     "file": "art/xp-boethius.webp",
@@ -12443,7 +12565,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-boethius-p.webp"
   },
   "xp-booker-t-washington": {
     "file": "art/xp-booker-t-washington.webp",
@@ -12452,7 +12575,8 @@
     "credit": "Harris &amp; Ewing · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-booker-t-washington-p.webp"
   },
   "xp-boudica": {
     "file": "art/xp-boudica.webp",
@@ -12461,7 +12585,8 @@
     "credit": "John Opie · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-boudica-p.webp"
   },
   "xp-bruce-lee": {
     "file": "art/xp-bruce-lee.webp",
@@ -12470,7 +12595,8 @@
     "credit": "National General Pictures (original photo); uploaded by User:999real, cropped by · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-bruce-lee-p.webp"
   },
   "xp-c-v-raman": {
     "file": "art/xp-c-v-raman.webp",
@@ -12479,7 +12605,8 @@
     "credit": "Nobel Foundation · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-c-v-raman-p.webp"
   },
   "xp-cai-lun": {
     "file": "art/xp-cai-lun.webp",
@@ -12488,7 +12615,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cai-lun-p.webp"
   },
   "xp-cao-xueqin": {
     "file": "art/xp-cao-xueqin.webp",
@@ -12497,7 +12625,8 @@
     "credit": "User:Yongxinge · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cao-xueqin-p.webp"
   },
   "xp-caravaggio": {
     "file": "art/xp-caravaggio.webp",
@@ -12506,7 +12635,8 @@
     "credit": "Ottavio Leoni · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-caravaggio-p.webp"
   },
   "xp-carl-linnaeus": {
     "file": "art/xp-carl-linnaeus.webp",
@@ -12524,7 +12654,8 @@
     "credit": "Rahway High School · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-carl-sagan-p.webp"
   },
   "xp-catherine-the-great": {
     "file": "art/xp-catherine-the-great.webp",
@@ -12533,7 +12664,8 @@
     "credit": "After Alexander Roslin · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-catherine-the-great-p.webp"
   },
   "xp-cathy-freeman": {
     "file": "art/xp-cathy-freeman.webp",
@@ -12542,7 +12674,8 @@
     "credit": "Jason Pini/AusAID · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cathy-freeman-p.webp"
   },
   "xp-cato-the-elder": {
     "file": "art/xp-cato-the-elder.webp",
@@ -12551,7 +12684,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cato-the-elder-p.webp"
   },
   "xp-cecilia-payne-gaposchkin": {
     "file": "art/xp-cecilia-payne-gaposchkin.webp",
@@ -12578,7 +12712,8 @@
     "credit": "\"Photographed by Alex. Bassano, 25, Old Bond Street\" · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cetshwayo-p.webp"
   },
   "xp-chanakya": {
     "file": "art/xp-chanakya.webp",
@@ -12587,7 +12722,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chanakya-p.webp"
   },
   "xp-chandragupta-maurya": {
     "file": "art/xp-chandragupta-maurya.webp",
@@ -12596,7 +12732,8 @@
     "credit": "आशीष भटनागर at Hindi Wikipedia · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chandragupta-maurya-p.webp"
   },
   "xp-charles-de-gaulle": {
     "file": "art/xp-charles-de-gaulle.webp",
@@ -12605,7 +12742,8 @@
     "credit": "Office of War Information, Overseas Picture Division. [1] The image prefix (LC-U · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charles-de-gaulle-p.webp"
   },
   "xp-charles-dickens": {
     "file": "art/xp-charles-dickens.webp",
@@ -12614,7 +12752,8 @@
     "credit": "Jeremiah Gurney · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charles-dickens-p.webp"
   },
   "xp-charles-goodyear": {
     "file": "art/xp-charles-goodyear.webp",
@@ -12623,7 +12762,8 @@
     "credit": "Southworth &amp; Hawes · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charles-goodyear-p.webp"
   },
   "xp-charles-lindbergh": {
     "file": "art/xp-charles-lindbergh.webp",
@@ -12632,7 +12772,8 @@
     "credit": "Harris &amp; Ewing · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charles-lindbergh-p.webp"
   },
   "xp-charles-martel": {
     "file": "art/xp-charles-martel.webp",
@@ -12650,7 +12791,8 @@
     "credit": "Attributed to Titian · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charles-v-holy-roman-emperor-p.webp"
   },
   "xp-charlie-chaplin": {
     "file": "art/xp-charlie-chaplin.webp",
@@ -12659,7 +12801,8 @@
     "credit": "Strauss-Peyton Studio · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charlie-chaplin-p.webp"
   },
   "xp-charlotte-bronte": {
     "file": "art/xp-charlotte-bronte.webp",
@@ -12668,7 +12811,8 @@
     "credit": "Branwell Brontë · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-charlotte-bronte-p.webp"
   },
   "xp-che-guevara": {
     "file": "art/xp-che-guevara.webp",
@@ -12677,7 +12821,8 @@
     "credit": "Alberto Korda, restored by Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-che-guevara-p.webp"
   },
   "xp-chief-joseph": {
     "file": "art/xp-chief-joseph.webp",
@@ -12686,7 +12831,8 @@
     "credit": "Edward S. Curtis / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chief-joseph-p.webp"
   },
   "xp-chien-shiung-wu": {
     "file": "art/xp-chien-shiung-wu.webp",
@@ -12695,7 +12841,8 @@
     "credit": "Smithsonian Institution · No restrictions",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chien-shiung-wu-p.webp"
   },
   "xp-chimamanda-ngozi-adichie": {
     "file": "art/xp-chimamanda-ngozi-adichie.webp",
@@ -12704,7 +12851,8 @@
     "credit": "librairie mollat · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chimamanda-ngozi-adichie-p.webp"
   },
   "xp-chinua-achebe": {
     "file": "art/xp-chinua-achebe.webp",
@@ -12713,7 +12861,8 @@
     "credit": "Carlo Bavagnoli · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chinua-achebe-p.webp"
   },
   "xp-chiune-sugihara": {
     "file": "art/xp-chiune-sugihara.webp",
@@ -12722,7 +12871,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-chiune-sugihara-p.webp"
   },
   "xp-christiaan-huygens": {
     "file": "art/xp-christiaan-huygens.webp",
@@ -12731,7 +12881,8 @@
     "credit": "Caspar Netscher · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-christiaan-huygens-p.webp"
   },
   "xp-christine-de-pizan": {
     "file": "art/xp-christine-de-pizan.webp",
@@ -12740,7 +12891,8 @@
     "credit": "The original uploader was Kelson at French Wikipedia. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-christine-de-pizan-p.webp"
   },
   "xp-cicero": {
     "file": "art/xp-cicero.webp",
@@ -12749,7 +12901,8 @@
     "credit": "José Luiz · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cicero-p.webp"
   },
   "xp-clara-barton": {
     "file": "art/xp-clara-barton.webp",
@@ -12758,7 +12911,8 @@
     "credit": "The Library of Congress · No restrictions",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-clara-barton-p.webp"
   },
   "xp-claude-monet": {
     "file": "art/xp-claude-monet.webp",
@@ -12767,7 +12921,8 @@
     "credit": "Nadar · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-claude-monet-p.webp"
   },
   "xp-claude-shannon": {
     "file": "art/xp-claude-shannon.webp",
@@ -12776,7 +12931,8 @@
     "credit": "Unknown photographer, Bell Telephone Laboratories · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-claude-shannon-p.webp"
   },
   "xp-clovis-i": {
     "file": "art/xp-clovis-i.webp",
@@ -12794,7 +12950,8 @@
     "credit": "Los Angeles Times · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-coco-chanel-p.webp"
   },
   "xp-constantine-the-great": {
     "file": "art/xp-constantine-the-great.webp",
@@ -12803,7 +12960,8 @@
     "credit": "Merulana · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-constantine-the-great-p.webp"
   },
   "xp-cosimo-de-medici": {
     "file": "art/xp-cosimo-de-medici.webp",
@@ -12812,7 +12970,8 @@
     "credit": "Workshop of Bronzino · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cosimo-de-medici-p.webp"
   },
   "xp-crazy-horse": {
     "file": "art/xp-crazy-horse.webp",
@@ -12830,7 +12989,8 @@
     "credit": "Marco Prins · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-croesus-p.webp"
   },
   "xp-cyrus-the-great": {
     "file": "art/xp-cyrus-the-great.webp",
@@ -12839,7 +12999,8 @@
     "credit": "Surenae · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-cyrus-the-great-p.webp"
   },
   "xp-dante-alighieri": {
     "file": "art/xp-dante-alighieri.webp",
@@ -12848,7 +13009,8 @@
     "credit": "Wolfgang Sauber · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-dante-alighieri-p.webp"
   },
   "xp-darius-the-great": {
     "file": "art/xp-darius-the-great.webp",
@@ -12857,7 +13019,8 @@
     "credit": "Rumlu · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-darius-the-great-p.webp"
   },
   "xp-david": {
     "file": "art/xp-david.webp",
@@ -12866,7 +13029,8 @@
     "credit": "Gerard van Honthorst · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-david-p.webp"
   },
   "xp-david-attenborough": {
     "file": "art/xp-david-attenborough.webp",
@@ -12875,7 +13039,8 @@
     "credit": "https://www.flickr.com/photos/ukgov/ · OGL 3",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-david-attenborough-p.webp"
   },
   "xp-david-hume": {
     "file": "art/xp-david-hume.webp",
@@ -12884,7 +13049,8 @@
     "credit": "Allan Ramsay · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-david-hume-p.webp"
   },
   "xp-democritus": {
     "file": "art/xp-democritus.webp",
@@ -12893,7 +13059,8 @@
     "credit": "user:shakko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-democritus-p.webp"
   },
   "xp-deng-xiaoping": {
     "file": "art/xp-deng-xiaoping.webp",
@@ -12902,7 +13069,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-deng-xiaoping-p.webp"
   },
   "xp-desmond-tutu": {
     "file": "art/xp-desmond-tutu.webp",
@@ -12911,7 +13079,8 @@
     "credit": "Benny Gool · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-desmond-tutu-p.webp"
   },
   "xp-dido": {
     "file": "art/xp-dido.webp",
@@ -12920,7 +13089,8 @@
     "credit": "Stefano Bolognini · Attribution",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-dido-p.webp"
   },
   "xp-diego-rivera": {
     "file": "art/xp-diego-rivera.webp",
@@ -12929,7 +13099,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-diego-rivera-p.webp"
   },
   "xp-diego-velazquez": {
     "file": "art/xp-diego-velazquez.webp",
@@ -12938,7 +13109,8 @@
     "credit": "Diego Velázquez · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-diego-velazquez-p.webp"
   },
   "xp-diocletian": {
     "file": "art/xp-diocletian.webp",
@@ -12947,7 +13119,8 @@
     "credit": "Dosseman · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-diocletian-p.webp"
   },
   "xp-diogenes": {
     "file": "art/xp-diogenes.webp",
@@ -12956,7 +13129,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-diogenes-p.webp"
   },
   "xp-djoser": {
     "file": "art/xp-djoser.webp",
@@ -12965,7 +13139,8 @@
     "credit": "Tomk2ski · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-djoser-p.webp"
   },
   "xp-dmitri-mendeleev": {
     "file": "art/xp-dmitri-mendeleev.webp",
@@ -12974,7 +13149,8 @@
     "credit": "Original: Unknown authorUnknown author Upload: Germansociety2014 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-dmitri-mendeleev-p.webp"
   },
   "xp-dorothy-hodgkin": {
     "file": "art/xp-dorothy-hodgkin.webp",
@@ -12983,7 +13159,8 @@
     "credit": "University of Bristol · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-dorothy-hodgkin-p.webp"
   },
   "xp-du-fu": {
     "file": "art/xp-du-fu.webp",
@@ -12992,7 +13169,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-du-fu-p.webp"
   },
   "xp-duke-ellington": {
     "file": "art/xp-duke-ellington.webp",
@@ -13001,7 +13179,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-duke-ellington-p.webp"
   },
   "xp-duke-of-zhou": {
     "file": "art/xp-duke-of-zhou.webp",
@@ -13010,7 +13189,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-duke-of-zhou-p.webp"
   },
   "xp-e-pauline-johnson": {
     "file": "art/xp-e-pauline-johnson.webp",
@@ -13019,7 +13199,8 @@
     "credit": "Cochran · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-e-pauline-johnson-p.webp"
   },
   "xp-edgar-allan-poe": {
     "file": "art/xp-edgar-allan-poe.webp",
@@ -13028,7 +13209,8 @@
     "credit": "Unknown authorUnknown author; Restored by Yann Forget and Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-edgar-allan-poe-p.webp"
   },
   "xp-edgar-degas": {
     "file": "art/xp-edgar-degas.webp",
@@ -13037,7 +13219,8 @@
     "credit": "Edgar Degas · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-edgar-degas-p.webp"
   },
   "xp-edmund-hillary": {
     "file": "art/xp-edmund-hillary.webp",
@@ -13046,7 +13229,8 @@
     "credit": "Unknown photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-edmund-hillary-p.webp"
   },
   "xp-edvard-munch": {
     "file": "art/xp-edvard-munch.webp",
@@ -13055,7 +13239,8 @@
     "credit": "Unknown authorUnknown author · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-edvard-munch-p.webp"
   },
   "xp-edward-jenner": {
     "file": "art/xp-edward-jenner.webp",
@@ -13064,7 +13249,8 @@
     "credit": "John Raphael Smith · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-edward-jenner-p.webp"
   },
   "xp-edwin-hubble": {
     "file": "art/xp-edwin-hubble.webp",
@@ -13091,7 +13277,8 @@
     "credit": "FDR Presidential Library &amp; Museum · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-eleanor-roosevelt-p.webp"
   },
   "xp-elizabeth-blackwell": {
     "file": "art/xp-elizabeth-blackwell.webp",
@@ -13109,7 +13296,8 @@
     "credit": "The original uploader was Zoe at English Wikipedia. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-elizabeth-cady-stanton-p.webp"
   },
   "xp-elizabeth-i": {
     "file": "art/xp-elizabeth-i.webp",
@@ -13118,7 +13306,8 @@
     "credit": "Unidentified painter · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-elizabeth-i-p.webp"
   },
   "xp-ellen-johnson-sirleaf": {
     "file": "art/xp-ellen-johnson-sirleaf.webp",
@@ -13127,7 +13316,8 @@
     "credit": "Uwe.Kerkow · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ellen-johnson-sirleaf-p.webp"
   },
   "xp-elvis-presley": {
     "file": "art/xp-elvis-presley.webp",
@@ -13136,7 +13326,8 @@
     "credit": "Metro-Goldwyn-Mayer, Inc. Reproduction Number: LC-USZ6-2067 Location: NYWTS -- B · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-elvis-presley-p.webp"
   },
   "xp-emiliano-zapata": {
     "file": "art/xp-emiliano-zapata.webp",
@@ -13145,7 +13336,8 @@
     "credit": "Agustín Casasola · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emiliano-zapata-p.webp"
   },
   "xp-emilie-du-chatelet": {
     "file": "art/xp-emilie-du-chatelet.webp",
@@ -13154,7 +13346,8 @@
     "credit": "Maurice Quentin de La Tour · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emilie-du-chatelet-p.webp"
   },
   "xp-emily-carr": {
     "file": "art/xp-emily-carr.webp",
@@ -13163,7 +13356,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emily-carr-p.webp"
   },
   "xp-emily-dickinson": {
     "file": "art/xp-emily-dickinson.webp",
@@ -13172,7 +13366,8 @@
     "credit": "Otis Allen Bullard · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emily-dickinson-p.webp"
   },
   "xp-emir-abdelkader": {
     "file": "art/xp-emir-abdelkader.webp",
@@ -13181,7 +13376,8 @@
     "credit": "Ange Tissier · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emir-abdelkader-p.webp"
   },
   "xp-emmeline-pankhurst": {
     "file": "art/xp-emmeline-pankhurst.webp",
@@ -13190,7 +13386,8 @@
     "credit": "Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emmeline-pankhurst-p.webp"
   },
   "xp-emmy-noether": {
     "file": "art/xp-emmy-noether.webp",
@@ -13199,7 +13396,8 @@
     "credit": "Unknown authorUnknown author Publisher: Mathematical Association of America [3], · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emmy-noether-p.webp"
   },
   "xp-emperor-gaozu-of-han": {
     "file": "art/xp-emperor-gaozu-of-han.webp",
@@ -13208,7 +13406,8 @@
     "credit": "WangQi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emperor-gaozu-of-han-p.webp"
   },
   "xp-emperor-meiji": {
     "file": "art/xp-emperor-meiji.webp",
@@ -13217,7 +13416,8 @@
     "credit": "Uchida Kuichi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emperor-meiji-p.webp"
   },
   "xp-emperor-taizong-of-tang": {
     "file": "art/xp-emperor-taizong-of-tang.webp",
@@ -13226,7 +13426,8 @@
     "credit": "Yan Liben · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emperor-taizong-of-tang-p.webp"
   },
   "xp-emperor-wu-of-han": {
     "file": "art/xp-emperor-wu-of-han.webp",
@@ -13235,7 +13436,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-emperor-wu-of-han-p.webp"
   },
   "xp-empress-dowager-cixi": {
     "file": "art/xp-empress-dowager-cixi.webp",
@@ -13244,7 +13446,8 @@
     "credit": "John Yu Shuinling · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-empress-dowager-cixi-p.webp"
   },
   "xp-empress-jingu": {
     "file": "art/xp-empress-jingu.webp",
@@ -13253,7 +13456,8 @@
     "credit": "Utagawa Kuniyoshi · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-empress-jingu-p.webp"
   },
   "xp-empress-myeongseong": {
     "file": "art/xp-empress-myeongseong.webp",
@@ -13280,7 +13484,8 @@
     "credit": "Mefman00 · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-enheduanna-p.webp"
   },
   "xp-enrico-fermi": {
     "file": "art/xp-enrico-fermi.webp",
@@ -13289,7 +13494,8 @@
     "credit": "Department of Energy-Office of Public Affairs, restored by Yann · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-enrico-fermi-p.webp"
   },
   "xp-epicurus": {
     "file": "art/xp-epicurus.webp",
@@ -13298,7 +13504,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-epicurus-p.webp"
   },
   "xp-erasmus": {
     "file": "art/xp-erasmus.webp",
@@ -13307,7 +13514,8 @@
     "credit": "Hans Holbein the Younger · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-erasmus-p.webp"
   },
   "xp-eratosthenes": {
     "file": "art/xp-eratosthenes.webp",
@@ -13334,7 +13542,8 @@
     "credit": "Lloyd Arnold · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ernest-hemingway-p.webp"
   },
   "xp-ernest-rutherford": {
     "file": "art/xp-ernest-rutherford.webp",
@@ -13343,7 +13552,8 @@
     "credit": "Bain News Service, publisher Restored by: Bammesk · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ernest-rutherford-p.webp"
   },
   "xp-ernest-shackleton": {
     "file": "art/xp-ernest-shackleton.webp",
@@ -13352,7 +13562,8 @@
     "credit": "George Charles Beresford / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ernest-shackleton-p.webp"
   },
   "xp-erwin-schrodinger": {
     "file": "art/xp-erwin-schrodinger.webp",
@@ -13361,7 +13572,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-erwin-schrodinger-p.webp"
   },
   "xp-eva-peron": {
     "file": "art/xp-eva-peron.webp",
@@ -13370,7 +13582,8 @@
     "credit": "Pinélides Fusco · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-eva-peron-p.webp"
   },
   "xp-ezana-of-axum": {
     "file": "art/xp-ezana-of-axum.webp",
@@ -13388,7 +13601,8 @@
     "credit": "photographer unknown, published by AP · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fairuz-p.webp"
   },
   "xp-fatima-al-fihri": {
     "file": "art/xp-fatima-al-fihri.webp",
@@ -13406,7 +13620,8 @@
     "credit": "Ms Sarah Welch · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-faxian-p.webp"
   },
   "xp-fela-kuti": {
     "file": "art/xp-fela-kuti.webp",
@@ -13415,7 +13630,8 @@
     "credit": "Distributed by Celluloid Records · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fela-kuti-p.webp"
   },
   "xp-ferdowsi": {
     "file": "art/xp-ferdowsi.webp",
@@ -13424,7 +13640,8 @@
     "credit": "ca. 1476–86 artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ferdowsi-p.webp"
   },
   "xp-fibonacci": {
     "file": "art/xp-fibonacci.webp",
@@ -13433,7 +13650,8 @@
     "credit": "Taty2007 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fibonacci-p.webp"
   },
   "xp-fidel-castro": {
     "file": "art/xp-fidel-castro.webp",
@@ -13442,7 +13660,8 @@
     "credit": "Photographie prise pour le journal La Presse par le photographe René Bénard (192 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fidel-castro-p.webp"
   },
   "xp-filippo-brunelleschi": {
     "file": "art/xp-filippo-brunelleschi.webp",
@@ -13451,7 +13670,8 @@
     "credit": "scan uploaded by Sailko, cropped by MenkinAlRire · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-filippo-brunelleschi-p.webp"
   },
   "xp-francis-bacon": {
     "file": "art/xp-francis-bacon.webp",
@@ -13460,7 +13680,8 @@
     "credit": "Paul van Somer I / Formerly attributed to Frans Pourbus the Younger · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-francis-bacon-p.webp"
   },
   "xp-francis-of-assisi": {
     "file": "art/xp-francis-of-assisi.webp",
@@ -13469,7 +13690,8 @@
     "credit": "Parzi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-francis-of-assisi-p.webp"
   },
   "xp-frank-lloyd-wright": {
     "file": "art/xp-frank-lloyd-wright.webp",
@@ -13478,7 +13700,8 @@
     "credit": "New York World-Telegram and the Sun staff photographer: Al Ravenna · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-frank-lloyd-wright-p.webp"
   },
   "xp-franklin-d-roosevelt": {
     "file": "art/xp-franklin-d-roosevelt.webp",
@@ -13487,7 +13710,8 @@
     "credit": "Leon Perskie · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-franklin-d-roosevelt-p.webp"
   },
   "xp-franz-kafka": {
     "file": "art/xp-franz-kafka.webp",
@@ -13496,7 +13720,8 @@
     "credit": "Unknown photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-franz-kafka-p.webp"
   },
   "xp-franz-liszt": {
     "file": "art/xp-franz-liszt.webp",
@@ -13505,7 +13730,8 @@
     "credit": "Herman Biow · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-franz-liszt-p.webp"
   },
   "xp-frederic-chopin": {
     "file": "art/xp-frederic-chopin.webp",
@@ -13514,7 +13740,8 @@
     "credit": "Louis-Auguste Bisson · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-frederic-chopin-p.webp"
   },
   "xp-frederick-banting": {
     "file": "art/xp-frederick-banting.webp",
@@ -13523,7 +13750,8 @@
     "credit": "Louis Schmidt · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-frederick-banting-p.webp"
   },
   "xp-frederick-douglass": {
     "file": "art/xp-frederick-douglass.webp",
@@ -13532,7 +13760,8 @@
     "credit": "George Kendall Warren · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-frederick-douglass-p.webp"
   },
   "xp-friedrich-nietzsche": {
     "file": "art/xp-friedrich-nietzsche.webp",
@@ -13541,7 +13770,8 @@
     "credit": "Friedrich Hermann Hartmann · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-friedrich-nietzsche-p.webp"
   },
   "xp-fu-hao": {
     "file": "art/xp-fu-hao.webp",
@@ -13550,7 +13780,8 @@
     "credit": "Gary Todd from Xinzheng, China · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fu-hao-p.webp"
   },
   "xp-fujiwara-no-michinaga": {
     "file": "art/xp-fujiwara-no-michinaga.webp",
@@ -13559,7 +13790,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fujiwara-no-michinaga-p.webp"
   },
   "xp-fukuzawa-yukichi": {
     "file": "art/xp-fukuzawa-yukichi.webp",
@@ -13568,7 +13800,8 @@
     "credit": "Fukuzawa Research Center · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fukuzawa-yukichi-p.webp"
   },
   "xp-funmilayo-ransome-kuti": {
     "file": "art/xp-funmilayo-ransome-kuti.webp",
@@ -13586,7 +13819,8 @@
     "credit": "Vasily Perov · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-fyodor-dostoevsky-p.webp"
   },
   "xp-gabriel-garcia-marquez": {
     "file": "art/xp-gabriel-garcia-marquez.webp",
@@ -13595,7 +13829,8 @@
     "credit": "Jose Lara · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gabriel-garcia-marquez-p.webp"
   },
   "xp-gabriela-mistral": {
     "file": "art/xp-gabriela-mistral.webp",
@@ -13604,7 +13839,8 @@
     "credit": "Marcos Chamúdez · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gabriela-mistral-p.webp"
   },
   "xp-galen": {
     "file": "art/xp-galen.webp",
@@ -13613,7 +13849,8 @@
     "credit": "Georg Paul Busch (engraver) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-galen-p.webp"
   },
   "xp-gamal-abdel-nasser": {
     "file": "art/xp-gamal-abdel-nasser.webp",
@@ -13622,7 +13859,8 @@
     "credit": "Stevan Kragujević · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gamal-abdel-nasser-p.webp"
   },
   "xp-garrett-morgan": {
     "file": "art/xp-garrett-morgan.webp",
@@ -13631,7 +13869,8 @@
     "credit": "Garrett Morgan · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-garrett-morgan-p.webp"
   },
   "xp-geoffrey-chaucer": {
     "file": "art/xp-geoffrey-chaucer.webp",
@@ -13640,7 +13879,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-geoffrey-chaucer-p.webp"
   },
   "xp-george-frideric-handel": {
     "file": "art/xp-george-frideric-handel.webp",
@@ -13649,7 +13889,8 @@
     "credit": "Attributed to Balthasar Denner · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-frideric-handel-p.webp"
   },
   "xp-george-orwell": {
     "file": "art/xp-george-orwell.webp",
@@ -13658,7 +13899,8 @@
     "credit": "Branch of the National Union of Journalists (BNUJ). · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-orwell-p.webp"
   },
   "xp-george-stephenson": {
     "file": "art/xp-george-stephenson.webp",
@@ -13667,7 +13909,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-stephenson-p.webp"
   },
   "xp-george-washington": {
     "file": "art/xp-george-washington.webp",
@@ -13676,7 +13919,8 @@
     "credit": "Gilbert Stuart · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-washington-p.webp"
   },
   "xp-george-washington-carver": {
     "file": "art/xp-george-washington-carver.webp",
@@ -13685,7 +13929,8 @@
     "credit": "Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-washington-carver-p.webp"
   },
   "xp-george-westinghouse": {
     "file": "art/xp-george-westinghouse.webp",
@@ -13694,7 +13939,8 @@
     "credit": "unknown (Life time: subject died before 1914) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-george-westinghouse-p.webp"
   },
   "xp-georgia-o-keeffe": {
     "file": "art/xp-georgia-o-keeffe.webp",
@@ -13703,7 +13949,8 @@
     "credit": "Alfred Stieglitz · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-georgia-o-keeffe-p.webp"
   },
   "xp-gerardus-mercator": {
     "file": "art/xp-gerardus-mercator.webp",
@@ -13712,7 +13959,8 @@
     "credit": "Frans Hogenberg · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gerardus-mercator-p.webp"
   },
   "xp-geronimo": {
     "file": "art/xp-geronimo.webp",
@@ -13721,7 +13969,8 @@
     "credit": "Ben Wittick · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-geronimo-p.webp"
   },
   "xp-gilgamesh": {
     "file": "art/xp-gilgamesh.webp",
@@ -13739,7 +13988,8 @@
     "credit": "Sailko · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-giotto-p.webp"
   },
   "xp-giuseppe-garibaldi": {
     "file": "art/xp-giuseppe-garibaldi.webp",
@@ -13748,7 +13998,8 @@
     "credit": "Fratelli Alinari · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-giuseppe-garibaldi-p.webp"
   },
   "xp-giuseppe-verdi": {
     "file": "art/xp-giuseppe-verdi.webp",
@@ -13757,7 +14008,8 @@
     "credit": "Ferdinand Mulnier · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-giuseppe-verdi-p.webp"
   },
   "xp-glenn-gould": {
     "file": "art/xp-glenn-gould.webp",
@@ -13766,7 +14018,8 @@
     "credit": "Richard Avedon · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-glenn-gould-p.webp"
   },
   "xp-golda-meir": {
     "file": "art/xp-golda-meir.webp",
@@ -13775,7 +14028,8 @@
     "credit": "Willem van de Poll · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-golda-meir-p.webp"
   },
   "xp-gottfried-wilhelm-leibniz": {
     "file": "art/xp-gottfried-wilhelm-leibniz.webp",
@@ -13784,7 +14038,8 @@
     "credit": "Christoph Bernhard Francke · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gottfried-wilhelm-leibniz-p.webp"
   },
   "xp-gottlieb-daimler": {
     "file": "art/xp-gottlieb-daimler.webp",
@@ -13793,7 +14048,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gottlieb-daimler-p.webp"
   },
   "xp-grace-hopper": {
     "file": "art/xp-grace-hopper.webp",
@@ -13802,7 +14058,8 @@
     "credit": "James S. Davis · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-grace-hopper-p.webp"
   },
   "xp-guru-nanak": {
     "file": "art/xp-guru-nanak.webp",
@@ -13811,7 +14068,8 @@
     "credit": "Amritpal Singh Mann. Painted by Jaimal Singh Naqqash (1860–1916), Mehtab Singh N · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-guru-nanak-p.webp"
   },
   "xp-gustav-klimt": {
     "file": "art/xp-gustav-klimt.webp",
@@ -13820,7 +14078,8 @@
     "credit": "Josef Anton Trčka · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gustav-klimt-p.webp"
   },
   "xp-gwanggaeto-the-great": {
     "file": "art/xp-gwanggaeto-the-great.webp",
@@ -13829,7 +14088,8 @@
     "credit": "EditQ · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-gwanggaeto-the-great-p.webp"
   },
   "xp-h-g-wells": {
     "file": "art/xp-h-g-wells.webp",
@@ -13838,7 +14098,8 @@
     "credit": "George Charles Beresford · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-h-g-wells-p.webp"
   },
   "xp-hadrian": {
     "file": "art/xp-hadrian.webp",
@@ -13847,7 +14108,8 @@
     "credit": "Djehouty · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hadrian-p.webp"
   },
   "xp-hafez": {
     "file": "art/xp-hafez.webp",
@@ -13856,7 +14118,8 @@
     "credit": "شیخ محمود پیربوداق SHAYKH MAHMUD PIR BUDAQI · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hafez-p.webp"
   },
   "xp-haile-gebrselassie": {
     "file": "art/xp-haile-gebrselassie.webp",
@@ -13865,7 +14128,8 @@
     "credit": "Foreign and Commonwealth Office · OGL v1.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-haile-gebrselassie-p.webp"
   },
   "xp-haile-selassie": {
     "file": "art/xp-haile-selassie.webp",
@@ -13874,7 +14138,8 @@
     "credit": "unknown; according to [1] and [2] an official portrait of which b/w copies were  · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-haile-selassie-p.webp"
   },
   "xp-hammurabi": {
     "file": "art/xp-hammurabi.webp",
@@ -13883,7 +14148,8 @@
     "credit": "Mbzt · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hammurabi-p.webp"
   },
   "xp-hannah-arendt": {
     "file": "art/xp-hannah-arendt.webp",
@@ -13892,7 +14158,8 @@
     "credit": "Barbara Niggl Radloff · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hannah-arendt-p.webp"
   },
   "xp-hannibal": {
     "file": "art/xp-hannibal.webp",
@@ -13901,7 +14168,8 @@
     "credit": "Fratelli Alinari · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hannibal-p.webp"
   },
   "xp-hans-christian-andersen": {
     "file": "art/xp-hans-christian-andersen.webp",
@@ -13910,7 +14178,8 @@
     "credit": "Thora Hallager · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hans-christian-andersen-p.webp"
   },
   "xp-harald-hardrada": {
     "file": "art/xp-harald-hardrada.webp",
@@ -13919,7 +14188,8 @@
     "credit": "Zeichner: C. I. Schive, Lithograf Bucher in Bergen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-harald-hardrada-p.webp"
   },
   "xp-harsha": {
     "file": "art/xp-harsha.webp",
@@ -13946,7 +14216,8 @@
     "credit": "CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hatshepsut-p.webp"
   },
   "xp-hayao-miyazaki": {
     "file": "art/xp-hayao-miyazaki.webp",
@@ -13955,7 +14226,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hayao-miyazaki-p.webp"
   },
   "xp-hedy-lamarr": {
     "file": "art/xp-hedy-lamarr.webp",
@@ -13964,7 +14236,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hedy-lamarr-p.webp"
   },
   "xp-helen-keller": {
     "file": "art/xp-helen-keller.webp",
@@ -13973,7 +14246,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-helen-keller-p.webp"
   },
   "xp-henri-matisse": {
     "file": "art/xp-henri-matisse.webp",
@@ -13982,7 +14256,8 @@
     "credit": "Henri Matisse · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henri-matisse-p.webp"
   },
   "xp-henrietta-swan-leavitt": {
     "file": "art/xp-henrietta-swan-leavitt.webp",
@@ -13991,7 +14266,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henrietta-swan-leavitt-p.webp"
   },
   "xp-henrik-ibsen": {
     "file": "art/xp-henrik-ibsen.webp",
@@ -14000,7 +14276,8 @@
     "credit": "Henrik Olrik · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henrik-ibsen-p.webp"
   },
   "xp-henry-dunant": {
     "file": "art/xp-henry-dunant.webp",
@@ -14009,7 +14286,8 @@
     "credit": "Frédéric Boissonnas · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henry-dunant-p.webp"
   },
   "xp-henry-ford": {
     "file": "art/xp-henry-ford.webp",
@@ -14018,7 +14296,8 @@
     "credit": "Fred Hartsook · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henry-ford-p.webp"
   },
   "xp-henry-viii": {
     "file": "art/xp-henry-viii.webp",
@@ -14027,7 +14306,8 @@
     "credit": "Workshop of Hans Holbein the Younger · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-henry-viii-p.webp"
   },
   "xp-hernan-cortes": {
     "file": "art/xp-hernan-cortes.webp",
@@ -14036,7 +14316,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hernan-cortes-p.webp"
   },
   "xp-herod-the-great": {
     "file": "art/xp-herod-the-great.webp",
@@ -14045,7 +14326,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-herod-the-great-p.webp"
   },
   "xp-herodotus": {
     "file": "art/xp-herodotus.webp",
@@ -14054,7 +14336,8 @@
     "credit": "CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-herodotus-p.webp"
   },
   "xp-hideyo-noguchi": {
     "file": "art/xp-hideyo-noguchi.webp",
@@ -14063,7 +14346,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hideyo-noguchi-p.webp"
   },
   "xp-hildegard-of-bingen": {
     "file": "art/xp-hildegard-of-bingen.webp",
@@ -14072,7 +14356,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hildegard-of-bingen-p.webp"
   },
   "xp-hillel-the-elder": {
     "file": "art/xp-hillel-the-elder.webp",
@@ -14081,7 +14366,8 @@
     "credit": "Tamar HaYardeni · Attribution",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hillel-the-elder-p.webp"
   },
   "xp-hipparchus": {
     "file": "art/xp-hipparchus.webp",
@@ -14090,7 +14376,8 @@
     "credit": "William Henry Smyth · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hipparchus-p.webp"
   },
   "xp-hippocrates": {
     "file": "art/xp-hippocrates.webp",
@@ -14099,7 +14386,8 @@
     "credit": "Unidentified engraver · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hippocrates-p.webp"
   },
   "xp-hiroshige": {
     "file": "art/xp-hiroshige.webp",
@@ -14108,7 +14396,8 @@
     "credit": "thesandiegomuseumofartcollection · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hiroshige-p.webp"
   },
   "xp-ho-chi-minh": {
     "file": "art/xp-ho-chi-minh.webp",
@@ -14117,7 +14406,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ho-chi-minh-p.webp"
   },
   "xp-homer": {
     "file": "art/xp-homer.webp",
@@ -14126,7 +14416,8 @@
     "credit": "Photograph by Mike Peel (www.mikepeel.net). · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-homer-p.webp"
   },
   "xp-homi-j-bhabha": {
     "file": "art/xp-homi-j-bhabha.webp",
@@ -14135,7 +14426,8 @@
     "credit": "Unknown (Mondadori Publishers) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-homi-j-bhabha-p.webp"
   },
   "xp-horatio-nelson": {
     "file": "art/xp-horatio-nelson.webp",
@@ -14144,7 +14436,8 @@
     "credit": "Lemuel Francis Abbott · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-horatio-nelson-p.webp"
   },
   "xp-howard-florey": {
     "file": "art/xp-howard-florey.webp",
@@ -14153,7 +14446,8 @@
     "credit": "Julian Smith · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-howard-florey-p.webp"
   },
   "xp-hua-tuo": {
     "file": "art/xp-hua-tuo.webp",
@@ -14162,7 +14456,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hua-tuo-p.webp"
   },
   "xp-huda-sha-arawi": {
     "file": "art/xp-huda-sha-arawi.webp",
@@ -14189,7 +14484,8 @@
     "credit": "Workshop of Titian · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-hurrem-sultan-p.webp"
   },
   "xp-ibn-khaldun": {
     "file": "art/xp-ibn-khaldun.webp",
@@ -14198,7 +14494,8 @@
     "credit": "Reda Kerbush · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ibn-khaldun-p.webp"
   },
   "xp-ida-b-wells": {
     "file": "art/xp-ida-b-wells.webp",
@@ -14207,7 +14504,8 @@
     "credit": "Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ida-b-wells-p.webp"
   },
   "xp-idris-alooma": {
     "file": "art/xp-idris-alooma.webp",
@@ -14225,7 +14523,8 @@
     "credit": "József Borsos / Albert Doctor · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ignaz-semmelweis-p.webp"
   },
   "xp-igor-sikorsky": {
     "file": "art/xp-igor-sikorsky.webp",
@@ -14234,7 +14533,8 @@
     "credit": "SDASM Archives · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-igor-sikorsky-p.webp"
   },
   "xp-imhotep": {
     "file": "art/xp-imhotep.webp",
@@ -14243,7 +14543,8 @@
     "credit": "CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-imhotep-p.webp"
   },
   "xp-immanuel-kant": {
     "file": "art/xp-immanuel-kant.webp",
@@ -14252,7 +14553,8 @@
     "credit": "Johann Gottlieb Becker (1720-1782) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-immanuel-kant-p.webp"
   },
   "xp-inca-garcilaso-de-la-vega": {
     "file": "art/xp-inca-garcilaso-de-la-vega.webp",
@@ -14261,7 +14563,8 @@
     "credit": "Muhammad · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-inca-garcilaso-de-la-vega-p.webp"
   },
   "xp-indira-gandhi": {
     "file": "art/xp-indira-gandhi.webp",
@@ -14270,7 +14573,8 @@
     "credit": "Prime Minister's Office · GODL-India",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-indira-gandhi-p.webp"
   },
   "xp-irena-sendler": {
     "file": "art/xp-irena-sendler.webp",
@@ -14279,7 +14583,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-irena-sendler-p.webp"
   },
   "xp-isabella-i-of-castile": {
     "file": "art/xp-isabella-i-of-castile.webp",
@@ -14288,7 +14593,8 @@
     "credit": "anonymous · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-isabella-i-of-castile-p.webp"
   },
   "xp-isambard-kingdom-brunel": {
     "file": "art/xp-isambard-kingdom-brunel.webp",
@@ -14297,7 +14603,8 @@
     "credit": "Robert Howlett · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-isambard-kingdom-brunel-p.webp"
   },
   "xp-isidore-of-seville": {
     "file": "art/xp-isidore-of-seville.webp",
@@ -14306,7 +14613,8 @@
     "credit": "Bartolomé Esteban Murillo · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-isidore-of-seville-p.webp"
   },
   "xp-ivan-the-terrible": {
     "file": "art/xp-ivan-the-terrible.webp",
@@ -14315,7 +14623,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ivan-the-terrible-p.webp"
   },
   "xp-j-robert-oppenheimer": {
     "file": "art/xp-j-robert-oppenheimer.webp",
@@ -14324,7 +14633,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-j-robert-oppenheimer-p.webp"
   },
   "xp-jackie-robinson": {
     "file": "art/xp-jackie-robinson.webp",
@@ -14333,7 +14643,8 @@
     "credit": "Harry Warnecke / Frank Livia / Robert F. Cranston / William Klein · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jackie-robinson-p.webp"
   },
   "xp-jacob-grimm": {
     "file": "art/xp-jacob-grimm.webp",
@@ -14342,7 +14653,8 @@
     "credit": "Illustratedjc · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jacob-grimm-p.webp"
   },
   "xp-jacques-cousteau": {
     "file": "art/xp-jacques-cousteau.webp",
@@ -14351,7 +14663,8 @@
     "credit": "Hans Peters for Anefo . · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jacques-cousteau-p.webp"
   },
   "xp-jagadish-chandra-bose": {
     "file": "art/xp-jagadish-chandra-bose.webp",
@@ -14360,7 +14673,8 @@
     "credit": "The Birth Centenary Committee, printed by P.C. Ray · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jagadish-chandra-bose-p.webp"
   },
   "xp-jahangir": {
     "file": "art/xp-jahangir.webp",
@@ -14369,7 +14683,8 @@
     "credit": "Abu al-Hasan · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jahangir-p.webp"
   },
   "xp-jamal-al-din-al-afghani": {
     "file": "art/xp-jamal-al-din-al-afghani.webp",
@@ -14378,7 +14693,8 @@
     "credit": "Yacquub cAbd al-cAziiz Abul Ala Maududi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jamal-al-din-al-afghani-p.webp"
   },
   "xp-james-clerk-maxwell": {
     "file": "art/xp-james-clerk-maxwell.webp",
@@ -14387,7 +14703,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-james-clerk-maxwell-p.webp"
   },
   "xp-james-cook": {
     "file": "art/xp-james-cook.webp",
@@ -14396,7 +14713,8 @@
     "credit": "Nathaniel Dance-Holland · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-james-cook-p.webp"
   },
   "xp-james-joyce": {
     "file": "art/xp-james-joyce.webp",
@@ -14405,7 +14723,8 @@
     "credit": "Camille Ruf · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-james-joyce-p.webp"
   },
   "xp-jan-hus": {
     "file": "art/xp-jan-hus.webp",
@@ -14414,7 +14733,8 @@
     "credit": "Christoph Murer 1587 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jan-hus-p.webp"
   },
   "xp-jane-austen": {
     "file": "art/xp-jane-austen.webp",
@@ -14423,7 +14743,8 @@
     "credit": "Cassandra Austen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jane-austen-p.webp"
   },
   "xp-jane-goodall": {
     "file": "art/xp-jane-goodall.webp",
@@ -14432,7 +14753,8 @@
     "credit": "U.S. Department of State from United States · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jane-goodall-p.webp"
   },
   "xp-jang-yeong-sil": {
     "file": "art/xp-jang-yeong-sil.webp",
@@ -14441,7 +14763,8 @@
     "credit": "Himasaram · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jang-yeong-sil-p.webp"
   },
   "xp-jawaharlal-nehru": {
     "file": "art/xp-jawaharlal-nehru.webp",
@@ -14450,7 +14773,8 @@
     "credit": "Harry Pot · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jawaharlal-nehru-p.webp"
   },
   "xp-jayavarman-vii": {
     "file": "art/xp-jayavarman-vii.webp",
@@ -14459,7 +14783,8 @@
     "credit": "Suzan Black · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jayavarman-vii-p.webp"
   },
   "xp-jean-jacques-rousseau": {
     "file": "art/xp-jean-jacques-rousseau.webp",
@@ -14468,7 +14793,8 @@
     "credit": "Maurice Quentin de La Tour (Life time: 1788) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jean-jacques-rousseau-p.webp"
   },
   "xp-jerome": {
     "file": "art/xp-jerome.webp",
@@ -14477,7 +14803,8 @@
     "credit": "Matthias Stom · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jerome-p.webp"
   },
   "xp-jesse-owens": {
     "file": "art/xp-jesse-owens.webp",
@@ -14486,7 +14813,8 @@
     "credit": "Acme News Photos · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jesse-owens-p.webp"
   },
   "xp-jesus": {
     "file": "art/xp-jesus.webp",
@@ -14495,7 +14823,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jesus-p.webp"
   },
   "xp-johann-sebastian-bach": {
     "file": "art/xp-johann-sebastian-bach.webp",
@@ -14504,7 +14833,8 @@
     "credit": "Elias Gottlob Haussmann · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-johann-sebastian-bach-p.webp"
   },
   "xp-johann-wolfgang-von-goethe": {
     "file": "art/xp-johann-wolfgang-von-goethe.webp",
@@ -14513,7 +14843,8 @@
     "credit": "Joseph Karl Stieler · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-johann-wolfgang-von-goethe-p.webp"
   },
   "xp-johannes-gutenberg": {
     "file": "art/xp-johannes-gutenberg.webp",
@@ -14522,7 +14853,8 @@
     "credit": "Kenneth C. Zirkel · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-johannes-gutenberg-p.webp"
   },
   "xp-johannes-vermeer": {
     "file": "art/xp-johannes-vermeer.webp",
@@ -14531,7 +14863,8 @@
     "credit": "Johannes Vermeer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-johannes-vermeer-p.webp"
   },
   "xp-john-a-macdonald": {
     "file": "art/xp-john-a-macdonald.webp",
@@ -14540,7 +14873,8 @@
     "credit": "George Lancefield · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-a-macdonald-p.webp"
   },
   "xp-john-calvin": {
     "file": "art/xp-john-calvin.webp",
@@ -14549,7 +14883,8 @@
     "credit": "Anonymous (France)Unknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-calvin-p.webp"
   },
   "xp-john-keats": {
     "file": "art/xp-john-keats.webp",
@@ -14558,7 +14893,8 @@
     "credit": "William Hilton · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-keats-p.webp"
   },
   "xp-john-lennon": {
     "file": "art/xp-john-lennon.webp",
@@ -14567,7 +14903,8 @@
     "credit": "Bob Gruen; Distributed by Capitol Records · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-lennon-p.webp"
   },
   "xp-john-locke": {
     "file": "art/xp-john-locke.webp",
@@ -14576,7 +14913,8 @@
     "credit": "Godfrey Kneller · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-locke-p.webp"
   },
   "xp-john-muir": {
     "file": "art/xp-john-muir.webp",
@@ -14585,7 +14923,8 @@
     "credit": "Carleton Watkins · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-muir-p.webp"
   },
   "xp-john-stuart-mill": {
     "file": "art/xp-john-stuart-mill.webp",
@@ -14594,7 +14933,8 @@
     "credit": "London Stereoscopic Company · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-john-stuart-mill-p.webp"
   },
   "xp-john-von-neumann": {
     "file": "art/xp-john-von-neumann.webp",
@@ -14612,7 +14952,8 @@
     "credit": "Pridan Moshe · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jomo-kenyatta-p.webp"
   },
   "xp-jonas-salk": {
     "file": "art/xp-jonas-salk.webp",
@@ -14621,7 +14962,8 @@
     "credit": "SAS Scandinavian Airlines · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jonas-salk-p.webp"
   },
   "xp-jorge-luis-borges": {
     "file": "art/xp-jorge-luis-borges.webp",
@@ -14630,7 +14972,8 @@
     "credit": "Grete Stern · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jorge-luis-borges-p.webp"
   },
   "xp-jose-de-san-martin": {
     "file": "art/xp-jose-de-san-martin.webp",
@@ -14639,7 +14982,8 @@
     "credit": "The exact author is disputed. Some sources attribute it to Jean Baptiste Madou,  · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jose-de-san-martin-p.webp"
   },
   "xp-jose-marti": {
     "file": "art/xp-jose-marti.webp",
@@ -14648,7 +14992,8 @@
     "credit": "Cuba. Secretaría de Instrucción Pública y Bellas Artes. · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jose-marti-p.webp"
   },
   "xp-jose-rizal": {
     "file": "art/xp-jose-rizal.webp",
@@ -14657,7 +15002,8 @@
     "credit": "unknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jose-rizal-p.webp"
   },
   "xp-joseph-brant": {
     "file": "art/xp-joseph-brant.webp",
@@ -14666,7 +15012,8 @@
     "credit": "Gilbert Stuart · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-joseph-brant-p.webp"
   },
   "xp-joseph-lister": {
     "file": "art/xp-joseph-lister.webp",
@@ -14675,7 +15022,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-joseph-lister-p.webp"
   },
   "xp-joseph-stalin": {
     "file": "art/xp-joseph-stalin.webp",
@@ -14684,7 +15032,8 @@
     "credit": "Franklin D. Roosevelt Library Public Domain Photographs · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-joseph-stalin-p.webp"
   },
   "xp-josephus": {
     "file": "art/xp-josephus.webp",
@@ -14693,7 +15042,8 @@
     "credit": "Scan by NYPL · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-josephus-p.webp"
   },
   "xp-juana-azurduy-de-padilla": {
     "file": "art/xp-juana-azurduy-de-padilla.webp",
@@ -14702,7 +15052,8 @@
     "credit": "AnonymousUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-juana-azurduy-de-padilla-p.webp"
   },
   "xp-juana-ines-de-la-cruz": {
     "file": "art/xp-juana-ines-de-la-cruz.webp",
@@ -14711,7 +15062,8 @@
     "credit": "Miguel Cabrera · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-juana-ines-de-la-cruz-p.webp"
   },
   "xp-jules-verne": {
     "file": "art/xp-jules-verne.webp",
@@ -14720,7 +15072,8 @@
     "credit": "Étienne Carjat / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-jules-verne-p.webp"
   },
   "xp-julian-emperor": {
     "file": "art/xp-julian-emperor.webp",
@@ -14729,7 +15082,8 @@
     "credit": "Classical Numismatic Group · CC BY-SA 2.5",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-julian-emperor-p.webp"
   },
   "xp-julius-nyerere": {
     "file": "art/xp-julius-nyerere.webp",
@@ -14738,7 +15092,8 @@
     "credit": "Rob Mieremet / Anefo · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-julius-nyerere-p.webp"
   },
   "xp-justinian-i": {
     "file": "art/xp-justinian-i.webp",
@@ -14747,7 +15102,8 @@
     "credit": "Petar Milošević · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-justinian-i-p.webp"
   },
   "xp-kabir": {
     "file": "art/xp-kabir.webp",
@@ -14756,7 +15112,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kabir-p.webp"
   },
   "xp-kahlil-gibran": {
     "file": "art/xp-kahlil-gibran.webp",
@@ -14765,7 +15122,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kahlil-gibran-p.webp"
   },
   "xp-kalidasa": {
     "file": "art/xp-kalidasa.webp",
@@ -14774,7 +15132,8 @@
     "credit": "William Douglas Almond · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kalidasa-p.webp"
   },
   "xp-kalpana-chawla": {
     "file": "art/xp-kalpana-chawla.webp",
@@ -14783,7 +15142,8 @@
     "credit": "NASA · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kalpana-chawla-p.webp"
   },
   "xp-kamehameha-i": {
     "file": "art/xp-kamehameha-i.webp",
@@ -14792,7 +15152,8 @@
     "credit": "Louis Choris · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kamehameha-i-p.webp"
   },
   "xp-kangxi-emperor": {
     "file": "art/xp-kangxi-emperor.webp",
@@ -14801,7 +15162,8 @@
     "credit": "AnonymousUnknown author Qing Dynasty Court Painter · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kangxi-emperor-p.webp"
   },
   "xp-kanishka": {
     "file": "art/xp-kanishka.webp",
@@ -14810,7 +15172,8 @@
     "credit": "No machine-readable author provided. World Imaging assumed (based on copyright c · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kanishka-p.webp"
   },
   "xp-karl-marx": {
     "file": "art/xp-karl-marx.webp",
@@ -14819,7 +15182,8 @@
     "credit": "John Jabez Edwin Mayall · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-karl-marx-p.webp"
   },
   "xp-kartini": {
     "file": "art/xp-kartini.webp",
@@ -14828,7 +15192,8 @@
     "credit": "fotografer tidak diketahui. · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kartini-p.webp"
   },
   "xp-kate-sheppard": {
     "file": "art/xp-kate-sheppard.webp",
@@ -14837,7 +15202,8 @@
     "credit": "H. H. Clifford, see https://collection.canterburymuseum.com/objects/243177/glass · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kate-sheppard-p.webp"
   },
   "xp-katherine-johnson": {
     "file": "art/xp-katherine-johnson.webp",
@@ -14846,7 +15212,8 @@
     "credit": "NASA · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-katherine-johnson-p.webp"
   },
   "xp-kenneth-kaunda": {
     "file": "art/xp-kenneth-kaunda.webp",
@@ -14855,7 +15222,8 @@
     "credit": "Unknown photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kenneth-kaunda-p.webp"
   },
   "xp-khadija-bint-khuwaylid": {
     "file": "art/xp-khadija-bint-khuwaylid.webp",
@@ -14864,7 +15232,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-khadija-bint-khuwaylid-p.webp"
   },
   "xp-khufu": {
     "file": "art/xp-khufu.webp",
@@ -14873,7 +15242,8 @@
     "credit": "UserPpPp · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-khufu-p.webp"
   },
   "xp-kim-dae-jung": {
     "file": "art/xp-kim-dae-jung.webp",
@@ -14882,7 +15252,8 @@
     "credit": "대한민국 국가기록원 · KOGL Type 1",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kim-dae-jung-p.webp"
   },
   "xp-kim-ku": {
     "file": "art/xp-kim-ku.webp",
@@ -14891,7 +15262,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kim-ku-p.webp"
   },
   "xp-kimpa-vita": {
     "file": "art/xp-kimpa-vita.webp",
@@ -14900,7 +15272,8 @@
     "credit": "Somebody040404 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kimpa-vita-p.webp"
   },
   "xp-king-wu-of-zhou": {
     "file": "art/xp-king-wu-of-zhou.webp",
@@ -14909,7 +15282,8 @@
     "credit": "Ma Lin · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-king-wu-of-zhou-p.webp"
   },
   "xp-kofi-annan": {
     "file": "art/xp-kofi-annan.webp",
@@ -14918,7 +15292,8 @@
     "credit": "Hecker / MSC · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kofi-annan-p.webp"
   },
   "xp-krishnadevaraya": {
     "file": "art/xp-krishnadevaraya.webp",
@@ -14927,7 +15302,8 @@
     "credit": "Ravitheja Kumar Reddy C · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-krishnadevaraya-p.webp"
   },
   "xp-kublai-khan": {
     "file": "art/xp-kublai-khan.webp",
@@ -14936,7 +15312,8 @@
     "credit": "Araniko · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kublai-khan-p.webp"
   },
   "xp-kukai": {
     "file": "art/xp-kukai.webp",
@@ -14945,7 +15322,8 @@
     "credit": "Unknown authorUnknown author · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kukai-p.webp"
   },
   "xp-kwame-nkrumah": {
     "file": "art/xp-kwame-nkrumah.webp",
@@ -14954,7 +15332,8 @@
     "credit": "The National Archives UK - Flickr account · OGL v1.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-kwame-nkrumah-p.webp"
   },
   "xp-la-malinche": {
     "file": "art/xp-la-malinche.webp",
@@ -14963,7 +15342,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-la-malinche-p.webp"
   },
   "xp-langston-hughes": {
     "file": "art/xp-langston-hughes.webp",
@@ -14972,7 +15352,8 @@
     "credit": "Carl Van Vechten · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-langston-hughes-p.webp"
   },
   "xp-laozi": {
     "file": "art/xp-laozi.webp",
@@ -14981,7 +15362,8 @@
     "credit": "Zhang Lu · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-laozi-p.webp"
   },
   "xp-lata-mangeshkar": {
     "file": "art/xp-lata-mangeshkar.webp",
@@ -14990,7 +15372,8 @@
     "credit": "Bollywood Hungama · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lata-mangeshkar-p.webp"
   },
   "xp-lazaro-cardenas": {
     "file": "art/xp-lazaro-cardenas.webp",
@@ -14999,7 +15382,8 @@
     "credit": "Template:Tomás Montero Torres · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lazaro-cardenas-p.webp"
   },
   "xp-le-corbusier": {
     "file": "art/xp-le-corbusier.webp",
@@ -15008,7 +15392,8 @@
     "credit": "Joop van Bilsen for Anefo · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-le-corbusier-p.webp"
   },
   "xp-lech-wa-esa": {
     "file": "art/xp-lech-wa-esa.webp",
@@ -15017,7 +15402,8 @@
     "credit": "Taiwan Presidential Office · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lech-wa-esa-p.webp"
   },
   "xp-lee-kuan-yew": {
     "file": "art/xp-lee-kuan-yew.webp",
@@ -15026,7 +15412,8 @@
     "credit": "White House Photographic Office. 1974-1977 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lee-kuan-yew-p.webp"
   },
   "xp-leif-erikson": {
     "file": "art/xp-leif-erikson.webp",
@@ -15035,7 +15422,8 @@
     "credit": "Sculptor Daniels, John K. 1875-1978 Photo: Sharon Mollerus · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leif-erikson-p.webp"
   },
   "xp-leo-africanus": {
     "file": "art/xp-leo-africanus.webp",
@@ -15044,7 +15432,8 @@
     "credit": "Sebastiano del Piombo · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leo-africanus-p.webp"
   },
   "xp-leo-tolstoy": {
     "file": "art/xp-leo-tolstoy.webp",
@@ -15053,7 +15442,8 @@
     "credit": "Sergei Prokudin-Gorskii · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leo-tolstoy-p.webp"
   },
   "xp-leonhard-euler": {
     "file": "art/xp-leonhard-euler.webp",
@@ -15062,7 +15452,8 @@
     "credit": "Jakob Emanuel Handmann · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leonhard-euler-p.webp"
   },
   "xp-leonidas-i": {
     "file": "art/xp-leonidas-i.webp",
@@ -15071,7 +15462,8 @@
     "credit": "de:Benutzer:Ticinese · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leonidas-i-p.webp"
   },
   "xp-lewis-howard-latimer": {
     "file": "art/xp-lewis-howard-latimer.webp",
@@ -15080,7 +15472,8 @@
     "credit": "Daderot · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lewis-howard-latimer-p.webp"
   },
   "xp-leymah-gbowee": {
     "file": "art/xp-leymah-gbowee.webp",
@@ -15089,7 +15482,8 @@
     "credit": "Fronteiras do Pensamento · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-leymah-gbowee-p.webp"
   },
   "xp-li-bai": {
     "file": "art/xp-li-bai.webp",
@@ -15098,7 +15492,8 @@
     "credit": "Liang Kai · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-li-bai-p.webp"
   },
   "xp-li-qingzhao": {
     "file": "art/xp-li-qingzhao.webp",
@@ -15107,7 +15502,8 @@
     "credit": "Vitsuha · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-li-qingzhao-p.webp"
   },
   "xp-li-shizhen": {
     "file": "art/xp-li-shizhen.webp",
@@ -15125,7 +15521,8 @@
     "credit": "James J. Williams / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lili-uokalani-p.webp"
   },
   "xp-lise-meitner": {
     "file": "art/xp-lise-meitner.webp",
@@ -15134,7 +15531,8 @@
     "credit": "Harris &amp; Ewing · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lise-meitner-p.webp"
   },
   "xp-lord-byron": {
     "file": "art/xp-lord-byron.webp",
@@ -15143,7 +15541,8 @@
     "credit": "Thomas Phillips · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lord-byron-p.webp"
   },
   "xp-louis-agassiz": {
     "file": "art/xp-louis-agassiz.webp",
@@ -15152,7 +15551,8 @@
     "credit": "William Shaw Warren · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-louis-agassiz-p.webp"
   },
   "xp-louis-armstrong": {
     "file": "art/xp-louis-armstrong.webp",
@@ -15170,7 +15570,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-louis-daguerre-p.webp"
   },
   "xp-louis-lumiere": {
     "file": "art/xp-louis-lumiere.webp",
@@ -15179,7 +15580,8 @@
     "credit": "Not credited; presumably a Frères Lumière photo · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-louis-lumiere-p.webp"
   },
   "xp-louis-riel": {
     "file": "art/xp-louis-riel.webp",
@@ -15188,7 +15590,8 @@
     "credit": "Photographer: I. Bennetto &amp; Co. (Israel Bennetto, 1860-1946[2])(possibly) En · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-louis-riel-p.webp"
   },
   "xp-louis-xiv": {
     "file": "art/xp-louis-xiv.webp",
@@ -15197,7 +15600,8 @@
     "credit": "Hyacinthe Rigaud · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-louis-xiv-p.webp"
   },
   "xp-lu-xun": {
     "file": "art/xp-lu-xun.webp",
@@ -15206,7 +15610,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lu-xun-p.webp"
   },
   "xp-lucy-maud-montgomery": {
     "file": "art/xp-lucy-maud-montgomery.webp",
@@ -15215,7 +15620,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-lucy-maud-montgomery-p.webp"
   },
   "xp-ludwig-boltzmann": {
     "file": "art/xp-ludwig-boltzmann.webp",
@@ -15224,7 +15630,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ludwig-boltzmann-p.webp"
   },
   "xp-ludwig-wittgenstein": {
     "file": "art/xp-ludwig-wittgenstein.webp",
@@ -15233,7 +15640,8 @@
     "credit": "Moritz Nähr · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ludwig-wittgenstein-p.webp"
   },
   "xp-machado-de-assis": {
     "file": "art/xp-machado-de-assis.webp",
@@ -15242,7 +15650,8 @@
     "credit": "Marc Ferrez / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-machado-de-assis-p.webp"
   },
   "xp-madam-c-j-walker": {
     "file": "art/xp-madam-c-j-walker.webp",
@@ -15251,7 +15660,8 @@
     "credit": "Addison N. Scurlock / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-madam-c-j-walker-p.webp"
   },
   "xp-mahavira": {
     "file": "art/xp-mahavira.webp",
@@ -15260,7 +15670,8 @@
     "credit": "Dayodaya · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mahavira-p.webp"
   },
   "xp-mahmud-of-ghazni": {
     "file": "art/xp-mahmud-of-ghazni.webp",
@@ -15269,7 +15680,8 @@
     "credit": "1314-15 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mahmud-of-ghazni-p.webp"
   },
   "xp-maimonides": {
     "file": "art/xp-maimonides.webp",
@@ -15287,7 +15699,8 @@
     "credit": "Jonathan Mazin · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-malala-yousafzai-p.webp"
   },
   "xp-malcolm-x": {
     "file": "art/xp-malcolm-x.webp",
@@ -15296,7 +15709,8 @@
     "credit": "Eddie Adams · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-malcolm-x-p.webp"
   },
   "xp-mao-zedong": {
     "file": "art/xp-mao-zedong.webp",
@@ -15305,7 +15719,8 @@
     "credit": "Chen Zhengqing (1917–1966) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mao-zedong-p.webp"
   },
   "xp-marcus-aurelius": {
     "file": "art/xp-marcus-aurelius.webp",
@@ -15314,7 +15729,8 @@
     "credit": "Daniel Martin · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-marcus-aurelius-p.webp"
   },
   "xp-marcus-garvey": {
     "file": "art/xp-marcus-garvey.webp",
@@ -15323,7 +15739,8 @@
     "credit": "Keystone View Company, restored by Creator:Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-marcus-garvey-p.webp"
   },
   "xp-maria-montessori": {
     "file": "art/xp-maria-montessori.webp",
@@ -15332,7 +15749,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-maria-montessori-p.webp"
   },
   "xp-marie-tharp": {
     "file": "art/xp-marie-tharp.webp",
@@ -15341,7 +15759,8 @@
     "credit": "Credit Line: AIP Emilio Segrè Visual Archives, Gift of Bill Woodward, USNS Kane  · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-marie-tharp-p.webp"
   },
   "xp-mark-antony": {
     "file": "art/xp-mark-antony.webp",
@@ -15350,7 +15769,8 @@
     "credit": "Bust: unknown ancient Roman artist of the 1st century AD; photo: unknown photogr · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mark-antony-p.webp"
   },
   "xp-mark-twain": {
     "file": "art/xp-mark-twain.webp",
@@ -15359,7 +15779,8 @@
     "credit": "A.F. Bradley, New York · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mark-twain-p.webp"
   },
   "xp-martin-luther": {
     "file": "art/xp-martin-luther.webp",
@@ -15368,7 +15789,8 @@
     "credit": "Lucas Cranach the Elder · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-martin-luther-p.webp"
   },
   "xp-martin-luther-king-jr": {
     "file": "art/xp-martin-luther-king-jr.webp",
@@ -15377,7 +15799,8 @@
     "credit": "Hugo van Gelderen / Anefo · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-martin-luther-king-jr-p.webp"
   },
   "xp-mary-anning": {
     "file": "art/xp-mary-anning.webp",
@@ -15386,7 +15809,8 @@
     "credit": "Credited to 'Mr. Grey' in Crispin Tickell's book 'Mary Anning of Lyme Regis' (19 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mary-anning-p.webp"
   },
   "xp-mary-leakey": {
     "file": "art/xp-mary-leakey.webp",
@@ -15404,7 +15828,8 @@
     "credit": "François Clouet · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mary-queen-of-scots-p.webp"
   },
   "xp-mary-seacole": {
     "file": "art/xp-mary-seacole.webp",
@@ -15413,7 +15838,8 @@
     "credit": "William Simpson (1823-1899) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mary-seacole-p.webp"
   },
   "xp-mary-shelley": {
     "file": "art/xp-mary-shelley.webp",
@@ -15431,7 +15857,8 @@
     "credit": "Thomas Phillips · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mary-somerville-p.webp"
   },
   "xp-mary-wollstonecraft": {
     "file": "art/xp-mary-wollstonecraft.webp",
@@ -15440,7 +15867,8 @@
     "credit": "John Opie · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mary-wollstonecraft-p.webp"
   },
   "xp-matsuo-basho": {
     "file": "art/xp-matsuo-basho.webp",
@@ -15449,7 +15877,8 @@
     "credit": "Morikawa Kyoriku (1656-1715) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-matsuo-basho-p.webp"
   },
   "xp-matteo-ricci": {
     "file": "art/xp-matteo-ricci.webp",
@@ -15458,7 +15887,8 @@
     "credit": "Chinese brother Emmanuel Pereira (born Yu Wen-hui 游文辉) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-matteo-ricci-p.webp"
   },
   "xp-matthew-henson": {
     "file": "art/xp-matthew-henson.webp",
@@ -15467,7 +15897,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-matthew-henson-p.webp"
   },
   "xp-matthias-corvinus": {
     "file": "art/xp-matthias-corvinus.webp",
@@ -15476,7 +15907,8 @@
     "credit": "Andrea Mantegna · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-matthias-corvinus-p.webp"
   },
   "xp-max-planck": {
     "file": "art/xp-max-planck.webp",
@@ -15485,7 +15917,8 @@
     "credit": "Unknown authorUnknown author, credited to Transocean Berlin (see imprint in the  · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-max-planck-p.webp"
   },
   "xp-maya-angelou": {
     "file": "art/xp-maya-angelou.webp",
@@ -15494,7 +15927,8 @@
     "credit": "Clinton Library · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-maya-angelou-p.webp"
   },
   "xp-meera": {
     "file": "art/xp-meera.webp",
@@ -15503,7 +15937,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-meera-p.webp"
   },
   "xp-mehmed-ii": {
     "file": "art/xp-mehmed-ii.webp",
@@ -15512,7 +15947,8 @@
     "credit": "Gentile Bellini · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mehmed-ii-p.webp"
   },
   "xp-mencius": {
     "file": "art/xp-mencius.webp",
@@ -15521,7 +15957,8 @@
     "credit": "anonymous · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mencius-p.webp"
   },
   "xp-menelik-i": {
     "file": "art/xp-menelik-i.webp",
@@ -15539,7 +15976,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-menelik-ii-p.webp"
   },
   "xp-miguel-de-cervantes": {
     "file": "art/xp-miguel-de-cervantes.webp",
@@ -15548,7 +15986,8 @@
     "credit": "Attributed to Juan de Jáuregui · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-miguel-de-cervantes-p.webp"
   },
   "xp-miguel-hidalgo-y-costilla": {
     "file": "art/xp-miguel-hidalgo-y-costilla.webp",
@@ -15557,7 +15996,8 @@
     "credit": "Joaquín Ramírez · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-miguel-hidalgo-y-costilla-p.webp"
   },
   "xp-mikhail-gorbachev": {
     "file": "art/xp-mikhail-gorbachev.webp",
@@ -15566,7 +16006,8 @@
     "credit": "RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev.jpg: Vladimir  · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mikhail-gorbachev-p.webp"
   },
   "xp-mikhail-lomonosov": {
     "file": "art/xp-mikhail-lomonosov.webp",
@@ -15575,7 +16016,8 @@
     "credit": "After Georg Caspar Prenner · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mikhail-lomonosov-p.webp"
   },
   "xp-mimar-sinan": {
     "file": "art/xp-mimar-sinan.webp",
@@ -15584,7 +16026,8 @@
     "credit": "Nakkaş Osman · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mimar-sinan-p.webp"
   },
   "xp-minamoto-no-yoritomo": {
     "file": "art/xp-minamoto-no-yoritomo.webp",
@@ -15593,7 +16036,8 @@
     "credit": "Fujiwara no Takanobu · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-minamoto-no-yoritomo-p.webp"
   },
   "xp-miriam-makeba": {
     "file": "art/xp-miriam-makeba.webp",
@@ -15602,7 +16046,8 @@
     "credit": "Paul Weinberg · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-miriam-makeba-p.webp"
   },
   "xp-miyamoto-musashi": {
     "file": "art/xp-miyamoto-musashi.webp",
@@ -15611,7 +16056,8 @@
     "credit": "Miyamoto Musashi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-miyamoto-musashi-p.webp"
   },
   "xp-moctezuma-ii": {
     "file": "art/xp-moctezuma-ii.webp",
@@ -15620,7 +16066,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-moctezuma-ii-p.webp"
   },
   "xp-mohammad-mosaddegh": {
     "file": "art/xp-mohammad-mosaddegh.webp",
@@ -15629,7 +16076,8 @@
     "credit": "International News Photos · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mohammad-mosaddegh-p.webp"
   },
   "xp-moliere": {
     "file": "art/xp-moliere.webp",
@@ -15638,7 +16086,8 @@
     "credit": "Pierre Mignard I · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-moliere-p.webp"
   },
   "xp-moshoeshoe-i": {
     "file": "art/xp-moshoeshoe-i.webp",
@@ -15647,7 +16096,8 @@
     "credit": "Natal Archives anon. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-moshoeshoe-i-p.webp"
   },
   "xp-mother-teresa": {
     "file": "art/xp-mother-teresa.webp",
@@ -15656,7 +16106,8 @@
     "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel Maryland, USA · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mother-teresa-p.webp"
   },
   "xp-mozi": {
     "file": "art/xp-mozi.webp",
@@ -15665,7 +16116,8 @@
     "credit": "Vjacheslav Rublevskiy · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mozi-p.webp"
   },
   "xp-muhammad": {
     "file": "art/xp-muhammad.webp",
@@ -15683,7 +16135,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-muhammad-al-idrisi-p.webp"
   },
   "xp-muhammad-ali": {
     "file": "art/xp-muhammad-ali.webp",
@@ -15692,7 +16145,8 @@
     "credit": "Ira Rosenberg · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-muhammad-ali-p.webp"
   },
   "xp-muhammad-ali-jinnah": {
     "file": "art/xp-muhammad-ali-jinnah.webp",
@@ -15701,7 +16155,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-muhammad-ali-jinnah-p.webp"
   },
   "xp-muhammad-ali-of-egypt": {
     "file": "art/xp-muhammad-ali-of-egypt.webp",
@@ -15710,7 +16165,8 @@
     "credit": "Auguste Couder · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-muhammad-ali-of-egypt-p.webp"
   },
   "xp-muhammad-iqbal": {
     "file": "art/xp-muhammad-iqbal.webp",
@@ -15719,7 +16175,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-muhammad-iqbal-p.webp"
   },
   "xp-mungo-park-explorer": {
     "file": "art/xp-mungo-park-explorer.webp",
@@ -15728,7 +16185,8 @@
     "credit": "Mungo_Park_portrait.jpg: Unknown derivative work: Materialscientist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mungo-park-explorer-p.webp"
   },
   "xp-mustafa-kemal-ataturk": {
     "file": "art/xp-mustafa-kemal-ataturk.webp",
@@ -15737,7 +16195,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-mustafa-kemal-ataturk-p.webp"
   },
   "xp-nagarjuna": {
     "file": "art/xp-nagarjuna.webp",
@@ -15746,7 +16205,8 @@
     "credit": "Unknown | Recovered from Himalayan Art Resources · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nagarjuna-p.webp"
   },
   "xp-naguib-mahfouz": {
     "file": "art/xp-naguib-mahfouz.webp",
@@ -15755,7 +16215,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-naguib-mahfouz-p.webp"
   },
   "xp-natsume-soseki": {
     "file": "art/xp-natsume-soseki.webp",
@@ -15764,7 +16225,8 @@
     "credit": "Ogawa Kazumasa · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-natsume-soseki-p.webp"
   },
   "xp-nebuchadnezzar-ii": {
     "file": "art/xp-nebuchadnezzar-ii.webp",
@@ -15782,7 +16244,8 @@
     "credit": "Philip Pikart · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nefertiti-p.webp"
   },
   "xp-neil-armstrong": {
     "file": "art/xp-neil-armstrong.webp",
@@ -15791,7 +16254,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-neil-armstrong-p.webp"
   },
   "xp-nero": {
     "file": "art/xp-nero.webp",
@@ -15800,7 +16264,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nero-p.webp"
   },
   "xp-nezahualcoyotl-tlatoani": {
     "file": "art/xp-nezahualcoyotl-tlatoani.webp",
@@ -15809,7 +16274,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nezahualcoyotl-tlatoani-p.webp"
   },
   "xp-ngugi-wa-thiong-o": {
     "file": "art/xp-ngugi-wa-thiong-o.webp",
@@ -15818,7 +16284,8 @@
     "credit": "Niccolò Caranti · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ngugi-wa-thiong-o-p.webp"
   },
   "xp-niccolo-machiavelli": {
     "file": "art/xp-niccolo-machiavelli.webp",
@@ -15827,7 +16294,8 @@
     "credit": "Santi di Tito · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-niccolo-machiavelli-p.webp"
   },
   "xp-niels-bohr": {
     "file": "art/xp-niels-bohr.webp",
@@ -15836,7 +16304,8 @@
     "credit": "The American Institute of Physics credits the photo [1] to AB Lagrelius &amp; We · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-niels-bohr-p.webp"
   },
   "xp-nizam-al-mulk": {
     "file": "art/xp-nizam-al-mulk.webp",
@@ -15845,7 +16314,8 @@
     "credit": "Themanlonewolf · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nizam-al-mulk-p.webp"
   },
   "xp-norman-bethune": {
     "file": "art/xp-norman-bethune.webp",
@@ -15854,7 +16324,8 @@
     "credit": "Credit: Library and Archives Canada/PA-160708Copyright: Expired · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-norman-bethune-p.webp"
   },
   "xp-nur-jahan": {
     "file": "art/xp-nur-jahan.webp",
@@ -15863,7 +16334,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-nur-jahan-p.webp"
   },
   "xp-oda-nobunaga": {
     "file": "art/xp-oda-nobunaga.webp",
@@ -15872,7 +16344,8 @@
     "credit": "狩野宗秀 (Kanō Sōshū, 1551 - 1601) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-oda-nobunaga-p.webp"
   },
   "xp-olaudah-equiano": {
     "file": "art/xp-olaudah-equiano.webp",
@@ -15881,7 +16354,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-olaudah-equiano-p.webp"
   },
   "xp-olga-of-kiev": {
     "file": "art/xp-olga-of-kiev.webp",
@@ -15890,7 +16364,8 @@
     "credit": "Mikhail Nesterov · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-olga-of-kiev-p.webp"
   },
   "xp-omar-khayyam": {
     "file": "art/xp-omar-khayyam.webp",
@@ -15899,7 +16374,8 @@
     "credit": "Alireza Javaheri · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-omar-khayyam-p.webp"
   },
   "xp-orville-wright": {
     "file": "art/xp-orville-wright.webp",
@@ -15908,7 +16384,8 @@
     "credit": "Orville Wright and Wilbur Wright (credited as photographers) [1], [2] · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-orville-wright-p.webp"
   },
   "xp-osamu-tezuka": {
     "file": "art/xp-osamu-tezuka.webp",
@@ -15926,7 +16403,8 @@
     "credit": "Arzobispado de San Salvador; Congregatio de Causis Sanctorum · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-oscar-romero-p.webp"
   },
   "xp-oscar-wilde": {
     "file": "art/xp-oscar-wilde.webp",
@@ -15944,7 +16422,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-otto-von-bismarck-p.webp"
   },
   "xp-ovid": {
     "file": "art/xp-ovid.webp",
@@ -15953,7 +16432,8 @@
     "credit": "Lucasaw · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ovid-p.webp"
   },
   "xp-pablo-neruda": {
     "file": "art/xp-pablo-neruda.webp",
@@ -15962,7 +16442,8 @@
     "credit": "Unknown (Mondadori Publishers) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pablo-neruda-p.webp"
   },
   "xp-pablo-picasso": {
     "file": "art/xp-pablo-picasso.webp",
@@ -15971,7 +16452,8 @@
     "credit": "AnonymousUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pablo-picasso-p.webp"
   },
   "xp-pachacuti": {
     "file": "art/xp-pachacuti.webp",
@@ -15980,7 +16462,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pachacuti-p.webp"
   },
   "xp-pancho-villa": {
     "file": "art/xp-pancho-villa.webp",
@@ -15989,7 +16472,8 @@
     "credit": "D.W. Hoffman, an El Paso photographer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pancho-villa-p.webp"
   },
   "xp-panini": {
     "file": "art/xp-panini.webp",
@@ -16007,7 +16491,8 @@
     "credit": "CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-paracelsus-p.webp"
   },
   "xp-patrice-lumumba": {
     "file": "art/xp-patrice-lumumba.webp",
@@ -16016,7 +16501,8 @@
     "credit": "Harry Pot for Anefo ) · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-patrice-lumumba-p.webp"
   },
   "xp-paul-cezanne": {
     "file": "art/xp-paul-cezanne.webp",
@@ -16034,7 +16520,8 @@
     "credit": "Nobel Foundation · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-paul-dirac-p.webp"
   },
   "xp-paul-gauguin": {
     "file": "art/xp-paul-gauguin.webp",
@@ -16043,7 +16530,8 @@
     "credit": "Louis-Maurice Boutet de Monvel · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-paul-gauguin-p.webp"
   },
   "xp-paul-the-apostle": {
     "file": "art/xp-paul-the-apostle.webp",
@@ -16052,7 +16540,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-paul-the-apostle-p.webp"
   },
   "xp-pedro-ii-of-brazil": {
     "file": "art/xp-pedro-ii-of-brazil.webp",
@@ -16061,7 +16550,8 @@
     "credit": "Mathew Benjamin Brady / Levin Corbin Handy · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pedro-ii-of-brazil-p.webp"
   },
   "xp-pele": {
     "file": "art/xp-pele.webp",
@@ -16070,7 +16560,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pele-p.webp"
   },
   "xp-pericles": {
     "file": "art/xp-pericles.webp",
@@ -16079,7 +16570,8 @@
     "credit": "Copy of Kresilas · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pericles-p.webp"
   },
   "xp-peter-abelard": {
     "file": "art/xp-peter-abelard.webp",
@@ -16088,7 +16580,8 @@
     "credit": "Antoni Oleszczyński · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-peter-abelard-p.webp"
   },
   "xp-peter-paul-rubens": {
     "file": "art/xp-peter-paul-rubens.webp",
@@ -16097,7 +16590,8 @@
     "credit": "Peter Paul Rubens · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-peter-paul-rubens-p.webp"
   },
   "xp-peter-the-great": {
     "file": "art/xp-peter-the-great.webp",
@@ -16106,7 +16600,8 @@
     "credit": "Attributed to Jean-Marc Nattier · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-peter-the-great-p.webp"
   },
   "xp-petrarch": {
     "file": "art/xp-petrarch.webp",
@@ -16115,7 +16610,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-petrarch-p.webp"
   },
   "xp-phidias": {
     "file": "art/xp-phidias.webp",
@@ -16124,7 +16620,8 @@
     "credit": "Yair-haklai · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-phidias-p.webp"
   },
   "xp-philip-ii-of-macedon": {
     "file": "art/xp-philip-ii-of-macedon.webp",
@@ -16133,7 +16630,8 @@
     "credit": "Richard Mortel from Riyadh, Saudi Arabia · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-philip-ii-of-macedon-p.webp"
   },
   "xp-philip-ii-of-spain": {
     "file": "art/xp-philip-ii-of-spain.webp",
@@ -16142,7 +16640,8 @@
     "credit": "Sofonisba Anguissola · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-philip-ii-of-spain-p.webp"
   },
   "xp-phillis-wheatley": {
     "file": "art/xp-phillis-wheatley.webp",
@@ -16151,7 +16650,8 @@
     "credit": "Scipio Moorhead · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-phillis-wheatley-p.webp"
   },
   "xp-piri-reis": {
     "file": "art/xp-piri-reis.webp",
@@ -16160,7 +16660,8 @@
     "credit": "Karamanli86 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-piri-reis-p.webp"
   },
   "xp-piye": {
     "file": "art/xp-piye.webp",
@@ -16178,7 +16679,8 @@
     "credit": "Marie-Lan Nguyen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-plato-p.webp"
   },
   "xp-pliny-the-elder": {
     "file": "art/xp-pliny-the-elder.webp",
@@ -16187,7 +16689,8 @@
     "credit": "Geoffrey · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pliny-the-elder-p.webp"
   },
   "xp-pocahontas": {
     "file": "art/xp-pocahontas.webp",
@@ -16196,7 +16699,8 @@
     "credit": "Simon van de Passe · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pocahontas-p.webp"
   },
   "xp-pope-gregory-i": {
     "file": "art/xp-pope-gregory-i.webp",
@@ -16205,7 +16709,8 @@
     "credit": "British Library · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pope-gregory-i-p.webp"
   },
   "xp-pope-john-paul-ii": {
     "file": "art/xp-pope-john-paul-ii.webp",
@@ -16214,7 +16719,8 @@
     "credit": "Gregorini Demetrio · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pope-john-paul-ii-p.webp"
   },
   "xp-prince-henry-the-navigator": {
     "file": "art/xp-prince-henry-the-navigator.webp",
@@ -16223,7 +16729,8 @@
     "credit": "Nuno Gonçalves · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-prince-henry-the-navigator-p.webp"
   },
   "xp-prince-shotoku": {
     "file": "art/xp-prince-shotoku.webp",
@@ -16232,7 +16739,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-prince-shotoku-p.webp"
   },
   "xp-ptolemy": {
     "file": "art/xp-ptolemy.webp",
@@ -16241,7 +16749,8 @@
     "credit": "Justus van Gent / Pedro Berruguete · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ptolemy-p.webp"
   },
   "xp-ptolemy-i-soter": {
     "file": "art/xp-ptolemy-i-soter.webp",
@@ -16250,7 +16759,8 @@
     "credit": "Marie-Lan Nguyen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ptolemy-i-soter-p.webp"
   },
   "xp-puyi": {
     "file": "art/xp-puyi.webp",
@@ -16259,7 +16769,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-puyi-p.webp"
   },
   "xp-pyotr-ilyich-tchaikovsky": {
     "file": "art/xp-pyotr-ilyich-tchaikovsky.webp",
@@ -16268,7 +16779,8 @@
     "credit": "Émile Reutlinger · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pyotr-ilyich-tchaikovsky-p.webp"
   },
   "xp-pythagoras": {
     "file": "art/xp-pythagoras.webp",
@@ -16277,7 +16789,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-pythagoras-p.webp"
   },
   "xp-qianlong-emperor": {
     "file": "art/xp-qianlong-emperor.webp",
@@ -16286,7 +16799,8 @@
     "credit": "Giuseppe Castiglione · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-qianlong-emperor-p.webp"
   },
   "xp-qiu-jin": {
     "file": "art/xp-qiu-jin.webp",
@@ -16295,7 +16809,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-qiu-jin-p.webp"
   },
   "xp-queen-of-sheba": {
     "file": "art/xp-queen-of-sheba.webp",
@@ -16304,7 +16819,8 @@
     "credit": "Edward Slocombe · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-queen-of-sheba-p.webp"
   },
   "xp-queen-seondeok-of-silla": {
     "file": "art/xp-queen-seondeok-of-silla.webp",
@@ -16313,7 +16829,8 @@
     "credit": "Dalgial · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-queen-seondeok-of-silla-p.webp"
   },
   "xp-queen-victoria": {
     "file": "art/xp-queen-victoria.webp",
@@ -16322,7 +16839,8 @@
     "credit": "Alexander Bassano · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-queen-victoria-p.webp"
   },
   "xp-rachel-carson": {
     "file": "art/xp-rachel-carson.webp",
@@ -16331,7 +16849,8 @@
     "credit": "U.S. Fish and Wildlife Service · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rachel-carson-p.webp"
   },
   "xp-rajaraja-i": {
     "file": "art/xp-rajaraja-i.webp",
@@ -16340,7 +16859,8 @@
     "credit": "Rajaraja_mural.jpg: The original uploader was Venu62 at English Wikipedia. deriv · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rajaraja-i-p.webp"
   },
   "xp-rajendra-i": {
     "file": "art/xp-rajendra-i.webp",
@@ -16349,7 +16869,8 @@
     "credit": "Nittavinoda · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rajendra-i-p.webp"
   },
   "xp-ram-mohan-roy": {
     "file": "art/xp-ram-mohan-roy.webp",
@@ -16358,7 +16879,8 @@
     "credit": "Rembrandt Peale · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ram-mohan-roy-p.webp"
   },
   "xp-ramesses-ii": {
     "file": "art/xp-ramesses-ii.webp",
@@ -16367,7 +16889,8 @@
     "credit": "Pbuergler · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ramesses-ii-p.webp"
   },
   "xp-ramesses-iii": {
     "file": "art/xp-ramesses-iii.webp",
@@ -16376,7 +16899,8 @@
     "credit": "Asavaa · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ramesses-iii-p.webp"
   },
   "xp-rani-durgavati": {
     "file": "art/xp-rani-durgavati.webp",
@@ -16403,7 +16927,8 @@
     "credit": "Colonel James Skinner (1778-1841) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ranjit-singh-p.webp"
   },
   "xp-raoul-wallenberg": {
     "file": "art/xp-raoul-wallenberg.webp",
@@ -16412,7 +16937,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-raoul-wallenberg-p.webp"
   },
   "xp-raphael": {
     "file": "art/xp-raphael.webp",
@@ -16421,7 +16947,8 @@
     "credit": "Raphael · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-raphael-p.webp"
   },
   "xp-ravi-shankar": {
     "file": "art/xp-ravi-shankar.webp",
@@ -16430,7 +16957,8 @@
     "credit": "Markgoff2972 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ravi-shankar-p.webp"
   },
   "xp-rembrandt": {
     "file": "art/xp-rembrandt.webp",
@@ -16439,7 +16967,8 @@
     "credit": "Rembrandt · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rembrandt-p.webp"
   },
   "xp-rene-descartes": {
     "file": "art/xp-rene-descartes.webp",
@@ -16448,7 +16977,8 @@
     "credit": "After Frans Hals · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rene-descartes-p.webp"
   },
   "xp-richard-feynman": {
     "file": "art/xp-richard-feynman.webp",
@@ -16457,7 +16987,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-richard-feynman-p.webp"
   },
   "xp-richard-i-of-england": {
     "file": "art/xp-richard-i-of-england.webp",
@@ -16475,7 +17006,8 @@
     "credit": "Franz Hanfstaengl · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-richard-wagner-p.webp"
   },
   "xp-rigoberta-menchu": {
     "file": "art/xp-rigoberta-menchu.webp",
@@ -16484,7 +17016,8 @@
     "credit": "Surizar · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rigoberta-menchu-p.webp"
   },
   "xp-roald-amundsen": {
     "file": "art/xp-roald-amundsen.webp",
@@ -16493,7 +17026,8 @@
     "credit": "AnonymousUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-roald-amundsen-p.webp"
   },
   "xp-robert-boyle": {
     "file": "art/xp-robert-boyle.webp",
@@ -16502,7 +17036,8 @@
     "credit": "Johann Kerseboom (died 1708) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-robert-boyle-p.webp"
   },
   "xp-robert-hooke": {
     "file": "art/xp-robert-hooke.webp",
@@ -16511,7 +17046,8 @@
     "credit": "Mary Beale · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-robert-hooke-p.webp"
   },
   "xp-robert-koch": {
     "file": "art/xp-robert-koch.webp",
@@ -16520,7 +17056,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-robert-koch-p.webp"
   },
   "xp-roberto-clemente": {
     "file": "art/xp-roberto-clemente.webp",
@@ -16529,7 +17066,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-roberto-clemente-p.webp"
   },
   "xp-rosa-parks": {
     "file": "art/xp-rosa-parks.webp",
@@ -16538,7 +17076,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rosa-parks-p.webp"
   },
   "xp-rudolf-diesel": {
     "file": "art/xp-rudolf-diesel.webp",
@@ -16547,7 +17086,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rudolf-diesel-p.webp"
   },
   "xp-rudyard-kipling": {
     "file": "art/xp-rudyard-kipling.webp",
@@ -16556,7 +17096,8 @@
     "credit": "Elliott &amp; Fry · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rudyard-kipling-p.webp"
   },
   "xp-rumi": {
     "file": "art/xp-rumi.webp",
@@ -16565,7 +17106,8 @@
     "credit": "Hossein Behzad · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-rumi-p.webp"
   },
   "xp-s-ren-kierkegaard": {
     "file": "art/xp-s-ren-kierkegaard.webp",
@@ -16574,7 +17116,8 @@
     "credit": "La Biblioteca Real de Dinamarca · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-s-ren-kierkegaard-p.webp"
   },
   "xp-saadi-shirazi": {
     "file": "art/xp-saadi-shirazi.webp",
@@ -16583,7 +17126,8 @@
     "credit": "1427 artist, Herat · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-saadi-shirazi-p.webp"
   },
   "xp-sacagawea": {
     "file": "art/xp-sacagawea.webp",
@@ -16592,7 +17136,8 @@
     "credit": "Edgar Samuel Paxson · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sacagawea-p.webp"
   },
   "xp-saint-patrick": {
     "file": "art/xp-saint-patrick.webp",
@@ -16601,7 +17146,8 @@
     "credit": "Andreas F. Borchert · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-saint-patrick-p.webp"
   },
   "xp-sakamoto-ryoma": {
     "file": "art/xp-sakamoto-ryoma.webp",
@@ -16610,7 +17156,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sakamoto-ryoma-p.webp"
   },
   "xp-saladin": {
     "file": "art/xp-saladin.webp",
@@ -16619,7 +17166,8 @@
     "credit": "Classical Numismatic Group (CNG) · CC BY-SA 2.5",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-saladin-p.webp"
   },
   "xp-sally-ride": {
     "file": "art/xp-sally-ride.webp",
@@ -16628,7 +17176,8 @@
     "credit": "NASA; retouched by Coffeeandcrumbs · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sally-ride-p.webp"
   },
   "xp-salvador-allende": {
     "file": "art/xp-salvador-allende.webp",
@@ -16637,7 +17186,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-salvador-allende-p.webp"
   },
   "xp-salvador-dali": {
     "file": "art/xp-salvador-dali.webp",
@@ -16646,7 +17196,8 @@
     "credit": "Van Vechten, Carl, 1880-1964. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-salvador-dali-p.webp"
   },
   "xp-samori-ture": {
     "file": "art/xp-samori-ture.webp",
@@ -16664,7 +17215,8 @@
     "credit": "PHGCOM · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-samudragupta-p.webp"
   },
   "xp-samuel-morse": {
     "file": "art/xp-samuel-morse.webp",
@@ -16673,7 +17225,8 @@
     "credit": "Mathew Benjamin Brady · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-samuel-morse-p.webp"
   },
   "xp-sandro-botticelli": {
     "file": "art/xp-sandro-botticelli.webp",
@@ -16682,7 +17235,8 @@
     "credit": "Sandro Botticelli · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sandro-botticelli-p.webp"
   },
   "xp-sappho": {
     "file": "art/xp-sappho.webp",
@@ -16691,7 +17245,8 @@
     "credit": "Sappho Painter · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sappho-p.webp"
   },
   "xp-sargon-of-akkad": {
     "file": "art/xp-sargon-of-akkad.webp",
@@ -16700,7 +17255,8 @@
     "credit": "ALFGRN · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sargon-of-akkad-p.webp"
   },
   "xp-sarojini-naidu": {
     "file": "art/xp-sarojini-naidu.webp",
@@ -16709,7 +17265,8 @@
     "credit": "Bibliothèque nationale de France · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sarojini-naidu-p.webp"
   },
   "xp-satyajit-ray": {
     "file": "art/xp-satyajit-ray.webp",
@@ -16718,7 +17275,8 @@
     "credit": "Dinu Alam Newyork · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-satyajit-ray-p.webp"
   },
   "xp-savitribai-phule": {
     "file": "art/xp-savitribai-phule.webp",
@@ -16727,7 +17285,8 @@
     "credit": "आशीष भटनागर · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-savitribai-phule-p.webp"
   },
   "xp-scipio-africanus": {
     "file": "art/xp-scipio-africanus.webp",
@@ -16736,7 +17295,8 @@
     "credit": "José Luiz · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-scipio-africanus-p.webp"
   },
   "xp-sei-shonagon": {
     "file": "art/xp-sei-shonagon.webp",
@@ -16745,7 +17305,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sei-shonagon-p.webp"
   },
   "xp-seneca-the-younger": {
     "file": "art/xp-seneca-the-younger.webp",
@@ -16754,7 +17315,8 @@
     "credit": "Calidius · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-seneca-the-younger-p.webp"
   },
   "xp-sennacherib": {
     "file": "art/xp-sennacherib.webp",
@@ -16763,7 +17325,8 @@
     "credit": "Timo Roller · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sennacherib-p.webp"
   },
   "xp-septimius-severus": {
     "file": "art/xp-septimius-severus.webp",
@@ -16772,7 +17335,8 @@
     "credit": "Unknown artistUnknown artist · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-septimius-severus-p.webp"
   },
   "xp-sequoyah": {
     "file": "art/xp-sequoyah.webp",
@@ -16781,7 +17345,8 @@
     "credit": "Henry Inman · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sequoyah-p.webp"
   },
   "xp-sergei-korolev": {
     "file": "art/xp-sergei-korolev.webp",
@@ -16790,7 +17355,8 @@
     "credit": "Unknown authorUnknown author · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sergei-korolev-p.webp"
   },
   "xp-shah-jahan": {
     "file": "art/xp-shah-jahan.webp",
@@ -16799,7 +17365,8 @@
     "credit": "Bichitr · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-shah-jahan-p.webp"
   },
   "xp-shaka": {
     "file": "art/xp-shaka.webp",
@@ -16808,7 +17375,8 @@
     "credit": "James King · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-shaka-p.webp"
   },
   "xp-sheikh-mujibur-rahman": {
     "file": "art/xp-sheikh-mujibur-rahman.webp",
@@ -16817,7 +17385,8 @@
     "credit": "Press Information Department · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sheikh-mujibur-rahman-p.webp"
   },
   "xp-shen-kuo": {
     "file": "art/xp-shen-kuo.webp",
@@ -16826,7 +17395,8 @@
     "credit": "Hans A. Rosbach · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-shen-kuo-p.webp"
   },
   "xp-shigeru-miyamoto": {
     "file": "art/xp-shigeru-miyamoto.webp",
@@ -16835,7 +17405,8 @@
     "credit": "文部科学省 · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-shigeru-miyamoto-p.webp"
   },
   "xp-shivaji": {
     "file": "art/xp-shivaji.webp",
@@ -16844,7 +17415,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-shivaji-p.webp"
   },
   "xp-sigmund-freud": {
     "file": "art/xp-sigmund-freud.webp",
@@ -16853,7 +17425,8 @@
     "credit": "Max Halberstadt · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sigmund-freud-p.webp"
   },
   "xp-sima-qian": {
     "file": "art/xp-sima-qian.webp",
@@ -16862,7 +17435,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sima-qian-p.webp"
   },
   "xp-simon-bolivar": {
     "file": "art/xp-simon-bolivar.webp",
@@ -16871,7 +17445,8 @@
     "credit": "Luis Enrique Toro Moreno (1897-1933) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-simon-bolivar-p.webp"
   },
   "xp-simone-de-beauvoir": {
     "file": "art/xp-simone-de-beauvoir.webp",
@@ -16880,7 +17455,8 @@
     "credit": "Moshe Milner · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-simone-de-beauvoir-p.webp"
   },
   "xp-sirimavo-bandaranaike": {
     "file": "art/xp-sirimavo-bandaranaike.webp",
@@ -16889,7 +17465,8 @@
     "credit": "Indiragandhifan · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sirimavo-bandaranaike-p.webp"
   },
   "xp-sitting-bull": {
     "file": "art/xp-sitting-bull.webp",
@@ -16898,7 +17475,8 @@
     "credit": "David F. Barry, Photographer, Bismarck, Dakota Territory · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sitting-bull-p.webp"
   },
   "xp-skanderbeg": {
     "file": "art/xp-skanderbeg.webp",
@@ -16907,7 +17485,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-skanderbeg-p.webp"
   },
   "xp-sojourner-truth": {
     "file": "art/xp-sojourner-truth.webp",
@@ -16916,7 +17495,8 @@
     "credit": "Randall Studio · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sojourner-truth-p.webp"
   },
   "xp-solomon": {
     "file": "art/xp-solomon.webp",
@@ -16925,7 +17505,8 @@
     "credit": "Simeon Solomon · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-solomon-p.webp"
   },
   "xp-solon": {
     "file": "art/xp-solon.webp",
@@ -16934,7 +17515,8 @@
     "credit": "Sailko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-solon-p.webp"
   },
   "xp-soong-ching-ling": {
     "file": "art/xp-soong-ching-ling.webp",
@@ -16943,7 +17525,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-soong-ching-ling-p.webp"
   },
   "xp-sophocles": {
     "file": "art/xp-sophocles.webp",
@@ -16952,7 +17535,8 @@
     "credit": "user:shakko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sophocles-p.webp"
   },
   "xp-spartacus": {
     "file": "art/xp-spartacus.webp",
@@ -16961,7 +17545,8 @@
     "credit": "Carole Raddato from FRANKFURT, Germany · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-spartacus-p.webp"
   },
   "xp-squanto": {
     "file": "art/xp-squanto.webp",
@@ -16979,7 +17564,8 @@
     "credit": "Unknown authorUnknown author · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-srinivasa-ramanujan-p.webp"
   },
   "xp-stephen-hawking": {
     "file": "art/xp-stephen-hawking.webp",
@@ -16997,7 +17583,8 @@
     "credit": "Ninhursag3 · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-stephen-the-great-p.webp"
   },
   "xp-steve-biko": {
     "file": "art/xp-steve-biko.webp",
@@ -17006,7 +17593,8 @@
     "credit": "Cape Argus · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-steve-biko-p.webp"
   },
   "xp-steve-jobs": {
     "file": "art/xp-steve-jobs.webp",
@@ -17015,7 +17603,8 @@
     "credit": "Matthew Yohe · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-steve-jobs-p.webp"
   },
   "xp-su-song": {
     "file": "art/xp-su-song.webp",
@@ -17024,7 +17613,8 @@
     "credit": "Su Song · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-su-song-p.webp"
   },
   "xp-subhas-chandra-bose": {
     "file": "art/xp-subhas-chandra-bose.webp",
@@ -17033,7 +17623,8 @@
     "credit": "Unknown (Netaji Research Bureau, Calcutta) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-subhas-chandra-bose-p.webp"
   },
   "xp-subrahmanyan-chandrasekhar": {
     "file": "art/xp-subrahmanyan-chandrasekhar.webp",
@@ -17042,7 +17633,8 @@
     "credit": "AIP Emilio Segrè Visual Archives, Gift of Kameshwar Wali",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-subrahmanyan-chandrasekhar-p.webp"
   },
   "xp-sukarno": {
     "file": "art/xp-sukarno.webp",
@@ -17051,7 +17643,8 @@
     "credit": "Onbekend/Anonymous · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sukarno-p.webp"
   },
   "xp-suleiman-the-magnificent": {
     "file": "art/xp-suleiman-the-magnificent.webp",
@@ -17060,7 +17653,8 @@
     "credit": "Circle of Titian · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-suleiman-the-magnificent-p.webp"
   },
   "xp-sun-tzu": {
     "file": "art/xp-sun-tzu.webp",
@@ -17078,7 +17672,8 @@
     "credit": "上海波尔照相馆 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sun-yat-sen-p.webp"
   },
   "xp-sundiata-keita": {
     "file": "art/xp-sundiata-keita.webp",
@@ -17105,7 +17700,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-susan-b-anthony-p.webp"
   },
   "xp-sushruta": {
     "file": "art/xp-sushruta.webp",
@@ -17114,7 +17710,8 @@
     "credit": "CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-sushruta-p.webp"
   },
   "xp-swami-vivekananda": {
     "file": "art/xp-swami-vivekananda.webp",
@@ -17123,7 +17720,8 @@
     "credit": "The original uploader was Dziewa at English Wikipedia. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-swami-vivekananda-p.webp"
   },
   "xp-synesius": {
     "file": "art/xp-synesius.webp",
@@ -17132,7 +17730,8 @@
     "credit": "Stpiev · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-synesius-p.webp"
   },
   "xp-taharqa": {
     "file": "art/xp-taharqa.webp",
@@ -17141,7 +17740,8 @@
     "credit": "Tangopaso · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-taharqa-p.webp"
   },
   "xp-taras-shevchenko": {
     "file": "art/xp-taras-shevchenko.webp",
@@ -17150,7 +17750,8 @@
     "credit": "Andrey Denyer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-taras-shevchenko-p.webp"
   },
   "xp-taytu-betul": {
     "file": "art/xp-taytu-betul.webp",
@@ -17159,7 +17760,8 @@
     "credit": "Georgios Prokopiou · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-taytu-betul-p.webp"
   },
   "xp-tecumseh": {
     "file": "art/xp-tecumseh.webp",
@@ -17168,7 +17770,8 @@
     "credit": "attributed to Owen Staples (1866–1949), based on the engraving published by Bens · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tecumseh-p.webp"
   },
   "xp-tenzing-norgay": {
     "file": "art/xp-tenzing-norgay.webp",
@@ -17177,7 +17780,8 @@
     "credit": "SAS Scandinavian Airlines · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tenzing-norgay-p.webp"
   },
   "xp-terry-fox": {
     "file": "art/xp-terry-fox.webp",
@@ -17186,7 +17790,8 @@
     "credit": "Gbuchana at English Wikipedia · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-terry-fox-p.webp"
   },
   "xp-tewodros-ii": {
     "file": "art/xp-tewodros-ii.webp",
@@ -17195,7 +17800,8 @@
     "credit": "Uncredited derivative work: Vob08 (talk) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tewodros-ii-p.webp"
   },
   "xp-thales-of-miletus": {
     "file": "art/xp-thales-of-miletus.webp",
@@ -17204,7 +17810,8 @@
     "credit": "Sailko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thales-of-miletus-p.webp"
   },
   "xp-the-buddha": {
     "file": "art/xp-the-buddha.webp",
@@ -17213,7 +17820,8 @@
     "credit": "พระมหาเทวประภาส วชิรญาณเมธี (ผู้ถ่าย-ปล่อยสัญญาอนุญาตภาพให้นำไปใช้ได้เพื่อการศึก · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-the-buddha-p.webp"
   },
   "xp-themistocles": {
     "file": "art/xp-themistocles.webp",
@@ -17222,7 +17830,8 @@
     "credit": "Evald Hansen · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-themistocles-p.webp"
   },
   "xp-theodor-herzl": {
     "file": "art/xp-theodor-herzl.webp",
@@ -17231,7 +17840,8 @@
     "credit": "Carl Pietzner · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-theodor-herzl-p.webp"
   },
   "xp-theodora-wife-of-justinian-i": {
     "file": "art/xp-theodora-wife-of-justinian-i.webp",
@@ -17240,7 +17850,8 @@
     "credit": "Petar Milošević · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-theodora-wife-of-justinian-i-p.webp"
   },
   "xp-theodore-roosevelt": {
     "file": "art/xp-theodore-roosevelt.webp",
@@ -17249,7 +17860,8 @@
     "credit": "Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-theodore-roosevelt-p.webp"
   },
   "xp-theodoric-the-great": {
     "file": "art/xp-theodoric-the-great.webp",
@@ -17258,7 +17870,8 @@
     "credit": "Unknown authorUnknown author · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-theodoric-the-great-p.webp"
   },
   "xp-thiruvalluvar": {
     "file": "art/xp-thiruvalluvar.webp",
@@ -17267,7 +17880,8 @@
     "credit": "Edward Jewitt Robinson · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thiruvalluvar-p.webp"
   },
   "xp-thomas-aquinas": {
     "file": "art/xp-thomas-aquinas.webp",
@@ -17276,7 +17890,8 @@
     "credit": "Carlo Crivelli · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thomas-aquinas-p.webp"
   },
   "xp-thomas-hobbes": {
     "file": "art/xp-thomas-hobbes.webp",
@@ -17285,7 +17900,8 @@
     "credit": "John Michael Wright · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thomas-hobbes-p.webp"
   },
   "xp-thomas-jefferson": {
     "file": "art/xp-thomas-jefferson.webp",
@@ -17294,7 +17910,8 @@
     "credit": "Rembrandt Peale · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thomas-jefferson-p.webp"
   },
   "xp-thomas-more": {
     "file": "art/xp-thomas-more.webp",
@@ -17303,7 +17920,8 @@
     "credit": "Hans Holbein the Younger · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thomas-more-p.webp"
   },
   "xp-thomas-sankara": {
     "file": "art/xp-thomas-sankara.webp",
@@ -17312,7 +17930,8 @@
     "credit": "The Militant/ Ernest Harsch · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thomas-sankara-p.webp"
   },
   "xp-thucydides": {
     "file": "art/xp-thucydides.webp",
@@ -17321,7 +17940,8 @@
     "credit": "user:shakko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thucydides-p.webp"
   },
   "xp-thutmose-iii": {
     "file": "art/xp-thutmose-iii.webp",
@@ -17330,7 +17950,8 @@
     "credit": "ولاء · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-thutmose-iii-p.webp"
   },
   "xp-tiberius": {
     "file": "art/xp-tiberius.webp",
@@ -17339,7 +17960,8 @@
     "credit": "Giovanni Dall'Orto · Attribution",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tiberius-p.webp"
   },
   "xp-tiberius-gracchus": {
     "file": "art/xp-tiberius-gracchus.webp",
@@ -17348,7 +17970,8 @@
     "credit": "Jean-Baptiste Claude Eugène Guillaume · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tiberius-gracchus-p.webp"
   },
   "xp-tiglath-pileser-iii": {
     "file": "art/xp-tiglath-pileser-iii.webp",
@@ -17357,7 +17980,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tiglath-pileser-iii-p.webp"
   },
   "xp-tim-berners-lee": {
     "file": "art/xp-tim-berners-lee.webp",
@@ -17375,7 +17999,8 @@
     "credit": "user:shakko · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-timur-p.webp"
   },
   "xp-tipu-sultan": {
     "file": "art/xp-tipu-sultan.webp",
@@ -17384,7 +18009,8 @@
     "credit": "Anonymous artist from Mysore, India. · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tipu-sultan-p.webp"
   },
   "xp-titian": {
     "file": "art/xp-titian.webp",
@@ -17393,7 +18019,8 @@
     "credit": "Titian · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-titian-p.webp"
   },
   "xp-tokugawa-ieyasu": {
     "file": "art/xp-tokugawa-ieyasu.webp",
@@ -17402,7 +18029,8 @@
     "credit": "Kanō Tan'yū · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tokugawa-ieyasu-p.webp"
   },
   "xp-tommy-douglas": {
     "file": "art/xp-tommy-douglas.webp",
@@ -17411,7 +18039,8 @@
     "credit": "Alexandra Studio · Attribution",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tommy-douglas-p.webp"
   },
   "xp-toni-morrison": {
     "file": "art/xp-toni-morrison.webp",
@@ -17420,7 +18049,8 @@
     "credit": "John Mathew Smith (celebrity-photos.com) · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-toni-morrison-p.webp"
   },
   "xp-toussaint-louverture": {
     "file": "art/xp-toussaint-louverture.webp",
@@ -17429,7 +18059,8 @@
     "credit": "Alexandre-François-Louis, comte de Girardin · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-toussaint-louverture-p.webp"
   },
   "xp-toyotomi-hideyoshi": {
     "file": "art/xp-toyotomi-hideyoshi.webp",
@@ -17438,7 +18069,8 @@
     "credit": "Kanō Mitsunobu (狩野 光信, 1565–1608) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-toyotomi-hideyoshi-p.webp"
   },
   "xp-trajan": {
     "file": "art/xp-trajan.webp",
@@ -17447,7 +18079,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-trajan-p.webp"
   },
   "xp-trung-sisters": {
     "file": "art/xp-trung-sisters.webp",
@@ -17465,7 +18098,8 @@
     "credit": "Bengt Nyman from Vaxholm, Sweden · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tu-youyou-p.webp"
   },
   "xp-tulsidas": {
     "file": "art/xp-tulsidas.webp",
@@ -17474,7 +18108,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tulsidas-p.webp"
   },
   "xp-tupac-amaru-ii": {
     "file": "art/xp-tupac-amaru-ii.webp",
@@ -17483,7 +18118,8 @@
     "credit": "Jofrigerio · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tupac-amaru-ii-p.webp"
   },
   "xp-tutankhamun": {
     "file": "art/xp-tutankhamun.webp",
@@ -17492,7 +18128,8 @@
     "credit": "Ägyptischer Maler circa 1350 BCdate QS:P,-1350-00-00T00:00:00Z/9,P1480,Q5727902 · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tutankhamun-p.webp"
   },
   "xp-tycho-brahe": {
     "file": "art/xp-tycho-brahe.webp",
@@ -17501,7 +18138,8 @@
     "credit": "Jacques de Gheyn II · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-tycho-brahe-p.webp"
   },
   "xp-ulugh-beg": {
     "file": "art/xp-ulugh-beg.webp",
@@ -17510,7 +18148,8 @@
     "credit": "Unknown artistUnknown artist · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ulugh-beg-p.webp"
   },
   "xp-ulysses-s-grant": {
     "file": "art/xp-ulysses-s-grant.webp",
@@ -17519,7 +18158,8 @@
     "credit": "Brady-Handy Photograph Collection, Library of Congress · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-ulysses-s-grant-p.webp"
   },
   "xp-umm-kulthum": {
     "file": "art/xp-umm-kulthum.webp",
@@ -17528,7 +18168,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-umm-kulthum-p.webp"
   },
   "xp-ur-nammu": {
     "file": "art/xp-ur-nammu.webp",
@@ -17546,7 +18187,8 @@
     "credit": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel Maryland, USA · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vaclav-havel-p.webp"
   },
   "xp-valentin-hauy": {
     "file": "art/xp-valentin-hauy.webp",
@@ -17555,7 +18197,8 @@
     "credit": "Siren-Com · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-valentin-hauy-p.webp"
   },
   "xp-valentina-tereshkova": {
     "file": "art/xp-valentina-tereshkova.webp",
@@ -17564,7 +18207,8 @@
     "credit": "This file comes from the website of the President of the Russian Federation and  · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-valentina-tereshkova-p.webp"
   },
   "xp-valmiki": {
     "file": "art/xp-valmiki.webp",
@@ -17573,7 +18217,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-valmiki-p.webp"
   },
   "xp-varahamihira": {
     "file": "art/xp-varahamihira.webp",
@@ -17591,7 +18236,8 @@
     "credit": "Sailko · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vasco-da-gama-p.webp"
   },
   "xp-vera-rubin": {
     "file": "art/xp-vera-rubin.webp",
@@ -17600,7 +18246,8 @@
     "credit": "Photograph by Mark Godfrey, courtesy of AIP Emilio Segrè Visual Archives, Gift o",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vera-rubin-p.webp"
   },
   "xp-victor-hugo": {
     "file": "art/xp-victor-hugo.webp",
@@ -17609,7 +18256,8 @@
     "credit": "Étienne Carjat · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-victor-hugo-p.webp"
   },
   "xp-vikram-sarabhai": {
     "file": "art/xp-vikram-sarabhai.webp",
@@ -17627,7 +18275,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-viola-desmond-p.webp"
   },
   "xp-virgil": {
     "file": "art/xp-virgil.webp",
@@ -17636,7 +18285,8 @@
     "credit": "Boyd Dwyer · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-virgil-p.webp"
   },
   "xp-virginia-woolf": {
     "file": "art/xp-virginia-woolf.webp",
@@ -17645,7 +18295,8 @@
     "credit": "George Charles Beresford / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-virginia-woolf-p.webp"
   },
   "xp-vlad-the-impaler": {
     "file": "art/xp-vlad-the-impaler.webp",
@@ -17654,7 +18305,8 @@
     "credit": "AnonymousUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vlad-the-impaler-p.webp"
   },
   "xp-vladimir-lenin": {
     "file": "art/xp-vladimir-lenin.webp",
@@ -17663,7 +18315,8 @@
     "credit": "Unknown, presumably official · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vladimir-lenin-p.webp"
   },
   "xp-voltaire": {
     "file": "art/xp-voltaire.webp",
@@ -17672,7 +18325,8 @@
     "credit": "Nicolas de Largillière · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-voltaire-p.webp"
   },
   "xp-vyasa": {
     "file": "art/xp-vyasa.webp",
@@ -17681,7 +18335,8 @@
     "credit": "Yogesa · CC BY-SA 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-vyasa-p.webp"
   },
   "xp-w-e-b-du-bois": {
     "file": "art/xp-w-e-b-du-bois.webp",
@@ -17690,7 +18345,8 @@
     "credit": "James E. Purdy / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-w-e-b-du-bois-p.webp"
   },
   "xp-walt-disney": {
     "file": "art/xp-walt-disney.webp",
@@ -17699,7 +18355,8 @@
     "credit": "Boy Scouts of America · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-walt-disney-p.webp"
   },
   "xp-walt-whitman": {
     "file": "art/xp-walt-whitman.webp",
@@ -17708,7 +18365,8 @@
     "credit": "George Collins Cox / Adam Cuerden · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-walt-whitman-p.webp"
   },
   "xp-wang-xizhi": {
     "file": "art/xp-wang-xizhi.webp",
@@ -17717,7 +18375,8 @@
     "credit": "Wang Qi · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wang-xizhi-p.webp"
   },
   "xp-wang-yangming": {
     "file": "art/xp-wang-yangming.webp",
@@ -17726,7 +18385,8 @@
     "credit": "Shen Junhui (沈俊繪) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wang-yangming-p.webp"
   },
   "xp-wassily-kandinsky": {
     "file": "art/xp-wassily-kandinsky.webp",
@@ -17735,7 +18395,8 @@
     "credit": "Vassily Kandinsky by Adolf Elnain Photo credits : Georges Meguerditchian - Centr · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wassily-kandinsky-p.webp"
   },
   "xp-wayne-gretzky": {
     "file": "art/xp-wayne-gretzky.webp",
@@ -17744,7 +18405,8 @@
     "credit": "Andre Forget - Andrew Scheer · CC0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wayne-gretzky-p.webp"
   },
   "xp-werner-heisenberg": {
     "file": "art/xp-werner-heisenberg.webp",
@@ -17753,7 +18415,8 @@
     "credit": "Unknown authorUnknown author · CC BY-SA 3.0 de",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-werner-heisenberg-p.webp"
   },
   "xp-wernher-von-braun": {
     "file": "art/xp-wernher-von-braun.webp",
@@ -17762,7 +18425,8 @@
     "credit": "NASA/MSFC · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wernher-von-braun-p.webp"
   },
   "xp-whina-cooper": {
     "file": "art/xp-whina-cooper.webp",
@@ -17771,7 +18435,8 @@
     "credit": "Christian Heinegg · Copyrighted free use",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-whina-cooper-p.webp"
   },
   "xp-wilhelm-rontgen": {
     "file": "art/xp-wilhelm-rontgen.webp",
@@ -17780,7 +18445,8 @@
     "credit": "Erwin Hanfstaengl · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wilhelm-rontgen-p.webp"
   },
   "xp-william-the-conqueror": {
     "file": "art/xp-william-the-conqueror.webp",
@@ -17789,7 +18455,8 @@
     "credit": "Myrabella · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-william-the-conqueror-p.webp"
   },
   "xp-william-thomson-1st-baron-kelvin": {
     "file": "art/xp-william-thomson-1st-baron-kelvin.webp",
@@ -17798,7 +18465,8 @@
     "credit": "T. &amp; R. Annan &amp; Sons; restored by Adam Cuerden[1] · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-william-thomson-1st-baron-kelvin-p.webp"
   },
   "xp-wilma-mankiller": {
     "file": "art/xp-wilma-mankiller.webp",
@@ -17807,7 +18475,8 @@
     "credit": "Valerie Red-Horse (Director) · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wilma-mankiller-p.webp"
   },
   "xp-winston-churchill": {
     "file": "art/xp-winston-churchill.webp",
@@ -17816,7 +18485,8 @@
     "credit": "Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-winston-churchill-p.webp"
   },
   "xp-wole-soyinka": {
     "file": "art/xp-wole-soyinka.webp",
@@ -17825,7 +18495,8 @@
     "credit": "Frankie Fouganthin · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wole-soyinka-p.webp"
   },
   "xp-wu-zetian": {
     "file": "art/xp-wu-zetian.webp",
@@ -17834,7 +18505,8 @@
     "credit": "Likely to be Zhang Xuan (张萱) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-wu-zetian-p.webp"
   },
   "xp-xenophon": {
     "file": "art/xp-xenophon.webp",
@@ -17843,7 +18515,8 @@
     "credit": "Carole Raddato · CC BY-SA 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-xenophon-p.webp"
   },
   "xp-xerxes-i": {
     "file": "art/xp-xerxes-i.webp",
@@ -17852,7 +18525,8 @@
     "credit": "Darafsh · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-xerxes-i-p.webp"
   },
   "xp-xuanzang": {
     "file": "art/xp-xuanzang.webp",
@@ -17861,7 +18535,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-xuanzang-p.webp"
   },
   "xp-yaa-asantewaa": {
     "file": "art/xp-yaa-asantewaa.webp",
@@ -17879,7 +18554,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yasunari-kawabata-p.webp"
   },
   "xp-yi-sun-sin": {
     "file": "art/xp-yi-sun-sin.webp",
@@ -17888,7 +18564,8 @@
     "credit": "Unknown, War Memorial of Korea · KOGL Type 1",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yi-sun-sin-p.webp"
   },
   "xp-yongle-emperor": {
     "file": "art/xp-yongle-emperor.webp",
@@ -17897,7 +18574,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yongle-emperor-p.webp"
   },
   "xp-yu-the-great": {
     "file": "art/xp-yu-the-great.webp",
@@ -17906,7 +18584,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yu-the-great-p.webp"
   },
   "xp-yuan-longping": {
     "file": "art/xp-yuan-longping.webp",
@@ -17915,7 +18594,8 @@
     "credit": "China News Service · CC BY 3.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yuan-longping-p.webp"
   },
   "xp-yuri-gagarin": {
     "file": "art/xp-yuri-gagarin.webp",
@@ -17924,7 +18604,8 @@
     "credit": "Александр Моклецов / СовИнформБюро · CC BY 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-yuri-gagarin-p.webp"
   },
   "xp-zaha-hadid": {
     "file": "art/xp-zaha-hadid.webp",
@@ -17933,7 +18614,8 @@
     "credit": "Columbia GSAPP · CC BY 2.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zaha-hadid-p.webp"
   },
   "xp-zenobia": {
     "file": "art/xp-zenobia.webp",
@@ -17942,7 +18624,8 @@
     "credit": "CNG · CC BY-SA 2.5",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zenobia-p.webp"
   },
   "xp-zera-yacob-philosopher": {
     "file": "art/xp-zera-yacob-philosopher.webp",
@@ -17969,7 +18652,8 @@
     "credit": "Marcin Konsek · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zheng-he-p.webp"
   },
   "xp-zhou-enlai": {
     "file": "art/xp-zhou-enlai.webp",
@@ -17978,7 +18662,8 @@
     "credit": "President (1969-1974 : Nixon). White House Photo Office. 1969-1974; General Serv · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zhou-enlai-p.webp"
   },
   "xp-zhuang-zhou": {
     "file": "art/xp-zhuang-zhou.webp",
@@ -17987,7 +18672,8 @@
     "credit": "Hua Zili (華祖立) · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zhuang-zhou-p.webp"
   },
   "xp-zhuge-liang": {
     "file": "art/xp-zhuge-liang.webp",
@@ -17996,7 +18682,8 @@
     "credit": "Unknown authorUnknown author · Public domain",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zhuge-liang-p.webp"
   },
   "xp-zoroaster": {
     "file": "art/xp-zoroaster.webp",
@@ -18005,6 +18692,7 @@
     "credit": "LBM1948 · CC BY-SA 4.0",
     "width": 720,
     "height": 480,
-    "v": 4
+    "v": 4,
+    "pf": "art/xp-zoroaster-p.webp"
   }
 }
