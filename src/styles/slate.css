@@ -907,7 +907,6 @@ html.slate .odd-card,
 html.slate .ba-card,
 html.slate .apart-card,
 html.slate .alive-person,
-html.slate .era-opt,
 html.slate .six-row-item,
 html.slate .six-row,
 html.slate .shelf-slot,
@@ -1114,7 +1113,8 @@ html.slate .logo {
 }
 
 /* ------------------------------------------------------------------ once answered, the answer and Dig deeper sit together, no gap */
-html.slate .stage:has(.dig) .ask-area {
+html.slate .stage:has(.dig) .ask-area,
+html.slate .ask-area:has(~ .learn-slot .dig) {
   min-height: 0;
 }
 
@@ -1219,4 +1219,24 @@ html.slate .ys-handle {
 html.slate .ys-labels span {
   font-weight: 400;
   color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------ Which era: flat rows inside one card, labels above their bars */
+html.slate .era-pick .era-opt {
+  border-radius: 10px;
+}
+html.slate .era-pick .era-row-label {
+  top: 0;
+}
+html.slate .era-pick .era-row-dates {
+  background: var(--surface);
+}
+html.slate .era-pick .era-opt[aria-checked='true'] .era-row-dates {
+  background: var(--surface-2);
+}
+html.slate .era-track {
+  border-radius: 5px;
+}
+html.slate .era-pick .era-bar {
+  border-radius: 5px;
 }
