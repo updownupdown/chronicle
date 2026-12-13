@@ -294,3 +294,8 @@ h3,
   font-size: 15px;
   line-height: 20px;
 }
+
+/* No coloured marks stuck to the left edge of Explore's rows. */
+.river-item::before {
+  display: none;
+}

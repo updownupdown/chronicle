@@ -32,8 +32,9 @@ const REGIONS: Array<{ r: Region | 'all'; label: string }> = [
 
 const ERAS = CATALOG.filter((i) => i.category === 'Era' && i.spanStart !== undefined && i.spanEnd !== undefined);
 
-/** Before 1 AD the river groups by millennium, so the long early stretch isn't a hundred thin sections. */
+/** Before 10,000 BC is one stretch; then millennia until 1000 BC, then centuries. */
 function bucketOf(year: number): { key: number; label: string; from: number; to: number } {
+  if (year < -10000) return { key: -200000, label: 'Before 10,000 BC', from: -1e7, to: -10001 };
   if (year < -1000) {
     const m = Math.ceil(-year / 1000);
     return { key: -100000 - m, label: `${m === 1 ? '1st' : m === 2 ? '2nd' : m === 3 ? '3rd' : `${m}th`} millennium BC`, from: -m * 1000, to: -(m - 1) * 1000 - 1 };
@@ -43,9 +44,12 @@ function bucketOf(year: number): { key: number; label: string; from: number; to:
   return { key: c, label: centuryLabel(c), from, to: from + 99 };
 }
 
-function shortLabel(key: number, label: string): string {
-  if (key < -100000) return label.replace(' millennium BC', ' mil. BC');
-  return label.replace(' century', '');
+/** The date a section starts at, for the bar: "3000 BC", "AD 1", "1500". */
+function shortLabel(key: number, from: number): string {
+  if (key === -200000) return 'Earlier';
+  if (from < 0) return `${(-from).toLocaleString()} BC`;
+  const start = from - 1;
+  return start <= 0 ? 'AD 1' : String(start);
 }
 
 /** Explore: every card in one river of time, grouped by century, with the ages of the world alongside. */
@@ -152,7 +156,7 @@ export function mountRiver(ctx: ModeContext): ModeHandle {
           .map((key) => {
             const g = groups.get(key)!;
             const eras = ERAS.filter((e) => e.spanStart! <= g.to && e.spanEnd! >= g.from && (region === 'all' || e.region === region || e.region === 'Global'));
-            return `<section class="river-sec" data-short="${escapeHtml(shortLabel(key, g.label))}" style="contain-intrinsic-size: auto ${g.items.length * 64 + 80}px">
+            return `<section class="river-sec" data-short="${escapeHtml(shortLabel(key, g.from))}" style="contain-intrinsic-size: auto ${g.items.length * 64 + 80}px">
               <h2 class="river-h"><span>${escapeHtml(g.label)}</span><span class="river-n">${g.items.length}</span></h2>
               ${eras.length ? `<div class="river-eras">${eras.map((e) => `<button type="button" class="river-era" data-item="${e.id}">${escapeHtml(e.title)}</button>`).join('')}</div>` : ''}
               <ul class="river-items">${g.items
