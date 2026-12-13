@@ -338,3 +338,9 @@ h3,
 
 /* Logo: stardust glass. */
 .logo .logo-sand { fill: var(--accent); }
+
+/* Which era: once answered, make room above the rows so the year chip never covers a row's dates */
+.era-pick { transition: padding-top 220ms var(--ease-out); }
+.era-pick:has(.era-marker) { padding-top: 46px; }
+.era-pick .era-marker { top: 6px; }
+.era-pick .era-marker > span { top: 0; }
