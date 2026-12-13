@@ -76,8 +76,10 @@ h1, h2, h3 {
   padding: 0;
 }
 
-.round-btn:hover {
-  background: var(--surface-3);
+@media (hover: hover) {
+  .round-btn:hover {
+    background: var(--surface-3);
+  }
 }
 
 /* ------------------------------------------------------------------ floating nav */
@@ -128,9 +130,11 @@ h1, h2, h3 {
   box-shadow: 0 6px 16px rgba(217, 72, 43, 0.28);
 }
 
-.btn-primary:hover {
-  background: var(--accent-press);
-  border-color: var(--accent-press);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--accent-press);
+    border-color: var(--accent-press);
+  }
 }
 
 .btn-dark {
@@ -140,8 +144,10 @@ h1, h2, h3 {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
-.btn-dark:hover {
-  background: #2a2a2c;
+@media (hover: hover) {
+  .btn-dark:hover {
+    background: #2a2a2c;
+  }
 }
 
 .btn-quiet {
@@ -443,8 +449,10 @@ h1, h2, h3 {
   transition: transform 260ms var(--ease-out), opacity 200ms;
 }
 
-.rail-gap:hover .gap-plus {
-  background: var(--surface-3);
+@media (hover: hover) {
+  .rail-gap:hover .gap-plus {
+    background: var(--surface-3);
+  }
 }
 
 .rail.is-locked .gap-plus {
@@ -840,9 +848,11 @@ h1, h2, h3 {
   transition: background-color 150ms, color 150ms;
 }
 
-.ys-edge:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--ink);
+@media (hover: hover) {
+  .ys-edge:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 }
 
 .ys-edge.is-on {
@@ -1039,8 +1049,10 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
-.photo-card.is-pickable:hover > img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .photo-card.is-pickable:hover > img {
+    transform: scale(1.03);
+  }
 }
 
 .photo-card > img {
@@ -1262,8 +1274,10 @@ h1, h2, h3 {
   box-shadow: none;
 }
 
-.chip:hover {
-  background: var(--surface-3);
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--surface-3);
+  }
 }
 
 .chip[aria-pressed='true'] {
@@ -1393,8 +1407,10 @@ h1, h2, h3 {
   justify-content: center;
 }
 
-.map-controls button:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .map-controls button:hover {
+    background: var(--surface-2);
+  }
 }
 
 .map-controls i {

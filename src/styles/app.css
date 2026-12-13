@@ -260,13 +260,17 @@ p {
   color: var(--on-primary);
 }
 
-.btn-primary:hover {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
 }
 
-.btn-quiet:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .btn-quiet:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .btn-small {
@@ -307,12 +311,16 @@ p {
   color: #fff;
 }
 
-.icon-btn:hover {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .icon-btn:hover {
+    background: var(--surface-2);
+  }
 }
 
-.icon-btn.on-image:hover {
-  background: rgba(16, 12, 9, 0.8);
+@media (hover: hover) {
+  .icon-btn.on-image:hover {
+    background: rgba(16, 12, 9, 0.8);
+  }
 }
 
 .nudge-row {
@@ -796,8 +804,10 @@ p {
   width: 100%;
 }
 
-.pair-card.is-pickable:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .pair-card.is-pickable:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .question {
@@ -1058,8 +1068,10 @@ p {
   color: var(--ink);
 }
 
-.related-item:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .related-item:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .related-thumb {

@@ -411,8 +411,10 @@ body.in-game .stage.no-action {
   gap: 0;
 }
 
-.choice:hover:not(:disabled) {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .choice:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
 }
 
 .choice:disabled {

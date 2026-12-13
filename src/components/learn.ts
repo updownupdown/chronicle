@@ -29,7 +29,7 @@ const REGION_NAME: Record<HistoricalItem['region'], string> = {
   MENA: 'North Africa and the Middle East',
   Africa: 'Africa',
   'South Asia': 'South Asia',
-  'East Asia': 'East Asia',
+  'East Asia': 'East and Southeast Asia',
   Global: 'Worldwide',
 };
 

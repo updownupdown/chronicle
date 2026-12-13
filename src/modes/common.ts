@@ -82,6 +82,8 @@ export function categoryChips(selected: PlayableCategory, onChange: (c: Playable
 }
 
 export function verdictHtml(state: 'right' | 'wrong' | 'near', title: string, sub: string): string {
+  // A card title that ends in a full stop, like "Martin Luther King Jr.", must not end the sentence twice.
+  sub = sub.replace(/\.\.$/, '.');
   const ic = state === 'right' ? 'check' : state === 'near' ? 'minus' : 'cross';
   return `<div class="verdict is-${state} fade-in" role="status">
     <div class="verdict-icon">${icon(ic, 14)}</div>
