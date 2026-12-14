@@ -4802,8 +4802,6 @@ html.slate .home-h {
   margin: 10px 2px 0;
 }
 
-html.slate .game-row:active,
-html.slate .type-row:active,
 html.slate .home-today:active {
   transform: scale(0.985);
 }
@@ -6567,28 +6565,23 @@ html.slate .ba-anchor .ba-date { font-size: 14px; padding: 1px 7px; }
   }
 }
 
-/* ------------------------------------------------------------------ Home: one row per game, opening into card types */
+/* ------------------------------------------------------------------ Home: one row per game; card types in a sheet */
 .game-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.game-item {
+.game-row,
+.type-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
   border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.game-row,
-.type-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  border: 0;
-  background: none;
   color: var(--ink);
   font: inherit;
   text-align: left;
@@ -6599,16 +6592,13 @@ html.slate .ba-anchor .ba-date { font-size: 14px; padding: 1px 7px; }
 
 .game-row {
   min-height: 64px;
-  padding: 10px 14px 10px 12px;
+  padding: 10px 14px 10px 16px;
 }
 
-html.slate .game-row .tile-icon {
+.game-row-icon,
+.type-icon {
   flex: none;
-  width: 36px;
-  height: 36px;
-  margin: 0;
-  border-radius: 10px;
-  background: var(--bg);
+  display: inline-flex;
   color: var(--ink-2);
 }
 
@@ -6632,45 +6622,26 @@ html.slate .game-row .tile-icon {
   color: var(--ink-2);
 }
 
-.row-chevron {
+.game-row-end {
   flex: none;
   display: inline-flex;
   color: var(--ink-2);
-  transition: transform 200ms var(--ease-out);
 }
 
-.game-item.is-open .row-chevron {
-  transform: rotate(180deg);
+.game-row.starts-now .game-row-end,
+.type-play {
+  color: #3e5c76;
 }
 
 .type-list {
   display: flex;
   flex-direction: column;
-  padding: 0 10px 8px;
-  border-top: 1px solid var(--line);
-  animation: type-list-in 180ms var(--ease-out);
+  gap: 8px;
 }
 
-@keyframes type-list-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
-.type-row {
+.type-btn {
   min-height: 56px;
-  padding: 8px 4px 8px 4px;
-  border-bottom: 1px solid var(--line);
-}
-
-.type-row:last-child {
-  border-bottom: 0;
-}
-
-.type-row .cat-badge {
-  width: 36px;
-  height: 36px;
+  padding: 8px 16px;
 }
 
 .type-name {
@@ -6679,35 +6650,24 @@ html.slate .game-row .tile-icon {
   line-height: 22px;
 }
 
-.play-dot {
+.type-play {
   flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-soft, #e3e9ef);
-  color: var(--accent, #3e5c76);
 }
 
-html.slate .play-dot {
-  background: #e3e9ef;
-  color: #3e5c76;
+.type-play svg,
+.game-row.starts-now .game-row-end svg {
+  margin-right: -2px;
 }
 
-.play-dot svg {
-  margin-left: 2px;
-}
-
-html.slate .cat-badge.cat-all {
-  background: var(--surface);
-  color: var(--ink-2);
+html.slate .game-row:active,
+html.slate .type-btn:active {
+  transform: scale(0.985);
 }
 
 @media (hover: hover) {
   .game-row:hover,
-  .type-row:hover {
-    background-color: rgba(34, 37, 42, 0.03);
+  .type-btn:hover {
+    background-color: #fbfbfa;
   }
 }
