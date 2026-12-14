@@ -25,6 +25,8 @@ const PATHS = {
   chevronUp: '<polyline points="6 15 12 9 18 15"/>',
   chevronLeft: '<polyline points="15 6 9 12 15 18"/>',
   chevronRight: '<polyline points="9 6 15 12 9 18"/>',
+  play: '<path d="M9 6.6v10.8a.6.6 0 0 0 .92.5l8.3-5.4a.6.6 0 0 0 0-1L9.92 6.1a.6.6 0 0 0-.92.5z" fill="currentColor" stroke="none"/>',
+  stack: '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6.5 6h11M9 3h6"/>',
   flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.3 2.3-5.4 3.6-7.6.5 1.7 1.3 2.8 2.5 3.4C11.8 7.4 13 5 15.2 3c.2 3.2 3.3 5.7 3.3 10.4 0 4.6-2.7 7.6-6.5 7.6z"/>',
   expand: '<polyline points="4 9 4 4 9 4"/><polyline points="20 15 20 20 15 20"/><line x1="4" y1="4" x2="10" y2="10"/><line x1="20" y1="20" x2="14" y2="14"/>',
   age: '<path d="M7 21v-6a5 5 0 0 1 10 0v6"/><circle cx="12" cy="5.5" r="2.5"/>',

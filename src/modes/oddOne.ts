@@ -3,9 +3,12 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml, preloadArt } from '../lib/art';
 import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { showVerdict, verdictHtml } from './common';
+import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
 import { icon } from '../components/icons';
-import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
+import { century, centuryLabel, finishGame, gameFrame, learnMore, type SummaryRow } from './kit';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 const ROUNDS = 8;
 
@@ -39,6 +42,7 @@ function buildDeck(): Q[] {
 }
 
 export function mountOddOne(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('odd'));
   const frame = gameFrame(ctx, 'Odd one out');
   let deck: Q[] = [];
   let i = 0;

@@ -5,8 +5,11 @@ import { randomShuffle } from '../lib/time';
 import { categoryTag } from '../components/icons';
 import { createPickMap, distanceKm } from '../components/pickMap';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { verdictHtml } from './common';
-import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
+import { verdictHtml, lastCategory, poolFor } from './common';
+import { finishGame, gameFrame, learnMore, type SummaryRow } from './kit';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 const ROUNDS = 5;
 
@@ -33,6 +36,7 @@ function gradeFor(km: number): 'right' | 'near' | 'wrong' {
 }
 
 export function mountWhere(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('where'));
   const frame = gameFrame(ctx, 'Where on the map');
   const map = createPickMap({ centrePin: true });
   let deck: HistoricalItem[] = [];

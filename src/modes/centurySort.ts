@@ -3,8 +3,11 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { showVerdict, verdictHtml } from './common';
-import { century, centuryLabel, finishGame, gameFrame, learnMore, PLAYABLE, qCardHtml, type SummaryRow } from './kit';
+import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
+import { century, centuryLabel, finishGame, gameFrame, learnMore, qCardHtml, type SummaryRow } from './kit';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 const CARDS = 12;
 const SPAN = 5;
@@ -40,6 +43,7 @@ function buildShelf(): Shelf {
 }
 
 export function mountCenturySort(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('sort'));
   const frame = gameFrame(ctx, 'Century sort');
   let shelf: Shelf = { centuries: [], cards: [] };
   let k = 0;
