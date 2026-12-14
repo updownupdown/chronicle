@@ -5,6 +5,9 @@ import { GAMES, type GameId } from '../app/games';
 import { getDaily } from '../lib/daily';
 import type { PlayableCategory } from '../lib/deck';
 
+/** The game whose list of card types is open, kept while you play so Home comes back the same way. */
+let openId: GameId | null = null;
+
 /**
  * The home page: today's Daily six on top, then one row per game.
  * A row opens into a list of card types, one per row, ending in All cards. Tapping a type starts the game with it.
@@ -13,7 +16,6 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
   ctx.actions.set(null);
   const root = el('div', { class: 'home' });
   ctx.stage.append(root);
-  let openId: GameId | null = null;
 
   const playIcon = `<span class="play-dot" aria-hidden="true">${icon('play', 16)}</span>`;
 
