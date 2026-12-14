@@ -7,6 +7,7 @@ import { mountHome } from './modes/home';
 import { openSettings } from './app/settings';
 import { applyAccent, GAMES, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
 import { checkOnLaunch } from './lib/update';
+import { lastCategory, rememberCategory, type PlayableCategory } from './lib/deck';
 
 type Route = 'home' | `game:${GameId}`;
 
@@ -46,6 +47,8 @@ interface Screen {
   actions: ModeActions;
   scrollY: number;
   keep: boolean;
+  /** The card type the game was opened with, so picking another type starts a fresh game. */
+  cat?: PlayableCategory;
 }
 
 /** Games stay mounted while you go back to home, so a game in progress is still there when you return. */
@@ -70,7 +73,7 @@ function defFor(route: Route): { title: string; color: string | null; keep: bool
     title: 'Chronicle',
     color: null,
     keep: false,
-    load: async () => (ctx) => mountHome(ctx, (id) => openRoute(`game:${id}`)),
+    load: async () => (ctx) => mountHome(ctx, openGame),
   };
 }
 
@@ -122,9 +125,24 @@ async function show(route: Route, force = false) {
     return;
   }
   const handle = mount({ stage: pane, actions: modeActions });
-  screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep };
+  screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep, cat: route.startsWith('game:') ? lastCategory(route.slice(5)) : undefined };
   screens.set(route, screen);
   current = screen;
+}
+
+/** Open a game from Home. A new card type starts a fresh game; the same type picks up where you left off. */
+function openGame(id: GameId, cat?: PlayableCategory) {
+  const route: Route = `game:${id}`;
+  if (cat) {
+    rememberCategory(id, cat);
+    const kept = screens.get(route);
+    if (kept && kept !== current && kept.cat !== cat) {
+      kept.handle.destroy?.();
+      kept.pane.remove();
+      screens.delete(route);
+    }
+  }
+  openRoute(route);
 }
 
 /** Go to a screen. Opening a game from home leaves a history entry, so the phone's back gesture returns home. */

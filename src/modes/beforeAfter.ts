@@ -4,9 +4,12 @@ import { artHtml } from '../lib/art';
 import { formatAnchorDate, formatDuration, randomShuffle, yearsBetween } from '../lib/time';
 import { getGameStat } from '../lib/gameStats';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { showVerdict, verdictHtml } from './common';
-import { finishGame, gameFrame, learnMore, PLAYABLE, type SummaryRow } from './kit';
+import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
+import { finishGame, gameFrame, learnMore, type SummaryRow } from './kit';
 import { icon } from '../components/icons';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 /** How far apart the next card may be: wide at first, closer as the run grows. */
 function windowFor(count: number): number {
@@ -28,6 +31,7 @@ function photo(item: HistoricalItem, dated: boolean, state: '' | 'is-right' | 'i
 }
 
 export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('beforeafter'));
   const frame = gameFrame(ctx, 'Before or after');
   let anchor: HistoricalItem;
   let next: HistoricalItem;

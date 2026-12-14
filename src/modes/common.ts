@@ -1,29 +1,10 @@
-import type { Category, HistoricalItem } from '../types';
+import type { HistoricalItem } from '../types';
 import { CATALOG } from '../data/catalog';
 import { el, escapeHtml } from '../lib/dom';
-import { categoryBadge, CATEGORY_PLURAL, icon } from '../components/icons';
+import { icon } from '../components/icons';
 
-export type PlayableCategory = Category | 'all';
-
-const LAST_CAT_KEY = 'chronicle_last_category';
-
-export function lastCategory(mode: string): PlayableCategory {
-  try {
-    const v = localStorage.getItem(`${LAST_CAT_KEY}_${mode}`);
-    if (v && (v === 'all' || ['Invention', 'Event', 'Person', 'Place', 'Era'].includes(v))) return v as PlayableCategory;
-  } catch {
-    /* ignore */
-  }
-  return 'all';
-}
-
-export function rememberCategory(mode: string, cat: PlayableCategory) {
-  try {
-    localStorage.setItem(`${LAST_CAT_KEY}_${mode}`, cat);
-  } catch {
-    /* ignore */
-  }
-}
+export { lastCategory, rememberCategory, type PlayableCategory } from '../lib/deck';
+import type { PlayableCategory } from '../lib/deck';
 
 export function poolFor(cat: PlayableCategory): HistoricalItem[] {
   if (cat === 'all') return CATALOG.filter((i) => i.category !== 'Era');
@@ -58,27 +39,6 @@ export function modeHead(name: string): ModeHead {
       node.hidden = true;
     },
   };
-}
-
-export function categoryChips(selected: PlayableCategory, onChange: (c: PlayableCategory) => void): HTMLElement {
-  const wrap = el('div', { class: 'chips', role: 'group', 'aria-label': 'Which cards' });
-  const options: PlayableCategory[] = ['all', 'Invention', 'Event', 'Person', 'Place', 'Era'];
-  for (const c of options) {
-    const label = c === 'all' ? 'All cards' : CATEGORY_PLURAL[c];
-    const b = el('button', {
-      type: 'button',
-      class: `chip${c === 'all' ? ' no-badge' : ''}`,
-      'aria-pressed': String(c === selected),
-      html: `${c === 'all' ? '' : categoryBadge(c, 'sm')}<span>${label}</span>`,
-    });
-    b.addEventListener('click', () => {
-      wrap.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      b.setAttribute('aria-pressed', 'true');
-      onChange(c);
-    });
-    wrap.append(b);
-  }
-  return wrap;
 }
 
 export function verdictHtml(state: 'right' | 'wrong' | 'near', title: string, sub: string): string {

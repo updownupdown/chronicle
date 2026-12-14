@@ -3,8 +3,11 @@ import { escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
 import { formatAnchorDate, formatDuration, yearsBetween } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { showVerdict, verdictHtml } from './common';
-import { finishGame, gameFrame, learnMore, pick, PLAYABLE, type SummaryRow } from './kit';
+import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
+import { finishGame, gameFrame, learnMore, pick, type SummaryRow } from './kit';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 const ROUNDS = 8;
 
@@ -47,6 +50,7 @@ function judge(guess: number, gap: number): 'right' | 'near' | 'wrong' {
 }
 
 export function mountYearsApart(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('apart'));
   const frame = gameFrame(ctx, 'Years apart');
   let deck: Q[] = [];
   let i = 0;

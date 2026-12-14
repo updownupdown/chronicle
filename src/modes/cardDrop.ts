@@ -8,7 +8,7 @@ import { openLearnSheet } from '../components/learn';
 import { learnMore } from './kit';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { categoryChips, lastCategory, modeHead, poolFor, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
+import { lastCategory, modeHead, poolFor, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 
 const ROUND_CARDS = 10;
 
@@ -25,7 +25,7 @@ interface DropResult {
  * amount, so the new card lands exactly where the slot was and nothing jumps.
  */
 export function mountCardDrop(ctx: ModeContext): ModeHandle {
-  let category: PlayableCategory = lastCategory('drop');
+  const category: PlayableCategory = lastCategory('drop');
   let placed: HistoricalItem[] = [];
   let deck: HistoricalItem[] = [];
   let current: HistoricalItem | null = null;
@@ -428,12 +428,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
         'div',
         { class: 'start fade-in' },
         el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: `${score} of ${ROUND_CARDS}` }), el('p', { class: 'muted', text: 'cards placed correctly' })),
-        list,
-        el('h2', { class: 'section-head', text: 'Next game' }),
-        categoryChips(category, (c) => {
-          category = c;
-          rememberCategory('drop', c);
-        })
+        list
       )
     );
     ctx.actions.set([{ label: 'Play again', icon: 'refresh', primary: true, onClick: () => void scrollToTop().then(newGame) }]);

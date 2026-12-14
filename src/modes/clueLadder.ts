@@ -4,8 +4,11 @@ import { artHtml } from '../lib/art';
 import { formatItemDate, randomShuffle } from '../lib/time';
 import { CATEGORY_LABEL } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { showVerdict, verdictHtml } from './common';
-import { choiceButton, finishGame, gameFrame, learnMore, markChoices, PLAYABLE, type SummaryRow } from './kit';
+import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
+import { choiceButton, finishGame, gameFrame, learnMore, markChoices, type SummaryRow } from './kit';
+
+/** The cards this game deals from, set each time it opens from the category the player picked. */
+let PLAYABLE: HistoricalItem[] = [];
 
 const ROUNDS = 6;
 const MAX_HINTS = 4;
@@ -56,6 +59,7 @@ function buildDeck(): Q[] {
 }
 
 export function mountClueLadder(ctx: ModeContext): ModeHandle {
+  PLAYABLE = poolFor(lastCategory('clue'));
   const frame = gameFrame(ctx, 'Clue ladder');
   let deck: Q[] = [];
   let i = 0;

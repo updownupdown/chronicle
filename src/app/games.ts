@@ -1,3 +1,4 @@
+import type { Category } from '../types';
 import type { IconName } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 
@@ -24,23 +25,25 @@ export interface GameDef {
   line: string;
   color: string;
   icon: IconName;
+  /** The card types a player can pick from Home. Games without a list start straight away. */
+  types?: Category[];
   /** Lazy-loaded so the Home screen boots fast without parsing all 12 games and 2,000 cards first. */
   load: () => Promise<ModeMount>;
 }
 
 export const GAMES: GameDef[] = [
   { id: 'six', name: 'Daily six', line: 'Six moments, one order', color: '#3A3F98', icon: 'gSix', load: () => import('../modes/dailySix').then((m) => m.mountDailySix) },
-  { id: 'drop', name: 'Card Drop', line: 'Put cards on the timeline', color: '#D9482B', icon: 'gDrop', load: () => import('../modes/cardDrop').then((m) => m.mountCardDrop) },
-  { id: 'pin', name: 'Pin the Year', line: 'Guess the exact year', color: '#2D5BD0', icon: 'gPin', load: () => import('../modes/pinYear').then((m) => m.mountPinYear) },
+  { id: 'drop', name: 'Card Drop', line: 'Put cards on the timeline', color: '#D9482B', icon: 'gDrop', types: ['Invention', 'Event', 'Place', 'Person', 'Era'], load: () => import('../modes/cardDrop').then((m) => m.mountCardDrop) },
+  { id: 'pin', name: 'Pin the Year', line: 'Guess the exact year', color: '#2D5BD0', icon: 'gPin', types: ['Invention', 'Event', 'Place', 'Person', 'Era'], load: () => import('../modes/pinYear').then((m) => m.mountPinYear) },
   { id: 'overlap', name: 'Overlap', line: 'Overlaps and near misses in time', color: '#8B3FA6', icon: 'gOverlap', load: () => import('../modes/overlap').then((m) => m.mountOverlap) },
-  { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', load: () => import('../modes/where').then((m) => m.mountWhere) },
-  { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', load: () => import('../modes/whichEra').then((m) => m.mountWhichEra) },
-  { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', load: () => import('../modes/beforeAfter').then((m) => m.mountBeforeAfter) },
+  { id: 'where', name: 'Where on the map', line: 'Drop a pin where it happened', color: '#0E7C70', icon: 'gWhere', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/where').then((m) => m.mountWhere) },
+  { id: 'era', name: 'Which era', line: 'Name the age it belongs to', color: '#A86400', icon: 'gEra', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/whichEra').then((m) => m.mountWhichEra) },
+  { id: 'beforeafter', name: 'Before or after', line: 'Earlier or later than the last card?', color: '#C0315B', icon: 'gBeforeAfter', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/beforeAfter').then((m) => m.mountBeforeAfter) },
   { id: 'alive', name: 'Who was alive', line: 'Who lived in that year?', color: '#2F7D3A', icon: 'gAlive', load: () => import('../modes/alive').then((m) => m.mountAlive) },
-  { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', load: () => import('../modes/oddOne').then((m) => m.mountOddOne) },
-  { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', load: () => import('../modes/yearsApart').then((m) => m.mountYearsApart) },
-  { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', load: () => import('../modes/centurySort').then((m) => m.mountCenturySort) },
-  { id: 'clue', name: 'Clue ladder', line: 'Name it in the fewest clues', color: '#7A5230', icon: 'gClue', load: () => import('../modes/clueLadder').then((m) => m.mountClueLadder) },
+  { id: 'odd', name: 'Odd one out', line: 'Spot the other century', color: '#1F7A99', icon: 'gOdd', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/oddOne').then((m) => m.mountOddOne) },
+  { id: 'apart', name: 'Years apart', line: 'How far apart in time?', color: '#5E7A1F', icon: 'gApart', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/yearsApart').then((m) => m.mountYearsApart) },
+  { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/centurySort').then((m) => m.mountCenturySort) },
+  { id: 'clue', name: 'Clue ladder', line: 'Name it in the fewest clues', color: '#7A5230', icon: 'gClue', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/clueLadder').then((m) => m.mountClueLadder) },
 ];
 
 export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameDef>;

@@ -10,7 +10,7 @@ import { frameYears, Timeline } from '../components/timeline';
 import { YearSlider } from '../components/yearSlider';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { categoryChips, lastCategory, modeHead, poolFor, rememberCategory, scrollToTop, verdictHtml, type PlayableCategory } from './common';
+import { lastCategory, modeHead, poolFor, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 
 const ROUNDS = 5;
 const START: [number, number] = [1000, NOW_YEAR];
@@ -47,7 +47,7 @@ function bigYearHtml(y: number): string {
 }
 
 export function mountPinYear(ctx: ModeContext): ModeHandle {
-  let category: PlayableCategory = lastCategory('pin');
+  const category: PlayableCategory = lastCategory('pin');
   let deck: HistoricalItem[] = [];
   let round = 0;
   let results: RoundResult[] = [];
@@ -240,12 +240,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
         'div',
         { class: 'start fade-in' },
         el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: `${total.toLocaleString('en-US')}` }), el('p', { class: 'muted', text: `points out of ${(ROUNDS * 1000).toLocaleString('en-US')}` })),
-        list,
-        el('h2', { class: 'section-head', text: 'Next game' }),
-        categoryChips(category, (c) => {
-          category = c;
-          rememberCategory('pin', c);
-        })
+        list
       )
     );
     ctx.actions.set([{ label: 'Play again', icon: 'refresh', primary: true, onClick: () => void scrollToTop().then(newGame) }]);
