@@ -24,6 +24,16 @@ interface DropResult {
  * card swaps the gap for gap + card + gap and moves the scroll by the same
  * amount, so the new card lands exactly where the slot was and nothing jumps.
  */
+/** How each kind of card is dated, shown under the timeline for the cards in play. */
+const RULES: Record<PlayableCategory, string> = {
+  all: 'People go by birth year. Everything else goes by the year it was made, founded or happened.',
+  Person: 'People go by birth year.',
+  Invention: 'Inventions go by the year they were made.',
+  Event: 'Events go by the year they happened.',
+  Place: 'Places go by the year they were founded or built.',
+  Era: 'Eras go by the year they began.',
+};
+
 export function mountCardDrop(ctx: ModeContext): ModeHandle {
   const category: PlayableCategory = lastCategory('drop');
   let placed: HistoricalItem[] = [];
@@ -48,7 +58,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
   const learnSlot = el('div', { class: 'learn-slot' });
   const rule = el('p', {
     class: 'rail-rule',
-    html: `${icon('catEvent', 15)}<span>People go by birth year. Everything else goes by the year it was made, founded or happened.</span>`,
+    html: `${icon('catEvent', 15)}<span>${RULES[category]}</span>`,
   });
   // The card stays at the top; the timeline sits low, where a thumb can swipe it.
   const thumbZone = el('div', { class: 'thumb-zone' }, railHead, railShell, rule);
