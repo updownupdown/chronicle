@@ -51,7 +51,7 @@ const isSetup = (v: unknown): v is Setup => {
 
 /** How each kind of card is dated, shown under the timeline for the cards in play. */
 const RULES: Record<PlayableCategory, string> = {
-  all: 'People go by birth year. Everything else goes by the year it was made, founded or happened.',
+  all: 'People go by their birth year.',
   Person: 'People go by birth year.',
   Invention: 'Inventions go by the year they were made.',
   Event: 'Events go by the year they happened.',

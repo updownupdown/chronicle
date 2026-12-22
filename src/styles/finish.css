@@ -600,3 +600,275 @@ html.slate .near-year {
   line-height: 19px;
   color: var(--ink-2);
 }
+
+/* ------------------------------------------------------------------ the answer in games without a large card: verdict and fact in one panel */
+html.slate .answer-panel:not(.map-verdict, :empty) {
+  display: block;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+html.slate .answer-panel:not(.map-verdict) .fact-card {
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+html.slate .answer-panel .ov-chart,
+html.slate .answer-panel .ages,
+html.slate .answer-panel .panel {
+  margin-top: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The date and the mark are on the card already: only what the verdict adds is shown under it. */
+html.slate .drop .ask-area:has(.poster.is-open) .verdict:is(.is-right, .is-wrong) :is(.verdict-icon, .verdict-title),
+html.slate .pin .ask-area:has(.poster.is-open) .verdict.is-right .verdict-sub {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html.slate .drop .ask-area:has(.poster.is-open) .verdict:is(.is-right, .is-wrong) {
+  display: block;
+  padding: 0 4px;
+}
+
+html.slate .drop .ask-area:has(.poster.is-open) .verdict.is-right .verdict-sub {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ the picture leaves room for the answer */
+html.slate .poster.is-open .poster-media {
+  height: clamp(84px, calc(100svh - 698px), 200px);
+}
+
+/* The kind of card sits on the picture's corner, as it does on the large card. */
+html.slate .q-card {
+  position: relative;
+}
+
+html.slate .q-card .cat-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+}
+
+html.slate .q-text {
+  gap: 4px;
+}
+
+/* ------------------------------------------------------------------ Card Drop */
+html.slate .rail {
+  --tl-w: 100px;
+  --tl-h: 132px;
+}
+
+html.slate .rail-axis {
+  top: calc(6px + 132px + 22px);
+}
+
+html.slate .drop-line-wrap .game-sub {
+  position: sticky;
+  left: 0;
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+html.slate .drop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 64px;
+  padding: 3px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+html.slate .drop-tile > span {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 78px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+html.slate .drop-tile > span :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.slate .drop-tile small {
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+html.slate .drop-tile.is-right > span { box-shadow: 0 0 0 2.5px var(--good); }
+html.slate .drop-tile.is-near > span { box-shadow: 0 0 0 2.5px #8a5f1a; }
+html.slate .drop-tile.is-wrong > span { box-shadow: 0 0 0 2.5px var(--miss); }
+
+/* ------------------------------------------------------------------ Pin the Year: the guess is the largest thing on the screen */
+html.slate .pin-range {
+  min-height: 54px;
+  font-size: clamp(36px, 11.6vw, 48px);
+  line-height: 54px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+html.slate .pin-range:has(small) {
+  font-size: clamp(30px, 9.8vw, 46px);
+}
+
+html.slate .pin-range small {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+html.slate .rs-rail {
+  top: 21px;
+  height: 6px;
+  background: var(--line-strong);
+}
+
+html.slate .rs-bar {
+  top: 21px;
+  height: 6px;
+  border-radius: 0;
+}
+
+/* The bar is thin, so a taller unseen area around it takes the drag. */
+html.slate .rs-bar::before {
+  content: '';
+  position: absolute;
+  inset: -20px 0;
+}
+
+html.slate .rs-handle,
+html.slate .rs-handle.is-a,
+html.slate .rs-handle.is-b {
+  top: 11px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+html.slate .rs-handle::before {
+  inset: -11px -14px -11px -6px;
+}
+
+html.slate .rs-handle.is-a::before {
+  inset: -11px -6px -11px -14px;
+}
+
+html.slate .rs-handle::after {
+  content: none;
+}
+
+/* How sure are you: four choices in one panel. */
+html.slate .sure-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+html.slate .sure-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+html.slate .sure-btn[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--on-soft);
+}
+
+html.slate .sure-name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+html.slate .sure-pts {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ the other games share the panel's corners */
+html.slate :is(.placer, .ages, .end-map-hold, .end-map, .practise-row, .pick-map, .ba-card.is-main, .story-step) {
+  border-radius: var(--radius-panel);
+}
+
+html.slate .placer {
+  overflow: hidden;
+}
+
+html.slate .summary-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* Journeys: the same single panel as the list of games. */
+html.slate .journey-list {
+  gap: 0;
+}
+
+html.slate .journey-list .journey-intro {
+  margin-bottom: 14px;
+}
+
+html.slate .journey-list .game-row + .game-row {
+  border-top: 1px solid var(--line);
+}
+
+html.slate .journey-list .game-row {
+  box-shadow: var(--shadow-card);
+}
+
+html.slate .journey-intro + .game-row {
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+
+html.slate .journey-list .game-row:last-child {
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+}

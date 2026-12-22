@@ -116,7 +116,7 @@ export function factFor(item: HistoricalItem, opts: { guess?: number } = {}): HT
   });
 }
 
-/** Put the fact inside the card in play, under its date, or straight after the verdict in games without one. */
+/** Put the fact inside the card in play, under its date. In games without one, the verdict and the fact share a panel. */
 export function showFact(scope: ParentNode, item: HistoricalItem, opts: { guess?: number } = {}): void {
   scope.querySelector('.fact-card')?.remove();
   const card = scope.querySelector('.poster.is-open');
@@ -125,7 +125,8 @@ export function showFact(scope: ParentNode, item: HistoricalItem, opts: { guess?
     return;
   }
   const at = scope.querySelector('.verdict-in-place') ?? scope.querySelector('.verdict-slot');
-  at?.after(factFor(item, opts));
+  at?.classList.add('answer-panel');
+  at?.append(factFor(item, opts));
 }
 
 /** The button under every answer: on to the next question, or to the score after the last one. */
@@ -232,7 +233,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
   if (o.secondary) {
     const b = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: o.secondary.label });
     b.addEventListener('click', o.secondary.onClick);
-    head.append(b);
+    list.append(el('div', { class: 'summary-more' }, b));
   }
   frame.body.innerHTML = '';
   frame.body.append(el('div', { class: 'start fade-in' }, head, o.extra ?? null, list));

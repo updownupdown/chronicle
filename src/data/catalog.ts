@@ -1,4 +1,4 @@
-import type { Category, HistoricalItem } from '../types';
+import type { HistoricalItem } from '../types';
 import { INVENTIONS } from './inventions';
 import { ERAS } from './eras';
 import { MORE_ERAS } from './eras2';
