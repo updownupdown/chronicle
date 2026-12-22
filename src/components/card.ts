@@ -65,12 +65,11 @@ export function updateCard(node: HTMLElement, item: HistoricalItem, opts: CardOp
   n.innerHTML = cardInner(item, opts);
 }
 
-/** Show the answer on the card (a green or red pill with the date) and let the card open the look-up. */
+/** Show the answer on the card (its date, large, with a right or missed chip) and let the card open the look-up. */
 export function revealCard(
   node: HTMLElement,
   item: HistoricalItem,
   state: 'right' | 'wrong' | 'near' | null,
-  prefix?: string,
   dateText?: string
 ) {
   node.classList.toggle('is-right', state === 'right');
@@ -90,20 +89,9 @@ export function revealCard(
   }
 }
 
-/**
- * Reveal a card by the year it was placed by. People and Eras read "Right, born 1643" or
- * "Born 1643" rather than their whole lifespan, which is not what the game asked for.
- */
+/** Reveal a card by the year it was placed by: a person reads "Born 1643", not their whole lifespan. */
 export function revealAnchored(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | 'near') {
-  if (!anchorNote(item)) {
-    revealCard(node, item, state, state === 'near' ? 'Close, it was' : undefined);
-    return;
-  }
-  const date = formatAnchorDate(item);
-  const lower = date.charAt(0).toLowerCase() + date.slice(1);
-  if (state === 'right') revealCard(node, item, state, 'Right', lower);
-  else if (state === 'near') revealCard(node, item, state, 'Close,', lower);
-  else revealCard(node, item, state, '', date);
+  revealCard(node, item, state, anchorNote(item) ? formatAnchorDate(item) : undefined);
 }
 
 /** A row card for Card Drop's timeline: a small picture, the name, and its kind or a right or wrong mark. */

@@ -1,4 +1,4 @@
-import { DAILY_KEY } from './daily';
+import { allDays, cleanDays, DAILY_DAYS_KEY, DAILY_KEY, fromOldDaily } from './daily';
 import { cleanMemory, MEMORY_KEY } from './memory';
 
 /** A small record per game: how often it was played and the best score. */
@@ -78,17 +78,11 @@ function stored(key: string): unknown {
 }
 
 export function exportSaveJson(): string {
-  const daily = stored(DAILY_KEY);
   const memory = stored(MEMORY_KEY);
-  return JSON.stringify({ version: 3, gameStats: readAll(), ...(daily ? { dailySix: daily } : {}), ...(memory ? { memory } : {}) }, null, 2);
+  return JSON.stringify({ version: 4, gameStats: readAll(), dailyDays: allDays(), ...(memory ? { memory } : {}) }, null, 2);
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-
-/** A Daily six result is only worth loading when it has its date, marks and order. */
-function isDaily(v: unknown): boolean {
-  return isRecord(v) && /^\d{4}-\d{2}-\d{2}$/.test(String(v.date)) && Array.isArray(v.marks) && Array.isArray(v.order) && v.order.every((id) => typeof id === 'string');
-}
 
 /** Load a save file. Anything malformed in it is left out, and a file with nothing usable is refused. */
 export function importSaveJson(raw: string): boolean {
@@ -97,14 +91,18 @@ export function importSaveJson(raw: string): boolean {
     if (!isRecord(parsed)) return false;
     const stats = cleanStats(parsed.gameStats);
     const hasStats = Object.keys(stats).length > 0;
-    const daily = isDaily(parsed.dailySix) ? parsed.dailySix : null;
+    const days = cleanDays(parsed.dailyDays);
+    // Files saved by older versions hold one day.
+    const old = fromOldDaily(parsed.dailySix);
+    if (old && !days[old.date]) days[old.date] = old;
+    const hasDays = Object.keys(days).length > 0;
     // A file saved before any game was finished is still a Chronicle file.
     const empty = isRecord(parsed.gameStats) && Object.keys(parsed.gameStats).length === 0;
     const memory = isRecord(parsed.memory) ? cleanMemory(parsed.memory) : null;
-    if (!hasStats && !daily && !memory && !empty) return false;
+    if (!hasStats && !hasDays && !memory && !empty) return false;
     if (memory) localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
     if (hasStats) localStorage.setItem(KEY, JSON.stringify(stats));
-    if (daily) localStorage.setItem(DAILY_KEY, JSON.stringify(daily));
+    if (hasDays) localStorage.setItem(DAILY_DAYS_KEY, JSON.stringify(days));
     return true;
   } catch {
     return false;
@@ -115,7 +113,9 @@ export function resetAllSaves(): void {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(DAILY_KEY);
+    localStorage.removeItem(DAILY_DAYS_KEY);
     localStorage.removeItem(MEMORY_KEY);
+    localStorage.removeItem('chronicle_pinned');
     for (const k of Object.keys(localStorage)) if (k.startsWith('chronicle_round_')) localStorage.removeItem(k);
   } catch {
     /* ignore */

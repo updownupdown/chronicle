@@ -80,7 +80,7 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
   const render = () => {
     const daily = getDaily();
     const dateText = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-    const line = daily.done ? `Done today: ${daily.score} of 6 in place. A new six comes tomorrow.` : 'Six moments to stack in time, oldest at the top.';
+    const line = daily.done ? `Done today: ${daily.pairs ?? 0} of 15 pairs in order. A new six comes tomorrow.` : 'Six moments to stack in time, oldest at the top.';
     const due = dueCards().length;
     const [second, journeys] = EXTRAS;
     root.innerHTML = `
