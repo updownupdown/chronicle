@@ -9,6 +9,7 @@ import type { ModeContext } from '../components/shell';
 import { getGameStat, noteGame } from '../lib/gameStats';
 import type { PlayableCategory } from '../lib/deck';
 import { dropRound } from '../lib/rounds';
+import { halves } from '../lib/score';
 import { aroundThen, whyOff } from '../lib/around';
 import { buzz } from '../lib/feedback';
 import { noteAnswer } from '../lib/memory';
@@ -146,7 +147,7 @@ export function nextButton(ctx: ModeContext, o: { last: boolean; label: string; 
 /** "1 point", "4 points". */
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
-const scoreNumber = (n: number): string => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+const scoreNumber = halves;
 
 /** The one card to take away: the first miss, or else the least known card that was right. */
 function keeper(rows: SummaryRow[]): SummaryRow | null {
