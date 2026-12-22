@@ -23,15 +23,20 @@ export function pairsInOrder(years: readonly number[]): number {
   return n;
 }
 
-/** The most cards that are already in order as they lie; the rest are the ones out of place. */
+/**
+ * The most cards that are already in order as they lie; the rest are the ones out of place.
+ * Between two equal answers it keeps the cards that also sit in exactly the right place.
+ */
 export function inOrder(years: readonly number[]): boolean[] {
-  const best = years.map(() => 1);
+  const sorted = [...years].sort((a, b) => a - b);
+  const worth = years.map((y, i) => 1 + (y === sorted[i] ? 0.01 : 0));
+  const best = [...worth];
   const from = years.map(() => -1);
   let end = 0;
   for (let i = 0; i < years.length; i++) {
     for (let j = 0; j < i; j++) {
-      if (years[j] <= years[i] && best[j] + 1 > best[i]) {
-        best[i] = best[j] + 1;
+      if (years[j] <= years[i] && best[j] + worth[i] > best[i]) {
+        best[i] = best[j] + worth[i];
         from[i] = j;
       }
     }

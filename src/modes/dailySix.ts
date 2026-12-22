@@ -145,9 +145,11 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
       if (!drag || e.pointerId !== drag.id) return;
       const { li } = drag;
       drag.dy = e.clientY - drag.startY;
-      for (;;) {
-        const other = openRow(li, drag.dy < 0 ? -1 : 1);
-        if (!other || Math.abs(drag.dy) < Math.abs(middle(other) - middle(li)) / 2) break;
+      // One direction per move: turning back mid-loop could swap the same two rows for ever.
+      const dir = drag.dy < 0 ? -1 : 1;
+      while (Math.sign(drag.dy) === dir) {
+        const other = openRow(li, dir);
+        if (!other || Math.abs(drag.dy) < Math.abs(middle(other) - middle(li)) / 2 + 2) break;
         const from = li.offsetTop;
         swap(list, li, other, li);
         const moved = li.offsetTop - from;

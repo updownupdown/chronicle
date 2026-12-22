@@ -18,6 +18,8 @@ describe('Daily six', () => {
 
   it('marks only the card that moved', () => {
     expect(inOrder([1, 5, 2, 3, 4, 6])).toEqual([true, false, true, true, true, true]);
+    // Two cards locked in place are never shown as the ones to move.
+    expect(inOrder([1861, -3100, 1969, 1812, 1512, -7000])).toEqual([false, true, false, true, false, false]);
   });
 
   it('keeps each day apart, so finishing yesterday never uses up today', () => {
