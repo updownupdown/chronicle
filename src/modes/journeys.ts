@@ -90,7 +90,7 @@ export function mountJourneys(ctx: ModeContext): ModeHandle {
       <ol class="story-list">${steps
         .map(
           ({ item, link }) => `<li><button type="button" class="story-step" data-learn="${item!.id}" aria-label="Read about ${escapeHtml(item!.title)}">
-            <span class="story-art">${artHtml(item!, { alt: false })}</span>
+            <span class="story-art">${artHtml(item!, { alt: false, small: true })}</span>
             <span class="story-text"><span class="story-date">${escapeHtml(formatAnchorDate(item!))}</span><span class="story-name">${escapeHtml(item!.title)}</span><span class="story-line">${escapeHtml(link)}</span></span>
           </button></li>`
         )
