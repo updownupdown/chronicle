@@ -1,7 +1,7 @@
 import '@fontsource-variable/outfit';
 import './styles/main.css';
-import './styles/shared.css';
 import './styles/games.css';
+import './styles/shared.css';
 import './styles/finish.css';
 import './styles/landscape.css';
 import { el } from './lib/dom';

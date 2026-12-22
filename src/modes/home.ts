@@ -2,7 +2,6 @@ import { el, escapeHtml } from '../lib/dom';
 import { CATEGORY_ICON, CATEGORY_PLURAL, icon, type IconName } from '../components/icons';
 import { openSheet } from '../components/sheet';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import '../styles/shared.css';
 import { EXTRAS, GAMES, GAME_BY_ID, type GameDef, type GameId } from '../app/games';
 import { getDaily } from '../lib/daily';
 import { lastCategory, type PlayableCategory } from '../lib/deck';
