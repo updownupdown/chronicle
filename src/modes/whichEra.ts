@@ -1,5 +1,6 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
+import { preloadArt } from '../lib/art';
 import { bestEra } from '../data/eraAreas';
 import { dateRange } from '../lib/fair';
 import { dropRound, keepRound, keptRound } from '../lib/rounds';
@@ -35,8 +36,8 @@ function whyNot(e: HistoricalItem, item: HistoricalItem): string {
 function buildRound(): Q[] {
   const out: Q[] = [];
   const used = new Set<string>();
-  // More than needed, since some cards have no age that is sure to be right.
-  for (const item of dealFrom(PLAYABLE, 80, 'era')) {
+  // Spares after the first deal, since some cards have no age that is sure to be right.
+  for (const item of new Set([...dealFrom(PLAYABLE, ROUNDS, 'era'), ...dealFrom(PLAYABLE, 80, 'era')])) {
     if (out.length === ROUNDS) break;
     // Only cards with an age from their own part of the world, so the answer is always true.
     const right = bestEra(item, ERAS_ONLY);
@@ -111,6 +112,7 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
 
   const ask = () => {
     const q = deck[i];
+    preloadArt(deck.slice(i, i + 2).map((d) => d.item));
     keep();
     picked = null;
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, i / deck.length, right());

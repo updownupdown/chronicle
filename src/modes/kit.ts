@@ -164,7 +164,7 @@ function keeper(rows: SummaryRow[]): SummaryRow | null {
 function rowNote(r: SummaryRow): string {
   const date = formatAnchorDate(r.item);
   if (r.note === date) return '';
-  return r.note.startsWith(`${date}, `) ? r.note.slice(date.length + 2) : r.note;
+  return r.note.startsWith(`${date}, `) || r.note.startsWith(`${date}. `) ? r.note.slice(date.length + 2) : r.note;
 }
 
 /** Every card of the round in one panel, oldest at the top, each with its date and a right or wrong mark. */
@@ -201,7 +201,9 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
   const beat = counts && noteGame(o.gameId, o.score, o.cat) && before > 0;
   dropRound(o.gameId);
   frame.head.hide();
-  const scoreText = o.scoreText ?? (o.max !== undefined ? `${scoreNumber(o.score)} of ${scoreNumber(o.max)}` : scoreNumber(o.score));
+  // A total in the thousands is long, so it goes beside the score: "2,310", then "of 5,000 points".
+  const long = !o.scoreText && o.max !== undefined && o.max >= 1000;
+  const scoreText = o.scoreText ?? (o.max !== undefined && !long ? `${scoreNumber(o.score)} of ${scoreNumber(o.max)}` : scoreNumber(o.score));
   const best = Math.max(before, o.score);
 
   const top = keeper(o.rows);
@@ -224,7 +226,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
     if (item) openLearnSheet(item);
   });
 
-  const aside = el('div', { class: 'summary-aside' }, el('p', { class: 'summary-caption', text: o.caption }));
+  const aside = el('div', { class: 'summary-aside' }, el('p', { class: 'summary-caption', text: long ? `of ${scoreNumber(o.max!)} ${o.caption}` : o.caption }));
   const head = el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: scoreText }), aside);
   if (counts) {
     aside.append(

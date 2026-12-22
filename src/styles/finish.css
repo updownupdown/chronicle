@@ -162,8 +162,8 @@ html.slate .poster-answer {
 
 html.slate .poster-date {
   min-width: 0;
-  font-size: 44px;
-  line-height: 48px;
+  font-size: clamp(30px, 11.2vw, 44px);
+  line-height: 1.1;
   font-weight: 300;
   letter-spacing: -0.02em;
 }
@@ -245,14 +245,20 @@ html.slate .q-name {
 
 /* ------------------------------------------------------------------ results: the score, then one panel */
 html.slate .summary-head {
-  flex-flow: row wrap;
+  flex-flow: row nowrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 4px 16px;
   padding: 2px 4px 10px;
 }
 
+html.slate .summary-score {
+  flex: none;
+  font-size: clamp(42px, 14.4vw, 56px);
+}
+
 html.slate .summary-aside {
+  min-width: 0;
   padding-bottom: 6px;
   text-align: right;
 }
@@ -658,7 +664,7 @@ html.slate .q-card {
   position: relative;
 }
 
-html.slate .q-card .cat-badge {
+html.slate .q-card .tag-icon {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -737,6 +743,7 @@ html.slate .pin-range {
   line-height: 54px;
   font-weight: 300;
   letter-spacing: -0.02em;
+  font-variant-numeric: normal;
   color: var(--ink);
 }
 
@@ -871,4 +878,97 @@ html.slate .journey-intro + .game-row {
 
 html.slate .journey-list .game-row:last-child {
   border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+}
+
+/* ------------------------------------------------------------------ pictures in the other games: large for the question, smaller once answered */
+@media (min-height: 760px) {
+  html.slate .ask-area:has(.shelf):not(:has(.fact-card)) .q-card {
+    flex-direction: column;
+  }
+
+  html.slate .ask-area:has(.shelf):not(:has(.fact-card)) .q-art {
+    width: 100%;
+    max-width: none;
+    height: clamp(150px, calc(100svh - 620px), 240px);
+  }
+}
+
+html.slate .ask-area:has(.fact-card) .q-card {
+  flex-direction: row;
+}
+
+html.slate .ask-area:not(.is-map):has(.fact-card) .q-art {
+  width: 34%;
+  height: auto;
+}
+
+html.slate .ask-area:has(.answer-panel .fact-card) .thumb-zone {
+  margin-top: 0;
+}
+
+html.slate .ask-area:has(.fact-card) .apart-art {
+  aspect-ratio: auto;
+  height: clamp(72px, calc(100svh - 730px), 170px);
+}
+
+html.slate .ask-area:has(.fact-card) .odd-card {
+  aspect-ratio: auto;
+  height: clamp(96px, calc((100svh - 600px) / 2), 180px);
+}
+
+html.slate .ask-area:has(.fact-card) .ba-new .ba-card {
+  height: clamp(110px, calc(100svh - 680px), 220px);
+}
+
+html.slate .overlap:has(.fact-card) .photo-card {
+  height: clamp(104px, calc(100svh - 700px), 200px);
+  aspect-ratio: auto;
+}
+
+/* The answer's timeline is one clean chart: no second, smaller one above it. */
+html.slate :is(.answer-panel, .pin-answer) .tl-overview {
+  display: none;
+}
+
+html.slate .drop .ask-area:has(.poster.is-open) .strip {
+  display: none;
+}
+
+html.slate .era-ticks > span {
+  line-height: 16px;
+}
+
+/* Short screens: the answer and its fact matter more than the picture. */
+@media (max-height: 640px) {
+  html.slate .poster.is-open .poster-media {
+    height: 60px;
+  }
+
+  html.slate .poster.is-open .poster-text {
+    padding: 10px 16px 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html.slate .poster.is-open .poster-media {
+    height: 44px;
+  }
+
+  html.slate .poster-date {
+    font-size: 30px;
+    line-height: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  html.slate .poster-date {
+    font-size: 32px;
+  }
+}
+
+/* A narrow screen has no room for a picture beside the words on the main button. */
+@media (max-width: 360px) {
+  html.slate .action-bar .btn:not(.btn-compact) .icon {
+    display: none;
+  }
 }
