@@ -11,7 +11,7 @@ import { openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
 import { frameYears, Timeline } from '../components/timeline';
 import { RangeSlider } from '../components/rangeSlider';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { answered, factFor, finishGame, gameFrame, learnMore, nextButton, type SummaryRow } from './kit';
+import { answered, showFact, finishGame, gameFrame, learnMore, nextButton, type SummaryRow } from './kit';
 import { lastCategory, poolFor, scrollToTop, verdictHtml } from './common';
 import { recall, remember } from './play';
 
@@ -161,6 +161,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     } else updateCard(card, item, { size: 'short', prompt: promptFor(item) });
     if (deck[i + 1]) preloadArt([deck[i + 1]]);
     verdict.innerHTML = '';
+    askArea.querySelector('.fact-card')?.remove();
     learnSlot.innerHTML = '';
     play.hidden = false;
     answerBox.hidden = true;
@@ -205,12 +206,11 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     tl.setContent({ markers, spans, bars, rows: bars.length ? 2 : 1 });
     play.hidden = true;
     answerBox.hidden = false;
+    showFact(askArea, item, miss ? { guess: Math.round((lo + hi) / 2) || 1 } : {});
     // A place that still stands would squash everything else, so frame the guess and the start.
     const long = bars.length && bars[0].b - bars[0].a > (hi - lo + Math.abs(item.year - lo)) * 4 + 200;
     tl.setWindow(...frameYears([lo, hi, item.year, ...(bars.length && !long ? [bars[0].b] : [])], 20), false);
     learnSlot.innerHTML = '';
-    const fact = factFor(item);
-    if (fact) learnSlot.append(fact);
     learnSlot.append(learnMore([item]));
     setHead(i + 1);
     keep(i + 1);
@@ -255,7 +255,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     const rows: SummaryRow[] = results.map((r) => ({
       item: r.item,
       ok: r.state === 'right',
-      state: r.state,
+      near: r.state === 'near',
       note: r.lo === r.hi && r.miss === 0 ? `Spot on: ${formatYear(r.item.year)}` : `${formatAnchorDate(r.item)}. You said ${r.lo === r.hi ? formatYear(r.lo) : `${formatYear(r.lo)} to ${formatYear(r.hi)}`}.`,
     }));
     finishGame(ctx, frame, { gameId: 'pin', cat, score: total(), max: deck.length * 1000, caption: 'points', rows, extra: patternNode(), onAgain: () => newGame(), onReplay: (items) => newGame(items) });

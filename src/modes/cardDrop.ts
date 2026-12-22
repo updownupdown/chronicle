@@ -11,7 +11,7 @@ import { createCard, revealAnchored, tlCardHtml, updateCard } from '../component
 import { openLearnSheet } from '../components/learn';
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
-import { answered, factFor, finishGame, gameFrame, learnMore, nextButton, plural, type SummaryRow } from './kit';
+import { answered, showFact, finishGame, gameFrame, learnMore, nextButton, plural, type SummaryRow } from './kit';
 import { lastCategory, poolFor, scrollToTop, verdictHtml, type PlayableCategory } from './common';
 import { chancesHtml, pickGroup, recall, remember } from './play';
 
@@ -506,6 +506,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       updateCard(card, current, { size: 'hand' });
     }
     verdict.innerHTML = '';
+    askArea.querySelector('.fact-card')?.remove();
     learnSlot.innerHTML = '';
     railCount.textContent = plural(placed.length, 'card');
     railCount.className = 'rail-count';
@@ -660,10 +661,9 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       where = `It came ${formatDuration(off)} ${over.side} ${over.by.title}, ${date}.`;
     } else if (state === 'wrong') title = `Not quite, ${date}`;
     verdict.innerHTML = verdictHtml(state, title, where);
+    showFact(askArea, item);
     setHead();
     learnSlot.innerHTML = '';
-    const fact = factFor(item);
-    if (fact) learnSlot.append(fact);
     learnSlot.append(learnMore([item]));
     keep();
     const last = deck.length === 0 || (long() && chances() <= 0);
@@ -691,7 +691,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
 
   function showSummary() {
     phase = 'summary';
-    const rows: SummaryRow[] = results.map((r) => ({ item: r.item, ok: r.state === 'right', state: r.state, note: formatAnchorDate(r.item) }));
+    const rows: SummaryRow[] = results.map((r) => ({ item: r.item, ok: r.state === 'right', near: r.state === 'near', note: formatAnchorDate(r.item) }));
     const isLong = long();
     dropRound('drop');
     finishGame(ctx, frame, {

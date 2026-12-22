@@ -1,4 +1,5 @@
 import { allDays, cleanDays, DAILY_DAYS_KEY, DAILY_KEY, fromOldDaily } from './daily';
+import { cleanMemory, MEMORY_KEY } from './memory';
 
 /** A small record per game: how often it was played and the best score. */
 export interface GameStat {
@@ -19,7 +20,7 @@ try {
   /* ignore */
 }
 
-/** A count or a score. Some games give half points. */
+/** Counts and scores; some games give half points. */
 const count = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.round(v * 2) / 2 : 0);
 
 /** Only well-formed records, whatever a save file or old version holds. */
@@ -68,8 +69,17 @@ export function noteGame(id: string, score: number, cat?: string): boolean {
   return beat;
 }
 
+function stored(key: string): unknown {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
 export function exportSaveJson(): string {
-  return JSON.stringify({ version: 4, gameStats: readAll(), dailyDays: allDays() }, null, 2);
+  const memory = stored(MEMORY_KEY);
+  return JSON.stringify({ version: 4, gameStats: readAll(), dailyDays: allDays(), ...(memory ? { memory } : {}) }, null, 2);
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -88,7 +98,9 @@ export function importSaveJson(raw: string): boolean {
     const hasDays = Object.keys(days).length > 0;
     // A file saved before any game was finished is still a Chronicle file.
     const empty = isRecord(parsed.gameStats) && Object.keys(parsed.gameStats).length === 0;
-    if (!hasStats && !hasDays && !empty) return false;
+    const memory = isRecord(parsed.memory) ? cleanMemory(parsed.memory) : null;
+    if (!hasStats && !hasDays && !memory && !empty) return false;
+    if (memory) localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
     if (hasStats) localStorage.setItem(KEY, JSON.stringify(stats));
     if (hasDays) localStorage.setItem(DAILY_DAYS_KEY, JSON.stringify(days));
     return true;
@@ -102,6 +114,8 @@ export function resetAllSaves(): void {
     localStorage.removeItem(KEY);
     localStorage.removeItem(DAILY_KEY);
     localStorage.removeItem(DAILY_DAYS_KEY);
+    localStorage.removeItem(MEMORY_KEY);
+    localStorage.removeItem('chronicle_pinned');
     for (const k of Object.keys(localStorage)) if (k.startsWith('chronicle_round_')) localStorage.removeItem(k);
   } catch {
     /* ignore */

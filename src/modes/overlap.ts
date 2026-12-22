@@ -114,7 +114,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
   let tl: Timeline | null = null;
   let done = false;
 
-  const points = () => rows.reduce((s, r) => s + (r.state === 'right' ? 1 : r.state === 'near' ? 0.5 : 0), 0);
+  const points = () => rows.reduce((s, r) => s + (r.ok ? 1 : r.near ? 0.5 : 0), 0);
   const keep = (at: number) => keepRound('overlap', 'all', { deck, i: at, rows });
 
   const newGame = () => {
@@ -159,14 +159,13 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
   /** Everything after an answer that is the same for each kind of question. */
   const settle = (state: State, title: string, sub: string, row: { item: HistoricalItem; note: string }, chart: Node | null, cards: HistoricalItem[]) => {
     done = true;
-    rows.push({ item: row.item, ok: state === 'right', state, note: row.note });
+    rows.push({ item: row.item, ok: state === 'right', near: state === 'near', note: row.note });
     noteAnswer('overlap', row.item, state === 'right', state === 'near');
     setHead(i + 1);
     keep(i + 1);
     body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(state, title, sub);
     const learn = frame.body.querySelector('.learn-slot')!;
-    const fact = factFor(row.item);
-    if (fact) body.append(fact);
+    body.append(factFor(row.item));
     if (chart) body.append(chart);
     learn.append(learnMore(cards));
     nextButton(ctx, {
