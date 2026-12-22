@@ -104,7 +104,7 @@ const ends = (html: string) => `<p class="list-end">Older</p>${html}<p class="li
 
 /** A dated card in the list, or the card just placed among them. */
 function beaconHtml(b: Beacon, extra = ''): string {
-  return `<div class="slot-card${extra}"><span class="slot-art">${artHtml(b.item, { alt: false })}</span><span class="slot-name">${escapeHtml(b.item.title)}</span><span class="slot-date">${escapeHtml(formatYear(b.item.year))}</span></div>`;
+  return `<div class="slot-card${extra}"><span class="slot-art">${artHtml(b.item, { alt: false, small: true })}</span><span class="slot-name">${escapeHtml(b.item.title)}</span><span class="slot-date">${escapeHtml(formatYear(b.item.year))}</span></div>`;
 }
 
 function answersHtml(q: Question): string {
