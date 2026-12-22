@@ -850,10 +850,19 @@ p {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #e4e9ec;
+  --map-water: #a9d9ea;
+  background: var(--map-water);
   height: 260px;
   touch-action: pan-y;
   cursor: grab;
+  /* Dragging pans the map; it must not select the names on it. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.map.is-dragging {
+  cursor: grabbing;
 }
 
 .map svg {
@@ -862,56 +871,116 @@ p {
   display: block;
 }
 
+.map image {
+  pointer-events: none;
+}
+
 .map-land {
-  fill: #fbfbf9;
-  stroke: #c9c9c2;
-  stroke-width: 0.6;
+  fill: #dfecd3;
+}
+
+.has-terrain .map-land {
+  display: none;
+}
+
+.map-sea {
+  fill: var(--map-water);
+}
+
+.map-coast {
+  fill: none;
+  stroke: #7fb4ca;
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A dashed line on a soft light one, so a border reads on woods, sand and ice alike. */
+.map-border-edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 2.4;
+  stroke-linejoin: bevel;
   vector-effect: non-scaling-stroke;
 }
 
 .map-border {
   fill: none;
-  stroke: #b9b9b1;
-  stroke-width: 0.6;
-  stroke-dasharray: 3 2;
+  stroke: #858b8d;
+  stroke-width: 0.9;
+  stroke-dasharray: 4 2;
   vector-effect: non-scaling-stroke;
 }
 
 .map-river {
   fill: none;
-  stroke: #a9bcc7;
-  stroke-width: 0.9;
+  stroke: #82bfd8;
+  stroke-width: 1.1;
+  stroke-linejoin: bevel;
   vector-effect: non-scaling-stroke;
 }
 
 .map-lake {
-  fill: #e4e9ec;
-  stroke: #a9bcc7;
+  fill: var(--map-water);
+  stroke: #7fb4ca;
   stroke-width: 0.6;
   vector-effect: non-scaling-stroke;
 }
 
-.map-city {
-  fill: var(--ink-2);
+.map .is-far .map-border-edge {
+  display: none;
 }
 
-.map-city-label {
-  fill: var(--ink-2);
-  font-size: 16px;
+.map .is-far .map-border {
+  stroke: #9aa09f;
+  stroke-width: 0.6;
+}
+
+.map .is-far .map-river {
+  stroke-width: 0.6;
+}
+
+.map-city {
+  fill: #fff;
+  stroke: #4a4f57;
+}
+
+.map-labels text,
+.map-pin-label {
   font-family: var(--font-ui);
   paint-order: stroke;
-  stroke: #fbfbf9;
-  stroke-width: 4px;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-linejoin: round;
+}
+
+.map-labels .map-city-label {
+  fill: #4a4f57;
+}
+
+.map-labels .map-country-label {
+  fill: #33373d;
+  font-weight: 600;
+}
+
+.map-labels .map-sea-label {
+  fill: #2f6f8f;
+  font-style: italic;
+  stroke: var(--map-water);
+}
+
+.map-pin-drop {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.map-pin-shadow {
+  fill: rgba(20, 22, 26, 0.3);
 }
 
 .map-pin-label {
   fill: var(--ink);
-  font-size: 17px;
   font-weight: 600;
-  font-family: var(--font-ui);
-  paint-order: stroke;
-  stroke: #ffffff;
-  stroke-width: 5px;
+  stroke: #fff;
 }
 
 .map-controls {
@@ -3311,7 +3380,6 @@ body.in-game .stage.no-action {
   height: min(52vh, 440px);
   touch-action: none;
   cursor: crosshair;
-  background: #dce6ec;
 }
 
 .pick-guess {
