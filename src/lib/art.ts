@@ -127,6 +127,11 @@ document.addEventListener(
   (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
+    // Only the soft blur behind a portrait: the portrait itself can stand without it.
+    if (img.classList.contains('art-pf-bg')) {
+      img.remove();
+      return;
+    }
     const art = img.closest<HTMLElement>('[data-art]');
     const item = art && drawn.get(art.dataset.art ?? '');
     if (art && item) art.outerHTML = fallbackArtSvg(item);
