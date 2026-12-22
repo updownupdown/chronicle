@@ -30,6 +30,7 @@ const REGION_NAME: Record<HistoricalItem['region'], string> = {
   Africa: 'Africa',
   'South Asia': 'South Asia',
   'East Asia': 'East and Southeast Asia',
+  Oceania: 'Australia and the Pacific',
   Global: 'Worldwide',
 };
 

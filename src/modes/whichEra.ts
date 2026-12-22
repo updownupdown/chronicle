@@ -1,9 +1,12 @@
 import type { HistoricalItem } from '../types';
 import { escapeHtml } from '../lib/dom';
+import { bestEra } from '../data/eraAreas';
+import { dateRange } from '../lib/fair';
+import { dropRound, keepRound, keptRound } from '../lib/rounds';
 import { formatAnchorDate, formatYearShort, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
-import { ERAS_ONLY, finishGame, gameFrame, learnMore, qCardHtml, type SummaryRow } from './kit';
+import { ERAS_ONLY, finishGame, gameFrame, learnMore, nextButton, qCardHtml, type SummaryRow } from './kit';
 
 /** The cards this game deals from, set each time it opens from the category the player picked. */
 let PLAYABLE: HistoricalItem[] = [];
@@ -16,7 +19,8 @@ interface Q {
   options: HistoricalItem[];
 }
 
-const inside = (e: HistoricalItem, y: number) => e.spanStart! <= y && y <= e.spanEnd!;
+/** True when no year the card could date from falls in the age, so it is certainly a wrong answer. */
+const rulesOut = (e: HistoricalItem, [lo, hi]: [number, number]) => hi < e.spanStart! || lo > e.spanEnd!;
 
 /** Prefix "the " unless the era name already starts with "The ". */
 const withThe = (title: string) => (/^the\s+/i.test(title) ? `the ${title.slice(4)}` : `the ${title}`);
@@ -26,15 +30,18 @@ function buildRound(): Q[] {
   const used = new Set<string>();
   for (const item of randomShuffle(PLAYABLE)) {
     if (out.length === ROUNDS) break;
-    const containing = ERAS_ONLY.filter((e) => inside(e, item.year));
-    if (!containing.length) continue;
-    const sameRegion = containing.filter((e) => e.region === item.region);
-    const right = (sameRegion.length ? sameRegion : containing)[Math.floor(Math.random() * (sameRegion.length || containing.length))];
+    // Only cards with an age from their own part of the world, so the answer is always true.
+    const right = bestEra(item, ERAS_ONLY);
+    if (!right) continue;
+    const range = dateRange(item);
+    if (range[0] < right.spanStart! || range[1] > right.spanEnd!) continue;
     if (used.has(right.id) && Math.random() < 0.6) continue;
-    // Wrong answers: eras that don't hold the year, mostly ones not too far away so it isn't a giveaway.
-    const others = ERAS_ONLY.filter((e) => !inside(e, item.year) && e.id !== right.id);
+    // Wrong answers: ages that can't hold the year, mostly ones not too far away so it isn't a giveaway.
+    const others = ERAS_ONLY.filter((e) => rulesOut(e, range));
     const near = randomShuffle(others.filter((e) => Math.min(Math.abs(e.spanStart! - item.year), Math.abs(e.spanEnd! - item.year)) < 900));
-    const wrong = [...near, ...randomShuffle(others)].filter((e, i, a) => a.indexOf(e) === i).slice(0, 2);
+    // One from the same part of the world when there is one, so the place alone doesn't give it away.
+    const local = near.filter((e) => e.region === right.region).slice(0, 1);
+    const wrong = [...local, ...near, ...randomShuffle(others)].filter((e, i, a) => a.indexOf(e) === i).slice(0, 2);
     if (wrong.length < 2) continue;
     used.add(right.id);
     out.push({ item, right, options: randomShuffle([right, ...wrong]) });
@@ -72,13 +79,18 @@ function eraPickHtml(q: Q, answered: { picked: string } | null): string {
 }
 
 export function mountWhichEra(ctx: ModeContext): ModeHandle {
-  PLAYABLE = poolFor(lastCategory('era'));
+  const cat = lastCategory('era');
+  PLAYABLE = poolFor(cat);
   const frame = gameFrame(ctx, 'Which era');
   let deck: Q[] = [];
   let i = 0;
   let rows: SummaryRow[] = [];
 
+  const right = () => rows.filter((r) => r.ok).length;
+  const keep = () => keepRound('era', cat, { deck, i, rows });
+
   const newGame = () => {
+    dropRound('era');
     deck = buildRound();
     i = 0;
     rows = [];
@@ -87,10 +99,13 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
 
   let picked: string | null = null;
 
+  const finish = () => finishGame(ctx, frame, { gameId: 'era', cat, score: right(), max: deck.length, caption: 'placed in the right age', rows, onAgain: newGame });
+
   const ask = () => {
     const q = deck[i];
+    keep();
     picked = null;
-    frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, i / deck.length, rows.filter((r) => r.ok).length);
+    frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, i / deck.length, right());
     frame.body.innerHTML = `
       <div class="ask-area">
         ${qCardHtml(q.item)}
@@ -119,25 +134,27 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
     showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}`));
     // Learn more about the card, the age it belongs to, and the other two choices.
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item, q.right, ...q.options.filter((o) => o.id !== q.right.id)]));
-    frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, rows.filter((r) => r.ok).length);
+    frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, right());
     const last = i === deck.length - 1;
-    ctx.actions.set([
-      {
-        label: last ? 'See how you did' : 'Next card',
-        icon: 'arrowRight',
-        dark: true,
-        onClick: () => {
-          if (last) finishGame(ctx, frame, { gameId: 'era', score: rows.filter((r) => r.ok).length, max: deck.length, caption: 'placed in the right age', rows, onAgain: newGame });
-          else {
-            i++;
-            ask();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        },
+    const next = i + 1;
+    // Saved as answered, so a refresh now moves on instead of asking the same card again.
+    keepRound('era', cat, { deck, i: next, rows });
+    nextButton(ctx, {
+      last,
+      label: 'Next card',
+      onNext: () => {
+        i = next;
+        ask();
       },
-    ]);
+      onFinish: finish,
+    });
   };
 
-  newGame();
+  const kept = keptRound<{ deck: Q[]; i: number; rows: SummaryRow[] }>('era', cat);
+  if (kept?.deck.length) {
+    ({ deck, i, rows } = kept);
+    if (i < deck.length) ask();
+    else finish();
+  } else newGame();
   return {};
 }

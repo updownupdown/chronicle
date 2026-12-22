@@ -1,6 +1,7 @@
 import type { Category, HistoricalItem } from '../types';
 import { INVENTIONS } from './inventions';
 import { ERAS } from './eras';
+import { MORE_ERAS } from './eras2';
 import { EVENTS } from './events';
 import { PEOPLE } from './people';
 import { PLACES } from './places';
@@ -19,6 +20,7 @@ export const CATALOG: HistoricalItem[] = [
   ...PEOPLE,
   ...PLACES,
   ...ERAS,
+  ...MORE_ERAS,
   ...MORE,
   ...WORLD,
   ...EXTRA.filter((x, i, all) => all.findIndex((y) => y.wikiSlug === x.wikiSlug) === i),

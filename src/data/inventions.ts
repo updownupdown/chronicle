@@ -190,7 +190,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Glassblowing was invented right around the lifetime of Julius Caesar and Cleopatra—turning glass from royal luxury to everyday tableware.',
     whyItMattered: 'By slashing production time, blown glass spread rapidly through the Roman Empire for storage, drinking vessels, and early windows.',
     wikiSlug: 'Glassblowing',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -220,7 +220,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Han dynasty engineers built a directional earthquake detector 1,700 years before modern seismographs.',
     whyItMattered: 'It allowed the imperial court to dispatch disaster relief toward distant tremors days before horseback messengers arrived.',
     wikiSlug: 'Zhang_Heng',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -407,7 +407,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'The modern bristle toothbrush was created in China just six years after Columbus sailed to the Caribbean.',
     whyItMattered: 'Replacing frayed chew-sticks, bristle brushes spread via European travelers and remained the design template until nylon replaced hog hair in 1938.',
     wikiSlug: 'Toothbrush',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -422,7 +422,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Sir John Harington built a working flush toilet while William Shakespeare was premiering plays in London—yet it took 180 more years for the S-trap to make it odor-free.',
     whyItMattered: 'Though initially dismissed as a novelty, it introduced the cistern-and-valve mechanism behind modern indoor plumbing.',
     wikiSlug: 'Flush_toilet',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -588,7 +588,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Invented the year after Napoleon’s defeat at Waterloo—first as a hollow wooden tube before rubber earpieces arrived decades later.',
     whyItMattered: 'It let doctors diagnose pneumonia, heart murmurs, and tuberculosis non-invasively, revolutionizing clinical medicine.',
     wikiSlug: 'Stethoscope',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -708,7 +708,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Patented nearly half a century AFTER tin cans were invented—and used widely by Union soldiers during the American Civil War.',
     whyItMattered: 'Paired with thinner steel cans, it turned canned goods from an awkward military ration into an everyday kitchen staple.',
     wikiSlug: 'Can_opener',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -903,7 +903,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Before 1913, kitchen knives rusted and tasted faintly metallic after slicing lemons or tomatoes.',
     whyItMattered: 'Corrosion-resistant steel revolutionized surgical instruments, food processing, skyscrapers, and modern kitchens.',
     wikiSlug: 'Stainless_steel',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -918,7 +918,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Early zippers were nicknamed "zippers" by B.F. Goodrich in 1923 to market rubber galosh boots—fashionable trousers didn’t adopt them until the 1930s.',
     whyItMattered: 'Replacing rows of fiddly buttons and hooks, the zipper quietly reshaped everyday clothing, luggage, and outdoor gear.',
     wikiSlug: 'Zipper',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -948,7 +948,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Betty White was born in 1922—meaning she was literally older than sliced bread (which debuted the same year as Penicillin and Mickey Mouse)!',
     whyItMattered: 'It paired explosively with the pop-up electric toaster, reshaping breakfast habits and inspiring a permanent English idiom.',
     wikiSlug: 'Sliced_bread',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -963,7 +963,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Royal Air Force pilots adopted the ballpoint pen during WWII because fountain pens leaked ink at high cabin altitudes.',
     whyItMattered: 'Cheap, reliable, and smudge-free, it became the most ubiquitous writing instrument in human history.',
     wikiSlug: 'Ballpoint_pen',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -978,7 +978,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Fashion designers laughed at Velcro for years until NASA astronauts used it in zero gravity to keep pens and food packets from floating away.',
     whyItMattered: 'A classic triumph of biomimicry, it became essential in aerospace, medical braces, and everyday shoes.',
     wikiSlug: 'Velcro',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -1083,7 +1083,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Humanity put a wheeled rover on the Moon around the exact same time someone finally bolted wheels onto luggage!',
     whyItMattered: 'One of the funniest late-blooming everyday inventions, it ended decades of lugging heavy bags through airports by hand.',
     wikiSlug: 'Suitcase',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {
@@ -1098,7 +1098,7 @@ export const INVENTIONS: HistoricalItem[] = [
     hook: 'Born from an adhesive nobody wanted for five years, its iconic canary yellow color happened purely because the lab next door had yellow scrap paper.',
     whyItMattered: 'It became an emblem of serendipitous innovation and a staple of brainstorming, offices, and design walls worldwide.',
     wikiSlug: 'Post-it_Note',
-    tier: 3,
+    tier: 2,
     isBackbone: false,
   },
   {

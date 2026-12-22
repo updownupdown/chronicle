@@ -278,7 +278,7 @@ export const EVENTS: HistoricalItem[] = [
     id: 'evt-magellan',
     title: 'First Circumnavigation Completed',
     category: 'Event',
-    region: 'Global',
+    region: 'Europe',
     year: 1522,
     yearLabel: '1519–1522 CE',
     anchorVerb: 'Completed',

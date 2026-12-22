@@ -7,6 +7,8 @@ import { categoryTag, icon } from '../components/icons';
 import { openLearnSheet } from '../components/learn';
 import type { ModeContext } from '../components/shell';
 import { getGameStat, noteGame } from '../lib/gameStats';
+import type { PlayableCategory } from '../lib/deck';
+import { dropRound } from '../lib/rounds';
 import { modeHead, scrollToTop, type ModeHead } from './common';
 
 /** Cards that can be played: everything but the eras, which are the backdrop. */
@@ -57,6 +59,8 @@ export interface SummaryRow {
 
 export interface FinishOptions {
   gameId: string;
+  /** The card type played, so each type keeps its own best. Leave out for games without types. */
+  cat?: PlayableCategory;
   score: number;
   /** Out of how many. Leave out for an open score like a streak. */
   max?: number;
@@ -65,10 +69,33 @@ export interface FinishOptions {
   onAgain: () => void;
 }
 
+/** The button under every answer: on to the next question, or to the score after the last one. */
+export function nextButton(ctx: ModeContext, o: { last: boolean; label: string; onNext: () => void; onFinish: () => void }) {
+  ctx.actions.set([
+    {
+      label: o.last ? 'See how you did' : o.label,
+      icon: 'arrowRight',
+      dark: true,
+      onClick: () => {
+        if (o.last) {
+          o.onFinish();
+          return;
+        }
+        o.onNext();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+  ]);
+}
+
+/** "1 point", "4 points". */
+export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+
 /** The end of a game: the score, a note when it's a new best, and each card to read about. */
 export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions) {
-  const before = getGameStat(o.gameId).best;
-  const beat = noteGame(o.gameId, o.score) && before > 0;
+  const before = getGameStat(o.gameId, o.cat).best;
+  const beat = noteGame(o.gameId, o.score, o.cat) && before > 0;
+  dropRound(o.gameId);
   frame.head.hide();
   const scoreText = o.max !== undefined ? `${o.score.toLocaleString()} of ${o.max.toLocaleString()}` : o.score.toLocaleString();
   const list = el('div', { class: 'summary-list' });
@@ -91,7 +118,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
         { class: 'summary-head' },
         el('div', { class: 'summary-score', text: scoreText }),
         el('p', { class: 'muted', text: o.caption }),
-        el('p', { class: `best-line${beat ? ' is-new' : ''}`, html: beat ? `${icon('star', 16)}<span>New best</span>` : `<span>Your best: ${escapeHtml(String(best))}</span>` })
+        el('p', { class: `best-line${beat ? ' is-new' : ''}`, html: beat ? `${icon('star', 16)}<span>New best</span>` : `<span>Your best: ${escapeHtml(best.toLocaleString())}</span>` })
       ),
       list
     )

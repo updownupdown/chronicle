@@ -1,0 +1,343 @@
+# Why each card matters: card id | one sentence. The best-known cards come first, in this file.
+xi-control-of-fire-by-early-humans | Cooking, warmth and light let early humans spread into colder lands and gather after dark.
+xi-bow-and-arrow | Hunters could strike from a safe distance, and archers shaped warfare until guns replaced them.
+xi-pottery | Fired clay let people boil food, brew drinks and store grain, and its broken pieces help archaeologists date sites.
+xe-lascaux | They show that people of the Ice Age had skill, planning and a sense of beauty much like our own.
+xe-settlement-of-the-americas | It opened the last great habitable continents to people, whose descendants built every Indigenous culture there.
+xi-neolithic-revolution | Farming fed larger, settled populations and made villages, cities and states possible.
+xi-history-of-beer | Brewing gave early farmers a reason to store grain, and Mesopotamian workers were often paid in beer.
+xi-domestication-of-the-horse | Horses sped up travel, trade, farming and war across Eurasia for more than 4,000 years.
+xi-egyptian-hieroglyphs | The script recorded about 3,500 years of Egyptian life, faith and government.
+xe-narmer-palette | It created one of the first large states, ruled by pharaohs for nearly 3,000 years.
+xp-khufu | He ordered the Great Pyramid, the tallest human-made structure on Earth for more than 3,800 years.
+xe-epic-of-gilgamesh | One of the oldest long stories we can still read, it asks how to live knowing that we will die.
+xp-hammurabi | He united much of Mesopotamia, and his laws show how an ancient state judged debt, trade and family life.
+xl-valley-of-the-kings | Its painted tombs are our richest record of how New Kingdom Egypt pictured death and the afterlife.
+xp-hatshepsut | She showed that a woman could rule Egypt as a full pharaoh, and her reign was peaceful and wealthy.
+xp-akhenaten | His worship of a single sun god was one of the boldest religious experiments of the ancient world.
+xp-nefertiti | Her painted bust is among the best-known works of Egyptian art and shaped modern ideas of ancient beauty.
+xp-tutankhamun | His nearly untouched tomb gave the world its clearest look at the riches buried with a pharaoh.
+xp-ramesses-ii | His 66-year reign, vast monuments and peace with the Hittites marked the height of Egypt's empire.
+xe-troy | Real or legendary, it inspired the Iliad and the Odyssey, the roots of Greek and European literature.
+xp-homer | The epics linked to this name taught the Greeks their gods and heroes, and writers still borrow from them.
+xe-founding-of-rome | The legend gave Romans a shared origin, and they counted their years from this date.
+xp-aesop | His short animal tales are still used to teach children about pride, greed and patience.
+xp-cyrus-the-great | He built the largest empire the world had yet seen and won loyalty by respecting local customs.
+xl-pompeii | Its sudden burial preserved streets, shops and homes, giving a rare view of ordinary Roman life.
+xp-laozi | The book linked to him, the Tao Te Ching, founded Taoist thought and shaped Chinese art and medicine.
+xp-pythagoras | His followers taught that numbers explain nature, an idea that still drives science.
+xp-the-buddha | His teaching on suffering and how to end it became Buddhism, followed today by hundreds of millions.
+xp-darius-the-great | He organised Persia into provinces with roads, coins and post, a model later empires copied.
+xp-sun-tzu | The Art of War, linked to his name, is still read by soldiers, politicians and business leaders.
+xp-leonidas-i | His last stand at Thermopylae became a lasting symbol of courage against impossible odds.
+xe-athenian-democracy | It let ordinary male citizens vote on laws directly, an early root of modern democracy.
+xp-herodotus | He gathered and compared accounts of the past, which earned him the title Father of History.
+xe-battle-of-thermopylae | The Greek stand delayed Persia and became a rallying story for the defence of Greece.
+xp-hippocrates | He and his followers looked for natural causes of illness instead of blaming the gods.
+xl-acropolis-of-athens | Its temples set a standard for Western architecture that public buildings still echo.
+xe-peloponnesian-war | It broke the power of Athens and left Greece weak enough for Macedon to conquer.
+xp-plato | He founded the Academy and wrote dialogues that still frame debates on justice, truth and government.
+xe-death-of-alexander-the-great | His generals split the empire into kingdoms that spread Greek language and ideas across the Near East.
+xl-lighthouse-of-alexandria | One of the Seven Wonders, it became the model for lighthouses around the Mediterranean.
+xp-hannibal | His tactics against Rome are still studied in military schools.
+xe-qin-dynasty | It created the first Chinese empire, with one script, one coinage and one set of measures.
+xl-great-wall-of-china | Built and rebuilt over many centuries, it shows how much China's rulers invested in guarding the northern frontier.
+xe-hannibal-s-crossing-of-the-alps | It brought war into Italy itself and pushed Rome to rebuild its army and strategy.
+xl-terracotta-army | Thousands of individual clay soldiers show the power and organisation of China's first empire.
+xe-rosetta-stone | The same text in three scripts later gave scholars the key to reading Egyptian hieroglyphs.
+xe-third-punic-war | It ended Rome's greatest rival and left Rome in control of the western Mediterranean.
+xe-silk-road | The routes carried silk, paper, religions and diseases between China and the Mediterranean.
+xp-cicero | His speeches and letters shaped Latin style and later ideas about law and republics.
+xp-spartacus | His revolt terrified Rome and later made him a symbol for people fighting oppression.
+xp-mark-antony | His defeat with Cleopatra ended the last civil war of the Roman Republic.
+xp-augustus | He became the first Roman emperor and began about 200 years of relative peace.
+xe-crossing-the-rubicon | The step started a civil war that brought down the Roman Republic.
+xp-jesus | His life and teaching are the foundation of Christianity, the world's largest religion.
+xp-paul-the-apostle | His journeys and letters carried Christianity beyond its Jewish beginnings to the wider Roman world.
+xp-boudica | Her revolt nearly drove Rome from Britain and made her a lasting symbol of resistance.
+xe-crucifixion-of-jesus | Christians see it as the central event of their faith, remembered each year at Easter.
+xp-nero | His reign ended the first imperial family and led to a year of civil war.
+xp-cai-lun | The papermaking he improved spread across the world and made books and records affordable.
+xe-great-fire-of-rome | It led to new building rules and to the first known Roman persecution of Christians.
+xe-siege-of-jerusalem-70-ce | It moved Jewish worship from the Temple to synagogues and study, and is still mourned each year.
+xp-hadrian | He stopped Rome's expansion and fixed its borders, including the wall across Britain.
+xp-marcus-aurelius | His private notes, the Meditations, remain one of the most widely read guides to Stoic thought.
+xe-hadrian-s-wall | It marked the northern edge of the Roman world and still shapes the landscape of northern England.
+xl-pantheon-rome | Its vast unreinforced concrete dome has inspired architects for almost 1,900 years.
+xp-constantine-the-great | He backed Christianity and founded Constantinople, two choices that reshaped Europe.
+xe-edict-of-milan | It made Christianity legal across the Roman Empire and opened the way for its rapid growth.
+xe-first-council-of-nicaea | Its bishops agreed a statement of belief that most Christian churches still use.
+xe-history-of-constantinople | The city became the heart of the eastern empire and a bridge between Europe and Asia for 1,000 years.
+xp-augustine-of-hippo | His Confessions and other works shaped Christian thought in the West for centuries.
+xp-attila | His raids pushed a weakened Western Roman Empire closer to collapse.
+xl-venice | The lagoon city grew into a trading power that linked Europe with the eastern Mediterranean.
+xp-justinian-i | His law code became the base of legal systems across much of Europe.
+xe-plague-of-justinian | The first recorded plague pandemic killed millions and weakened the Byzantine Empire.
+xp-muhammad | His teaching founded Islam, now followed by almost two billion people.
+xl-chichen-itza | Its pyramid shows how closely Maya builders tied architecture to the movements of the sun.
+xp-wu-zetian | She is the only woman to have ruled China as emperor in her own name.
+xl-dome-of-the-rock | One of the oldest surviving Islamic monuments, it stands on a site holy to Jews, Christians and Muslims.
+xe-battle-of-tours | It halted a major raid into France and strengthened the family of Charlemagne.
+xe-round-city-of-baghdad | The planned city became a world centre of trade, science and translation.
+xe-lindisfarne | It shocked Christian Europe and is often used to mark the start of the Viking Age.
+xe-coronation-of-charlemagne | It revived the title of emperor in western Europe and tied kings and popes together for centuries.
+xp-alfred-the-great | He held off the Vikings and promoted learning in English, laying the ground for a united England.
+xe-diamond-sutra | It is the oldest printed book that carries a date, made centuries before printing reached Europe.
+xp-leif-erikson | He led one of the first known European voyages to North America, about 500 years before Columbus.
+xp-william-the-conqueror | His conquest gave England new rulers, castles, laws and thousands of French words.
+xi-movable-type | Bi Sheng's reusable characters were the first step toward the printing methods that later spread knowledge worldwide.
+xe-east-west-schism | It split Christianity into the Catholic and Orthodox churches, a division that remains today.
+xe-bayeux-tapestry | It is both a work of art and a detailed picture record of the Norman Conquest.
+xl-tower-of-london | As fortress, palace and prison, it has stood at the centre of English power for over 900 years.
+xe-domesday-book | This survey of land and wealth gives an unmatched picture of life in medieval England.
+xe-siege-of-jerusalem-1099 | It began two centuries of crusading wars and lasting mistrust between faiths.
+xp-saladin | He united Egypt and Syria and retook Jerusalem, and won respect even from his enemies.
+xp-fibonacci | His book helped bring Hindu-Arabic numerals into everyday use in Europe.
+xl-leaning-tower-of-pisa | Its tilt made it famous, and saving it taught engineers a great deal about soft ground.
+xp-francis-of-assisi | His life of poverty and care for nature inspired a religious order active around the world.
+xp-rumi | His poems on love and faith are still read and sung in many languages.
+xp-kublai-khan | He completed the conquest of China and founded the Yuan dynasty, linking China closely with the Mongol world.
+xi-rocket | Chinese fire arrows began a line of technology that eventually reached the Moon.
+xl-moai | The giant statues show how much a small island society could organise and achieve.
+xe-siege-of-baghdad-1258 | It ended the city's role as the political heart of the Islamic world.
+xp-dante-alighieri | By writing his masterpiece in everyday Tuscan, he helped shape the Italian language.
+xp-giotto | His lifelike figures broke with stiff medieval styles and pointed toward the Renaissance.
+xe-maori-people | It completed the human settlement of the world's last large habitable land.
+xl-florence-cathedral | Brunelleschi's dome solved a problem that had beaten builders for decades and became a symbol of the Renaissance.
+xe-tenochtitlan | It grew into the Aztec capital and is now Mexico City.
+xi-cannon | Gunpowder artillery made castle walls vulnerable and changed how wars were fought.
+xe-hundred-years-war | The long struggle helped shape separate national identities in England and France.
+xp-geoffrey-chaucer | The Canterbury Tales helped show that English could be a language of great literature.
+xp-zheng-he | His fleets showed China's reach across the Indian Ocean decades before European ships arrived.
+xp-prince-henry-the-navigator | The voyages he sponsored opened the way for Portugal's sea empire and the Atlantic slave trade.
+xp-johannes-gutenberg | His printing press made books far cheaper and sped the spread of new ideas across Europe.
+xe-battle-of-agincourt | The English victory showed the power of the longbow and entered legend through Shakespeare.
+xp-sandro-botticelli | His graceful scenes brought classical myth back into European painting.
+xi-history-of-coffee | The drink created coffeehouses, where news, trade and politics were debated across three continents.
+xp-isabella-i-of-castile | She helped unite Spain, funded Columbus and also ordered the expulsion of Spain's Jews.
+xp-moctezuma-ii | His meeting with Cortés was the turning point that led to the fall of the Aztec Empire.
+xp-niccolo-machiavelli | The Prince described how power really works, and his name still stands for ruthless politics.
+xp-vasco-da-gama | His sea route to India linked Europe directly to Asian trade and began an age of colonial empires.
+xp-raphael | His balanced, calm compositions set a standard that art schools taught for centuries.
+xp-martin-luther | His challenge to the Church began the Protestant Reformation and divided western Christianity.
+xp-hernan-cortes | His conquest of the Aztecs opened Mexico to Spanish rule, at a terrible cost to its people.
+xp-henry-viii | His break with the pope made the English monarch head of the Church of England.
+xe-fall-of-granada | It ended nearly 800 years of Muslim rule in Spain, months before Columbus sailed.
+xp-suleiman-the-magnificent | Under him the Ottoman Empire reached the height of its power, law and art.
+xe-treaty-of-tordesillas | Spain and Portugal divided the newly reached world, which is one reason Brazilians speak Portuguese.
+xe-mona-lisa | Its soft shading and lifelike gaze influenced portraits ever since and made it the world's most famous painting.
+xl-st-peter-s-basilica | The huge church became the symbol of the Catholic world, and paying for it helped spark the Reformation.
+xe-sistine-chapel-ceiling | Its powerful figures changed how artists painted the human body.
+xe-fall-of-tenochtitlan | It brought down a great empire and began three centuries of Spanish rule in Mexico.
+xe-battle-of-cajamarca | It opened the way for Spain to seize the Inca Empire and its silver and gold.
+xp-elizabeth-i | Her long reign brought stability, the defeat of the Armada and a golden age of English theatre.
+xp-mary-queen-of-scots | Her claim to the English throne threatened Elizabeth, yet her son later ruled both kingdoms.
+xp-tokugawa-ieyasu | He founded the shogunate that gave Japan more than 250 years of peace.
+xp-miguel-de-cervantes | Don Quixote is often called the first modern novel.
+xl-saint-basil-s-cathedral | Its bright domes became the best-known image of Russia.
+xi-pencil | A cheap tool that could be erased changed how people drew, planned and learned to write.
+xe-gregorian-calendar | Its more accurate leap years fixed the drift of the seasons, and most of the world now uses it.
+xe-spanish-armada | It kept England independent of Spain and boosted its confidence at sea.
+xp-pocahontas | Her short life became a symbol of early contact between Native Americans and English settlers.
+xp-rene-descartes | He joined algebra with geometry and made doubt a starting point for philosophy.
+xe-east-india-company | This trading company went on to rule much of India and shape the British Empire.
+xp-rembrandt | His light, shadow and honest portraits changed how painters showed human feeling.
+xe-jamestown-virginia | It was the first lasting English settlement in North America, and slavery took root there within years.
+xe-king-james-version | Its phrases still colour everyday English more than 400 years later.
+xe-mayflower | The colony became central to how the United States tells its own beginnings.
+xp-johannes-vermeer | His quiet rooms and careful light made everyday moments worthy of great art.
+xe-galileo-affair | It became the best-known clash between scientific evidence and religious authority.
+xp-louis-xiv | His 72-year reign made France the model of royal power, copied by courts across Europe.
+xi-barometer | It proved that air has weight and made weather forecasting possible.
+xl-palace-of-versailles | Its scale showed royal power, and its cost helped feed the anger behind the French Revolution.
+xe-great-fire-of-london | The city was rebuilt in brick and stone, and modern fire insurance soon followed.
+xi-calculus | It gave science a way to describe change and motion, from planets to populations.
+xp-johann-sebastian-bach | His music brought the Baroque style to its peak and still trains musicians today.
+xe-philosophi-naturalis-principia-mathematica | Newton's laws explained motion on Earth and in the heavens with the same rules.
+xe-salem-witch-trials | They remain a warning about fear, rumour and unfair trials.
+xp-voltaire | His sharp writing for free speech and tolerance helped shape the Enlightenment.
+xp-benjamin-franklin | As scientist, printer and diplomat, he helped win French support for American independence.
+xp-adam-smith | His ideas on markets and trade became a foundation of modern economics.
+xp-immanuel-kant | His work on knowledge and duty changed the direction of modern philosophy.
+xp-james-cook | His voyages mapped much of the Pacific and opened it to European colonisation.
+xp-catherine-the-great | She expanded Russia and made it a leading European power.
+xp-george-washington | By leading the war for independence and then giving up power, he set lasting rules for the presidency.
+xp-toussaint-louverture | He led the only slave revolt that created a free nation, Haiti.
+xp-thomas-jefferson | He wrote that all men are created equal while enslaving hundreds, a contradiction Americans still debate.
+xe-1755-lisbon-earthquake | The disaster made thinkers question old beliefs and helped begin the study of earthquakes.
+xp-mary-wollstonecraft | Her case for equal education helped found modern feminism.
+xe-boston-tea-party | The protest pushed Britain and its American colonies toward war.
+xp-jane-austen | Her witty novels about ordinary lives changed what fiction could be about.
+xp-simon-bolivar | He led the independence of six modern South American countries.
+xe-constitution-of-the-united-states | It created a system of shared powers that is still in force and widely copied.
+xe-first-fleet | It began British colonisation, with lasting harm to Aboriginal peoples.
+xi-guillotine | Meant as a fairer and quicker form of execution, it became the symbol of the Terror.
+xl-louvre | A royal palace became a public museum, opening great art to ordinary people.
+xp-mary-shelley | Frankenstein helped found science fiction and still frames debates about science going too far.
+xl-white-house | It has been the home and workplace of every US president since John Adams.
+xe-louisiana-purchase | It doubled the size of the United States and drove expansion into Native lands.
+xi-richard-trevithick | Trains cut travel times, moved heavy goods and even led to standard time.
+xp-hans-christian-andersen | His tales, such as The Little Mermaid, became part of childhood around the world.
+xe-battle-of-trafalgar | It ended the threat of invasion and gave Britain control of the seas for a century.
+xp-edgar-allan-poe | He shaped the modern horror tale and invented the detective story.
+xp-frederic-chopin | He made the piano sing in new ways and turned Polish dances into concert music.
+xp-charles-dickens | His novels made readers care about poverty and helped push social reform.
+xe-french-invasion-of-russia | The disaster destroyed his army and began his fall.
+xe-pride-and-prejudice | Its humour and sharp view of marriage and money still inspire books and films.
+xe-congress-of-vienna | It redrew the map after Napoleon and helped Europe avoid a general war for decades.
+xp-karl-marx | His ideas on class and capitalism inspired revolutions and governments around the world.
+xp-frederick-douglass | He escaped slavery and became one of the most powerful voices against it.
+xp-queen-victoria | Her 63-year reign saw Britain become the leading industrial and imperial power.
+xp-susan-b-anthony | Her decades of campaigning led to the amendment that gave American women the vote.
+xi-decipherment-of-ancient-egyptian-scripts | It let scholars read ancient Egypt's own words for the first time in about 1,400 years.
+xp-leo-tolstoy | War and Peace and his ideas on nonviolence influenced writers and leaders such as Gandhi.
+xp-jules-verne | His adventures imagined submarines and Moon trips and helped create science fiction.
+xe-the-great-wave-off-kanagawa | It became Japan's best-known image and influenced Van Gogh, Monet and others.
+xp-alfred-nobel | The fortune he made from explosives still funds the Nobel Prizes.
+xp-mark-twain | He brought everyday American speech into literature.
+xp-claude-monet | His fleeting effects of light gave Impressionism its name and direction.
+xe-treaty-of-waitangi | It is New Zealand's founding document, and its two versions are still debated today.
+xi-dinosaur | The new word turned scattered fossils into a lost world that still fascinates people.
+xe-great-famine-ireland | About a million people died and at least as many left, reshaping Ireland and the places they moved to.
+xp-alexander-graham-bell | His telephone made it possible to talk across great distances.
+xe-california-gold-rush | It drew hundreds of thousands of people west and devastated California's Native peoples.
+xp-antoni-gaudi | His flowing, nature-based buildings gave Barcelona its look.
+xp-sigmund-freud | His idea that hidden wishes shape behaviour changed how people talk about the mind.
+xl-big-ben | The clock tower became the symbol of London and of Britain's Parliament.
+xi-internal-combustion-engine | It led to cars, trucks and aircraft, and to a century of dependence on oil.
+xe-american-civil-war | It ended slavery in the United States and settled that states could not leave the Union.
+xp-henry-ford | His assembly line made cars affordable and changed factory work everywhere.
+xe-emancipation-proclamation | It turned the Civil War into a fight to end slavery.
+xe-battle-of-gettysburg | It stopped the Confederate advance north and is often seen as the war's turning point.
+xi-pasteurization | Gentle heating made milk and other drinks far safer.
+xe-alice-s-adventures-in-wonderland | Its playful nonsense freed children's books from always teaching a lesson.
+xi-mendelian-inheritance | Mendel's pea experiments became the foundation of genetics.
+xp-sun-yat-sen | He helped end more than 2,000 years of imperial rule in China.
+xp-vladimir-lenin | He led the revolution that created the Soviet Union, the first communist state.
+xp-orville-wright | With his brother Wilbur he solved the problem of controlled flight.
+xe-unification-of-germany | It created a new great power and upset the balance of Europe.
+xp-winston-churchill | His leadership and speeches helped keep Britain fighting in 1940.
+xp-ernest-shackleton | His rescue of his whole stranded crew became a classic lesson in leadership.
+xe-swan-lake | It became one of the most performed ballets in the world.
+xp-joseph-stalin | He made the Soviet Union a superpower through terror, famine and forced industry that killed millions.
+xp-helen-keller | She changed ideas about what people with disabilities could achieve.
+xp-mustafa-kemal-ataturk | He founded modern Turkey and gave it a secular state and a new alphabet.
+xp-pablo-picasso | He helped invent Cubism and changed what a painting could look like.
+xp-alexander-fleming | His chance discovery of penicillin opened the age of antibiotics.
+xp-franklin-d-roosevelt | He led the United States through the Depression and most of the Second World War.
+xl-sagrada-familia | Built over more than 140 years, it shows Gaudí's blend of faith, nature and engineering.
+xp-franz-kafka | His stories of helpless people facing strange systems gave us the word Kafkaesque.
+xp-coco-chanel | She replaced stiff clothing with simple, comfortable styles for women.
+xl-brooklyn-bridge | It proved steel cables could span great distances and joined two cities into one New York.
+xp-niels-bohr | His model of the atom helped launch quantum physics.
+xi-home-insurance-building | Steel frames let cities grow upward instead of outward.
+xi-coca-cola | It grew from a pharmacy drink into one of the best-known brands on Earth.
+xi-kodak | It put photography in the hands of ordinary people.
+xp-charlie-chaplin | His silent films were understood everywhere and made cinema a worldwide art.
+xe-the-starry-night | Its swirling sky shows how painting can express feeling rather than copy a view.
+xp-mao-zedong | He founded communist China, and his policies caused one of history's deadliest famines.
+xe-the-scream | It became a lasting image of modern anxiety.
+xe-1896-summer-olympics | It revived an ancient festival as the world's largest sporting event.
+xi-radioactivity | It revealed energy inside the atom and led to nuclear medicine, power and weapons.
+xp-amelia-earhart | Her record flights proved that women belonged in the cockpit.
+xi-electron | It showed that atoms have parts and led to modern electronics.
+xp-walt-disney | He turned cartoons into feature films and created a new kind of theme park.
+xp-louis-armstrong | His solos made improvisation the heart of jazz.
+xi-air-conditioning | It changed where people live and work, and helped hot cities grow.
+xp-george-orwell | His warnings about propaganda and surveillance still shape how we talk about power.
+xp-salvador-dali | His dream images made Surrealism famous far beyond the art world.
+xp-j-robert-oppenheimer | He led the making of the atomic bomb and later warned of its dangers.
+xi-special-relativity | It showed that time and space depend on motion and gave us E = mc².
+xp-mother-teresa | Her work with the poor of Kolkata made her a worldwide symbol of charity.
+xe-1911-revolution | It ended China's last dynasty and created a republic.
+xe-amundsen-s-south-pole-expedition | Careful planning and Inuit skills won the race to the last great goal of exploration.
+xp-rosa-parks | Her refusal to give up a bus seat helped spark the American civil rights movement.
+xi-assembly-line | It cut the time to build a car from about 12 hours to about 90 minutes.
+xe-assassination-of-archduke-franz-ferdinand | It set off the chain of alliances that led to the First World War.
+xi-general-relativity | It explained gravity as curved space and time, and GPS depends on it today.
+xi-tank | It helped break the deadlock of trench warfare and changed armies for good.
+xe-battle-of-the-somme | More than a million casualties made it a symbol of the waste of the First World War.
+xp-indira-gandhi | She led India for about 15 years as its first and so far only woman prime minister.
+xe-russian-revolution | It ended the rule of the tsars and led to the first communist state.
+xp-katherine-johnson | Her calculations helped send Americans into orbit and to the Moon.
+xe-spanish-flu | It infected about a third of the world and taught lessons still used in public health.
+xe-treaty-of-versailles | It ended the war with Germany but left anger that later extremists used.
+xe-nineteenth-amendment-to-the-united-states-consti | It gave millions of women the vote, although many Black women were still kept from it.
+xe-kv62 | It set off a worldwide fascination with ancient Egypt.
+xp-malcolm-x | His call for Black pride and self-defence broadened the struggle for civil rights.
+xp-fidel-castro | His revolution put a communist state 150 km from the United States for the rest of the Cold War.
+xp-martin-luther-king-jr | His nonviolent campaigns helped end legal segregation in the United States.
+xp-anne-frank | Her diary gives one young voice to the millions murdered in the Holocaust.
+xe-wall-street-crash-of-1929 | It helped trigger the Great Depression, which put millions out of work.
+xi-hubble-s-law | It led to the idea that the universe began in a Big Bang.
+xp-neil-armstrong | He was the first person to walk on another world.
+xe-salt-march | It showed how peaceful protest could shake an empire.
+xl-christ-the-redeemer-statue | It became the symbol of Rio de Janeiro and of Brazil.
+xl-empire-state-building | Built in just over a year, it was the world's tallest building for about four decades.
+xl-sydney-harbour-bridge | It joined the two halves of Sydney and became one of Australia's best-known sights.
+xp-yuri-gagarin | His flight proved that people could travel in space and return safely.
+xp-jane-goodall | Her years with wild chimpanzees changed how we see animals and ourselves.
+xp-elvis-presley | He brought rock and roll to a mass audience and changed popular culture.
+xl-golden-gate-bridge | It held the record for the longest span for 27 years and became the symbol of San Francisco.
+xi-nuclear-fission | It led within seven years to the atomic bomb, and later to nuclear power.
+xe-invasion-of-poland | It started the Second World War in Europe.
+xp-john-lennon | With the Beatles he changed how pop music was written and recorded.
+xp-pele | He won three World Cups and made football a truly global game.
+xp-bruce-lee | He brought martial arts films to the world and broke stereotypes of Asian actors.
+xe-battle-of-britain | It was Germany's first major defeat and kept Britain in the war.
+xp-hayao-miyazaki | His films showed the world that animation can be serious art.
+xe-attack-on-pearl-harbor | It brought the United States into the Second World War.
+xe-the-holocaust | The murder of six million Jews led to new laws against genocide and a duty to remember.
+xp-muhammad-ali | He used his fame as a boxer to speak against racism and war.
+xp-stephen-hawking | He linked black holes with quantum physics and brought cosmology to millions of readers.
+xe-battle-of-stalingrad | It turned the tide of the war in eastern Europe against Germany.
+xe-normandy-landings | They opened a western front that helped free Europe from Nazi rule.
+xp-bob-marley | He carried reggae and its message of freedom around the world.
+xe-atomic-bombings-of-hiroshima-and-nagasaki | It showed that a single bomb could destroy a city and began the nuclear age.
+xe-united-nations | It gave countries a permanent place to settle disputes and work together.
+xe-nuremberg-trials | They established that leaders can be tried for crimes against humanity.
+xe-universal-declaration-of-human-rights | It set out for the first time the basic rights that belong to everyone.
+xe-assassination-of-mahatma-gandhi | His death shocked the world and strengthened his place as a symbol of peace.
+xe-proclamation-of-the-people-s-republic-of-china | It brought about a fifth of the world's people under communist rule.
+xe-1953-british-mount-everest-expedition | It showed that the highest point on Earth was within human reach.
+xp-tim-berners-lee | He gave the World Wide Web away for free, so anyone could build on it.
+xp-steve-jobs | He helped make computers and phones simple enough for everyday use.
+xp-bill-gates | Microsoft's software put personal computers in homes and offices worldwide.
+xe-montgomery-bus-boycott | It showed that organised, peaceful protest could defeat segregation.
+xi-artificial-cardiac-pacemaker | It keeps millions of hearts beating at a steady rate.
+xe-vostok-1 | It began human spaceflight and sped up the race to the Moon.
+xe-berlin-wall | It divided families and a city for 28 years and came to stand for the Cold War.
+xe-cuban-missile-crisis | It brought the world close to nuclear war and led to a direct line between leaders.
+xe-march-on-washington-for-jobs-and-freedom | Its huge peaceful crowd helped win the Civil Rights Act the next year.
+xe-assassination-of-john-f-kennedy | It shocked a watching world and changed the course of American politics.
+xi-computer-mouse | It made pointing and clicking the normal way to use a computer.
+xe-civil-rights-act-of-1964 | It outlawed discrimination by race, religion and sex in American public life and work.
+xi-cosmic-microwave-background | The faint glow it found is the oldest light in the universe.
+xe-cultural-revolution | A decade of political violence closed schools and damaged millions of lives in China.
+xi-heart-transplantation | It opened the way for organ transplants that now save thousands of lives each year.
+xe-assassination-of-martin-luther-king-jr | It set off grief and unrest, and new laws for fair housing passed within days.
+xe-woodstock | It became the symbol of 1960s youth culture and peace protest.
+xi-email | It became the everyday way for the world to write to each other.
+xi-intel-4004 | It put a whole computer on one chip and made modern electronics possible.
+xi-mobile-phone | It freed calls from wires, and most people on Earth now carry one.
+xi-lucy-australopithecus | She showed that our ancestors walked upright long before they had large brains.
+xe-star-wars-film | It changed how films are made, marketed and imagined.
+xe-iranian-revolution | It replaced a monarchy with an Islamic republic and reshaped the Middle East.
+xe-smallpox | It is the only human disease ever wiped out, and proof of what vaccines can do.
+xe-chernobyl-disaster | It exposed the risks of nuclear power and the secrecy of the Soviet system.
+xe-1989-tiananmen-square-protests-and-massacre | Their violent end closed the door on political reform in China.
+xi-hubble-space-telescope | Its sharp images helped measure the age of the universe.
+xe-internal-resistance-to-apartheid | It opened the talks that ended apartheid in South Africa.
+xe-dissolution-of-the-soviet-union | It ended the Cold War and created 15 independent countries.
+xe-rwandan-genocide | The world's failure to act led to new efforts to prevent mass killing.
+xi-dolly-sheep | She proved that an adult cell could be used to make a whole new animal.
+xp-malala-yousafzai | She survived being shot for going to school and became a voice for every girl's education.
+xe-harry-potter-and-the-philosopher-s-stone | It drew a generation of children to reading.
+xi-google-search | It made finding almost any information a matter of seconds.
+xi-wikipedia | Volunteers built the largest encyclopedia ever, free for anyone to use.
+xe-september-11-attacks | They led to wars in Afghanistan and Iraq and changed security around the world.
+xi-bitcoin | It showed that digital money could work without a bank.
+xl-burj-khalifa | It has been the world's tallest building since it opened.
+xi-mrna-vaccine | A new kind of vaccine was made in under a year and won its pioneers a Nobel Prize.
+xe-covid-19-pandemic | It closed schools and borders worldwide and killed millions of people.
+xi-james-webb-space-telescope | It can see some of the first galaxies that formed after the Big Bang.

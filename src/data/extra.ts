@@ -1,4 +1,5 @@
 import type { Category, HistoricalItem, Region } from '../types';
+import tierText from './tiers.txt?raw';
 
 /**
  * The larger collection, kept as plain text so 1,700 cards cost little to load.
@@ -9,9 +10,30 @@ import type { Category, HistoricalItem, Region } from '../types';
  */
 const files = import.meta.glob('./extra/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
+const whyFiles = import.meta.glob('./why/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const linesOf = (text: string): string[] =>
+  text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
+
+/** Why each card matters, from why/*.txt: one "card id | sentence" per line. */
+const WHY = new Map(
+  Object.values(whyFiles)
+    .flatMap(linesOf)
+    .map((l) => {
+      const at = l.indexOf('|');
+      return [l.slice(0, at).trim(), l.slice(at + 1).trim()] as const;
+    })
+);
+
+/** How well known each card is, from tiers.txt: one "tier card-id" per line. */
+const TIER = new Map(linesOf(tierText).map((l) => [l.slice(2), Number(l[0]) as 1 | 2]));
+
 const KIND: Record<string, Category> = { I: 'Invention', E: 'Event', P: 'Person', L: 'Place' };
 const VERB: Record<Category, string> = { Invention: 'Invented', Event: 'Happened', Person: 'Born', Place: 'Built', Era: 'Began' };
-const REGIONS = new Set<Region>(['Americas', 'Europe', 'MENA', 'Africa', 'South Asia', 'East Asia', 'Global']);
+const REGIONS = new Set<Region>(['Americas', 'Europe', 'MENA', 'Africa', 'South Asia', 'East Asia', 'Oceania', 'Global']);
 
 /** A date label that starts with words ("from 1506", "first climbed 1865") says what the year marks. */
 const LABEL_VERB: [RegExp, string][] = [
@@ -51,8 +73,9 @@ function parse(text: string): HistoricalItem[] {
     if (!category || !REGIONS.has(region as Region)) continue;
     const y = Number(year);
     const e = end === '' ? undefined : Number(end);
+    const id = idFor(kind, slug);
     out.push({
-      id: idFor(kind, slug),
+      id,
       title,
       category,
       region: region as Region,
@@ -65,9 +88,9 @@ function parse(text: string): HistoricalItem[] {
       ...(who ? { who } : {}),
       clue,
       hook,
-      whyItMattered: '',
+      whyItMattered: WHY.get(id) ?? '',
       wikiSlug: slug,
-      tier: 3,
+      tier: TIER.get(id) ?? 3,
     });
   }
   return out;
