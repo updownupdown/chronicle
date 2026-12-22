@@ -1,6 +1,6 @@
 // Network first for pages and metadata, so new versions appear right away;
 // cache first for hashed assets and pictures, with a cap on cached full-size pictures.
-const CACHE_NAME = 'chronicle-v18';
+const CACHE_NAME = 'chronicle-v19';
 const ART_CACHE = 'chronicle-art-v2';
 const MAX_ART_ENTRIES = 400;
 /** Small copies of pictures: kept as they are seen, or all at once from Settings (lib/offline.ts). Never trimmed. */
@@ -13,7 +13,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './world.json']);
+      await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './world.json', './map-terrain.webp']);
       // The page that installs this loaded its own code before this could store it, so fetch the lot now.
       const files = await fetch('./offline.json', { cache: 'no-store' }).then((r) => r.json());
       await Promise.all(files.map((f) => cache.add(f)));
@@ -104,7 +104,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const immutable = url.pathname.includes('/assets/') || url.pathname.endsWith('world.json');
+  const immutable = url.pathname.includes('/assets/') || /\/(world\.json|map-terrain\.webp)$/.test(url.pathname);
   if (immutable) {
     event.respondWith(
       caches.match(request, { ignoreVary: true }).then((cached) => cached || fetch(request).then((res) => put(CACHE_NAME, request, res)))

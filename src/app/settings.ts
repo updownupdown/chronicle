@@ -167,7 +167,7 @@ export function openSettings(onDataChanged: () => void) {
       'div',
       { class: 'about' },
       el('div', { class: 'about-logo', html: logoSvg(40) }),
-      el('p', { class: 'muted', text: 'Chronicle: learn history by placing it in time. Articles and many pictures come from Wikipedia and Wikimedia Commons under their Creative Commons licences; each picture is credited where it appears. Maps use Natural Earth public-domain data.' })
+      el('p', { class: 'muted', text: 'Chronicle: learn history by placing it in time. Articles and many pictures come from Wikipedia and Wikimedia Commons under their Creative Commons licences; each picture is credited where it appears. Maps use public-domain data from Natural Earth and NASA.' })
     )
   );
 }

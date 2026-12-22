@@ -1,6 +1,6 @@
 import { escapeHtml } from '../lib/dom';
 import { icon } from './icons';
-import { buildPaths, loadWorld, type WorldData } from './map';
+import { baseLayers, isFar, loadWorld, trimLayers, type WorldData } from './map';
 
 /** Great-circle distance in kilometres. */
 export function distanceKm(a: [number, number], b: [number, number]): number {
@@ -78,18 +78,17 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
 
   function mount(world: WorldData) {
     const S = world.scale;
-    const p = buildPaths(world);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     const worldW = 360 * S;
-    // Repeat land/borders at -360 and +360 so antimeridian pans and fits render seamlessly.
-    const layer = `<path class="map-land" d="${p.land}"/><path class="map-lake" d="${p.lakes}"/><path class="map-border" d="${p.borders}"/>`;
-    svg.innerHTML = `<g>${layer}</g><g transform="translate(${-worldW} 0)">${layer}</g><g transform="translate(${worldW} 0)">${layer}</g><g class="map-labels"></g>`;
+    // No names here: they would give the answer away.
+    svg.innerHTML = `${baseLayers(world)}<g class="map-labels"></g>`;
     wrap.innerHTML = '';
     wrap.append(svg, controls);
     if (opts.centrePin) wrap.append(centre);
     const labels = svg.querySelector('.map-labels') as SVGGElement;
+    const trim = trimLayers(svg, worldW);
     let vw = 250 * S;
     let touched = false;
     let cx = 15 * S;
@@ -132,6 +131,8 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       const vh = (vw * h) / w;
       svg.setAttribute('viewBox', `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`);
       const u = vw / w;
+      svg.classList.toggle('is-far', isFar(u / S));
+      trim(cx, vw);
       const parts: string[] = [];
       if (ring && !truth) {
         // A circle on the ground is an ellipse on this map, wider away from the equator.
@@ -170,7 +171,9 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
         const leftBound = cx - vw / 2 + pad + estHalfW;
         const rightBound = cx + vw / 2 - pad - estHalfW;
         const lx = leftBound <= rightBound ? Math.max(leftBound, Math.min(rightBound, tx)) : cx;
-        const ly = ty + 22 * u < cy + vh / 2 - 8 * u ? ty + 22 * u : ty - 28 * u;
+        // Under the pin, unless that is off the map or where the guess is.
+        const below = ty + 22 * u < cy + vh / 2 - 8 * u && !(guess && gy > ty && gy - ty < 60 * u && Math.abs(gx - lx) < estHalfW + 12 * u);
+        const ly = below ? ty + 22 * u : ty - 28 * u;
         parts.push(`<text class="map-pin-label" x="${lx}" y="${ly}" text-anchor="middle" style="font-size:${16 * u}px;stroke-width:${5 * u}px">${escapeHtml(truth.label)}</text>`);
       }
       labels.innerHTML = parts.join('');
@@ -178,6 +181,8 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
 
     const fit = (pts: Array<[number, number]>) => {
       cancelGlide();
+      // The map changes height when the answer shows; that must not zoom it back out.
+      touched = true;
       const mapped = pts.length === 2 ? nearestPair(pts[0], pts[1]) : pts.map(xy);
       const xs = mapped.map((q) => q[0]);
       const ys = mapped.map((q) => q[1]);
@@ -224,6 +229,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       cancelGlide();
       touched = true;
       wrap.setPointerCapture(e.pointerId);
+      wrap.classList.add('is-dragging');
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         downAt = { x: e.clientX, y: e.clientY };
@@ -294,6 +300,7 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
         }
       }
       if (pointers.size === 0) {
+        wrap.classList.remove('is-dragging');
         last = null;
         downAt = null;
       } else last = [...pointers.values()][0];
@@ -373,13 +380,12 @@ export async function worldMarks(list: MapMark[]): Promise<HTMLElement | null> {
   const world = await loadWorld();
   if (!world) return null;
   const S = world.scale;
-  const p = buildPaths(world);
   const node = document.createElement('div');
   node.className = 'map end-map';
   const dots = [...list]
     .sort((a, b) => (a.tone === 'good' ? 0 : 1) - (b.tone === 'good' ? 0 : 1))
     .map((m) => `<circle class="pick-mark is-${m.tone ?? 'plain'}" cx="${m.at[1] * S}" cy="${-m.at[0] * S}" r="${(m.tone === 'good' ? 4 : 5) * S}" stroke-width="${1.4 * S}"/>`)
     .join('');
-  node.innerHTML = `<svg viewBox="${-170 * S} ${-80 * S} ${355 * S} ${140 * S}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Where the places in this round are"><path class="map-land" d="${p.land}"/><path class="map-lake" d="${p.lakes}"/>${dots}</svg>`;
+  node.innerHTML = `<svg class="is-far" viewBox="${-170 * S} ${-80 * S} ${355 * S} ${140 * S}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Where the places in this round are">${baseLayers(world, { copies: false, borders: false })}${dots}</svg>`;
   return node;
 }
