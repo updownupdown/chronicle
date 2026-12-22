@@ -61,11 +61,14 @@ function promptFor(item: HistoricalItem): string {
 
 const placeOf = (item: HistoricalItem) => ASK[item.id]?.label ?? item.place ?? item.title;
 
+/** Places too wide for one pin to be fair: whole continents, and events spread over two countries. */
+const TOO_WIDE = /\borbit\b|\bMoon\b|worldwide|\bL2\b|many places|International|^(Europe|Western Europe|Central Europe|(West|Central|Southern|East|North) Africa|Beringia|Fertile Crescent|Middle East|Hellenistic world|Roman Empire|Eastern Mediterranean|The Mediterranean world|Southeast Asia|United States|Great Lakes|North Atlantic Ocean)$|\b(and|to) (the )?[A-Z]/i;
+
 /** Cards with one real spot on the map: not "worldwide", not in orbit, and not named after the answer. */
-function mappable(item: HistoricalItem): boolean {
+export function mappable(item: HistoricalItem): boolean {
   if (item.region === 'Global' || !Array.isArray(item.coords) || (item.coords[0] === 0 && item.coords[1] === 0)) return false;
   if (ASK[item.id]) return true;
-  if (/\borbit\b|\bMoon\b|worldwide|\bL2\b|many places/i.test(item.place ?? '')) return false;
+  if (TOO_WIDE.test(item.place ?? '')) return false;
   return !namesItsPlace(item);
 }
 
