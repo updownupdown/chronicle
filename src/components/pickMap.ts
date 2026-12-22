@@ -12,12 +12,22 @@ export function distanceKm(a: [number, number], b: [number, number]): number {
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+export interface MapMark {
+  at: [number, number];
+  label?: string;
+  tone?: 'good' | 'near' | 'miss';
+}
+
 export interface PickMap {
   el: HTMLElement;
   guess: () => [number, number] | null;
   ready: () => boolean;
   /** Show the true place next to the guess and fit both in view. */
   reveal: (at: [number, number], label: string) => void;
+  /** Darken the map outside a circle that holds the answer, and move there. */
+  narrow: (centre: [number, number], km: number) => void;
+  /** Small dots for other places, on top of whatever is shown. */
+  mark: (marks: MapMark[]) => void;
   /** Clear the pins and show the whole world again. */
   reset: () => void;
   onPick: (cb: (at: [number, number]) => void) => void;
@@ -44,6 +54,8 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
 
   let guess: [number, number] | null = null;
   let truth: { at: [number, number]; label: string } | null = null;
+  let ring: { at: [number, number]; km: number } | null = null;
+  let marks: MapMark[] = [];
   let pickCb: ((at: [number, number]) => void) | null = null;
   let readyCb: (() => void) | null = null;
   let api: {
@@ -121,6 +133,20 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       svg.setAttribute('viewBox', `${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`);
       const u = vw / w;
       const parts: string[] = [];
+      if (ring && !truth) {
+        // A circle on the ground is an ellipse on this map, wider away from the equator.
+        const [rx0, ry0] = xy(ring.at);
+        const ry = (ring.km / 111.2) * S;
+        const rx = ry / Math.max(0.25, Math.cos((ring.at[0] * Math.PI) / 180));
+        const far = worldW * 2;
+        const hole = [-worldW, 0, worldW].map((dx) => `M${rx0 + dx - rx} ${ry0} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0z`).join('');
+        parts.push(`<path class="pick-shade" fill-rule="evenodd" d="M${-far} ${-far}H${far}V${far}H${-far}z${hole}"/><path class="pick-ring" d="${hole}" stroke-width="${2 * u}"/>`);
+      }
+      for (const m of marks) {
+        const [mx, my] = xy(m.at);
+        parts.push(`<circle class="pick-mark is-${m.tone ?? 'plain'}" cx="${mx}" cy="${my}" r="${(m.tone ? 6.5 : 4.5) * u}" stroke-width="${2 * u}"/>`);
+        if (m.label) parts.push(`<text class="map-pin-label is-small" x="${mx}" y="${my - 11 * u}" text-anchor="middle" style="font-size:${13 * u}px;stroke-width:${4 * u}px">${escapeHtml(m.label)}</text>`);
+      }
       let gx = 0;
       let gy = 0;
       let tx = 0;
@@ -309,7 +335,22 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       locked = true;
       if (api) api.fit(guess ? [guess, at] : [at]);
     },
+    narrow(at, km) {
+      ring = { at, km };
+      const lon = km / 111.2 / Math.max(0.25, Math.cos((at[0] * Math.PI) / 180));
+      const lat = km / 111.2;
+      api?.fit([
+        [Math.max(-80, at[0] - lat), at[1] - lon],
+        [Math.min(80, at[0] + lat), at[1] + lon],
+      ]);
+    },
+    mark(list) {
+      marks = list;
+      api?.draw();
+    },
     reset() {
+      ring = null;
+      marks = [];
       api?.cancelGlide();
       centre.hidden = false;
       guess = null;
@@ -325,4 +366,20 @@ export function createPickMap(opts: PickMapOptions = {}): PickMap {
       if (api) cb();
     },
   };
+}
+
+/** A still map of the whole world with a dot for each place, for the end of a game. */
+export async function worldMarks(list: MapMark[]): Promise<HTMLElement | null> {
+  const world = await loadWorld();
+  if (!world) return null;
+  const S = world.scale;
+  const p = buildPaths(world);
+  const node = document.createElement('div');
+  node.className = 'map end-map';
+  const dots = [...list]
+    .sort((a, b) => (a.tone === 'good' ? 0 : 1) - (b.tone === 'good' ? 0 : 1))
+    .map((m) => `<circle class="pick-mark is-${m.tone ?? 'plain'}" cx="${m.at[1] * S}" cy="${-m.at[0] * S}" r="${(m.tone === 'good' ? 4 : 5) * S}" stroke-width="${1.4 * S}"/>`)
+    .join('');
+  node.innerHTML = `<svg viewBox="${-170 * S} ${-80 * S} ${355 * S} ${140 * S}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Where the places in this round are"><path class="map-land" d="${p.land}"/><path class="map-lake" d="${p.lakes}"/>${dots}</svg>`;
+  return node;
 }

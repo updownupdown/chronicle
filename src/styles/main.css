@@ -3429,66 +3429,7 @@ body.in-game .stage.no-action {
   background: var(--line-strong);
 }
 
-/* ------------------------------------------------------------------ Clue ladder */
-.clue-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.clue-list[data-learn] {
-  cursor: pointer;
-}
-
-.clue-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  font-size: 16px;
-  line-height: 22px;
-}
-
-.clue-step > .icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--accent);
-}
-
-.clue-n {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  border-radius: 11px;
-  background: var(--accent);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 600;
-  margin-top: 1px;
-}
-
-.clue-art {
-  flex: 1;
-  height: 150px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.clue-art > img,
-.clue-art > svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* ------------------------------------------------------------------ Century sort */
 
 /* ==================================================================== r10 */
 /* Round 10: every game puts its question up top and its controls low, near the thumb,
@@ -4152,46 +4093,6 @@ body.in-game .stage.no-action {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* ------------------------------------------------------------------ Clue ladder */
-.clue-step {
-  position: relative;
-}
-
-.clue-pts {
-  flex: none;
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-.clue-step.is-locked {
-  color: var(--ink-3);
-  background: transparent;
-  border: 2px dashed var(--line);
-  box-shadow: none;
-}
-
-.clue-step.is-locked .clue-n {
-  background: var(--surface-2);
-  color: var(--ink-3);
-}
-
-.clue-guesses {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.clue-guesses .choice {
-  width: 100%;
-  min-height: 54px;
 }
 
 .choice-name {
@@ -4937,8 +4838,7 @@ html.slate .apart-card,
 html.slate .alive-person,
 html.slate .six-row-item,
 html.slate .six-row,
-html.slate .shelf-slot,
-html.slate .clue-step {
+html.slate .shelf-slot {
   border-radius: 12px;
   background-color: var(--surface);
   box-shadow: var(--shadow-card);
@@ -6268,49 +6168,6 @@ html.slate .learn .facts .fact {
 
 /* Years apart: hold the date line open before the answer, so the cards keep their height */
 html.slate .apart-date.is-placeholder { visibility: hidden; }
-
-/* Clue ladder: open clues are plain white rows; clues still to come are quiet lines, not boxes */
-html.slate .clue-list {
-  gap: 8px;
-}
-html.slate .clue-step {
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 17px;
-  line-height: 24px;
-}
-html.slate .clue-text {
-  flex: 1 1 auto;
-}
-html.slate .clue-n {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  margin-top: 0;
-  font-size: 14px;
-  font-weight: 500;
-}
-html.slate .clue-pts {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--ink-3);
-}
-html.slate .clue-step.is-locked {
-  background: none;
-  box-shadow: none;
-  border: 0;
-  color: var(--ink-3);
-}
-html.slate .clue-step.is-locked .clue-n {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--ink-3);
-}
 
 /* Who was alive: a clear pick before the answer; after it, green for the living, red for what you got wrong */
 html.slate .alive-person {

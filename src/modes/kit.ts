@@ -230,7 +230,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
     });
   ctx.actions.set([
     { label: o.againLabel ?? 'New game', onClick: newGame },
-    { label: again.length === 1 ? 'Try that one again' : `Try those ${again.length} again`, icon: 'refresh', primary: true, onClick: replay },
+    { label: again.length === 1 ? 'Try that one again' : `Try those ${again.length} again`, primary: true, onClick: replay },
   ]);
 }
 
