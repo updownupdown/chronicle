@@ -5,11 +5,24 @@
 
 /* ------------------------------------------------------------------ the fact under the verdict */
 html.slate .fact-card {
+  display: flex;
+  gap: 10px;
   margin: 8px 0 14px;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--soft);
   color: var(--ink);
+}
+
+html.slate .fact-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--on-soft);
+}
+
+html.slate .fact-text {
+  flex: 1;
+  min-width: 0;
 }
 
 html.slate .fact-head {

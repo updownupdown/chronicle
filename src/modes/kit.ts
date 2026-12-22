@@ -9,7 +9,7 @@ import { getGameStat, noteGame } from '../lib/gameStats';
 import type { PlayableCategory } from '../lib/deck';
 import { dropRound } from '../lib/rounds';
 import { halves } from '../lib/score';
-import { aroundThen, whyOff } from '../lib/around';
+import { whyOff } from '../lib/around';
 import { buzz } from '../lib/feedback';
 import { noteAnswer } from '../lib/memory';
 import { formatAnchorDate, formatYear } from '../lib/time';
@@ -104,16 +104,15 @@ export function answeredAll(gameId: string, cards: { item: HistoricalItem; ok: b
 }
 
 /**
- * The fact under the verdict: why the card matters, then one line that ties its date to
- * something known. After a wrong year, that line is the landmark that would have ruled it out.
+ * The fact under the verdict, marked by an icon and no heading: why the card matters. After a
+ * wrong year, a second line names the landmark that would have ruled the guess out.
  */
 export function factFor(item: HistoricalItem, opts: { guess?: number } = {}): HTMLElement {
-  const why = item.whyItMattered;
-  const tie = (opts.guess !== undefined ? whyOff(item, opts.guess) : null) ?? aroundThen(item);
+  const tie = opts.guess !== undefined ? whyOff(item, opts.guess) : null;
   return el('aside', {
     class: 'fact-card fade-in',
     'aria-label': `About ${item.title}`,
-    html: `<strong class="fact-head">${why ? 'Why it matters' : 'Did you know?'}</strong><p class="fact-why">${escapeHtml(why || item.hook)}</p>${tie ? `<p class="fact-tie">${escapeHtml(tie)}</p>` : ''}`,
+    html: `${icon('sparkle', 18, 'fact-icon')}<div class="fact-text"><p class="fact-why">${escapeHtml(item.whyItMattered || item.hook)}</p>${tie ? `<p class="fact-tie">${escapeHtml(tie)}</p>` : ''}</div>`,
   });
 }
 

@@ -1,5 +1,4 @@
 import type { HistoricalItem } from '../types';
-import { CATALOG } from '../data/catalog';
 import { escapeHtml } from '../lib/dom';
 import { artHtml, preloadArt } from '../lib/art';
 import { aliveIn, isExact } from '../lib/fair';
@@ -14,25 +13,10 @@ import { nameFact, timeEnd } from './play';
 
 const ROUNDS = 5;
 const PEOPLE = PEOPLE_WITH_SPAN.filter((p) => p.spanEnd !== undefined && aliveIn(p, p.spanStart! + 1) !== null);
-/** Well-known things with a sure date, to say what the world looked like in a year. */
-const SCENES = CATALOG.filter((i) => (i.category === 'Event' || i.category === 'Invention' || i.category === 'Place') && fame(i) <= 2 && isExact(i));
 
 interface Q {
   year: number;
   people: HistoricalItem[];
-  /** Up to two things that happened around then. */
-  scenes: HistoricalItem[];
-}
-
-const nameWords = (p: HistoricalItem) => p.title.split(/\s+/).filter((w) => w.length > 3);
-
-/** What was going on then, leaving out anything that names one of the six people. */
-function scenesFor(year: number, people: HistoricalItem[]): HistoricalItem[] {
-  const words = people.flatMap(nameWords);
-  return SCENES.filter((s) => yearsBetween(s.year, year) <= (year < 1000 ? 120 : 40) && !words.some((w) => `${s.title} ${s.who ?? ''}`.includes(w)))
-    .sort((a, b) => yearsBetween(a.year, year) - yearsBetween(b.year, year))
-    .slice(0, 2)
-    .sort((a, b) => a.year - b.year);
 }
 
 function makeQuestion(): Q | null {
@@ -52,7 +36,7 @@ function makeQuestion(): Q | null {
   const others = dealFrom(near.length >= 6 ? near : [...gone].sort((a, b) => away(a) - away(b)).slice(0, 12), 6 - alive.length, 'alive');
   if (alive.length + others.length < 6) return null;
   const people = randomShuffle([...alive, ...others]);
-  return { year, people, scenes: scenesFor(year, people) };
+  return { year, people };
 }
 
 /** "Aged 34", "Died 40 years before" or "Born 12 years later". With `full`, the year is named too. */
@@ -109,8 +93,7 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
     setHead(i);
     frame.body.innerHTML = `
       <div class="ask-area">
-      <div class="alive-year fade-in"><span class="alive-label">The year is</span><span class="alive-num">${escapeHtml(formatYear(q.year))}</span>
-      ${q.scenes.length ? `<p class="alive-scene"><span>Around then:</span> ${q.scenes.map((s) => `${escapeHtml(s.title)} (${escapeHtml(formatYear(s.year))})`).join(', ')}</p>` : ''}</div>
+      <div class="alive-year fade-in"><span class="alive-label">The year is</span><span class="alive-num">${escapeHtml(formatYear(q.year))}</span></div>
       <div class="thumb-zone">
       <p class="game-q">${n === 6 ? 'All six' : ['', 'One', 'Two', 'Three', 'Four', 'Five'][n]} of these six ${n === 1 ? 'was' : 'were'} alive. Which ones?</p>
       <div class="alive-grid">

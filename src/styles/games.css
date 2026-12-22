@@ -344,8 +344,6 @@ html.slate .run-year { font-size: 13px; line-height: 17px; font-variant-numeric:
 html.slate .run-card.is-latest .run-year { color: var(--ink); font-weight: 500; }
 
 /* ------------------------------------------------------------------ Who was alive */
-html.slate .alive-scene { margin: 6px 0 0; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 21px; }
-html.slate .alive-scene span { color: var(--ink-3); }
 html.slate .alive-note { padding: 0 8px 8px; margin-top: -5px; color: var(--ink-2); font-size: 13px; line-height: 17px; }
 html.slate .alive-person.was-alive .alive-note { color: var(--good); }
 
@@ -400,8 +398,7 @@ html.slate .ask-area:has(.fact-card) .odd-card { aspect-ratio: auto; height: cla
 html.slate .ask-area:has(.fact-card) .ba-stage { gap: 14px; }
 html.slate .ask-area:has(.fact-card) .ba-new .ba-card { height: clamp(110px, 20svh, 170px); }
 html.slate .ask-area:has(.fact-card) .alive-art { aspect-ratio: 4 / 3; }
-html.slate .ask-area:has(.fact-card) .alive-label,
-html.slate .ask-area:has(.fact-card) .alive-scene { display: none; }
+html.slate .ask-area:has(.fact-card) .alive-label { display: none; }
 html.slate .ask-area:has(.fact-card) .alive-year { padding: 0; }
 @media (min-height: 760px) {
   html.slate .ask-area:has(.shelf) .q-card { flex-direction: column; }
@@ -459,7 +456,6 @@ html.slate .alive-lives .life-label { right: auto; max-width: 100%; z-index: 1; 
   html.slate .alive-year { padding: 0; }
   html.slate .alive-label { display: none; }
   html.slate .alive-num { font-size: 40px; }
-  html.slate .alive-scene { margin: 0; font-size: 14px; line-height: 18px; }
   html.slate .alive-art { aspect-ratio: 4 / 3; }
   html.slate .alive-name { padding: 4px 6px 5px; font-size: 14px; line-height: 17px; }
   html.slate .ba-stage { gap: 26px; }

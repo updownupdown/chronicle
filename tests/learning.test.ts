@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CATALOG, ITEM_BY_ID } from '../src/data/catalog';
 import { JOURNEYS } from '../src/data/journeys';
 import { LANDMARKS } from '../src/data/landmarks';
-import { aroundThen, whyOff } from '../src/lib/around';
+import { whyOff } from '../src/lib/around';
 import { pickSix } from '../src/lib/daily-pick';
 import { dealFrom, fame } from '../src/lib/familiarity';
 import { cleanMemory, dueCards, levelFor, noteAnswer, readMemory } from '../src/lib/memory';
@@ -103,14 +103,6 @@ describe('landmarks and journeys', () => {
     expect(whyOff(magna, magna.year)).toBeNull();
     expect(whyOff(magna, 1400)).toMatch(/came before/);
     expect(whyOff(magna, 500)).toMatch(/came after/);
-  });
-
-  it('has a line for every card, never about the card itself', () => {
-    for (const i of PLAYABLE) {
-      const line = aroundThen(i);
-      expect(line, i.id).toBeTruthy();
-      expect(line!.startsWith(`Around then: ${i.title} was`), i.id).toBe(false);
-    }
   });
 });
 
