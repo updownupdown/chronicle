@@ -171,7 +171,7 @@ export const EVENTS: HistoricalItem[] = [
     year: 1066,
     anchorVerb: 'Fought',
     coords: [50.91, 0.49],
-    clue: 'William, Duke of Normandy defeats King Harold Godwinson on a Sussex ridge under the glow of Halley’s Comet, recorded on the Bayeux Tapestry.',
+    clue: 'William, Duke of Normandy defeats King Harold Godwinson on a Sussex ridge, months after Halley’s Comet blazed overhead. The Bayeux Tapestry shows both.',
     hook: 'French-speaking Normans taking the English throne explains why English has "cow" (Old English) in the field but "beef" (French) on the plate.',
     whyItMattered: 'It fused Anglo-Saxon England with continental European feudalism, law, and French vocabulary—shaping modern English.',
     wikiSlug: 'Battle_of_Hastings',

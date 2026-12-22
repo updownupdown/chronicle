@@ -292,7 +292,7 @@ export function learnMore(items: HistoricalItem[], opts: { label?: string } = {}
       type: 'button',
       class: 'dig-row',
       'aria-label': `Read about ${it.title}`,
-      html: `<span class="dig-art">${artHtml(it, { alt: false })}</span><span class="dig-text"><span class="dig-name">${escapeHtml(it.title)}</span><span class="dig-line">${escapeHtml(it.hook)}</span></span>${icon('chevronRight', 18)}`,
+      html: `<span class="dig-art">${artHtml(it, { alt: false, small: true })}</span><span class="dig-text"><span class="dig-name">${escapeHtml(it.title)}</span><span class="dig-line">${escapeHtml(it.hook)}</span></span>${icon('chevronRight', 18)}`,
     });
     b.addEventListener('click', () => openLearnSheet(it));
     wrap.append(b);
