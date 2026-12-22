@@ -309,16 +309,6 @@ p {
   }
 }
 
-.nudge-row {
-  display: flex;
-  gap: 8px;
-}
-
-.nudge-row .btn {
-  flex: 1;
-  padding: 0;
-}
-
 /* ------------------------------------------------------------------ category badge */
 .cat-badge {
   display: inline-flex;
@@ -1043,10 +1033,6 @@ p {
   font-weight: 500;
 }
 
-.chip.no-badge {
-  padding: 0 16px;
-}
-
 .chip[aria-pressed='true'] {
   border-color: var(--brass);
   background: var(--brass-soft);
@@ -1164,7 +1150,6 @@ p {
     transition-duration: 1ms !important;
   }
 }
-
 
 /* ------------------------------------------------------------------ wider screens */
 @media (min-width: 720px) {
@@ -2842,25 +2827,6 @@ body.in-game .stage.no-action {
   font-weight: 600;
 }
 
-.tile-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
-  background: var(--g);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 6px;
-}
-
-.tile-name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
 /* ------------------------------------------------------------------ shared game parts */
 .game-body {
   display: flex;
@@ -3560,8 +3526,6 @@ body.in-game .stage.no-action {
   color: var(--ink-3);
 }
 
-/* ------------------------------------------------------------------ Learn more */
-
 /* ------------------------------------------------------------------ Overlap: legend for the two buttons */
 .answer-key {
   display: grid;
@@ -3736,7 +3700,6 @@ body.in-game .stage.no-action {
   color: var(--ink-3);
   white-space: nowrap;
 }
-
 
 .era-pick .era-marker {
   top: 8px;
@@ -4150,7 +4113,6 @@ h1,
 h2,
 h3,
 .page-title,
-.tile-name,
 .home-h,
 .question,
 .section-head,
@@ -4163,8 +4125,7 @@ h3,
 }
 
 .page-title,
-.home-h,
-.tile-name {
+.home-h {
   font-weight: 550;
 }
 
@@ -4676,7 +4637,6 @@ html.slate .today-thumb {
   background: var(--surface-2);
   box-shadow: 0 0 0 2px #fff;
 }
-
 
 html.slate .today-thumb img {
   width: 100%;

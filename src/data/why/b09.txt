@@ -1,0 +1,78 @@
+xe-russo-japanese-war | It was the first modern war in which an Asian power defeated a European one, and it helped set off revolution in Russia.
+xe-1906-san-francisco-earthquake | Studying the ground after it led to the theory of how strain builds and snaps along a fault.
+xe-young-turk-revolution | It ended the sultan's personal rule and brought to power the officers who later took the empire into the First World War.
+xe-mexican-revolution | It produced the constitution of 1917, which promised land reform and workers' rights and still governs Mexico.
+xe-gallipoli-campaign | It shaped national feeling in Turkey, Australia and New Zealand, and made the name of Mustafa Kemal.
+xe-armenian-genocide | It destroyed Armenian life in most of Anatolia and scattered survivors across the world.
+xe-easter-rising | The execution of its leaders turned many Irish people towards full independence.
+xe-jallianwala-bagh-massacre | It convinced many Indians, Gandhi among them, that British rule could not be reformed.
+xe-may-fourth-movement | Some of its young activists went on to found the Chinese Communist Party two years later.
+xe-irish-free-state | It ended centuries of rule from London over most of the island, but left Ireland divided.
+xe-republic-of-turkey | It replaced a 600-year-old empire with a secular state that gave women the vote before France did.
+xe-1923-great-kanto-earthquake | Tokyo was rebuilt with wider roads and parks, and Japan still holds disaster drills on its anniversary.
+xe-long-march | It saved the Communist army from destruction and made Mao Zedong its leading figure.
+xe-second-italo-ethiopian-war | The League of Nations failed to stop it, which showed aggressors that they had little to fear.
+xe-spanish-civil-war | It brought Franco's dictatorship, which lasted until 1975, and gave Germany and Italy a place to test their weapons.
+xe-nanjing-massacre | It remains one of the deepest sources of tension between China and Japan.
+xe-kristallnacht | It marked the turn from laws against Jewish people to open, organised violence against them.
+xe-bengal-famine-of-1943 | It weakened Britain's claim to govern India, and later shaped Amartya Sen's work on why famines happen.
+xe-1948-palestine-war | It created the state of Israel and a Palestinian refugee population whose future is still unresolved.
+xe-berlin-blockade | It kept West Berlin free without a shot fired, and hardened the split of Germany into two states.
+xe-korean-war | It left Korea divided along a fortified border, and no peace treaty has ever been signed.
+xe-battle-of-dien-bien-phu | It showed that a colonial army could be beaten in open battle, and it split Vietnam in two.
+xe-brown-v-board-of-education | It overturned the idea of "separate but equal" and gave the civil rights movement a legal foundation.
+xe-bandung-conference | It gave newly independent countries a shared voice and led towards the Non-Aligned Movement.
+xe-suez-crisis | American pressure forced Britain and France to withdraw, which showed they were no longer leading world powers.
+xe-hungarian-revolution-of-1956 | About 200,000 Hungarians fled, and many communists in the West lost faith in Moscow.
+xe-ghana | It inspired independence movements across Africa, and more than 30 other countries followed within about a decade.
+xe-great-leap-forward | It caused the deadliest famine in recorded history and weakened Mao's standing within his own party.
+xe-cuban-revolution | It put a Soviet ally 150 km from Florida and led to the missile crisis three years later.
+xe-year-of-africa | It changed the balance of the United Nations, where African states became one of the largest groups.
+xe-sharpeville-massacre | It turned world opinion against apartheid and pushed the banned ANC towards armed struggle.
+xe-algerian-war | It brought down a French government, and about a million settlers and allies left for France.
+xe-vietnam-war | The draft and nightly television pictures fed one of the largest protest movements in American history.
+xe-six-day-war | Israel took the West Bank, Gaza, Sinai and the Golan Heights, which peace talks have turned on ever since.
+xe-prague-spring | It showed that Moscow would use force to stop reform, and its hopes returned in the revolutions of 1989.
+xe-stonewall-riots | It gave the movement for gay rights new energy, and Pride marches are held to mark its anniversary.
+xe-earth-day | Within the same year the United States set up its Environmental Protection Agency.
+xe-bangladesh-liberation-war | It created what is now one of the ten most populous countries, with Bengali as its national language.
+xe-1972-visit-by-richard-nixon-to-china | It ended two decades of isolation between the two countries and changed the balance of the Cold War.
+xe-1973-oil-crisis | It pushed governments to build strategic reserves, save fuel and look for other sources of energy.
+xe-carnation-revolution | It led to the independence of Portugal's African colonies and began a wave of new democracies.
+xe-cambodian-genocide | It killed most of the country's teachers, doctors and artists, a loss Cambodia still feels.
+xe-soweto-uprising | It drew a new generation into the struggle against apartheid, and 16 June is now Youth Day in South Africa.
+xe-chinese-economic-reform | It turned one of the world's poorer countries into its second-largest economy within about 30 years.
+xe-solidarity-polish-trade-union | It became the first mass movement to win power from a Communist government, in 1989.
+xe-people-power-revolution | It restored democracy in the Philippines and gave later movements a model of peaceful protest.
+xe-german-reunification | It ended the division left by the Second World War and made Germany the most populous country in the European Union.
+xe-transfer-of-sovereignty-over-hong-kong | It ended more than 150 years of British rule, with a promise that Hong Kong would keep its own system for 50 years.
+xe-good-friday-agreement | It set up a shared government in Belfast and let people in Northern Ireland be British, Irish or both.
+xe-euro | It became the everyday money of more than 340 million people and the second most used currency in the world.
+xe-2004-indian-ocean-earthquake-and-tsunami | About 230,000 people died in 14 countries, and the region built a tsunami warning system afterwards.
+xe-hurricane-katrina | It exposed deep inequality in who could escape, and led to one of the largest flood defences in the world.
+xe-2007-2008-financial-crisis | It cost millions of people their homes and jobs, and brought in stricter rules for banks.
+xe-arab-spring | Tunisia adopted a new constitution, while Syria, Libya and Yemen fell into long civil wars.
+xe-fukushima-nuclear-accident | It led Germany to close its nuclear plants and made many countries review the safety of theirs.
+xe-paris-agreement | It was the first climate deal in which rich and poor countries alike set themselves targets.
+xe-russian-invasion-of-ukraine | It started the largest war in Europe since 1945 and led Finland and Sweden to join NATO.
+xe-chandrayaan-3 | It made India the fourth country to land safely on the Moon, near a region thought to hold ice.
+xe-triangle-shirtwaist-factory-fire | It led to dozens of new laws on fire exits, working hours and factory inspection.
+xe-balfour-declaration | It made two promises that pulled against each other, and shaped the conflict over Palestine that followed.
+xe-sykes-picot-agreement | It became a lasting symbol in the Arab world of borders drawn by outsiders.
+xe-tulsa-race-massacre | It was left out of schoolbooks for decades, and a state commission only set down the facts in 2001.
+xe-dust-bowl | It drove hundreds of thousands of people west and led to national programmes for protecting soil.
+xe-hindenburg-disaster | Film of the fire shook public trust and brought the age of passenger airships to an end.
+xe-division-of-korea | A line meant to be temporary became one of the most heavily guarded borders in the world.
+xe-hmt-empire-windrush | It came to stand for the post-war migration that helped make Britain a multicultural country.
+xe-marshall-plan | It helped western Europe recover quickly and tied its economies more closely together.
+xe-nato | It tied the United States to the defence of Europe and grew from 12 members to more than 30.
+xe-mau-mau-rebellion | It pushed Britain towards leaving Kenya, and in 2013 Britain paid compensation to people it had tortured.
+xe-treaty-of-rome | It created the common market that grew into the European Union.
+xe-selma-to-montgomery-marches | They led within months to the Voting Rights Act, which protected Black voters across the South.
+xe-watergate-scandal | It showed that courts and reporters could hold a president to account, and "-gate" now names any scandal.
+xe-live-aid | It showed that broadcasting could raise vast sums for charity, and began a debate about how such aid is spent.
+xe-exxon-valdez-oil-spill | It led to a law requiring oil tankers in American waters to have double hulls.
+xe-velvet-revolution | It made the playwright Václav Havel president and opened the way for two countries, Czechia and Slovakia.
+xe-bosnian-war | The massacre at Srebrenica was ruled a genocide, and a tribunal tried leaders for war crimes.
+xe-oslo-accords | They created the Palestinian Authority, though the final settlement they aimed for was never reached.
+xe-montreal-protocol | It is among the most successful environmental treaties, and the ozone layer is slowly healing.

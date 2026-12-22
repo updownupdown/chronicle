@@ -13,7 +13,9 @@ export type GameId =
   | 'six'
   | 'odd'
   | 'apart'
-  | 'sort';
+  | 'sort'
+  | 'second'
+  | 'journeys';
 
 export type ModeMount = (ctx: ModeContext) => ModeHandle;
 
@@ -44,7 +46,13 @@ export const GAMES: GameDef[] = [
   { id: 'sort', name: 'Century sort', line: 'Drop cards in their century', color: '#44546A', icon: 'gSort', types: ['Invention', 'Event', 'Place', 'Person'], load: () => import('../modes/centurySort').then((m) => m.mountCenturySort) },
 ];
 
-export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameDef>;
+/** Not games of their own: Home gives each its own place above the list. */
+export const EXTRAS: GameDef[] = [
+  { id: 'second', name: 'Second look', line: 'Cards you missed, asked another way', color: '#3E5C76', icon: 'refresh', load: () => import('../modes/secondLook').then((m) => m.mountSecondLook) },
+  { id: 'journeys', name: 'Journeys', line: 'Short stories, told card by card', color: '#3E5C76', icon: 'book', load: () => import('../modes/journeys').then((m) => m.mountJourneys) },
+];
+
+export const GAME_BY_ID = Object.fromEntries([...GAMES, ...EXTRAS].map((g) => [g.id, g])) as Record<GameId, GameDef>;
 
 function mix(hex: string, other: number, share: number): string {
   const h = hex.replace('#', '');

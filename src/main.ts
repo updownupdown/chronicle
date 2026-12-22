@@ -1,12 +1,14 @@
 import '@fontsource-variable/outfit';
 import './styles/main.css';
 import './styles/games.css';
+import './styles/shared.css';
+import './styles/landscape.css';
 import { el } from './lib/dom';
 import { icon, logoSvg } from './components/icons';
 import { ActionBar, ModeActions, type ModeHandle } from './components/shell';
 import { mountHome } from './modes/home';
 import { openSettings } from './app/settings';
-import { applyAccent, GAMES, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
+import { applyAccent, EXTRAS, GAMES, GAME_BY_ID, type GameId, type ModeMount } from './app/games';
 import { checkOnLaunch } from './lib/update';
 import { lastCategory, rememberCategory, type PlayableCategory } from './lib/deck';
 
@@ -151,7 +153,7 @@ async function show(route: Route, force = false) {
   pane.replaceChildren();
   let handle: ModeHandle;
   try {
-    handle = mount({ stage: pane, actions: modeActions });
+    handle = mount({ stage: pane, actions: modeActions, home: goHome });
   } catch (err) {
     console.error(err);
     // A round saved by an older version may be what broke it, so the next try starts fresh.
@@ -183,14 +185,13 @@ function loadFailed(pane: HTMLElement, route: Route, message: string) {
 /** Open a game from Home. A new card type starts a fresh game; the same type picks up where you left off. */
 function openGame(id: GameId, cat?: PlayableCategory) {
   const route: Route = `game:${id}`;
-  if (cat) {
-    rememberCategory(id, cat);
-    const kept = screens.get(route);
-    if (kept && kept !== current && kept.cat !== cat) {
-      kept.handle.destroy?.();
-      kept.pane.remove();
-      screens.delete(route);
-    }
+  if (cat) rememberCategory(id, cat);
+  const kept = screens.get(route);
+  // A finished game would only show its old score, so one tap deals a new one.
+  if (kept && kept !== current && ((cat && kept.cat !== cat) || kept.pane.querySelector('.summary-head'))) {
+    kept.handle.destroy?.();
+    kept.pane.remove();
+    screens.delete(route);
   }
   openRoute(route);
 }
@@ -208,10 +209,11 @@ function openRoute(route: Route) {
   void show(route);
 }
 
-backBtn.addEventListener('click', () => {
+function goHome() {
   if (pushedFromHome) history.back();
   else openRoute('home');
-});
+}
+backBtn.addEventListener('click', goHome);
 
 window.addEventListener('popstate', (e) => {
   const st = e.state as { route?: unknown; fromHome?: boolean } | null;
@@ -261,7 +263,7 @@ void show(startRoute);
 const warm = () => {
   void import('./data/catalog')
     .then(() => {
-      for (const g of GAMES) void g.load().catch(() => undefined);
+      for (const g of [...GAMES, ...EXTRAS]) void g.load().catch(() => undefined);
     })
     .catch(() => undefined);
 };

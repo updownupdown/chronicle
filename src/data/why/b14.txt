@@ -1,0 +1,91 @@
+xi-maize | It fed the Maya, Aztec and Inca worlds, and is now the most widely grown grain on Earth.
+xi-soap | Washing hands with it is still one of the cheapest ways to prevent disease.
+xi-kite | Kites carried weather instruments and helped the Wright brothers learn to control a wing.
+xi-hangul | It made reading open to everyone, and is admired as one of the most logical scripts ever designed.
+xi-north-river-steamboat | It proved that steam travel could pay, and opened rivers to trade in both directions.
+xi-electromagnetic-induction | It is how almost every power station still makes electricity.
+xi-cell-theory | It gave biology a shared foundation, and disease could be traced to cells that go wrong.
+xi-saxophone | It was made for military bands, then became the voice of jazz.
+xi-safety-bicycle | It gave ordinary people cheap travel, and gave many women a new kind of freedom.
+xi-zeppelin | It carried the first airline passengers and brought bombing from the air to cities.
+xi-crossword | It became a daily habit for millions and the model for newspaper puzzles ever since.
+xi-discovery-of-the-neutron | It gave scientists the tool to split the atom, which led to nuclear power and the bomb.
+xi-seat-belt | Its maker let other companies use the patent for free, and it has saved more than a million lives.
+xi-pulsar | They are dead stars that spin like clocks, and have been used to test Einstein's theories.
+xi-optical-fiber | It carries nearly all internet traffic between continents.
+xi-3d-printing | It makes parts, implants and even houses without moulds, and lets anyone turn a design into an object.
+xi-linux | It runs most of the world's web servers, all the fastest supercomputers and every Android phone.
+xi-mp3 | It put whole music collections in a pocket and upended the record industry.
+xi-peking-man | They showed that early humans had spread across Asia, but the original bones vanished during the war.
+xi-neanderthal-1 | It was the first proof of another kind of human, and most people today carry some of their DNA.
+xi-turkana-boy | It showed that early humans already had long legs and bodies shaped much like ours.
+xi-homo-floresiensis | It showed that several human species shared the Earth until surprisingly recently.
+xe-otzi | His clothes, tools and last meal give us the closest look yet at one life from the Copper Age.
+xe-burning-of-books-and-burying-of-scholars | It became China's lasting warning about rulers who try to control what people know.
+xe-year-of-the-four-emperors | It showed that armies, not the senate, could now make an emperor.
+xe-three-kingdoms | The age inspired one of China's great novels, and its heroes are still known in games and films.
+xe-battle-of-adrianople | It showed that Rome could no longer keep the Goths out or control them within its borders.
+xe-sack-of-rome-455 | It showed how weak the western empire had become, and gave us the word "vandal".
+xe-battle-of-clontarf | It weakened Viking power in Ireland, and made Brian Boru a national hero though he died in it.
+xe-jingkang-incident | The court fled south, and China's population and wealth moved south with it.
+xe-battle-of-kosovo | It opened the Balkans to Ottoman rule, and its memory still stirs Serbian national feeling.
+xe-battle-of-ankara | It threw the Ottomans into civil war and gave Constantinople another 50 years.
+xe-siege-of-orleans-1428-1429 | It turned the Hundred Years' War in France's favour and made Joan of Arc a legend.
+xe-battle-of-talikota | It ended the last great Hindu empire of the south and left its capital in ruins.
+xe-union-of-lublin | It made one of the largest states in Europe, where nobles elected their king.
+xe-eighty-years-war | It created the Dutch Republic, which became a leading power in trade, science and art.
+xe-battle-of-nagashino | It showed how guns were changing war in Japan and sped up the unification of the country.
+xe-edict-of-nantes | It was an early law of religious tolerance, and its repeal in 1685 drove many Protestants abroad.
+xe-tulip-mania | It is remembered as the first great financial bubble, though its damage was probably smaller than the legend.
+xe-shimabara-rebellion | It led Japan to ban Christianity more harshly and close itself to most foreigners for 200 years.
+xe-treaty-of-nerchinsk | China dealt with a European power as an equal, and the border it set held for more than 150 years.
+xe-battle-of-poltava | It ended Sweden's time as a great power and announced Russia's.
+xe-battle-of-culloden | It broke the Highland clan system, and it was the last pitched battle fought in Britain.
+xe-battle-of-the-plains-of-abraham | It led to British rule over Canada, with a French-speaking people whose rights still shape its politics.
+xe-first-partition-of-poland | Within 23 years Poland had vanished from the map, and it did not return until 1918.
+xe-battle-of-austerlitz | It is seen as Napoleon's finest victory, and it helped end the thousand-year-old Holy Roman Empire.
+xe-war-of-1812 | It gave Canada a sense of its own identity, and ended Native nations' hopes of a state of their own.
+xe-peterloo-massacre | It shocked the country and became a landmark in the long campaign for the vote.
+xe-decembrist-revolt | It failed, but its exiled leaders inspired Russian reformers for the rest of the century.
+xe-great-trek | It spread white settlement inland, took land from African kingdoms and became a founding myth of Afrikaner nationalism.
+xe-battle-of-the-alamo | The defeat became a rallying cry, and Texas won its independence six weeks later.
+xe-mexican-american-war | It brought California and the south-west into the United States and sharpened its quarrel over slavery.
+xe-eureka-rebellion | Miners soon won the vote, and it is remembered as a birthplace of Australian democracy.
+xe-thirteenth-amendment-to-the-united-states-consti | It freed about four million people, but an exception for prisoners was soon abused.
+xe-alaska-purchase | It was mocked at the time, then gold and later oil repaid the price many times over.
+xe-war-of-the-pacific | Bolivia lost its coast, and it still seeks a way back to the sea.
+xe-battle-of-omdurman | It showed how one-sided colonial war had become, and brought Sudan under British control.
+xe-federation-of-australia | It made one nation by vote rather than war, though most Aboriginal people were left out.
+xe-herero-and-nama-genocide | It is seen as the first genocide of the 20th century, and Germany acknowledged it in 2021.
+xe-maji-maji-rebellion | It united many peoples against colonial rule, and Tanzania remembers it as a root of its nationhood.
+xe-sinking-of-the-rms-lusitania | Among the dead were 128 Americans, and it turned opinion in the United States against Germany.
+xe-battle-of-vimy-ridge | Many Canadians see it as the moment their country came into its own.
+xe-halifax-explosion | It was the largest human-made explosion before the atomic bomb, and led to advances in eye care and children's surgery.
+xe-league-of-nations | It failed to stop another world war, but the United Nations was built on its lessons.
+xe-unification-of-saudi-arabia | Oil was found six years later, and the kingdom became one of the most important states in the world.
+xe-reichstag-fire | Basic rights were suspended the next day, and Germany was a dictatorship within months.
+xe-mexican-oil-expropriation | It became a point of national pride and a model for other countries that wanted control of their resources.
+xe-fall-of-singapore | It broke the idea that European empires in Asia could not be beaten.
+xe-battle-of-midway | Japan never recovered the lead at sea, and carriers replaced battleships as the key to naval war.
+xe-quit-india-movement | Mass arrests followed, but it made clear that Britain could not hold India for long.
+xe-warsaw-uprising | About 200,000 people died, and the Germans then destroyed most of the city.
+xe-proclamation-of-indonesian-independence | It took four more years of fighting before the Dutch accepted it.
+xe-nigerian-civil-war | Pictures of starving children changed how the world responds to famine and led to Doctors Without Borders.
+xe-tet-offensive | It failed on the battlefield, but convinced many Americans that the war could not be won.
+xe-tlatelolco-massacre | The government hid the truth for decades, and it became a turning point for Mexican democracy.
+xe-1973-chilean-coup-d-etat | Thousands were killed or disappeared, and Pinochet's later arrest set a precedent for trying former rulers.
+xe-yom-kippur-war | It led to an oil embargo, and in time to peace between Egypt and Israel.
+xe-fall-of-saigon | Vietnam was reunited under Communist rule, and more than a million people left in the years that followed.
+xe-camp-david-accords | They led to the first peace treaty between Israel and an Arab country, which still holds.
+xe-iran-iraq-war | It ended with borders unchanged, and its debts helped push Iraq to invade Kuwait.
+xe-gwangju-uprising | It became the inspiration for the movement that brought South Korea democracy in 1987.
+xe-falklands-war | Defeat brought down Argentina's military rulers and led to the return of democracy.
+xe-patriation | It put rights and freedoms beyond the reach of ordinary laws, though Quebec has never signed it.
+xe-bhopal-disaster | It is the worst industrial accident in history, and survivors are still seeking justice and a clean-up.
+xe-space-shuttle-challenger-disaster | Engineers had warned about the cold, and it is now taught as a lesson in listening to them.
+xe-gulf-war | It showed the power of precision weapons, and left American forces in the region for decades.
+xe-kyoto-protocol | It was the first treaty to set binding limits on greenhouse gases.
+xe-iraq-war | The weapons it was meant to remove were never found, and the chaos that followed spread across the region.
+xe-2010-haiti-earthquake | It was one of the deadliest earthquakes ever recorded, and raised hard questions about how aid is given.
+xe-western-african-ebola-epidemic | It killed more than 11,000 people and sped up the first approved Ebola vaccine.
+xe-2016-united-kingdom-european-union-membership-re | The United Kingdom became the first member state to leave the European Union, in 2020.

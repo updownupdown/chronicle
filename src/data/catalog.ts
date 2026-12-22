@@ -37,8 +37,6 @@ export const ITEM_BY_ID: Record<string, HistoricalItem> = Object.fromEntries(
   CATALOG.map((item) => [item.id, item])
 );
 
-export const BACKBONE_ITEMS: HistoricalItem[] = CATALOG.filter((i) => i.isBackbone);
-
 /** Items that have a meaningful duration span (what Overlap deals from). */
 export const SPAN_ITEMS: HistoricalItem[] = CATALOG.filter(
   (i) => typeof i.spanStart === 'number' && typeof i.spanEnd === 'number' && i.spanEnd > i.spanStart

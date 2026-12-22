@@ -81,6 +81,8 @@ export interface FinishOptions {
   extra?: Node;
   /** One more thing to do, as a quiet button under the score. */
   secondary?: { label: string; onClick: () => void };
+  /** What the button for another game says. */
+  againLabel?: string;
   /** False for a replay of missed cards, which should not count as a game or a best. */
   counts?: boolean;
 }
@@ -214,7 +216,7 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
 
   const newGame = () => void scrollToTop().then(o.onAgain);
   if (!again.length) {
-    ctx.actions.set([{ label: 'Play again', icon: 'refresh', primary: true, onClick: newGame }]);
+    ctx.actions.set([{ label: o.againLabel ?? 'Play again', icon: o.againLabel ? undefined : 'refresh', primary: true, onClick: newGame }]);
     return;
   }
   const replay = () =>
@@ -227,8 +229,8 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
       practise(ctx, frame, { items: again, gameId: o.gameId, onDone: o.onAgain });
     });
   ctx.actions.set([
-    { label: 'New game', onClick: newGame },
-    { label: again.length === 1 ? 'Try that one again' : `Try those ${again.length} again`, icon: 'refresh', primary: true, onClick: replay },
+    { label: o.againLabel ?? 'New game', onClick: newGame },
+    { label: again.length === 1 ? 'Try that one again' : `Try those ${again.length} again`, primary: true, onClick: replay },
   ]);
 }
 

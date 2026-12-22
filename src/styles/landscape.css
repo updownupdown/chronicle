@@ -1,0 +1,138 @@
+/* A phone held sideways: slimmer bars, and each game's card beside its answers instead of above them. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.slate {
+    --header-h: 46px;
+    --bar-h: 58px;
+  }
+
+  html.slate .topbar-inner,
+  html.slate .stage,
+  html.slate .action-bar-inner {
+    max-width: 860px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  html.slate .topbar-inner {
+    height: 46px;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  html.slate body.in-game .stage {
+    padding-top: 0;
+    padding-bottom: calc(var(--bar-h) + var(--safe-bottom) + 6px);
+  }
+
+  html.slate body.in-game .stage.no-action {
+    padding-bottom: calc(var(--safe-bottom) + 10px);
+  }
+
+  html.slate .action-bar-inner {
+    padding-top: 7px;
+    padding-bottom: calc(7px + var(--safe-bottom));
+  }
+
+  html.slate .action-bar .btn {
+    min-height: 44px;
+  }
+
+  html.slate .stage-pane > .stack,
+  html.slate .stage-pane > .game > .game-body {
+    gap: 8px;
+  }
+
+  html.slate .progress-row {
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  /* The card on the left, what you do with it on the right. */
+  html.slate .ask-area:has(> .thumb-zone),
+  html.slate .ask-area.is-map {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-auto-rows: min-content;
+    column-gap: 18px;
+    row-gap: 8px;
+    align-items: start;
+  }
+
+  html.slate .ask-area > * {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  html.slate .ask-area > .thumb-zone,
+  html.slate .ask-area.is-map > .map {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin: 0;
+    padding: 0;
+  }
+
+  html.slate .ask-area.is-map > .map {
+    height: calc(100dvh - var(--header-h) - var(--bar-h) - var(--safe-bottom) - 50px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  /* The learn-more row is below the round, so it can be scrolled to. */
+  html.slate .game-body > .learn-slot:empty,
+  html.slate .stack > .learn-slot:empty {
+    display: none;
+  }
+
+  html.slate .photo-pair,
+  html.slate .photo-pair .photo-card {
+    height: auto;
+    min-height: 0;
+  }
+
+  html.slate .photo-pair .photo-card {
+    aspect-ratio: auto;
+    height: calc(100dvh - var(--header-h) - var(--bar-h) - var(--safe-bottom) - 140px);
+  }
+
+  html.slate .odd-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  html.slate .ask-area:has(> .thumb-zone > .odd-grid) {
+    display: block;
+  }
+
+  html.slate .ask-area:has(> .thumb-zone > .odd-grid) > .game-q {
+    margin-bottom: 8px;
+  }
+
+  html.slate .odd-card {
+    aspect-ratio: auto;
+    height: calc(100dvh - var(--header-h) - var(--safe-bottom) - 130px);
+    max-height: 260px;
+  }
+
+  html.slate .ask-area:has(> .thumb-zone > .alive-grid) {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  html.slate .alive-art {
+    aspect-ratio: auto;
+    height: calc((100dvh - var(--header-h) - var(--bar-h) - var(--safe-bottom) - 190px) / 2);
+    min-height: 52px;
+  }
+
+  html.slate .ba-h > .game-q {
+    min-height: 0;
+  }
+
+  html.slate .ba-stage {
+    gap: 22px;
+  }
+
+  html.slate .ba-new .ba-card {
+    height: calc(100dvh - var(--header-h) - var(--bar-h) - var(--safe-bottom) - 208px);
+    min-height: 72px;
+  }
+}
