@@ -122,7 +122,7 @@ export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null
 
 export function relatedHtml(item: HistoricalItem, why: string): string {
   return `<button type="button" class="related-item" data-item="${escapeHtml(item.id)}">
-    <span class="related-thumb">${artHtml(item, { alt: false })}</span>
+    <span class="related-thumb">${artHtml(item, { alt: false, small: true })}</span>
     <span class="related-text">
       <span class="related-title">${escapeHtml(item.title)}</span>
       <span class="related-why">${escapeHtml(why)}</span>

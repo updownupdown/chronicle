@@ -57,11 +57,21 @@ let current: Screen | null = null;
 let targetRoute: Route = 'home';
 /** True while the entry under the current game is the home page, so Back can simply go back. */
 let pushedFromHome = false;
+/** Counts screen changes, so a slow load that has been overtaken knows to stop. */
+let turn = 0;
+
+/** Each game has its own address, such as "#pin", so a refresh or a bookmark opens it again. */
+const urlFor = (route: Route): string => location.pathname + location.search + (route === 'home' ? '' : `#${route.slice(5)}`);
+
+function routeFromUrl(): Route {
+  const route = `game:${location.hash.slice(1)}`;
+  return isRoute(route) ? route : 'home';
+}
 
 function isRoute(r: unknown): r is Route {
   if (typeof r !== 'string') return false;
   if (r === 'home') return true;
-  return r.startsWith('game:') && r.slice(5) in GAME_BY_ID;
+  return r.startsWith('game:') && Object.hasOwn(GAME_BY_ID, r.slice(5));
 }
 
 function defFor(route: Route): { title: string; color: string | null; keep: boolean; load: () => Promise<ModeMount> } {
@@ -80,6 +90,7 @@ function defFor(route: Route): { title: string; color: string | null; keep: bool
 async function show(route: Route, force = false) {
   if (!force && current?.route === route && targetRoute === route) return;
   targetRoute = route;
+  const mine = ++turn;
   const def = defFor(route);
   if (current) {
     current.scrollY = window.scrollY;
@@ -118,16 +129,54 @@ async function show(route: Route, force = false) {
   actions.set(null);
   window.scrollTo({ top: 0 });
 
-  const mount = await def.load();
-  // User navigated elsewhere while the game chunk was loading.
-  if (targetRoute !== route) {
+  // Until the new screen is ready there is nothing to put away.
+  current = null;
+  const slow = window.setTimeout(() => pane.append(el('p', { class: 'load-note muted', role: 'status', text: 'Loading…' })), 400);
+  let mount: ModeMount;
+  try {
+    mount = await def.load();
+  } catch {
+    if (mine !== turn) pane.remove();
+    else loadFailed(pane, route, 'This game couldn’t load. Check your connection, then try again.');
+    return;
+  } finally {
+    window.clearTimeout(slow);
+  }
+  // Another screen was opened while this one was loading.
+  if (mine !== turn) {
     pane.remove();
     return;
   }
-  const handle = mount({ stage: pane, actions: modeActions });
+  pane.replaceChildren();
+  let handle: ModeHandle;
+  try {
+    handle = mount({ stage: pane, actions: modeActions });
+  } catch (err) {
+    console.error(err);
+    // A round saved by an older version may be what broke it, so the next try starts fresh.
+    if (route.startsWith('game:')) void import('./lib/rounds').then(({ dropRound }) => dropRound(route.slice(5)));
+    modeActions.hide();
+    loadFailed(pane, route, 'Something went wrong opening this game. Try again to start a fresh round.');
+    return;
+  }
   screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep, cat: route.startsWith('game:') ? lastCategory(route.slice(5)) : undefined };
   screens.set(route, screen);
   current = screen;
+}
+
+/** Says a screen didn't open, with a way to try again. A reload is needed: browsers remember a failed file until then. */
+function loadFailed(pane: HTMLElement, route: Route, message: string) {
+  const again = el('button', { type: 'button', class: 'btn btn-primary', text: 'Try again' });
+  again.addEventListener('click', () => location.reload());
+  pane.replaceChildren(el('div', { class: 'load-failed', role: 'alert' }, el('p', { text: message }), again));
+  current = {
+    route,
+    pane,
+    actions: new ModeActions(actions),
+    scrollY: 0,
+    keep: false,
+    handle: {},
+  };
 }
 
 /** Open a game from Home. A new card type starts a fresh game; the same type picks up where you left off. */
@@ -149,10 +198,10 @@ function openGame(id: GameId, cat?: PlayableCategory) {
 function openRoute(route: Route) {
   if (targetRoute === route && current?.route === route) return;
   if (route.startsWith('game:') && current?.route === 'home') {
-    history.pushState({ route }, '');
+    history.pushState({ route, fromHome: true }, '', urlFor(route));
     pushedFromHome = true;
   } else {
-    history.replaceState({ route }, '');
+    history.replaceState({ route }, '', urlFor(route));
     pushedFromHome = false;
   }
   void show(route);
@@ -164,11 +213,19 @@ backBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('popstate', (e) => {
-  const st = e.state as { route?: unknown } | null;
+  const st = e.state as { route?: unknown; fromHome?: boolean } | null;
+  if (!st) {
+    // The address was typed or edited by hand.
+    const route = routeFromUrl();
+    history.replaceState({ route }, '', urlFor(route));
+    pushedFromHome = false;
+    void show(route);
+    return;
+  }
   // A sheet's own history entry: the sheet handles it.
-  if (!st || !('route' in st)) return;
+  if (!('route' in st)) return;
   if (isRoute(st.route)) {
-    if (!String(st.route).startsWith('game:')) pushedFromHome = false;
+    pushedFromHome = Boolean(st.fromHome);
     void show(st.route);
   }
 });
@@ -186,15 +243,26 @@ settingsBtn.addEventListener('click', () =>
   })
 );
 
-history.replaceState({ route: 'home' }, '');
-void show('home');
+const startRoute = routeFromUrl();
+pushedFromHome = Boolean((history.state as { fromHome?: boolean } | null)?.fromHome);
+if (startRoute !== 'home' && !history.state) {
+  // Opened straight at a game: put Home under it, so Back leads there and not out of the app.
+  history.replaceState({ route: 'home' }, '', urlFor('home'));
+  history.pushState({ route: startRoute, fromHome: true }, '', urlFor(startRoute));
+  pushedFromHome = true;
+} else {
+  history.replaceState({ route: startRoute, fromHome: pushedFromHome }, '', urlFor(startRoute));
+}
+void show(startRoute);
 
 // Warm the shared card catalog in the background once Home has painted, so tapping any game feels instant.
 // Then fetch every game's code once, so the service worker keeps it and each game opens offline too.
 const warm = () => {
-  void import('./data/catalog').then(() => {
-    for (const g of GAMES) void g.load().catch(() => undefined);
-  });
+  void import('./data/catalog')
+    .then(() => {
+      for (const g of GAMES) void g.load().catch(() => undefined);
+    })
+    .catch(() => undefined);
 };
 if ('requestIdleCallback' in window) {
   (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(warm, { timeout: 2500 });
