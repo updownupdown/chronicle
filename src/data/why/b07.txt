@@ -1,0 +1,67 @@
+xe-prehistory-of-australia | It is the earliest known human journey across open sea.
+xe-jericho | It shows people settling down and building together before pottery.
+xe-catalhoyuk | It shows how thousands of people lived together without streets or palaces.
+xe-akkadian-empire | It was the first empire to unite many cities and languages.
+xe-knossos | It was the heart of one of Europe's first advanced civilisations.
+xe-minoan-eruption | It was one of the largest eruptions in human history and shook the Minoan world.
+xe-battle-of-kadesh | It led to one of the oldest known peace treaties.
+xe-ancient-carthage | It grew into Rome's greatest rival.
+xe-battle-of-nineveh-612-bc | It ended the Assyrian Empire, the strongest power of its day.
+xe-babylonian-captivity | Exile shaped the Hebrew Bible and Jewish identity.
+xe-fall-of-babylon | It made Persia the largest empire yet seen, and let the Jewish exiles go home.
+xe-battle-of-salamis | It stopped Persia from conquering Greece.
+xe-warring-states-period | It was a brutal age that also produced much of China's philosophy.
+xe-battle-of-gaugamela | It ended the Persian Empire and spread Greek culture into Asia.
+xe-kalinga-war | Its horrors turned Ashoka towards Buddhism and peace.
+xe-battle-of-cannae | Armies still study it as the classic encirclement.
+xe-third-servile-war | It became a lasting symbol of resistance to slavery.
+xe-battle-of-actium | It ended the Roman Republic's civil wars and left one man in charge.
+xe-battle-of-the-teutoburg-forest | It stopped Rome from expanding deep into Germany.
+xe-siege-of-masada | It became a powerful symbol of Jewish resistance.
+xe-antonine-plague | It killed millions and weakened Rome at its height.
+xe-yellow-turban-rebellion | It broke the power of the Han dynasty.
+xe-battle-of-red-cliffs | It split China into three kingdoms.
+xe-sack-of-rome-410 | It shocked the ancient world, as Rome had not fallen for 800 years.
+xe-battle-of-the-catalaunian-plains | It checked Attila's advance into western Europe.
+xe-buddhism-in-japan | It changed Japanese art, belief and government.
+xe-grand-canal-china | It tied China's north and south together and is still in use.
+xe-battle-of-badr | It ensured the survival of the first Muslim community.
+xe-battle-of-the-yarmuk | It brought Syria and Palestine under Muslim rule.
+xe-battle-of-karbala | Its memory is at the heart of Shia Islam.
+xe-umayyad-conquest-of-hispania | It began almost 800 years of Muslim rule in parts of Spain.
+xe-battle-of-talas | It marked the limit of Tang China's reach into Central Asia.
+xe-an-lushan-rebellion | It was one of the deadliest wars in history and ended the Tang golden age.
+xe-treaty-of-verdun | It drew the first outlines of France and Germany.
+xe-rurik | Russia and Ukraine both trace their early history to his line.
+xe-althing | It is one of the oldest parliaments in the world.
+xe-history-of-cairo | It became the largest city in the Arab world.
+xe-christianization-of-kievan-rus | It tied Russia, Ukraine and Belarus to Orthodox Christianity.
+xe-battle-of-manzikert | It opened Anatolia to the Turks.
+xe-battle-of-hattin | It led to the Muslim recapture of Jerusalem.
+xe-kamakura-shogunate | It put warriors in charge of Japan for almost 700 years.
+xe-sack-of-constantinople | It fatally weakened the Byzantine Empire.
+xe-delhi-sultanate | It began three centuries of sultans ruling from Delhi.
+xe-battle-of-kirina | It gave birth to the Mali Empire.
+xe-battle-of-ain-jalut | It showed that the Mongols could be stopped.
+xe-mongol-invasions-of-japan | Japan stayed independent, and the legend of the divine wind was born.
+xe-great-famine-of-1315-1317 | It ended centuries of growth in Europe, a generation before the Black Death.
+xe-peasants-revolt | It frightened England's rulers and hastened the end of serfdom.
+xe-joseon | It ruled Korea for over 500 years and gave it its alphabet.
+xe-battle-of-grunwald | It broke the power of the Teutonic Knights.
+xe-madeira | It was the first step in Portugal's voyages down Africa.
+xe-wars-of-the-roses | It brought the Tudors to the English throne.
+xe-onin-war | It began a century of civil war in Japan.
+xe-alhambra-decree | It scattered Spanish Jews across the Mediterranean.
+xe-pedro-alvares-cabral | It is why Brazil speaks Portuguese.
+xe-sumerian-king-list | It shows how early people began to write down their own past.
+xe-first-buddhist-council | It began the effort to preserve the Buddha's teaching.
+xe-bantu-expansion | It spread farming and languages across half of Africa.
+xe-polynesian-navigation | It was among the greatest feats of navigation in history.
+xe-easter-island | It was one of the last places on Earth that people reached.
+xe-south-east-asia-campaign-of-rajendra-i | It was a rare long-distance naval attack from India.
+xe-kingdom-of-zimbabwe | It linked inland Africa to trade with Persia and China.
+xe-kingdom-of-kongo | It became one of central Africa's strongest states.
+xe-kingdom-of-mapungubwe | It was southern Africa's first known kingdom.
+xe-walls-of-benin | They show the scale and organisation of West African cities.
+xe-khmer-empire | It went on to build Angkor.
+xe-srivijaya | It controlled the sea trade between India and China.

@@ -1,0 +1,118 @@
+xp-henri-matisse | His pure colour and simple shapes set modern art free.
+xp-georgia-o-keeffe | She helped found American modernism.
+xp-diego-rivera | His murals put Mexican workers and history on public walls.
+xp-wassily-kandinsky | He was among the first to paint pictures of nothing but colour and form.
+xp-le-corbusier | His ideas shaped how cities were rebuilt across the world.
+xp-frank-lloyd-wright | He showed that buildings can belong to their landscape.
+xp-zaha-hadid | She was the first woman to win architecture's Pritzker Prize.
+xp-virginia-woolf | She changed the novel and argued that women need money and a room of their own.
+xp-james-joyce | He showed how a novel could follow the flow of thought.
+xp-ernest-hemingway | His short, plain sentences changed how English is written.
+xp-gabriel-garcia-marquez | He took Latin American magical realism to the world.
+xp-jorge-luis-borges | His stories about mazes and mirrors influenced writers everywhere.
+xp-pablo-neruda | He is one of the most widely read poets of the last century.
+xp-gabriela-mistral | She was the first Latin American to win the Nobel Prize for literature.
+xp-chinua-achebe | He told the story of colonisation from the African side.
+xp-wole-soyinka | He was the first Black African to win the Nobel Prize for literature.
+xp-ngugi-wa-thiong-o | He chose to write in Gikuyu to free African writing from colonial languages.
+xp-naguib-mahfouz | He was the first Arabic-language writer to win the Nobel Prize for literature.
+xp-toni-morrison | She put Black American lives and memory at the centre of literature.
+xp-maya-angelou | Her memoir opened the way for Black women to tell their own stories.
+xp-langston-hughes | He gave the Harlem Renaissance its voice, with the rhythm of jazz.
+xp-yasunari-kawabata | He was the first Japanese writer to win the Nobel Prize for literature.
+xp-akira-kurosawa | His films inspired westerns and Star Wars.
+xp-satyajit-ray | He showed Indian village life to the world with rare tenderness.
+xp-osamu-tezuka | He set the style of modern manga and anime.
+xp-duke-ellington | He turned jazz into concert music.
+xp-billie-holiday | Her song Strange Fruit made audiences face the horror of lynching.
+xp-umm-kulthum | Her voice united listeners across the Arab world.
+xp-fela-kuti | He created Afrobeat and used it to attack military rule.
+xp-miriam-makeba | She made the world listen to protests against apartheid.
+xp-ravi-shankar | He brought Indian classical music to the world.
+xp-lata-mangeshkar | Her voice was the sound of Indian cinema for half a century.
+xp-cesar-chavez | He won better pay and conditions for farm workers.
+xp-eleanor-roosevelt | She led the writing of the Universal Declaration of Human Rights.
+xp-charles-de-gaulle | He kept France in the war and founded its present republic.
+xp-zhou-enlai | He guided China's foreign policy, including its opening to the United States.
+xp-deng-xiaoping | His reforms helped lift hundreds of millions of people out of poverty.
+xp-jomo-kenyatta | He led Kenya to independence.
+xp-kwame-nkrumah | Ghana's independence under him inspired much of Africa.
+xp-julius-nyerere | He united Tanzania and made Swahili its shared language.
+xp-patrice-lumumba | His murder made him a symbol of Africa's struggle against outside control.
+xp-haile-selassie | His speech against Italy's invasion became a warning about unchecked aggression.
+xp-thomas-sankara | His drive for self-reliance still inspires young Africans.
+xp-desmond-tutu | He helped end apartheid and led the search for truth afterwards.
+xp-steve-biko | His ideas gave Black South Africans pride, and his death shocked the world.
+xp-ellen-johnson-sirleaf | She was the first woman elected to lead an African country.
+xp-gamal-abdel-nasser | He became the voice of Arab nationalism.
+xp-golda-meir | She was one of the first women in the world to head a government.
+xp-benazir-bhutto | She was the first woman to lead a modern Muslim-majority country.
+xp-sirimavo-bandaranaike | She was the world's first woman prime minister.
+xp-aung-san-suu-kyi | Her years of house arrest made her a symbol of democracy, though her later record is disputed.
+xp-sukarno | He led Indonesia to independence and hosted the first great Asian and African conference.
+xp-lee-kuan-yew | He turned a small port into one of the richest places on Earth.
+xp-che-guevara | His image became a worldwide symbol of revolution.
+xp-eva-peron | She helped win Argentine women the vote.
+xp-salvador-allende | His overthrow became a defining event of the Cold War in Latin America.
+xp-rigoberta-menchu | She drew the world's attention to the killing of Guatemala's Maya people.
+xp-jesse-owens | His four gold medals undercut Nazi claims of racial superiority.
+xp-abebe-bikila | His win opened the era of East African distance running.
+xp-jackie-robinson | He broke the colour bar in America's national sport.
+xp-charles-lindbergh | His flight made people believe in air travel.
+xp-valentina-tereshkova | She was the first woman in space.
+xp-sally-ride | She was the first American woman in space.
+xp-grace-hopper | Her work let people program in words, not just numbers.
+xp-john-von-neumann | Most computers still follow the design he described.
+xp-claude-shannon | His theory is the basis of all digital communication.
+xp-hedy-lamarr | Her frequency-hopping idea foreshadowed modern wireless technology.
+xp-enrico-fermi | He built the first nuclear reactor.
+xp-richard-feynman | His diagrams are the everyday language of particle physics.
+xp-werner-heisenberg | He showed that nature limits how much we can know at once.
+xp-erwin-schrodinger | His equation is the core of quantum mechanics.
+xp-paul-dirac | He predicted antimatter from mathematics alone.
+xp-subrahmanyan-chandrasekhar | He worked out which stars must collapse when they die.
+xp-edwin-hubble | He showed that the universe is far larger than our galaxy.
+xp-henrietta-swan-leavitt | Her discovery gave astronomers a ruler for measuring the universe.
+xp-cecilia-payne-gaposchkin | She found out what stars are made of.
+xp-carl-sagan | He brought astronomy to hundreds of millions of viewers.
+xp-vera-rubin | Her work convinced astronomers that dark matter is real.
+xp-barbara-mcclintock | She showed that genes can move, decades before others agreed.
+xp-howard-florey | He turned penicillin from a curiosity into a medicine.
+xp-jonas-salk | His vaccine ended the yearly terror of polio.
+xp-tu-youyou | Her malaria drug has saved millions of lives.
+xp-rachel-carson | Her book helped start the modern environmental movement.
+xp-david-attenborough | He has shown the natural world to more people than anyone else.
+xp-jacques-cousteau | He opened the sea to divers and to television.
+xp-edmund-hillary | He proved the highest point on Earth could be reached.
+xp-tenzing-norgay | His climb brought the Sherpa people worldwide respect.
+xp-roald-amundsen | He was the first to lead a team to the South Pole.
+xp-matthew-henson | He was a leading Arctic explorer whose part was long ignored because he was Black.
+xp-raoul-wallenberg | His protective passes saved thousands of Hungarian Jews.
+xp-chiune-sugihara | His handwritten visas saved thousands of Jewish refugees.
+xp-irena-sendler | She helped smuggle about 2,500 children out of the Warsaw ghetto.
+xp-14th-dalai-lama | He made Tibet's cause known through non-violence.
+xp-pope-john-paul-ii | His visits to Poland gave courage to those opposing communism.
+xp-lech-wa-esa | His trade union began the fall of communism in eastern Europe.
+xp-mikhail-gorbachev | His reforms ended the Cold War and led to the end of the Soviet Union.
+xp-vaclav-havel | He showed that a writer could help bring down a dictatorship peacefully.
+xp-simone-de-beauvoir | Her work laid the ground for modern feminism.
+xp-hannah-arendt | Her studies explain how ordinary people take part in evil.
+xp-albert-camus | He asked how to live well in a world without clear meaning.
+xp-ludwig-wittgenstein | He changed how philosophers think about language.
+xp-maria-montessori | Her way of teaching is used in thousands of schools.
+xp-leymah-gbowee | She showed that ordinary women could help end a war.
+xp-george-westinghouse | His alternating current system became the one that powers homes.
+xp-igor-sikorsky | His design became the pattern for most helicopters.
+xp-wernher-von-braun | His rocket took people to the Moon, after his earlier ones, built by forced labour, had killed thousands.
+xp-sergei-korolev | He launched the space age.
+xp-kalpana-chawla | She was the first woman born in India to go to space.
+xp-a-p-j-abdul-kalam | He led India's missile work and became a much-loved president.
+xp-homi-j-bhabha | He founded India's nuclear research.
+xp-vikram-sarabhai | He founded India's space programme.
+xp-sarojini-naidu | She was a leading voice for independence and women's rights.
+xp-subhas-chandra-bose | He raised an army to fight British rule, and is still a hero to many Indians.
+xp-bhagat-singh | His execution at 23 made him a lasting symbol of the freedom struggle.
+xp-sheikh-mujibur-rahman | He led Bangladesh to independence.
+xp-kim-ku | He led Korea's government in exile and opposed the country's division.
+xp-kim-dae-jung | He opened talks between the two Koreas.
+xp-shigeru-miyamoto | His games shaped how video games are designed.

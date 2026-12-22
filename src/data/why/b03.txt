@@ -1,0 +1,120 @@
+xp-horatio-nelson | His victories gave Britain control of the seas for a century.
+xp-edward-jenner | His vaccine began the work that wiped out smallpox.
+xp-mungo-park-explorer | His books opened Europe's eyes to the interior of West Africa.
+xp-sacagawea | Her skills helped the expedition survive and trade.
+xp-sequoyah | His writing system made most Cherokee people literate within years.
+xp-ludwig-boltzmann | He explained heat through the motion of countless atoms.
+xp-lord-byron | His life and verse created the image of the romantic hero.
+xp-john-keats | His odes are among the best-loved poems in English.
+xp-victor-hugo | His novels turned readers' attention to the poor.
+xp-alexandre-dumas | His adventure stories made historical fiction popular worldwide.
+xp-charlotte-bronte | She gave fiction a plain, poor heroine who demands to be treated as an equal.
+xp-emily-dickinson | Her short, strange lines changed what a poem could be.
+xp-walt-whitman | His free verse gave American poetry its own voice.
+xp-fyodor-dostoevsky | His novels look inside guilt and belief more deeply than almost any before.
+xp-alexander-pushkin | He shaped the modern Russian literary language.
+xp-jacob-grimm | The tales he collected with his brother are known in almost every country.
+xp-franz-liszt | He invented the solo piano recital.
+xp-giuseppe-verdi | His operas are still the most performed in the world, and his choruses stirred Italians.
+xp-richard-wagner | He changed how opera joins music and drama, and influenced film scores.
+xp-pyotr-ilyich-tchaikovsky | His ballets remain the most famous ever written.
+xp-paul-cezanne | He opened the way to Cubism; Picasso learned from him.
+xp-edgar-degas | His odd angles brought the eye of a camera into painting.
+xp-auguste-rodin | He gave sculpture back its rough, human energy.
+xp-gustav-klimt | He led Vienna's artists away from tradition.
+xp-edvard-munch | He painted feelings instead of appearances, which inspired Expressionism.
+xp-paul-gauguin | His bold flat colour helped free painting from copying nature.
+xp-friedrich-nietzsche | His questions about morality and meaning shaped twentieth-century thought.
+xp-s-ren-kierkegaard | He is often called the first existentialist.
+xp-john-stuart-mill | His case for individual liberty still frames debates on free speech.
+xp-alexis-de-tocqueville | His book remains one of the sharpest studies of democracy.
+xp-sojourner-truth | She joined the fights against slavery and for women's rights.
+xp-elizabeth-cady-stanton | She helped launch the campaign that won American women the vote.
+xp-emmeline-pankhurst | Her militant campaign helped win British women the vote.
+xp-booker-t-washington | He built a college that trained thousands of Black Americans.
+xp-w-e-b-du-bois | He helped found the NAACP and set out the goals of the civil rights movement.
+xp-ida-b-wells | Her reporting made the truth about lynching impossible to ignore.
+xp-george-washington-carver | He helped poor farmers restore their soil with new crops.
+xp-sitting-bull | He led the resistance to the taking of Lakota land.
+xp-crazy-horse | He is a lasting symbol of Plains resistance.
+xp-geronimo | His long fight made him a symbol of Apache independence.
+xp-chief-joseph | His words of surrender are among the most quoted in American history.
+xp-louis-riel | His rebellions led to the founding of Manitoba and still divide opinion in Canada.
+xp-john-a-macdonald | He built Canada as a nation, while his policies did deep harm to Indigenous peoples.
+xp-benito-juarez | He defended Mexico's republic and separated church and state.
+xp-jose-marti | His writing united Cubans in the fight for independence.
+xp-emiliano-zapata | His call for land and liberty still inspires movements in Mexico.
+xp-pancho-villa | He showed how popular armies could topple a government.
+xp-pedro-ii-of-brazil | His long reign gave Brazil stability, and slavery ended under it.
+xp-machado-de-assis | He is widely seen as Brazil's greatest writer.
+xp-isambard-kingdom-brunel | His railways, bridges and ships set the scale of modern engineering.
+xp-george-stephenson | His track width became the standard for most of the world's railways.
+xp-james-clerk-maxwell | His equations made radio, television and radar possible.
+xp-william-thomson-1st-baron-kelvin | The scale that starts at absolute zero is named after him.
+xp-dmitri-mendeleev | His table predicted elements no one had yet found.
+xp-robert-koch | He showed how to prove which germ causes a disease.
+xp-joseph-lister | Clean surgery has saved countless lives since.
+xp-ignaz-semmelweis | He showed that washing hands saves lives, though few believed him.
+xp-elizabeth-blackwell | She opened medicine to women in the United States.
+xp-mary-seacole | She cared for soldiers at the front when officials turned her away.
+xp-clara-barton | She founded the American Red Cross.
+xp-henry-dunant | His idea led to the Red Cross and the Geneva Conventions.
+xp-charles-goodyear | His process made tyres, hoses and seals possible.
+xp-samuel-morse | He helped make messages travel faster than people.
+xp-gottlieb-daimler | His light engines powered early motorcycles, cars and boats.
+xp-rudolf-diesel | His efficient engine still moves most ships, trucks and trains.
+xp-valentin-hauy | His school led to Braille.
+xp-louis-daguerre | His process made photography practical.
+xp-louis-lumiere | With his brother, he began cinema as a shared public show.
+xp-wilhelm-rontgen | His discovery let doctors see inside the living body.
+xp-max-planck | He started quantum physics.
+xp-ernest-rutherford | He discovered the atom's nucleus.
+xp-lise-meitner | She explained nuclear fission but was left out of the Nobel Prize.
+xp-emmy-noether | Her theorem links symmetry to the laws of physics.
+xp-srinivasa-ramanujan | Mathematicians are still working through his notebooks.
+xp-jagadish-chandra-bose | He pioneered radio waves and showed how plants respond to the world.
+xp-c-v-raman | He was the first Asian scientist to win a Nobel Prize.
+xp-swami-vivekananda | He introduced yoga and Hindu thought to a wide Western audience.
+xp-rani-of-jhansi | She became a symbol of Indian resistance to British rule.
+xp-savitribai-phule | She opened schools for girls and lower castes when both were shut out.
+xp-b-r-ambedkar | He led the drafting of India's constitution and fought caste discrimination.
+xp-jawaharlal-nehru | He shaped independent India as a democracy.
+xp-muhammad-ali-jinnah | He is the founder of Pakistan.
+xp-muhammad-iqbal | His poetry helped inspire the idea of Pakistan.
+xp-empress-dowager-cixi | She held power in China for almost 50 years as its empire weakened.
+xp-lu-xun | He brought everyday speech into modern Chinese literature.
+xp-qiu-jin | She became a heroine of Chinese feminism and revolution.
+xp-fukuzawa-yukichi | He urged Japan to learn from the West, and founded a leading university.
+xp-emperor-meiji | In his reign Japan became an industrial power.
+xp-natsume-soseki | His novels capture Japan's unease at rapid change.
+xp-hideyo-noguchi | His work linked syphilis to brain disease, and he died researching yellow fever.
+xp-ho-chi-minh | He led the movement that ended French rule in Vietnam.
+xp-jose-rizal | His novels and his execution helped set off the Philippine revolution.
+xp-kartini | Her letters inspired schools for girls in Indonesia.
+xp-menelik-ii | His victory kept Ethiopia independent when most of Africa was colonised.
+xp-samori-ture | He held off French conquest in West Africa for nearly 20 years.
+xp-yaa-asantewaa | She led the last great Asante war against Britain.
+xp-cetshwayo | His army inflicted one of the worst defeats on Britain in Africa.
+xp-moshoeshoe-i | His diplomacy is why Lesotho exists as a country today.
+xp-tewodros-ii | He began the reunification of modern Ethiopia.
+xp-muhammad-ali-of-egypt | He laid the foundations of modern Egypt.
+xp-emir-abdelkader | He fought French conquest and later saved thousands of Christians in Damascus.
+xp-jamal-al-din-al-afghani | He called on Muslims to unite against colonial rule.
+xp-kahlil-gibran | The Prophet has sold millions of copies in dozens of languages.
+xp-theodor-herzl | He turned Zionism into an organised political movement.
+xp-otto-von-bismarck | He united Germany and set up the first national health insurance.
+xp-giuseppe-garibaldi | His volunteers helped turn a map of small states into Italy.
+xp-ulysses-s-grant | His victories ended the Civil War, and as president he fought the Ku Klux Klan.
+xp-theodore-roosevelt | He protected vast areas of wild land and took on giant companies.
+xp-mary-somerville | She made new science understandable, and the word scientist was first printed about her book.
+xp-mary-anning | Her fossils helped prove that whole species had died out.
+xp-alfred-russel-wallace | He worked out natural selection independently and pushed Darwin to publish.
+xp-louis-agassiz | He persuaded scientists that ice ages had happened, though he promoted racist theories.
+xp-john-muir | His campaigning helped create America's national parks.
+xp-augustus-de-morgan | He helped create the logic that computers use.
+xp-anton-chekhov | He showed that drama can come from what people leave unsaid.
+xp-henrik-ibsen | He put real social problems on stage and founded modern drama.
+xp-oscar-wilde | His trial became a landmark in the history of gay rights.
+xp-arthur-conan-doyle | His detective set the pattern for crime fiction and interested the public in forensics.
+xp-h-g-wells | He gave science fiction many of its lasting ideas, from time travel to alien invasion.
+xp-rudyard-kipling | He was the first English-language writer to win the Nobel Prize for literature.

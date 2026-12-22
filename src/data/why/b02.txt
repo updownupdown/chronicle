@@ -1,0 +1,117 @@
+xp-omar-khayyam | He solved cubic equations with geometry and helped design a very accurate calendar.
+xp-al-ghazali | He made room for mysticism within mainstream Islam.
+xp-averroes | His commentaries brought Aristotle back to western Europe.
+xp-muhammad-al-idrisi | His world map was among the most accurate of the Middle Ages.
+xp-richard-i-of-england | His crusade won pilgrims access to Jerusalem but failed to take the city.
+xp-eleanor-of-aquitaine | Her lands and children shaped the long rivalry of England and France.
+xp-hildegard-of-bingen | She is one of the first composers whose name and music both survive.
+xp-peter-abelard | He made questioning and logic central to Europe's first universities.
+xp-thomas-aquinas | He joined Aristotle's reasoning to Christian belief, and the Catholic Church still draws on him.
+xp-saadi-shirazi | His stories taught generations of Persian speakers how to live.
+xp-hafez | His poems are still used in Iran to tell fortunes.
+xp-ibn-khaldun | He looked for the social causes of history centuries before sociology existed.
+xp-timur | His conquests broke rival empires and began an age of great art in Central Asia.
+xp-ulugh-beg | His star catalogue was the best of its century.
+xp-yongle-emperor | He built the Forbidden City and sent out China's greatest fleets.
+xp-wang-yangming | He taught that knowing and doing are one, and inspired reformers in China and Japan.
+xp-li-shizhen | His guide to medicines is still consulted by historians and scientists.
+xp-matteo-ricci | He opened a serious exchange of ideas between China and Europe.
+xp-kangxi-emperor | His 61 years on the throne gave China stability and new borders.
+xp-qianlong-emperor | China reached its largest size under him, and its problems began to grow.
+xp-cao-xueqin | His novel is often called the greatest in Chinese.
+xp-minamoto-no-yoritomo | He began almost 700 years of rule by shoguns.
+xp-oda-nobunaga | He started the unification of Japan after a century of civil war.
+xp-toyotomi-hideyoshi | He completed Japan's unification and fixed its class system.
+xp-miyamoto-musashi | His book on strategy is still read by martial artists and business people.
+xp-matsuo-basho | He turned haiku into serious art.
+xp-yi-sun-sin | His navy cut Japan's supply lines and saved Korea.
+xp-sundiata-keita | He founded the Mali Empire, and griots still sing his story.
+xp-askia-the-great | He made Songhai the largest empire in West Africa.
+xp-ahmad-baba-al-timbukti | His books show how rich Timbuktu's scholarship was.
+xp-idris-alooma | He strengthened Kanem-Bornu with new weapons, tactics and law.
+xp-amina-of-zazzau | She is remembered as proof that women led armies in West Africa.
+xp-kimpa-vita | She gave African Christians a faith with African saints.
+xp-afonso-i-of-kongo | His letters are an early African protest against the slave trade.
+xp-osei-kofi-tutu-i | He united the Asante into one of West Africa's strongest states.
+xp-leo-africanus | His book was Europe's main guide to Africa for centuries.
+xp-ahmad-ibn-majid | His sailing guides gathered the knowledge of Indian Ocean navigators.
+xp-mimar-sinan | His mosques gave Ottoman cities the skyline they still have.
+xp-hurrem-sultan | She made royal women a real force in Ottoman politics.
+xp-piri-reis | His map is one of the oldest to show the Americas.
+xp-abbas-the-great | He made Isfahan one of the most beautiful cities in the world.
+xp-babur | He founded the Mughal Empire and wrote one of the first true autobiographies in Islam.
+xp-akbar | He held a vast, diverse empire together by respecting its religions.
+xp-jahangir | Mughal painting reached its finest under him.
+xp-nur-jahan | She ruled an empire in all but name.
+xp-shah-jahan | The Taj Mahal he built is India's best-known building.
+xp-aurangzeb | He took the Mughal Empire to its largest size and left it overstretched.
+xp-shivaji | He built the kingdom that broke Mughal power in India.
+xp-guru-nanak | He founded Sikhism, now followed by more than 25 million people.
+xp-kabir | His verses are loved by Hindus, Muslims and Sikhs alike.
+xp-meera | Her songs of devotion are still sung across India.
+xp-tulsidas | He put the story of Rama into the language ordinary people spoke.
+xp-krishnadevaraya | Under him Vijayanagara was one of the richest cities in the world.
+xp-rani-durgavati | She is remembered in India for choosing death over surrender.
+xp-tipu-sultan | His rockets inspired the ones Britain later used in Europe.
+xp-nezahualcoyotl-tlatoani | He is remembered as a poet, lawgiver and engineer of the Aztec world.
+xp-pachacuti | He turned a small kingdom into the Inca Empire.
+xp-atahualpa | His capture began the fall of the largest empire in the Americas.
+xp-la-malinche | Her translating changed the course of the conquest of Mexico.
+xp-bartolome-de-las-casas | He was one of the first Europeans to argue for the rights of Indigenous people.
+xp-inca-garcilaso-de-la-vega | He gave the world an account of the Inca from inside the family.
+xp-juana-ines-de-la-cruz | She defended a woman's right to study a century before most others.
+xp-squanto | Without his help the Plymouth colony might not have lasted.
+xp-petrarch | His love of ancient texts helped begin the Renaissance.
+xp-christine-de-pizan | She was one of the first women in Europe to live by writing.
+xp-jan-hus | He called for church reform a century before Luther.
+xp-filippo-brunelleschi | His dome in Florence showed that builders could match the ancients.
+xp-cosimo-de-medici | His money paid for much of the early Renaissance.
+xp-titian | His handling of colour influenced painters for centuries.
+xp-albrecht-durer | He made prints into fine art and spread the Renaissance to northern Europe.
+xp-erasmus | His Greek New Testament gave reformers a new basis for reading the Bible.
+xp-thomas-more | He gave us the word utopia, and the debate about a perfect society.
+xp-john-calvin | His ideas shaped churches in Switzerland, Scotland, the Netherlands and America.
+xp-charles-v-holy-roman-emperor | He ruled so many lands that Europe's rivalries became worldwide.
+xp-philip-ii-of-spain | Under him Spain was the first empire on which the Sun never set.
+xp-bartolomeu-dias | He proved that ships could sail from the Atlantic into the Indian Ocean.
+xp-gerardus-mercator | His way of drawing the globe flat still shapes how we picture the world.
+xp-tycho-brahe | His careful measurements let Kepler work out how planets move.
+xp-andreas-vesalius | He based anatomy on real bodies instead of ancient books.
+xp-paracelsus | He brought chemistry into medicine.
+xp-francis-bacon | He argued that knowledge should be built from experiments.
+xp-artemisia-gentileschi | She won fame as a painter in an age that shut women out.
+xp-caravaggio | His sharp light and real faces changed European painting.
+xp-peter-paul-rubens | His energetic style defined Baroque painting.
+xp-diego-velazquez | Later painters, from Manet to Picasso, learned from his work.
+xp-blaise-pascal | He helped found probability and built one of the first calculators.
+xp-robert-boyle | He helped turn alchemy into chemistry.
+xp-christiaan-huygens | His pendulum clock made accurate time possible.
+xp-robert-hooke | He gave biology the word cell.
+xp-gottfried-wilhelm-leibniz | We still use his symbols for calculus, and he described binary numbers.
+xp-baruch-spinoza | He argued for free thought and a God found in nature.
+xp-john-locke | His idea of natural rights shaped the American Declaration of Independence.
+xp-thomas-hobbes | He asked why people should obey governments at all.
+xp-moliere | His comedies are so central that French is called the language of Molière.
+xp-peter-the-great | He turned Russia into a European power.
+xp-george-frideric-handel | His music is still sung by choirs everywhere.
+xp-antonio-vivaldi | He shaped the concerto and influenced Bach.
+xp-jean-jacques-rousseau | His ideas on the will of the people fed the French Revolution.
+xp-carl-linnaeus | His two-word names for species are still used.
+xp-leonhard-euler | Much of modern mathematical notation comes from him.
+xp-emilie-du-chatelet | Her translation of Newton is still the standard one in French.
+xp-david-hume | He asked how we can really know that one thing causes another.
+xp-mikhail-lomonosov | He helped found Moscow's university and modern Russian science.
+xp-tecumseh | He built the largest Native alliance against the expansion of the United States.
+xp-joseph-brant | He led many Mohawk to a new homeland in Canada.
+xp-tupac-amaru-ii | His revolt was the largest against Spain in colonial America, and his name became a symbol.
+xp-olaudah-equiano | His life story helped turn Britain against the slave trade.
+xp-phillis-wheatley | She was the first African American to publish a book of poems.
+xp-johann-wolfgang-von-goethe | He is to German what Shakespeare is to English.
+xp-shaka | His army changed the balance of power in southern Africa.
+xp-ranjit-singh | He held the British back from Punjab for his whole reign.
+xp-ram-mohan-roy | His campaign helped end the burning of widows in India.
+xp-hiroshige | His prints influenced Van Gogh and Monet.
+xp-jose-de-san-martin | He helped free Argentina, Chile and Peru from Spain.
+xp-miguel-hidalgo-y-costilla | His call to revolt is repeated every year on Mexico's independence day.
+xp-alexander-von-humboldt | He showed that nature works as one connected system.
+xp-antoine-lavoisier | He explained burning and gave chemistry its modern names.
