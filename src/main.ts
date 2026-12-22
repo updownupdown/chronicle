@@ -1,6 +1,7 @@
 import '@fontsource-variable/outfit';
 import './styles/main.css';
 import './styles/finish.css';
+import './styles/landscape.css';
 import { el } from './lib/dom';
 import { icon, logoSvg } from './components/icons';
 import { ActionBar, ModeActions, type ModeHandle } from './components/shell';
