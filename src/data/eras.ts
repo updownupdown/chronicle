@@ -85,7 +85,7 @@ export const ERAS: HistoricalItem[] = [
     spanEnd: -330,
     coords: [29.93, 52.89],
     clue: 'Founded by Cyrus the Great, stretching from the Indus River to Egypt and linked by a 1,600-mile Royal Road and relay couriers.',
-    hook: 'At its height, the Persian Empire governed roughly 40% of the entire human population—overlapping with Confucius and the Buddha.',
+    hook: 'At its height, the Persian Empire governed a larger share of the world’s people than almost any empire since—overlapping with Confucius and the Buddha.',
     whyItMattered: 'It pioneered satrapy provincial governance, religious tolerance, and rapid imperial postal highways.',
     wikiSlug: 'Achaemenid_Empire',
     tier: 1,

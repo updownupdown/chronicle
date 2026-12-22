@@ -37,7 +37,7 @@ const ROWS: Row[] = [
     'Two centuries of war left deep mistrust, but also moved goods and ideas between east and west.'],
   ['mamluk', 'Mamluk Sultanate', 'MENA', 1250, 1517, [30.04, 31.24], 'Cairo, Egypt', 'Mamluk_Sultanate', 3,
     'Soldiers who had been bought as slaves took power in Egypt and ruled it from Cairo.',
-    'They were among the first to defeat a Mongol army in open battle.',
+    'The Mamluks were among the first to defeat a Mongol army in open battle.',
     'It protected Egypt and Syria and made Cairo a centre of trade and learning.'],
   ['asuka-nara', 'Asuka and Nara Japan', 'East Asia', 538, 794, [34.68, 135.8], 'Nara, Japan', 'Nara_period', 3,
     'Buddhism, writing and city planning arrived from the Asian mainland and took root at court.',
