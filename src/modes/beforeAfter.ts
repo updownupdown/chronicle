@@ -203,9 +203,6 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
     );
     showFact(frame.body, next);
     nameFact(frame.body, next);
-    // The fact goes under the cards, so they stay where they were.
-    const fact = frame.body.querySelector('.fact-card');
-    if (fact) frame.body.querySelector('.ask-area')!.append(fact);
     showRun(next);
     frame.body.querySelector('.learn-slot')!.append(learnMore([next, anchor]));
 

@@ -204,9 +204,6 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
     const learn = frame.body.querySelector('.learn-slot')!;
     showFact(frame.body, q.odd);
     nameFact(frame.body, q.odd);
-    // Under the bonus answers, which stay next to the verdict they belong to.
-    const fact = frame.body.querySelector('.fact-card');
-    if (fact) choices.after(fact);
     learn.append(line);
     learn.append(learnMore([q.odd, ...three]));
     setHead(i + 1);

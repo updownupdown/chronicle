@@ -39,7 +39,7 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
     const type = cat && typeOf(cat);
     return `<div class="game-line">
       <button type="button" class="game-row${type ? ' has-types' : ''}" data-game="${g.id}" aria-label="${escapeHtml(`Play ${g.name}${type ? ` with ${type.label.toLowerCase()}` : ''}`)}">
-        <span class="game-row-icon" aria-hidden="true">${icon(g.icon, 24)}</span>
+        <span class="game-row-icon" aria-hidden="true">${icon(g.icon, 22)}</span>
         <span class="game-row-text"><span class="game-row-name">${escapeHtml(g.name)}</span><span class="game-row-line">${escapeHtml(line)}</span></span>
         ${type ? '' : `<span class="game-row-end" aria-hidden="true">${icon('chevronRight', 20)}</span>`}
       </button>${
@@ -83,10 +83,8 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
     const due = dueCards().length;
     const [second, journeys] = EXTRAS;
     root.innerHTML = `
-      <p class="home-date">${escapeHtml(dateText)}</p>
       <button type="button" class="home-today" data-game="six">
-        <span class="eyebrow">Today</span>
-        <span class="today-title">Daily six</span>
+        <span class="today-head"><span class="today-title">Daily six</span><span class="today-date">${escapeHtml(dateText)}</span></span>
         <span class="today-line">${escapeHtml(line)}</span>
         <span class="today-strip" aria-hidden="true"></span>
         <span class="today-go">${daily.done ? 'See today’s order' : 'Start'}</span>
@@ -95,7 +93,7 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
         ${due ? rowHtml(second, due === 1 ? 'One card you missed is ready' : `${due} cards you missed are ready`) : ''}
         ${rowHtml(journeys)}
       </div>
-      <h2 class="eyebrow home-h">Games</h2>
+      <h2 class="home-h">Games</h2>
       <div class="game-list">${GAMES.filter((g) => g.id !== 'six').map((g) => rowHtml(g)).join('')}</div>`;
     // Today's pictures come with the game's own code, after the page has drawn.
     void Promise.all([import('../lib/daily-pick'), import('../lib/art')])

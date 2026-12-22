@@ -250,8 +250,10 @@ export function mountDailySix(ctx: ModeContext): ModeHandle {
     const pairs = pairsOf();
     return `<div class="summary-head">
         <div class="summary-score">${pairs} of ${DAILY_PAIRS}</div>
-        <p class="muted">pairs in the right order on your first try</p>
-        <p class="best-line"><span>${escapeHtml(`${dayName(day.date)} · ${solvedLine()}`)}</span></p>
+        <div class="summary-aside">
+          <p class="summary-caption">pairs right on your first try</p>
+          <p class="best-line"><span>${escapeHtml(`${dayName(day.date)} · ${solvedLine()}`)}</span></p>
+        </div>
       </div>`;
   };
 

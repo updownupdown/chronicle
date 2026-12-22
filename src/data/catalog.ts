@@ -1,4 +1,4 @@
-import type { Category, HistoricalItem } from '../types';
+import type { HistoricalItem } from '../types';
 import { INVENTIONS } from './inventions';
 import { ERAS } from './eras';
 import { MORE_ERAS } from './eras2';
@@ -41,9 +41,3 @@ export const ITEM_BY_ID: Record<string, HistoricalItem> = Object.fromEntries(
 export const SPAN_ITEMS: HistoricalItem[] = CATALOG.filter(
   (i) => typeof i.spanStart === 'number' && typeof i.spanEnd === 'number' && i.spanEnd > i.spanStart
 );
-
-export function filterCatalog(categories: Category[] | 'all'): HistoricalItem[] {
-  if (categories === 'all' || categories.length === 0) return CATALOG;
-  const set = new Set(categories);
-  return CATALOG.filter((i) => set.has(i.category));
-}

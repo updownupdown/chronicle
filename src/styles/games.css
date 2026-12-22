@@ -411,8 +411,6 @@ html.slate .ask-area:has(.fact-card) .alive-year { padding: 0; }
 @media (max-height: 700px) {
   html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 170px; }
   html.slate .ask-area.is-map:has(.fact-card) .q-art { display: none; }
-  html.slate .ba-h:has(.fact-card) .ba-stage { order: 2; }
-  html.slate .ba-h > .fact-card { order: 1; }
 }
 html.slate .nearby-row { --tl-w: 96px; --tl-h: 122px; }
 html.slate .shelf-years { white-space: nowrap; letter-spacing: -0.03em; }

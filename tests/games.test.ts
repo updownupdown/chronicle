@@ -3,6 +3,7 @@ import { CATALOG } from '../src/data/catalog';
 import { DAILY_KEY, getDaily, saveDaily } from '../src/lib/daily';
 import { buildOverlapRound, checkOverlap, livedAlongside, placedMeansYes } from '../src/lib/overlap';
 import { inOrder, pairsInOrder } from '../src/lib/score';
+import { MIN_YEAR } from '../src/lib/time';
 import { mappable } from '../src/modes/where';
 import { pointsFor, stretchFor, sureWidths } from '../src/modes/pinYear';
 
@@ -20,7 +21,7 @@ describe('Daily six', () => {
   });
 
   it('keeps each day apart, so finishing yesterday never uses up today', () => {
-    saveDaily({ date: '2026-12-20', tries: [['a']], done: true, solved: false, pairs: 9 });
+    saveDaily({ date: '2026-12-20', tries: [CATALOG.slice(0, 6).map((c) => c.id)], done: true, solved: false, pairs: 9 });
     expect(getDaily('2026-12-20').done).toBe(true);
     expect(getDaily('2026-12-21').done).toBe(false);
   });
@@ -33,7 +34,8 @@ describe('Daily six', () => {
 
 describe('Pin the Year', () => {
   it('always deals a stretch that holds the answer, away from its ends', () => {
-    for (const c of CATALOG) {
+    // The game leaves out the few cards from before farming.
+    for (const c of CATALOG.filter((i) => i.year >= MIN_YEAR)) {
       const [lo, hi] = stretchFor(c.year);
       expect(lo).toBeLessThanOrEqual(c.year);
       expect(hi).toBeGreaterThanOrEqual(c.year);

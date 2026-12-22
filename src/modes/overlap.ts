@@ -164,12 +164,13 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     noteAnswer('overlap', row.item, state === 'right', state === 'near');
     setHead(i + 1);
     keep(i + 1);
-    body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(state, title, sub);
     const learn = frame.body.querySelector('.learn-slot')!;
-    // Straight after the verdict, so it is on screen without scrolling.
-    body.querySelector('.verdict-slot')!.after(factFor(row.item));
+    // One panel under the pictures: the verdict, the two lives or times drawn to scale, and the fact.
+    const panel = el('div', { class: 'answer-panel', html: verdictHtml(state, title, sub) });
+    if (chart) panel.append(chart);
+    panel.append(factFor(row.item));
+    body.append(panel);
     nameFact(body, row.item);
-    if (chart) body.append(chart);
     learn.append(learnMore(cards));
     nextButton(ctx, {
       last: i + 1 >= deck.length,

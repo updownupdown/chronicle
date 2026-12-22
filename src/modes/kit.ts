@@ -2,7 +2,6 @@ import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { el, escapeHtml } from '../lib/dom';
 import { artHtml } from '../lib/art';
-import { relatedHtml } from '../components/card';
 import { categoryTag, icon } from '../components/icons';
 import { openLearnSheet } from '../components/learn';
 import type { ModeContext } from '../components/shell';
@@ -13,7 +12,7 @@ import { halves } from '../lib/score';
 import { aroundThen, whyOff } from '../lib/around';
 import { buzz } from '../lib/feedback';
 import { noteAnswer } from '../lib/memory';
-import { formatAnchorDate } from '../lib/time';
+import { formatAnchorDate, formatYear } from '../lib/time';
 import { modeHead, scrollToTop, type ModeHead } from './common';
 
 /** Cards that can be played: everything but the eras, which are the backdrop. */
@@ -118,11 +117,17 @@ export function factFor(item: HistoricalItem, opts: { guess?: number } = {}): HT
   });
 }
 
-/** Put the fact straight after the verdict, wherever showVerdict has put that. */
+/** Put the fact inside the card in play, under its date. In games without one, the verdict and the fact share a panel. */
 export function showFact(scope: ParentNode, item: HistoricalItem, opts: { guess?: number } = {}): void {
   scope.querySelector('.fact-card')?.remove();
+  const card = scope.querySelector('.poster.is-open');
+  if (card) {
+    card.append(factFor(item, opts));
+    return;
+  }
   const at = scope.querySelector('.verdict-in-place') ?? scope.querySelector('.verdict-slot');
-  at?.after(factFor(item, opts));
+  at?.classList.add('answer-panel');
+  at?.append(factFor(item, opts));
 }
 
 /** The button under every answer: on to the next question, or to the score after the last one. */
@@ -155,19 +160,40 @@ function keeper(rows: SummaryRow[]): SummaryRow | null {
   return told.find((r) => !r.ok) ?? [...told].sort((a, b) => b.item.tier - a.item.tier)[0] ?? null;
 }
 
-function summaryRows(rows: SummaryRow[]): string {
-  return rows
+/** What the row says under the name: the game's own note, unless it only repeats the date on the right. */
+function rowNote(r: SummaryRow): string {
+  const date = formatAnchorDate(r.item);
+  if (r.note === date) return '';
+  return r.note.startsWith(`${date}, `) ? r.note.slice(date.length + 2) : r.note;
+}
+
+/** Every card of the round in one panel, oldest at the top, each with its date and a right or wrong mark. */
+function summaryPanel(rows: SummaryRow[]): string {
+  const sorted = [...rows].sort((a, b) => a.item.year - b.item.year);
+  const html = sorted
     .map((r) => {
       const state = r.ok ? 'right' : r.near ? 'near' : 'wrong';
-      const label = r.ok ? 'Right' : r.near ? 'Close' : 'Wrong';
-      return `<div class="summary-row"><span class="dot is-${state}" role="img" aria-label="${label}"></span>${relatedHtml(r.item, r.note)}</div>`;
+      const label = r.ok ? 'Right' : r.near ? 'Close' : 'Missed';
+      const note = rowNote(r);
+      const born = r.item.category === 'Person' ? 'b. ' : '';
+      const circa = /^c\./.test(r.item.yearLabel ?? '') ? 'c. ' : '';
+      return `<button type="button" class="round-row is-${state}" data-item="${escapeHtml(r.item.id)}">
+        <span class="round-art">${artHtml(r.item, { alt: false, small: true })}</span>
+        <span class="round-text"><span class="round-name">${escapeHtml(r.item.title)}</span>${note ? `<span class="round-note">${escapeHtml(note)}</span>` : ''}</span>
+        <span class="round-date">${born || circa}${escapeHtml(formatYear(r.item.year))}</span>
+        <span class="round-mark" role="img" aria-label="${label}">${icon(state === 'right' ? 'check' : state === 'near' ? 'minus' : 'cross', 13)}</span>
+      </button>`;
     })
     .join('');
+  const ends = sorted.length > 1;
+  return `${ends ? `<p class="time-end">${icon('arrowUp', 14)}<span>Older</span></p>` : ''}
+    <div class="round-panel">${html}</div>
+    ${ends ? `<p class="time-end">${icon('arrowDown', 14)}<span>Newer</span></p>` : ''}`;
 }
 
 /**
- * The end of a game: the score, the one card worth remembering, the misses with a way to try
- * them again, then the rest. Every card opens its story.
+ * The end of a game: the score with your best beside it, the one card worth remembering, then
+ * every card in one panel, oldest at the top. Every card opens its story.
  */
 export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions) {
   const before = getGameStat(o.gameId, o.cat).best;
@@ -180,7 +206,6 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
 
   const top = keeper(o.rows);
   const missed = o.rows.filter((r) => !r.ok);
-  const got = o.rows.filter((r) => r.ok);
   const again = [...new Set(missed.map((r) => r.item))].filter((i) => i.category !== 'Era');
 
   const list = el('div', { class: 'summary-list' });
@@ -192,24 +217,24 @@ export function finishGame(ctx: ModeContext, frame: GameFrame, o: FinishOptions)
           <span class="keeper-date">${escapeHtml(formatAnchorDate(top.item))}</span><span class="keeper-why">${escapeHtml(top.item.whyItMattered)}</span></span>
         </button>`
       : '') +
-    (missed.length ? `<h2 class="summary-h">${got.length ? 'Worth another look' : 'The cards'}</h2>${summaryRows(missed)}` : '') +
-    (got.length ? `<h2 class="summary-h">${missed.length ? 'You got these' : 'The cards'}</h2>${summaryRows(got)}` : '');
+    (o.rows.length ? summaryPanel(o.rows) : '');
   list.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('[data-item]') as HTMLElement | null;
     const item = b ? ITEM_BY_ID[b.dataset.item ?? ''] : null;
     if (item) openLearnSheet(item);
   });
 
-  const head = el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: scoreText }), el('p', { class: 'muted', text: o.caption }));
+  const aside = el('div', { class: 'summary-aside' }, el('p', { class: 'summary-caption', text: o.caption }));
+  const head = el('div', { class: 'summary-head' }, el('div', { class: 'summary-score', text: scoreText }), aside);
   if (counts) {
-    head.append(
+    aside.append(
       el('p', { class: `best-line${beat ? ' is-new' : ''}`, html: beat ? `${icon('star', 16)}<span>New best</span>` : `<span>Your best: ${escapeHtml(scoreNumber(best))}</span>` })
     );
   }
   if (o.secondary) {
     const b = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: o.secondary.label });
     b.addEventListener('click', o.secondary.onClick);
-    head.append(b);
+    list.append(el('div', { class: 'summary-more' }, b));
   }
   frame.body.innerHTML = '';
   frame.body.append(el('div', { class: 'start fade-in' }, head, o.extra ?? null, list));

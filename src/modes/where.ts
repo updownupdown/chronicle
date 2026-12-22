@@ -123,13 +123,13 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
   });
 
   const card = document.createElement('div');
-  const slot = el('div', { class: 'verdict-slot map-verdict' });
+  const slot = el('div', { class: 'verdict-slot' });
   const hintRow = el('div', { class: 'hint-row' });
   const nearby = el('div', { class: 'nearby' });
   // The card at the top, then the map filling the rest of the screen down to the footer.
   const askArea = el('div', { class: 'ask-area is-map' }, card, map.el, hintRow);
-  // The verdict sits over the top of the map, so the card and the map stay where they were.
-  map.el.append(slot);
+  // The verdict and the fact go under the map, which makes room for them.
+  map.el.after(slot);
   const learnSlot = el('div', { class: 'learn-slot' });
 
   const setHead = (done: number) => {
@@ -190,7 +190,7 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     slot.innerHTML = '';
     learnSlot.innerHTML = '';
     nearby.remove();
-    askArea.querySelector('.fact-card')?.remove();
+    slot.classList.remove('answer-panel');
     hintRow.hidden = false;
     drawHints();
     setHead(i);
@@ -235,12 +235,8 @@ export function mountWhere(ctx: ModeContext): ModeHandle {
     rows.push({ item, ok: state === 'right', near: state === 'near', note: `${km.toLocaleString()} km away · ${label}`, km });
     answered('where', item, state === 'right', state === 'near');
     hintRow.hidden = true;
-    if (!slot.isConnected) map.el.append(slot);
     slot.innerHTML = verdictHtml(state, `${km.toLocaleString()} km away`, `${got.toLocaleString()} ${got === 1 ? 'point' : 'points'} · ${label}`);
-    // The fact goes under the map, which holds the verdict.
     showFact(askArea, item);
-    const fact = askArea.querySelector('.fact-card');
-    if (fact) map.el.after(fact);
     showNearby(item);
     learnSlot.innerHTML = '';
     learnSlot.append(learnMore([item]));
