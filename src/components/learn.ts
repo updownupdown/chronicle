@@ -191,7 +191,9 @@ function renderStory(target: HTMLElement, article: WikiArticle) {
 export function timelineNames(item: HistoricalItem): string[] {
   const plain = item.title.replace(/\s*\([^)]*\)/g, '').trim();
   const words = plain.replace(/^The\s+/i, '').split(/\s+/);
-  const short = item.category === 'Person' ? words[words.length - 1] : words.slice(0, 2).join(' ');
+  // "Henry VIII" keeps both words: the number alone names nobody.
+  const last = /^[IVX]+$/.test(words[words.length - 1]) ? 2 : 1;
+  const short = item.category === 'Person' ? words.slice(-last).join(' ') : words.slice(0, 2).join(' ');
   return [...new Set([item.title, plain, short, words[0]])].concat(['']);
 }
 
