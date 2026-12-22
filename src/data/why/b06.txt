@@ -1,0 +1,60 @@
+xi-electrocardiography | Doctors could see how a heart was working without surgery.
+xi-bakelite | It was the first fully synthetic plastic, and began the plastic age.
+xi-robert-h-goddard | Every rocket that has reached orbit with liquid fuel follows from it.
+xi-jet-engine | It made fast, cheap travel across oceans possible.
+xi-nylon | It was the first fully synthetic fibre and led to many others.
+xi-xerography | It let anyone copy a page in seconds.
+xi-vought-sikorsky-vs-300 | It could reach places no plane could land.
+xi-eniac | It showed that electronic computers could work at great speed.
+xi-atomic-clock | Satellite navigation and the internet depend on its precise time.
+xi-diners-club-international | It began the shift away from cash.
+xi-combined-oral-contraceptive-pill | It gave women control over when to have children.
+xi-unimate | It began the age of automated factories.
+xi-telstar | It carried the first live television across the Atlantic.
+xi-kevlar | It has saved the lives of many police officers and soldiers.
+xi-automated-teller-machine | People could get their money at any hour.
+xi-ct-scan | Doctors could see inside the body in slices.
+xi-barcode | It sped up shops and let them track every item.
+xi-digital-camera | It ended the need for film.
+xi-in-vitro-fertilisation | Millions of children have been born through it.
+xi-walkman | It made music personal and portable.
+xi-compact-disc | It brought digital sound into homes.
+xi-dna-profiling | It has solved crimes and freed innocent people.
+xi-polymerase-chain-reaction | It can copy a trace of DNA into enough to test.
+xi-sms | It changed how people keep in touch.
+xi-falcon-9 | Reusing rockets has cut the cost of reaching space.
+xi-radio-telescope | It opened a view of the universe that eyes cannot see.
+xi-electron-microscope | It showed viruses and the insides of cells for the first time.
+xi-clarence-birdseye | Food could keep its taste and goodness for months.
+xi-traffic-light | It made busy crossings safer.
+xi-neon-lighting | It changed the look of cities at night.
+xi-hearing-aid | It let many deaf people join in conversation again.
+xi-solar-cell | It turns sunlight straight into power, on roofs and in space.
+xi-hovercraft | It can cross water, mud and ice without stopping.
+xi-lithium-ion-battery | It powers phones, laptops and electric cars.
+xi-light-emitting-diode | It completed the set of colours needed for white LED lighting, which saves huge amounts of energy.
+xi-magnetic-resonance-imaging | It shows soft tissue in detail without X-rays.
+xi-pong | It started the video game industry.
+xi-rubik-s-cube | It is one of the best-selling toys ever made.
+xi-tetris | It showed that a simple puzzle could appeal to everyone.
+xi-graphene | It is stronger than steel and conducts electricity very well.
+xi-higgs-boson | It confirmed how particles get their mass.
+xi-first-observation-of-gravitational-waves | It gave astronomers a new way to sense the universe.
+xi-event-horizon-telescope | It gave direct visual evidence that black holes exist.
+xi-alphafold | It solved a problem biologists had worked on for 50 years.
+xi-electric-guitar | It made rock and roll possible.
+xi-polytetrafluoroethylene | Its slippery surface is used in pans, medicine and spacecraft.
+xi-aqua-lung | It let people explore underwater freely.
+xi-kidney-dialysis | It turned kidney failure from a death sentence into a treatable illness.
+xi-hepatitis-b-vaccine | It was the first vaccine to prevent a major cause of cancer.
+xi-oral-rehydration-therapy | This cheap mix of sugar, salt and water has saved tens of millions of lives.
+xi-green-revolution | It is credited with saving huge numbers of people from famine.
+xi-artemisinin | It became the leading treatment for malaria.
+xi-shinkansen | It began the age of high-speed rail.
+xi-instant-noodle | They became a cheap meal for people all over the world.
+xi-qr-code | It links printed things to the digital world.
+xi-m-pesa | It gave millions of people without bank accounts a way to pay and save.
+xi-medical-ultrasound | Doctors could check on unborn babies safely.
+xi-wind-turbine | It was an early step towards clean power from the wind.
+xi-hydroelectricity | It showed that rivers could light homes.
+xi-telephone-exchange | Any telephone could now reach any other.

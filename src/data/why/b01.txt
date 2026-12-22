@@ -1,0 +1,142 @@
+xp-imhotep | His stepped pyramid began the tradition of building tombs in stone.
+xp-sargon-of-akkad | He ruled the first state that historians call an empire, a model later kings copied.
+xp-enheduanna | Hers is the oldest writing we can link to a named author.
+xp-nebuchadnezzar-ii | His conquest of Jerusalem shaped Jewish history, and his city became a byword for splendour.
+xp-zoroaster | His ideas about good, evil and judgement may have influenced later religions.
+xp-mahavira | His teaching of non-violence shaped Jainism and, much later, Gandhi.
+xp-panini | His grammar of Sanskrit was so exact that modern linguists still study it.
+xp-chanakya | The Arthashastra, linked to his name, is one of the oldest handbooks on running a state.
+xp-chandragupta-maurya | He brought most of northern India under one ruler for the first time.
+xp-sushruta | The text under his name shows how advanced early Indian surgery was.
+xp-kalidasa | His plays and poems set the standard for classical Sanskrit literature.
+xp-mencius | He made the case that a ruler must earn the people's support, a lasting idea in China.
+xp-zhuang-zhou | His playful stories helped make Daoism one of China's great philosophies.
+xp-sima-qian | He set the pattern for writing Chinese history for the next 2,000 years.
+xp-ban-zhao | She completed a history of the Han dynasty and showed that a woman could be a leading scholar.
+xp-zhuge-liang | He became East Asia's model of the clever and loyal minister.
+xp-wang-xizhi | His brushwork turned handwriting into one of China's highest arts.
+xp-faxian | His travel record is a key source on India in the Gupta age.
+xp-xuanzang | The texts he carried home and translated shaped Buddhism across East Asia.
+xp-li-bai | His verse is still learned by heart by Chinese schoolchildren.
+xp-du-fu | He showed that poetry could record war and ordinary suffering.
+xp-prince-shotoku | He helped root Buddhism and Chinese-style government in Japan.
+xp-kukai | He founded a school of Buddhism that still has millions of followers in Japan.
+xp-sei-shonagon | Her notes are one of our liveliest records of court life a thousand years ago.
+xp-sappho | She put private feeling at the centre of poetry.
+xp-thales-of-miletus | He looked for natural causes instead of gods, an early step towards science.
+xp-solon | His reforms freed Athenians from debt slavery and prepared the way for democracy.
+xp-pericles | He led Athens when its democracy, theatre and architecture were at their height.
+xp-sophocles | His tragedies shaped drama and are still performed worldwide.
+xp-democritus | He argued that everything is made of atoms more than 2,000 years before science agreed.
+xp-diogenes | He made a philosophy out of living simply and mocking power.
+xp-epicurus | He taught that a good life means friendship, calm and freedom from fear.
+xp-eratosthenes | He showed that geometry and shadows could measure the whole planet.
+xp-aristarchus-of-samos | He put the Sun at the centre some 1,800 years before Copernicus.
+xp-hipparchus | His star catalogue and mathematics laid the ground for astronomy as a science.
+xp-virgil | His epic gave Rome its founding story and later guided Dante.
+xp-ovid | His retellings are how much of Greek myth reached European art.
+xp-seneca-the-younger | His letters keep Stoic philosophy widely read today.
+xp-pliny-the-elder | His encyclopedia preserved Roman knowledge that would otherwise be lost.
+xp-ptolemy | His picture of the heavens was the standard view for about 1,400 years.
+xp-galen | His writings ruled medicine in Europe and the Middle East for well over a thousand years.
+xp-septimius-severus | He was Rome's first emperor from Africa and leaned openly on the army for power.
+xp-zenobia | She showed how close Rome came to breaking apart in the third century.
+xp-theodora-wife-of-justinian-i | She helped rule the Byzantine Empire and backed laws that protected women.
+xp-khadija-bint-khuwaylid | Her support was vital to the first years of Islam.
+xp-ali-ibn-abi-talib | The dispute over his right to lead lies behind the split between Sunni and Shia.
+xp-harun-al-rashid | His reign is remembered as the height of Baghdad's golden age.
+xp-al-kindi | He brought Greek philosophy into Arabic and wrote an early work on breaking codes.
+xp-abu-bakr-al-razi | He insisted on careful observation, and his medical books were used for centuries.
+xp-al-farabi | He made Aristotle understandable to later thinkers, including Avicenna.
+xp-al-biruni | He measured the Earth and studied Indian culture with rare care and fairness.
+xp-ferdowsi | His epic helped keep the Persian language and its legends alive.
+xp-rabia-of-basra | She made love of God, not fear, central to Islamic mysticism.
+xp-fatima-al-fihri | She is credited with founding what may be the oldest university still running.
+xp-ezana-of-axum | He made Aksum one of the first Christian kingdoms.
+xp-piye | His conquest began a century in which Kushite kings ruled Egypt.
+xp-taharqa | He led one of the largest Nile empires and built temples across it.
+xp-amanirenas | She fought Rome and won terms that kept Kush independent.
+xp-dido | Her legend is how the Greeks and Romans explained the birth of Carthage.
+xp-maimonides | His writings still guide Jewish law and philosophy.
+xp-bede | He is our main source for early England and helped spread the AD system of dates.
+xp-harald-hardrada | His failed invasion weakened England's army weeks before the Normans landed.
+xp-erik-the-red | His settlements in Greenland led to the first European voyages to North America.
+xp-olga-of-kiev | Her conversion helped open the way for Christianity among the Rus.
+xp-hunayn-ibn-ishaq | His translations saved much of Greek medicine for later ages.
+xp-mozi | He argued for caring about everyone equally, a challenge to Confucius.
+xp-emperor-gaozu-of-han | He founded the Han dynasty, whose name most Chinese people still use for themselves.
+xp-emperor-wu-of-han | He made Confucian learning the basis of Chinese government.
+xp-zhang-qian | His journeys opened the routes that became the Silk Road.
+xp-hua-tuo | He is remembered as a pioneer of surgery and anaesthetics in China.
+xp-empress-jingu | Her legend was long used to explain Japan's early ties with Korea.
+xp-gwanggaeto-the-great | He made Goguryeo a great power and is a national hero in Korea.
+xp-queen-seondeok-of-silla | She proved that a woman could rule and set Silla on the road to uniting Korea.
+xp-charles-martel | His power laid the foundation for the empire of his grandson Charlemagne.
+xp-theodoric-the-great | He kept Roman life going in Italy after the western empire had fallen.
+xp-clovis-i | His conversion tied the Frankish kings to the Catholic Church, shaping France.
+xp-abd-al-rahman-i | He founded a state in Spain that became one of Europe's centres of learning.
+xp-al-mansur | He founded Baghdad, which grew into one of the largest cities in the world.
+xp-abu-nuwas | He freed Arabic poetry from old desert themes and wrote about city life.
+xp-al-jahiz | He made Arabic prose witty and noticed how animals struggle to survive.
+xp-al-tabari | His vast history is a main source for the early Islamic world.
+xp-ashurbanipal | His library preserved the Epic of Gilgamesh and much of what we know of Mesopotamia.
+xp-sennacherib | His palace and canals at Nineveh were among the great engineering works of the age.
+xp-tiglath-pileser-iii | His professional army and provinces became a pattern for later empires.
+xp-croesus | His kingdom made some of the first coins of pure gold and silver.
+xp-xerxes-i | His failed invasion left the Greek cities free to flourish.
+xp-themistocles | His navy saved Athens from Persia and made it a sea power.
+xp-phidias | His sculpture set the ideal of Greek classical art.
+xp-thucydides | He wrote history from evidence and causes instead of the will of the gods.
+xp-aristophanes | His plays show that a democracy could laugh at its own leaders.
+xp-xenophon | His account of a trapped army's march home is a classic of adventure and leadership.
+xp-philip-ii-of-macedon | He built the army and the alliance that his son Alexander used to conquer Persia.
+xp-ptolemy-i-soter | His dynasty made Alexandria the leading centre of learning in the ancient world.
+xp-scipio-africanus | His victory made Rome the strongest power in the western Mediterranean.
+xp-cato-the-elder | He wrote the oldest surviving work of Latin prose.
+xp-tiberius-gracchus | His murder began a century of political violence that ended the Roman Republic.
+xp-herod-the-great | His rebuilt Temple was one of the wonders of its time; its western wall still stands.
+xp-hillel-the-elder | His gentle readings of the law shaped Jewish teaching.
+xp-josephus | He is our main witness to the Jewish revolt against Rome.
+xp-synesius | His letters show the ancient world turning Christian from the inside.
+xp-tiberius | He showed that the Roman Empire could outlast its founder.
+xp-trajan | Under him the Roman Empire reached its greatest size.
+xp-diocletian | He pulled the empire out of chaos by splitting the work of ruling it.
+xp-julian-emperor | His failure showed that Christianity in the empire could not be reversed.
+xp-jerome | His Latin Bible was the standard in western Europe for over a thousand years.
+xp-saint-patrick | His mission helped make Ireland Christian, and his day is now marked worldwide.
+xp-benedict-of-nursia | His rule for monks shaped monasteries that kept learning alive in Europe.
+xp-pope-gregory-i | He made the papacy a real power and sent missionaries to England.
+xp-isidore-of-seville | His encyclopedia was one of the most used books of the Middle Ages.
+xp-boethius | His work passed Greek logic on to medieval Europe.
+xp-bhaskara-i | He wrote numbers with a circle for zero and found a neat formula for sine.
+xp-harsha | He was the last ruler for centuries to unite most of northern India.
+xp-adi-shankara | His teaching that all reality is one still shapes Hindu thought.
+xp-rajaraja-i | He made the Cholas a naval power and built one of India's great temples.
+xp-rajendra-i | His fleets carried south Indian power across the Bay of Bengal.
+xp-mahmud-of-ghazni | His raids opened the way for later Muslim kingdoms in India.
+xp-jayavarman-vii | He filled the Khmer Empire with roads, hospitals and temples.
+xp-suryavarman-ii | He built the largest religious monument in the world.
+xp-emperor-taizong-of-tang | His reign became China's model of good government.
+xp-empress-suiko | She was Japan's first reigning empress in the records and backed Buddhism.
+xp-fujiwara-no-michinaga | He showed how a family could rule Japan through its daughters' marriages.
+xp-menelik-i | Ethiopia's emperors claimed descent from him until 1974.
+xp-queen-of-sheba | Her story links the traditions of Ethiopia, Arabia and Israel.
+xp-solomon | His temple became the centre of Jewish worship and memory.
+xp-david | Jews, Christians and Muslims all honour him, and Jerusalem is called his city.
+xp-ramesses-iii | He held off the invasions that brought down other Bronze Age kingdoms.
+xp-thutmose-iii | His campaigns gave Egypt its largest empire.
+xp-djoser | His tomb was the first pyramid.
+xp-gilgamesh | His epic is one of the oldest great stories, about friendship and the fear of death.
+xp-ur-nammu | His is the oldest law code that survives.
+xp-yu-the-great | His legend made flood control a test of good rule in China.
+xp-king-wu-of-zhou | His victory gave rise to the idea that Heaven can withdraw its support from bad kings.
+xp-duke-of-zhou | Confucius held him up as the perfect minister.
+xp-fu-hao | Her untouched tomb showed that a Shang queen could lead armies.
+xp-ananda | Tradition says his memory preserved the Buddha's sermons.
+xp-valmiki | The Ramayana, credited to him, is still told and performed across Asia.
+xp-vyasa | The Mahabharata, credited to him, is one of the longest poems ever composed.
+xp-thiruvalluvar | His short verses on how to live are still quoted daily in Tamil Nadu.
+xp-nagarjuna | His idea of emptiness became central to Buddhism in Tibet, China and Japan.
+xp-kanishka | His support helped carry Buddhism into Central Asia and China.
+xp-samudragupta | His conquests set up the peace of India's Gupta golden age.
+xp-varahamihira | He gathered Greek, Roman and Indian astronomy into one work.

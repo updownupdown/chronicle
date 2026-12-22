@@ -1,0 +1,80 @@
+xi-sewing-needle | Fitted clothes let people survive in the coldest parts of the world.
+xi-history-of-wine | It became part of trade, ritual and daily life across the ancient world.
+xi-copper | It was the first step in making tools from metal ore.
+xi-plough | It let farmers work far more land and feed towns.
+xi-sailing-ship | It was the first time people used wind to move goods over long distances.
+xi-sundial | It divided the day into parts that everyone could share.
+xi-water-clock | It could tell the time at night and indoors.
+xi-chariot | It changed warfare from Egypt to China.
+xi-iron-age | Iron was common, so strong tools reached ordinary farmers.
+xi-roman-aqueduct | Clean running water let cities grow to hundreds of thousands of people.
+xi-archimedes-screw | It lifted water for farms and mines, and is still used today.
+xi-astrolabe | It put a working model of the sky in the hand.
+xi-wheelbarrow | One person could now move a load that had needed two or more.
+xi-horse-collar | Horses could pull heavy ploughs without choking, which raised harvests.
+xi-windmill | It ground grain and raised water where there were no rivers to use.
+xi-porcelain | It was so prized that Europe spent centuries trying to copy it.
+xi-distilled-beverage | The same process later gave medicine and industry pure alcohol.
+xi-spinning-wheel | It made thread many times faster than spinning by hand.
+xi-navigation | Ships could hold a course far from land and under cloud.
+xi-hand-cannon | It began the age of firearms.
+xi-camera-obscura | It explained how light forms an image and led to the camera.
+xi-ismail-al-jazari | Turning circular motion into back-and-forth motion is at the heart of most engines.
+xi-musket | It made armies of ordinary foot soldiers decisive.
+xi-watch | People could carry the time with them.
+xi-microscope | It revealed a living world nobody had known was there.
+xi-thermometer | It turned hot and cold into something that could be measured.
+xi-slide-rule | Engineers relied on it for 350 years, even for early space flight.
+xi-logarithm | They turned long multiplication into simple addition.
+xi-submarine | It showed that people could travel under water.
+xi-vacuum-pump | It proved that a vacuum could exist and led towards the steam engine.
+xi-pressure-cooking | Its safety valve became vital to steam engines.
+xi-reflecting-telescope | Most large telescopes still use mirrors.
+xi-seed-drill | It planted in neat rows and wasted far less seed.
+xi-daniel-gabriel-fahrenheit | Scientists everywhere could compare the same reading.
+xi-flying-shuttle | Weaving sped up so much that spinners had to catch up, which set off new machines.
+xi-leyden-jar | It was the first way to store electricity.
+xi-sextant | Sailors could find their position with far greater accuracy.
+xi-water-frame | It moved spinning from homes to factories.
+xi-fardier-a-vapeur | It was the first full-sized vehicle to move under its own power.
+xi-spinning-mule | It made fine, strong thread in huge amounts.
+xi-power-loom | It brought weaving into factories.
+xi-threshing-machine | It did in hours what had taken farm workers a whole winter.
+xi-semaphore-line | News could cross a country in minutes for the first time.
+xi-lithography | It made printed pictures cheap.
+xi-morphine | It was the first pure drug taken from a plant.
+xi-gas-lighting | Streets, shops and factories could stay open after dark.
+xi-arc-lamp | It was the first practical electric light.
+xi-metronome | Composers could now set an exact speed for their music.
+xi-kaleidoscope | It is still a simple lesson in how mirrors make symmetry.
+xi-electromagnet | Motors, loudspeakers and scanners all depend on it.
+xi-portland-cement | It is the base of concrete, the most used building material on Earth.
+xi-lawn-mower | It made sports pitches and garden lawns possible for everyone.
+xi-reaper | A few people could harvest what had needed a whole village.
+xi-electric-motor | It drives everything from fans to trains.
+xi-revolver | It could fire several shots without reloading.
+xi-penny-black | It made sending a letter simple and cheap for everyone.
+xi-safety-pin | It is a perfect small design, hardly changed since.
+xi-elisha-otis | It made people trust lifts, and so made skyscrapers possible.
+xi-syringe | Medicine could go straight into the body.
+xi-bessemer-process | It made steel cheap enough for railways, bridges and tall buildings.
+xi-drake-well | It started the modern oil industry.
+xi-gatling-gun | It made warfare far deadlier.
+xi-parkesine | It was the first man-made plastic.
+xi-barbed-wire | It closed off the open plains of the American West.
+xi-refrigeration | Safe, cold food changed what people eat.
+xi-microphone | Telephones, radio and recorded sound all depend on it.
+xi-street-light | It made city nights bright and safer.
+xi-cash-register | It gave shops an honest record of every sale.
+xi-fan-machine | It was one of the first electric machines in the home.
+xi-steam-turbine | Most of the world's electricity still comes from steam turbines.
+xi-fountain-pen | Writers no longer had to stop and dip.
+xi-daimler-reitwagen | It showed that a small petrol engine could move a vehicle.
+xi-contact-lens | It corrected sight without glasses.
+xi-tire | It made cycling and driving smooth.
+xi-escalator | It moved crowds through shops and stations.
+xi-diesel-engine | It is still the main engine of ships, trucks and trains.
+xi-vacuum-cleaner | It made homes cleaner with less work.
+xi-teddy-bear | It became one of the most loved toys in the world.
+xi-windscreen-wiper | It made driving in rain safe.
+xi-vacuum-tube | It made radio, television and the first computers possible.
