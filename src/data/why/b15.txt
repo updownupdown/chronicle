@@ -1,0 +1,102 @@
+xl-western-wall | It is the holiest place where Jews may freely pray, beside a site that is also sacred to Muslims.
+xl-church-of-the-holy-sepulchre | Six Christian churches share it, and a Muslim family has kept its key for centuries.
+xl-umayyad-mosque | It stands where a Roman temple and then a church once stood, and set a pattern for later mosques.
+xl-citadel-of-aleppo | It has been used by rulers for more than 4,000 years, and was damaged again in Syria's civil war.
+xl-byblos | The word "Bible" comes from its name, by way of the Greek word for papyrus.
+xl-hattusa | Clay tablets found here include one of the oldest known peace treaties.
+xl-ani | It was a great city of the Silk Road until invasions and an earthquake emptied it.
+xl-sumela-monastery | It shows how long Greek Christian life lasted on the Black Sea, until the exchange of peoples in 1923.
+xl-pasargadae | It marks the birth of the largest empire the world had yet seen.
+xl-arg-e-bam | An earthquake in 2003 destroyed most of it, and its careful rebuilding became a model for others.
+xl-taq-kasra | It is still one of the largest brick vaults ever built without support.
+xl-shibam | It is often called the Manhattan of the desert, an early example of building upwards.
+xl-gur-e-amir | Its ribbed dome inspired the Mughal tombs of India, the Taj Mahal among them.
+xl-ark-of-bukhara | It was the seat of rulers for more than 1,000 years, until the Red Army bombarded it in 1920.
+xl-itchan-kala | It is one of the best-preserved cities of the Silk Road, and was once a major slave market.
+xl-merv | Mongol armies destroyed it in 1221, in one of the deadliest massacres of the Middle Ages.
+xl-minaret-of-jam | It is almost all that remains of the lost capital of the Ghurid empire.
+xl-karakorum | Envoys, craftsmen and priests of many faiths met here at the centre of the largest land empire ever.
+xl-yungang-grottoes | They show Buddhist art from India and Central Asia becoming Chinese.
+xl-longmen-grottoes | China's only ruling empress paid for its greatest statue, said to have been given her own features.
+xl-shaolin-monastery | It is tied to the start of Zen, and its fighting monks made it famous around the world.
+xl-zhaozhou-bridge | Its light, open arch was centuries ahead of similar bridges in Europe.
+xl-dujiangyan | It still waters the fields of Sichuan more than 2,000 years after it was built.
+xl-three-gorges-dam | It controls floods and makes clean power, but more than a million people had to move.
+xl-bulguksa | It is the masterpiece of an age when Korea was one of the great Buddhist kingdoms.
+xl-hwaseong-fortress | Its builders kept such full records that it could be rebuilt exactly after the Korean War.
+xl-kiyomizu-dera | Its stage gave Japanese a phrase for taking the plunge.
+xl-nikko-tosho-gu | It honours the man whose family kept Japan at peace for 250 years, and has the three wise monkeys.
+xl-osaka-castle | Its fall in 1615 ended the last challenge to Tokugawa rule.
+xl-shirakawa-go | Its houses are raised and re-thatched by whole villages working together.
+xl-ta-prohm | It was left partly as it was found, to show how the forest had swallowed Angkor.
+xl-wat-arun | It is one of Bangkok's best-known landmarks, and stood by the palace when the capital was across the river.
+xl-grand-palace | Its founding marks the start of Bangkok as a capital and of the royal family that still reigns.
+xl-sukhothai-historical-park | Thai writing and a graceful style of Buddha image are traced to this kingdom.
+xl-luang-prabang | It was the royal capital of Laos, and monks still walk its streets each dawn to receive food.
+xl-imperial-city-of-hue | Much of it was destroyed in fierce fighting in 1968, and it is still being restored.
+xl-my-son | It was a holy place for about 1,000 years, one of the longest-used temple sites in south-east Asia.
+xl-banaue-rice-terraces | They were built by hand by the Ifugao people, who shared water fairly from the forest above.
+xl-intramuros | It was the hub of the galleon trade, which joined Asia and the Americas for 250 years.
+xl-lothal | It shows that the Indus cities traded by sea with the Gulf and Mesopotamia.
+xl-elephanta-caves | Its three-headed Shiva is one of the great works of Indian sculpture.
+xl-group-of-monuments-at-mahabalipuram | Its stone temples were models for the great Hindu temples of south India.
+xl-victoria-memorial-kolkata | It was built as a monument to empire, and is now a museum of Indian history.
+xl-lotus-temple | It is among the most visited buildings in the world, and welcomes silent prayer from any faith.
+xl-lahore-fort | It shows Mughal building at its height, added to by one emperor after another.
+xl-taxila | Persian, Greek and Buddhist cultures met here, and it is counted among the earliest centres of higher study.
+xl-takht-i-bahi | It is one of the most complete Buddhist monasteries left from Gandhara, where Greek and Indian art met.
+xl-anuradhapura | Its sacred fig tree is said to be a cutting from the Buddha's own, tended for more than 2,000 years.
+xl-lumbini | A pillar set up by the emperor Ashoka marks the spot and helped scholars find it again.
+xl-boudhanath | It became a centre for Tibetan refugees after 1959, and helps keep their culture alive.
+xl-volubilis | It shows how far Rome reached into Africa, and it lived on after the empire left.
+xl-dougga | It holds Berber, Punic and Roman remains, and a bilingual stone from it helped scholars read Libyan script.
+xl-koutoubia-mosque | Its minaret was the model for the Giralda in Seville and the Hassan Tower in Rabat.
+xl-hassan-ii-mosque | It employed thousands of Moroccan craftsmen and kept old skills alive in a modern building.
+xl-philae | It was one of the last places where the old Egyptian religion was practised, and was moved to save it from a dam.
+xl-luxor-temple | A mosque still stands inside it, on a site used for worship for more than 3,000 years.
+xl-aswan-dam | It brought power and steady harvests, but stopped the silt that had fed Egypt's fields.
+xl-harar | It is one of the holiest cities of Islam in Africa, and helped spread coffee to the world.
+xl-ancient-kano-city-walls | They guarded a city whose cloth and leather were sold across the Sahara.
+xl-osun-osogbo-sacred-grove | It is one of the last sacred forests that once stood beside every Yoruba town.
+xl-cape-coast-castle | Descendants of enslaved people now come here from across the Atlantic to remember.
+xl-fort-jesus | Whoever held it controlled the trade of the East African coast, and it changed hands many times.
+xl-island-of-mozambique | It was a key stop on the sea route to India and the colonial capital for nearly 400 years.
+xl-khami | It shows that the building skills of Great Zimbabwe lived on after that city declined.
+xl-twyfelfontein | It is one of the largest groups of rock engravings in Africa, made by hunter-gatherers over thousands of years.
+xl-cliff-of-bandiagara | Its villages kept Dogon beliefs, masks and building alive through centuries of change around them.
+xl-tomb-of-askia | It stands for the peak of an empire that grew rich on salt and gold.
+xl-ruins-of-loropeni | They are the best preserved of about 100 stone enclosures that tell of a little-known gold trade.
+xl-templo-mayor | Electrical workers found it by chance in 1978, under the centre of Mexico City.
+xl-el-tajin | It was a centre of the sacred ball game, with more courts than almost any other site.
+xl-calakmul | Its long war with Tikal shaped the politics of the whole Maya world.
+xl-caracol | Its carved stones record a victory over Tikal, which showed that lesser-known cities could topple giants.
+xl-joya-de-ceren | It shows how ordinary Maya families lived, down to the food left in their bowls.
+xl-chavin-de-huantar | Its art and beliefs spread across the Andes, the first culture there to reach so widely.
+xl-ingapirca | It joins Inca and Cañari building, a sign of how the empire took in other peoples.
+xl-san-ignacio-mini | The missions protected many Guaraní from slave raiders, while changing their way of life for good.
+xl-san-agustin-archaeological-park | It is the largest group of religious stone sculpture in South America, by a people we know little about.
+xl-ciudad-perdida | It was built some 650 years before Machu Picchu, and local peoples had always known of it.
+xl-great-serpent-mound | It is the largest snake-shaped earthwork in the world, and lines up with the summer sunset.
+xl-fortress-of-louisbourg | It guarded France's hold on North America, and its fall in 1758 opened the way to Quebec.
+xl-rideau-canal | It is the oldest canal in North America still in use, and in winter becomes a huge skating rink.
+xl-chrysler-building | It was the first building taller than the Eiffel Tower, and held the world record for 11 months.
+xl-hollywood-sign | It was an advert for houses meant to last 18 months, and became the symbol of the film industry.
+xl-iolani-palace | It had electric light before the White House, and the last queen was held prisoner in it.
+xl-waitangi-treaty-grounds | The English and Māori texts differ, and that difference still shapes New Zealand's law and politics.
+xl-port-arthur-tasmania | About 160,000 convicts were sent to Australia, and this is among the best-kept records of their lives.
+xl-budj-bim-cultural-landscape | It is one of the oldest fish farms in the world, and overturns the idea that Aboriginal people did not farm.
+xl-jeronimos-monastery | Vasco da Gama is buried here, and the treaty that brought Portugal into the European Community was signed here.
+xl-carnac-stones | It is the largest group of standing stones in the world, older than Stonehenge.
+xl-cave-of-altamira | Experts called it a fake at first, because they could not believe Ice Age people painted so well.
+xl-chauvet-cave | It showed that great art did not develop slowly, but was there almost from the start.
+xl-aachen-cathedral | It was the heart of an empire that brought much of western Europe together again.
+xl-prague-castle | Throwing two officials from its window in 1618 helped start the Thirty Years' War.
+xl-hungarian-parliament-building | It was built to show national pride, and holds the crown that is said to go back to Saint Stephen.
+xl-warsaw-old-town | Its people rebuilt it from old paintings and drawings, a feat that won World Heritage status.
+xl-suomenlinna | It passed from Sweden to Russia to Finland, and tells the story of all three.
+xl-kyiv-pechersk-lavra | It was where the history of the first East Slavic state was written down.
+xl-saint-sophia-cathedral-kyiv | It stands for Kyiv's rise as one of the great cities of medieval Europe.
+xl-mount-athos | It has governed itself for more than 1,000 years, and still does not allow women to enter.
+xl-ancient-theatre-of-epidaurus | It is still used for Greek plays every summer, more than 2,300 years after it was built.
+xl-roman-forum | Words such as "forum" and "senate" come from here, along with ideas of public debate and law.
+xl-sutton-hoo | It showed that the so-called Dark Ages had fine art and trade links as far as Byzantium.

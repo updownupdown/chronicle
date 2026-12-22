@@ -79,12 +79,14 @@ export function revealCard(
   node.setAttribute('role', 'button');
   node.tabIndex = 0;
   node.setAttribute('aria-label', `${item.title}, ${formatItemDate(item)}. Read about it.`);
-  const tag = node.querySelector('.poster-tag');
-  if (tag) {
-    const ic = state === 'right' ? 'check' : state === 'wrong' ? 'cross' : 'calendar';
-    const word = prefix ?? (state === 'right' ? 'Right' : state === 'wrong' ? 'It was' : '');
+  const text = node.querySelector('.poster-text');
+  if (text) {
+    node.querySelector('.poster-answer')?.remove();
     const date = dateText ?? formatItemDate(item);
-    tag.innerHTML = `<span class="result-pill is-${state ?? 'plain'} fade-in">${icon(ic, 15)}<span>${escapeHtml(word ? (state === 'right' ? `${word}, ${date}` : `${word} ${date}`) : date)}</span></span>`;
+    const shown = date.charAt(0).toUpperCase() === date.charAt(0) || /^c\./.test(date) ? date : date.charAt(0).toUpperCase() + date.slice(1);
+    const word = state === 'right' ? 'Right' : state === 'near' ? 'Close' : 'Missed';
+    const chip = state ? `<span class="mark-chip is-${state}">${icon(state === 'right' ? 'check' : state === 'near' ? 'minus' : 'cross', 22)}<span>${word}</span></span>` : '';
+    text.insertAdjacentHTML('afterbegin', `<div class="poster-answer fade-in"><span class="poster-date${shown.length > 9 ? ' is-long' : ''}">${escapeHtml(shown)}</span>${chip}</div>`);
   }
 }
 

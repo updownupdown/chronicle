@@ -1,0 +1,65 @@
+xe-venus-of-willendorf | It is among the oldest images of a person, though nobody knows what it meant to its maker.
+xe-iliad | It stands at the start of European literature, and shaped how the Greeks saw their own past.
+xe-rigveda | It was passed on by memory for many centuries, and its verses are still spoken at Hindu weddings.
+xe-classic-of-poetry | Confucius praised it, and for 2,000 years educated Chinese people knew it by heart.
+xe-mahabharata | It contains the Bhagavad Gita, one of the most important texts in Hindu thought.
+xe-dead-sea-scrolls | They include copies of the Hebrew Bible 1,000 years older than any known before.
+xe-aeneid | It gave Rome a noble origin story, and Dante chose its author as his guide.
+xe-one-thousand-and-one-nights | It carried stories from India, Persia and the Arab world to readers everywhere.
+xe-shahnameh | It kept the Persian language and its legends alive after the Arab conquest.
+xe-book-of-kells | It shows how Irish monks kept art and learning alive in early medieval Europe.
+xe-the-song-of-roland | It is the oldest major work of French literature, and helped shape the ideals of knighthood.
+xe-divine-comedy | Dante wrote it in everyday Tuscan rather than Latin, which helped create modern Italian.
+xe-the-canterbury-tales | It showed that English, not just French or Latin, could be a language of great literature.
+xe-primavera-botticelli | It brought the gods of Greece and Rome back into European painting on a grand scale.
+xe-the-prince | It described politics as it is rather than as it should be, and its author's name became a word for cunning.
+xe-utopia-book | It invented a word and a way of criticising society by imagining a better one.
+xe-journey-to-the-west | Its monkey hero is still one of the best-loved characters in Asia, on page and screen.
+xe-don-quixote | It is often called the first modern novel, and is among the most translated books in the world.
+xe-the-night-watch | It turned a stiff kind of group picture into a scene full of movement and light.
+xe-girl-with-a-pearl-earring | Almost nothing is known of the sitter, which has made her one of the most famous faces in art.
+xe-las-meninas | It asks who is looking at whom, and painters from Goya to Picasso have answered it.
+xe-robinson-crusoe | It helped make the realistic novel popular in English, and started a whole kind of survival story.
+xe-messiah-handel | It is still sung around the world each year, and its first performance raised money to free debtors.
+xe-a-dictionary-of-the-english-language | It set the standard for English for more than a century and showed meanings with quotations.
+xe-encyclopedie | It challenged church and crown by treating reason and craft as worthy of study.
+xe-the-wealth-of-nations | It laid the foundation of modern economics and still shapes debates about free trade.
+xe-dream-of-the-red-chamber | It is seen as the peak of Chinese fiction, with a whole field of study devoted to it.
+xe-symphony-no-9-beethoven | He was almost completely deaf when he wrote it, and its tune is now the anthem of Europe.
+xe-uncle-tom-s-cabin | It hardened northern feeling against slavery in the decade before the Civil War.
+xe-moby-dick | It sold poorly in its author's lifetime, and is now counted among the greatest American novels.
+xe-war-and-peace | It showed history as the sum of countless ordinary lives, not only the acts of great men.
+xe-les-miserables | It made readers care about poverty and justice, and lives on in one of the longest-running musicals.
+xe-impression-sunrise | It began a movement that freed painters to show light and passing moments.
+xe-the-interpretation-of-dreams | It made the unconscious mind a common idea, even though many of its claims are now rejected.
+xe-the-kiss-klimt | It is the best-known work of Vienna's golden age, when the city led Europe in art and ideas.
+xe-les-demoiselles-d-avignon | It broke with 500 years of perspective and opened the way to modern art.
+xe-the-rite-of-spring | Its first audience broke into uproar, and its rhythms changed music for the rest of the century.
+xe-ulysses-novel | It showed that a novel could follow thought itself, and its bans led to landmark rulings on free speech.
+xe-things-fall-apart | It told the story of colonialism from the African side and opened the way for modern African writing.
+xe-one-hundred-years-of-solitude | It brought Latin American writing and magical realism to readers around the world.
+xe-guernica-picasso | It became the world's best-known image against war, and a copy hangs at the United Nations.
+xe-the-diary-of-a-young-girl | It has been translated into more than 70 languages and gives the Holocaust a single human voice.
+xe-nineteen-eighty-four | It gave us "Big Brother" and "thoughtcrime", words still used to warn about state power.
+xe-rashomon | It brought Japanese cinema to the world, and its name now stands for stories that contradict each other.
+xe-pather-panchali | It brought Indian cinema to the world's notice and showed that small, quiet stories could travel.
+xe-the-beatles-in-the-united-states | About 73 million people watched, and British bands came to lead American pop.
+xe-thriller-album | Its videos helped break the barrier that kept Black artists off music television.
+xi-germ-theory-of-disease | It turned medicine towards finding causes, which led to clean surgery, vaccines and antibiotics.
+xi-planck-s-law | It opened the physics behind computer chips, lasers and medical scanners.
+xi-abo-blood-group-system | It has saved countless lives in surgery, childbirth and war.
+xi-rutherford-model | It showed that atoms are mostly empty space, and opened the way to nuclear physics.
+xi-continental-drift | It was mocked for decades, then proved right in its main idea, and it now explains fossils shared across oceans.
+xi-pluto | Finding similar worlds near it led astronomers to define what a planet is, and Pluto lost its place in 2006.
+xi-plate-tectonics | It tied earthquakes, volcanoes, mountains and ocean floors into one theory of how the Earth works.
+xi-51-pegasi-b | Thousands more have been found since, which suggests that planets are common in our galaxy.
+xi-dark-energy | It seems to make up about two thirds of the universe, and nobody yet knows what it is.
+xi-laetoli-footprints | They proved that our ancestors walked upright long before their brains grew large.
+xi-oxygen | It helped overturn old ideas about burning and led to modern chemistry.
+xi-de-motu-cordis | It replaced a view held for 1,400 years, and showed how testing could settle questions about the body.
+xi-halley-s-comet | It proved that comets follow the same laws as planets, and are not omens.
+xi-uranus | It was the first planet found since ancient times, and doubled the known size of the solar system.
+xi-neptune | It was a triumph for Newton's laws, which could now point to things nobody had seen.
+xi-archaeopteryx | It appeared two years after Darwin's great book, as strong evidence that one kind of animal can lead to another.
+xi-vitamin | It explained diseases such as scurvy and rickets, and led to foods with vitamins added.
+xi-bohr-model | It explained why each element gives off its own colours of light, a step towards quantum mechanics.

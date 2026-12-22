@@ -1,0 +1,99 @@
+xl-newgrange | It is older than Stonehenge and the pyramids, and shows that Stone Age farmers tracked the Sun with care.
+xl-skara-brae | It is the best-preserved Stone Age village in northern Europe, down to the furniture.
+xl-ziggurat-of-ur | It shows how the first cities put religion and rulers at their centre.
+xl-mohenjo-daro | It proves that a great civilisation planned streets and sewers 4,500 years ago, though its script is still unread.
+xl-karnak | Its inscriptions are one of the richest records of ancient Egypt's kings, wars and beliefs.
+xl-abu-simbel | Moving it above a new lake in the 1960s inspired the idea of World Heritage Sites.
+xl-mycenae | It gave its name to the first civilisation on the Greek mainland and lies behind Homer's stories.
+xl-persepolis | Its carvings show an empire that displayed its many peoples as guests bearing gifts.
+xl-ishtar-gate | It shows the splendour of Babylon, and its rebuilt front is a centrepiece of Berlin's museums.
+xl-delphi | Cities asked its oracle before going to war or founding colonies, so it shaped the Greek world.
+xl-palmyra | Its art mixed Roman, Persian and local styles, and its destruction in 2015 was condemned around the world.
+xl-teotihuacan | It was one of the largest cities of the ancient world, yet nobody knows what its builders called themselves.
+xl-tikal | Its carved stones record centuries of kings, wars and alliances among the Maya cities.
+xl-ajanta-caves | They hold some of the oldest and finest surviving paintings in India.
+xl-ellora-caves | Buddhist, Hindu and Jain temples stand side by side here, a sign of faiths sharing one place.
+xl-sigiriya | Its water gardens are among the oldest landscaped gardens in the world, and some fountains still work.
+xl-nalanda-mahavihara | It taught thousands of students and carried Buddhist learning to China, Tibet and beyond.
+xl-mahabodhi-temple | It draws pilgrims from every Buddhist country to the place where their faith began.
+xl-brihadisvara-temple-thanjavur | It shows the wealth and engineering of the Chola empire, which traded and fought across the Indian Ocean.
+xl-qutb-minar | It marks the start of centuries of Muslim sultanates ruling from Delhi.
+xl-golden-temple | Its kitchen serves free meals to tens of thousands of people a day, whatever their faith.
+xl-red-fort | India's prime minister speaks from its walls each Independence Day.
+xl-potala-palace | It was the centre of Tibetan religion and government for three centuries.
+xl-himeji-castle | It is Japan's finest surviving castle, and came through both war and earthquake intact.
+xl-todai-ji | It shows how Buddhism and the state grew together when Nara was Japan's capital.
+xl-fushimi-inari-taisha | It is the head of tens of thousands of shrines to the god of rice and business.
+xl-gyeongbokgung | It was destroyed in war and again under Japanese rule, and its rebuilding is a point of national pride.
+xl-temple-of-heaven | Its circles and squares set out the Chinese idea of heaven and earth, with the emperor between them.
+xl-mogao-caves | A sealed library here held some 50,000 documents, including the oldest dated printed book.
+xl-prambanan | It stands close to the Buddhist temple of Borobudur, showing two faiths flourishing side by side in Java.
+xl-bagan | Its temples helped make Theravada Buddhism the main faith of what is now Myanmar.
+xl-shwedagon-pagoda | It is Myanmar's most sacred site and a gathering place in its struggles for freedom.
+xl-hoi-an-ancient-town | Chinese, Japanese and European traders all left their mark on its streets.
+xl-ayutthaya-historical-park | It was a centre of world trade until a Burmese army destroyed it in 1767.
+xl-great-mosque-of-kairouan | It became the model for mosques across North Africa and Spain.
+xl-mosque-cathedral-of-cordoba | It records in one building the Muslim and Christian ages of Spain.
+xl-great-mosque-of-samarra | It was once the largest mosque in the world, built when the caliphs ruled from Samarra.
+xl-al-azhar-mosque | It is still one of the leading voices of learning in Sunni Islam.
+xl-registan | It shows how Timur's descendants made Samarkand a centre of science as well as beauty.
+xl-shah-mosque-isfahan | It is a high point of Persian tilework, built when Isfahan was one of the world's great cities.
+xl-sultan-ahmed-mosque | It faces Hagia Sophia across a square, matching the great church of the empire the Ottomans replaced.
+xl-topkap-palace | Decisions made here governed lands on three continents.
+xl-krak-des-chevaliers | It is one of the best-preserved crusader castles, and later builders copied its double walls.
+xl-masjid-al-haram | Muslims everywhere face it to pray, and millions travel to it each year for the hajj.
+xl-leptis-magna | It shows how rich Rome's African provinces were, and that one of their sons could rule the empire.
+xl-timgad | Buried by sand for centuries, it is one of the clearest examples of how Rome planned a town.
+xl-obelisk-of-axum | They recall an African empire that traded with Rome and India and minted its own coins.
+xl-fasil-ghebbi | It mixes Ethiopian, Portuguese and Indian styles and shows how far the empire's links reached.
+xl-kilwa-kisiwani | Gold from inland Africa passed through it to Arabia, India and China.
+xl-lamu-old-town | It is the oldest and best-preserved Swahili town still lived in.
+xl-stone-town | It blends African, Arab, Indian and European building, and was also a major slave market until 1873.
+xl-gedi-ruins | Chinese porcelain and Venetian beads found here show how far the coast's trade reached.
+xl-great-mosque-of-djenne | The whole town replasters it by hand each year, keeping an old way of building alive.
+xl-sankore-madrasah | It helped make Timbuktu a city of books, with manuscripts on law, medicine and astronomy.
+xl-elmina-castle | It is the oldest European building south of the Sahara, and a place where the slave trade is remembered.
+xl-goree | Presidents and popes have come here to acknowledge the crimes of the slave trade.
+xl-robben-island | It held three men who later became president, and stands for the victory over apartheid.
+xl-mount-kilimanjaro | Its shrinking ice cap has become one of the best-known signs of a warming climate.
+xl-serengeti-national-park | It protects the largest movement of land mammals left on Earth.
+xl-mont-saint-michel | It was a centre of pilgrimage and copying of books, and it held out through the Hundred Years' War.
+xl-chartres-cathedral | It keeps most of its original medieval glass, a rare survival through wars and revolution.
+xl-cologne-cathedral | Left unfinished for 300 years, it was completed in 1880 from the medieval plans.
+xl-doge-s-palace | It was the seat of a republic that lasted about 1,000 years without a king.
+xl-meteora | They sheltered Greek language and faith through centuries of Ottoman rule.
+xl-moscow-kremlin | It has been the seat of power for tsars, Soviet leaders and presidents.
+xl-hermitage-museum | Its storming in 1917 became the best-known image of the Russian Revolution.
+xl-neuschwanstein-castle | It was built for show long after castles were needed, and inspired Disney's castle.
+xl-westminster-abbey | Nearly every English and British monarch since 1066 has been crowned on this site.
+xl-edinburgh-castle | It was besieged more than 20 times, and holds Scotland's crown jewels.
+xl-alcazar-of-seville | Muslim craftsmen built it for a Christian king, a sign of how mixed medieval Spain was.
+xl-charles-bridge | It was the city's only bridge for over 400 years and made Prague a centre of trade.
+xl-wawel-castle | Poland's kings were crowned and buried on this hill, even after the capital moved to Warsaw.
+xl-hallstatt | Finds here were so rich that an age of early Iron Age Europe is named after it.
+xl-dubrovnik | It was a small republic that stayed free by diplomacy, and abolished its slave trade in 1416.
+xl-cite-de-carcassonne | Its rescue in the 19th century helped start the modern movement to restore old buildings.
+xl-bryggen | It was a base of the Hanseatic League, the merchant network that tied northern Europe together.
+xl-kizhi-pogost | It is one of the greatest works of wooden building anywhere.
+xl-pyramid-of-djoser | It was the first large building in cut stone, and led to the Great Pyramid within about a century.
+xl-caral | It shows that cities arose in the Americas at about the same time as the pyramids in Egypt.
+xl-chan-chan | It was the largest adobe city in the Americas until the Incas conquered it.
+xl-nazca-lines | They are best seen from the air, and scholars still debate what they were for.
+xl-sacsayhuaman | Its walls have survived centuries of earthquakes that brought down later Spanish buildings.
+xl-tiwanaku | It influenced the southern Andes for centuries, and the Incas placed their own creation story nearby.
+xl-monte-alban | It was one of the first cities in the Americas, and its carvings hold some of the oldest writing there.
+xl-palenque | The tomb of its king Pakal, found in 1952, proved that some Maya pyramids were burial places.
+xl-copan | Its stairway holds the longest known Maya text and helped scholars learn to read the script.
+xl-cahokia | It was the largest city north of Mexico, with as many people as London had at the time.
+xl-mesa-verde-national-park | It was among the first parks made to protect what people built rather than scenery.
+xl-chaco-culture-national-historical-park | Several of its buildings line up with the Sun and Moon, a sign of careful sky-watching.
+xl-taos-pueblo | It is one of the oldest continuously lived-in communities in the United States.
+xl-old-havana | Spain's treasure fleets gathered here before crossing the Atlantic.
+xl-cartagena-colombia | Its walls guarded the silver route to Spain, and its market was a major port of the slave trade.
+xl-ouro-preto | Its gold paid for palaces in Lisbon, and one of Brazil's first independence plots began here.
+xl-galapagos-islands | What he saw there helped lead him to the theory of evolution by natural selection.
+xl-grand-canyon | Its layers let geologists read a large part of the Earth's history in one place.
+xl-yellowstone-national-park | It started the idea of national parks, which now exist in more than 100 countries.
+xl-mount-rushmore | It stands on land promised by treaty to the Lakota, who still claim the Black Hills.
+xl-chapultepec-castle | Mexican presidents lived here after the emperor, and it is now the national history museum.
+xl-nan-madol | It shows that a small Pacific island could organise the moving of huge amounts of stone.

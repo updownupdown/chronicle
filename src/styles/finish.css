@@ -1,0 +1,602 @@
+/*
+ * Finished Slate: the last coat of paint, loaded after every other style file except landscape.css.
+ * One white panel instead of many boxes, larger pictures, and the answer and its fact on the card.
+ */
+html.slate {
+  --radius-panel: 16px;
+}
+
+/* ------------------------------------------------------------------ Home */
+html.slate .home {
+  gap: 12px;
+}
+
+html.slate .home-today {
+  gap: 0;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius-panel);
+}
+
+html.slate .today-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+html.slate .today-date {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+html.slate .today-line {
+  padding-top: 4px;
+}
+
+html.slate .today-strip {
+  margin: 14px 0 16px;
+}
+
+html.slate .today-strip:empty {
+  aspect-ratio: 326 / 72;
+}
+
+html.slate .today-thumb {
+  aspect-ratio: 49 / 72;
+}
+
+html.slate .today-go {
+  margin-top: 0;
+}
+
+html.slate .home-h {
+  margin: 10px 4px 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* One panel of rows with a hairline between them. */
+html.slate .game-list {
+  gap: 0;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+html.slate .game-line {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.slate .game-line + .game-line {
+  border-top: 1px solid var(--line);
+}
+
+html.slate .game-row {
+  min-height: 64px;
+  padding: 11px 14px 11px 12px;
+  border-radius: 0;
+}
+
+html.slate .game-row:active {
+  transform: none;
+  background: var(--bg);
+}
+
+html.slate .game-row:focus-visible,
+html.slate .game-type:focus-visible {
+  outline-offset: -3px;
+}
+
+html.slate .game-row-icon {
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent);
+}
+
+html.slate .game-row-text {
+  gap: 0;
+}
+
+html.slate .game-row-end {
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------ the card in play: picture across the top */
+html.slate .poster,
+html.slate .poster.is-short {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+html.slate .poster-media,
+html.slate .poster.is-short .poster-media {
+  flex: none;
+  width: 100%;
+  height: clamp(96px, calc(100svh - 658px), 220px);
+  border-radius: 0;
+}
+
+html.slate .poster-text,
+html.slate .poster.is-short .poster-text {
+  padding: 14px 16px 16px;
+}
+
+html.slate .poster-title,
+html.slate .poster.is-short .poster-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+html.slate .poster-line,
+html.slate .poster.is-short .poster-line {
+  padding-top: 4px;
+  line-height: 22px;
+  -webkit-line-clamp: 3;
+}
+
+/* The answer, on the card itself. */
+html.slate .poster-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html.slate .poster-date {
+  min-width: 0;
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+html.slate .poster-date.is-long {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+html.slate .mark-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 7px;
+  border-radius: 17px;
+  background: var(--good-soft);
+  color: var(--good);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+html.slate .mark-chip > .icon {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  stroke-width: 3;
+}
+
+html.slate .mark-chip > .icon > * {
+  stroke: #fff;
+}
+
+html.slate .mark-chip.is-wrong {
+  background: var(--miss-soft);
+  color: var(--miss);
+}
+
+html.slate .mark-chip.is-near {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+html.slate .poster.is-open .poster-title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+html.slate .poster.is-open .poster-line {
+  display: none;
+}
+
+html.slate .poster .fact-card {
+  margin: -2px 16px 16px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+html.slate .fact-card {
+  border-radius: 14px;
+}
+
+/* The smaller question card in the other games. */
+html.slate .q-card {
+  border-radius: var(--radius-panel);
+}
+
+html.slate .q-name {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+/* ------------------------------------------------------------------ results: the score, then one panel */
+html.slate .summary-head {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 2px 4px 10px;
+}
+
+html.slate .summary-aside {
+  padding-bottom: 6px;
+  text-align: right;
+}
+
+html.slate .summary-caption,
+html.slate .summary-aside .best-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+html.slate .summary-aside .best-line.is-new {
+  margin-top: 4px;
+  color: #fff;
+}
+
+html.slate .summary-list {
+  gap: 0;
+}
+
+html.slate .keeper {
+  flex-direction: row;
+  align-items: stretch;
+  margin-bottom: 14px;
+  border-radius: var(--radius-panel);
+}
+
+html.slate .keeper-art {
+  flex: none;
+  width: 104px;
+  height: auto;
+  min-height: 112px;
+}
+
+html.slate .keeper-text {
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  padding: 11px 14px 13px;
+}
+
+html.slate .keeper-label {
+  color: var(--accent);
+}
+
+html.slate .keeper-name {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+html.slate .keeper-why {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+/* Which end of a stacked list is older. */
+html.slate .time-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-3);
+}
+
+html.slate .round-panel + .time-end {
+  margin: 6px 4px 0;
+}
+
+html.slate .round-panel {
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+html.slate .round-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 5px 14px 5px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+html.slate .round-row + .round-row {
+  border-top: 1px solid var(--line);
+}
+
+html.slate .round-row:focus-visible {
+  outline-offset: -3px;
+}
+
+html.slate .round-row.is-wrong {
+  background: var(--miss-soft);
+}
+
+html.slate .round-row.is-near {
+  background: #f6eedf;
+}
+
+html.slate .round-art {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+html.slate .round-art :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.slate .round-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+html.slate .round-name {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+html.slate .round-row:not(.is-right) .round-name {
+  font-weight: 500;
+}
+
+html.slate .round-note {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+html.slate .round-date {
+  flex: none;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+html.slate .round-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--good);
+  color: #fff;
+}
+
+html.slate .round-mark .icon {
+  stroke-width: 3;
+}
+
+html.slate .is-wrong > .round-mark {
+  background: var(--miss);
+}
+
+html.slate .is-near > .round-mark {
+  background: #8a5f1a;
+}
+
+/* ------------------------------------------------------------------ the story sheet: a full-width picture, then the words */
+html.slate .sheet.is-story {
+  left: 8px;
+  right: 8px;
+  top: calc(16px + var(--safe-top, 0px));
+  bottom: 0;
+  max-height: none;
+  border-radius: 22px 22px 0 0;
+}
+
+html.slate .sheet.is-story .sheet-head {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 0;
+}
+
+html.slate .sheet.is-story .sheet-title {
+  display: none;
+}
+
+html.slate .sheet.is-story .icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+}
+
+html.slate .sheet.is-story .sheet-body {
+  padding: 0 16px calc(24px + var(--safe-bottom));
+}
+
+html.slate .sheet.is-story .learn {
+  gap: 16px;
+}
+
+html.slate .sheet.is-story .learn-hero {
+  margin: 0 -16px;
+}
+
+html.slate .sheet.is-story .learn-photo {
+  height: clamp(180px, 34svh, 300px);
+  border-radius: 0;
+}
+
+html.slate .sheet.is-story .learn-hero figcaption {
+  padding: 6px 18px 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+html.slate .learn-intro {
+  margin: -4px 2px 0;
+}
+
+html.slate .learn-intro .learn-name {
+  font-size: 27px;
+  line-height: 33px;
+  font-weight: 400;
+}
+
+html.slate .learn-why {
+  padding-top: 8px;
+  font-size: 17px;
+  line-height: 25px;
+  color: var(--ink-2);
+}
+
+html.slate .learn-hook {
+  padding-top: 8px;
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--ink-2);
+}
+
+html.slate .learn-hook strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+html.slate .learn .facts.panel {
+  padding: 4px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+html.slate .learn .facts .fact {
+  min-height: 40px;
+  padding: 8px 0;
+  gap: 12px;
+}
+
+html.slate .learn .facts .fact + .fact {
+  border-top: 1px solid var(--line);
+}
+
+html.slate .learn .section-head {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+html.slate .near-strip {
+  display: flex;
+  gap: 10px;
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  overflow-x: auto;
+  scroll-padding: 0 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+html.slate .near-strip::-webkit-scrollbar {
+  display: none;
+}
+
+html.slate .near-card {
+  flex: none;
+  width: 132px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+html.slate .near-art {
+  position: relative;
+  width: 132px;
+  height: 96px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+html.slate .near-art :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.slate .near-name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+html.slate .near-year {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--ink-2);
+}

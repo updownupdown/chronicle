@@ -73,7 +73,23 @@ export function anchorNote(item: HistoricalItem): string | null {
   return null;
 }
 
-export const lowerFirst = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);
+/** What a card's date stands for, shown under its kind so a person's card and an event about them never look alike. */
+export function dateNote(item: HistoricalItem): string {
+  switch (item.category) {
+    case 'Person':
+      return 'Dated by birth year';
+    case 'Era':
+      return 'Dated by start year';
+    case 'Event':
+      return 'Dated by when it happened';
+    case 'Invention':
+      return 'Dated by when it was made';
+    default:
+      return 'Dated by when it was built or founded';
+  }
+}
+
+export const lowerFirst = (t: string): string => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 
 export function hasSpan(item: HistoricalItem): boolean {
   return typeof item.spanStart === 'number' && typeof item.spanEnd === 'number' && item.spanEnd > item.spanStart;

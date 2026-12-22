@@ -6,7 +6,8 @@ import { dropRound, keepRound, keptRound } from '../lib/rounds';
 import { formatAnchorDate, formatYearShort, randomShuffle } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
-import { ERAS_ONLY, finishGame, gameFrame, learnMore, nextButton, qCardHtml, type SummaryRow } from './kit';
+import { dealFrom } from '../lib/familiarity';
+import { answered, ERAS_ONLY, finishGame, gameFrame, learnMore, nextButton, qCardHtml, showFact, type SummaryRow } from './kit';
 
 /** The cards this game deals from, set each time it opens from the category the player picked. */
 let PLAYABLE: HistoricalItem[] = [];
@@ -28,7 +29,8 @@ const withThe = (title: string) => (/^the\s+/i.test(title) ? `the ${title.slice(
 function buildRound(): Q[] {
   const out: Q[] = [];
   const used = new Set<string>();
-  for (const item of randomShuffle(PLAYABLE)) {
+  // More than needed, since some cards have no age that is sure to be right.
+  for (const item of dealFrom(PLAYABLE, 80, 'era')) {
     if (out.length === ROUNDS) break;
     // Only cards with an age from their own part of the world, so the answer is always true.
     const right = bestEra(item, ERAS_ONLY);
@@ -132,6 +134,8 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = q.item.id;
     frame.body.querySelector('.era-slot')!.innerHTML = eraPickHtml(q, { picked: choice });
     showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}`));
+    answered('era', q.item, ok);
+    showFact(frame.body, q.item);
     // Learn more about the card, the age it belongs to, and the other two choices.
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item, q.right, ...q.options.filter((o) => o.id !== q.right.id)]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, right());

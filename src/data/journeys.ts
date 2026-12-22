@@ -15,7 +15,7 @@ export interface Journey {
 
 export const JOURNEYS: Journey[] = [
   {
-    id: 'marks-1',
+    id: 'marksA',
     title: 'Dates to steer by: ancient',
     line: 'Ten landmarks from the first temple to Medina',
     icon: 'star',
@@ -33,7 +33,7 @@ export const JOURNEYS: Journey[] = [
     ],
   },
   {
-    id: 'marks-2',
+    id: 'marksB',
     title: 'Dates to steer by: middle',
     line: 'Nine landmarks from the Vikings to the Taj Mahal',
     icon: 'star',
@@ -50,7 +50,7 @@ export const JOURNEYS: Journey[] = [
     ],
   },
   {
-    id: 'marks-3',
+    id: 'marksC',
     title: 'Dates to steer by: modern',
     line: 'Eleven landmarks from steam to the smartphone',
     icon: 'star',

@@ -1,0 +1,98 @@
+xl-mausoleum-at-halicarnassus | It set a pattern for grand tombs and monuments that architects still copy.
+xl-temple-of-artemis | Pilgrims and traders came from across the ancient world, and it was rebuilt after a man burned it to become famous.
+xl-ephesus | It was a centre of early Christianity, and Paul's letter to its people is part of the Bible.
+xl-pergamon | It gave its name to parchment, and its great altar fills a hall in a Berlin museum.
+xl-baalbek | Moving stones of around 800 tonnes still makes engineers wonder how the builders managed it.
+xl-jerash | It shows how fully Roman city life took root in the Middle East.
+xl-hampi | It was one of the largest cities in the world around 1500, before it was sacked in 1565.
+xl-khajuraho-group-of-monuments | Hidden by forest for centuries, they survived when many temples of their time were destroyed.
+xl-meenakshi-temple | It is still the living heart of its city, and its festivals draw around a million people.
+xl-amer-fort | It shows how Rajput and Mughal styles blended as the two courts became allies.
+xl-hawa-mahal | Its windows let royal women watch the street unseen, and drew cool air through the palace.
+xl-gateway-of-india | The last British troops to leave independent India marched out through it in 1948.
+xl-badshahi-mosque | It was the largest mosque in the world for about 300 years.
+xl-swayambhunath | Buddhists and Hindus both worship here, a mark of how the two faiths mix in Nepal.
+xl-paro-taktsang | It marks the place where Bhutan says Buddhism first arrived in the country.
+xl-buddhas-of-bamiyan | The Taliban blew them up in 2001, and their loss led to stronger efforts to protect heritage in war.
+xl-dambulla-cave-temple | Its paintings, renewed over 2,000 years, record the whole story of Buddhism on the island.
+xl-galle-fort | It holds Portuguese, Dutch and British building in one place, and its walls held back the 2004 tsunami.
+xl-hiroshima-peace-memorial | It was kept as a ruin so that nobody forgets what one nuclear weapon can do.
+xl-kinkaku-ji | A monk burned it down in 1950, and the rebuilt temple shows how Japan renews its heritage.
+xl-itsukushima-shrine | It was built over water because the island itself was thought too holy to walk on.
+xl-summer-palace | British and French troops wrecked it in 1860, and its rebuilding is tied to China's memory of foreign invasion.
+xl-the-bund | It shows how foreign powers took over trade in Chinese ports after the Opium Wars.
+xl-leshan-giant-buddha | It is the largest stone Buddha in the world, with hidden drains that have saved it from the rain.
+xl-pingyao | It was the home of China's first draft banks, which moved money without carrying silver.
+xl-fujian-tulou | They show how families built for shared defence and equal living, with every household given the same space.
+xl-petronas-towers | They were the first buildings outside the United States in a century to be the tallest in the world.
+xl-taipei-101 | A 660-tonne ball hung near the top steadies it in typhoons and earthquakes.
+xl-marina-bay-sands | It became the symbol of modern Singapore, on land reclaimed from the sea.
+xl-sheikh-zayed-grand-mosque | It brought together artists and materials from across the world in a country only founded in 1971.
+xl-goreme-national-park | They preserve Christian painting from a time when much of it was being destroyed elsewhere.
+xl-derinkuyu-underground-city | Thousands of people could shelter here for months, and some still did in the 20th century.
+xl-hill-of-crosses | Soviet authorities bulldozed it several times, and each time people brought the crosses back.
+xl-atomium | It captured the hopes people had for science and atomic power in the 1950s.
+xl-rijksmuseum | It tells the story of the Dutch Golden Age, when a small republic led the world in trade and art.
+xl-arc-de-triomphe | France's Unknown Soldier lies beneath it, under a flame that has been lit every evening since 1923.
+xl-pont-du-gard | It carried water 50 km to Nîmes with a drop so slight that it is still admired by engineers.
+xl-aqueduct-of-segovia | It carried water for many centuries, which shows how long Roman engineering could last.
+xl-guggenheim-museum-bilbao | It revived a declining industrial city, and other cities have tried to copy the "Bilbao effect".
+xl-belem-tower | It recalls the age when Lisbon was the gateway between Europe, Africa and Asia.
+xl-trevi-fountain | It marks the end of a Roman aqueduct that has brought water to the city for 2,000 years.
+xl-uffizi | The last of the Medici left its art to Florence on condition that it never leave the city.
+xl-basilica-of-san-vitale | They are the finest view we have of the Byzantine court at the height of its power.
+xl-herculaneum | Its burnt library may hold lost works of ancient writing, now being read with scanners.
+xl-valletta | It was one of the first European cities planned on a grid, for sea breezes as well as defence.
+xl-al-saflieni-hypogeum | It is the only known prehistoric underground temple, and held the remains of about 7,000 people.
+xl-rila-monastery | It kept Bulgarian language and faith alive through nearly 500 years of Ottoman rule.
+xl-bran-castle | It guarded a mountain pass between Transylvania and Wallachia, though Dracula's link to it is slight.
+xl-schonbrunn-palace | Mozart played here as a child, and the last Austrian emperor gave up power here in 1918.
+xl-brandenburg-gate | The Berlin Wall ran beside it, and crowds gathered here when the wall fell.
+xl-reichstag-building | It has stood through empire, republic, fire, war and division, and is a parliament again.
+xl-the-little-mermaid-statue | It ties Denmark's image to Hans Christian Andersen, whose tales are read all over the world.
+xl-vasa-ship | The ship is a time capsule of 17th-century life, and taught museums how to preserve waterlogged wood.
+xl-urnes-stave-church | They show Viking carving turning to Christian use as Norway changed its faith.
+xl-tower-bridge | It hid modern steel and steam machinery inside a medieval-looking shell.
+xl-british-museum | It set a model for public museums, and is at the centre of debate over returning objects taken abroad.
+xl-hadrian-s-villa | It copied buildings from across the empire and later inspired Renaissance architects.
+xl-chateau-de-chambord | It brought the Italian Renaissance to France, perhaps with ideas from Leonardo da Vinci.
+xl-cluny-abbey | It led a reform of the Church, and its church was the largest in Christendom until St Peter's.
+xl-santiago-de-compostela-cathedral | The roads to it carried people, art and ideas across medieval Europe, and are busy again today.
+xl-chillon-castle | Lord Byron's poem about its prisoner made it a symbol of liberty.
+xl-matterhorn | Four climbers died on the way down, which made mountaineering famous and fiercely debated.
+xl-cern | It brought former enemies together in science, found the Higgs boson, and gave us the World Wide Web.
+xl-hoover-dam | It tamed a river, powered the growth of the south-west and gave thousands work in the Depression.
+xl-alcatraz-island | Native American activists held it for 19 months from 1969, which helped change government policy.
+xl-space-needle | It captured the optimism of the space age and became the symbol of Seattle.
+xl-gateway-arch | It is the tallest monument in the United States, and marks an expansion that cost Native peoples their land.
+xl-lincoln-memorial | Martin Luther King Jr. gave his "I have a dream" speech on its steps in 1963.
+xl-independence-hall | Two documents signed here shaped the United States and inspired other countries' constitutions.
+xl-ellis-island | About four in ten Americans may have an ancestor who came through it.
+xl-cn-tower | It was the tallest free-standing structure in the world for more than 30 years.
+xl-chateau-frontenac | Churchill and Roosevelt met in Quebec City during the war, with staff working out of the hotel.
+xl-banff-national-park | It was the start of a system of nearly 50 national parks across Canada.
+xl-parliament-hill | It was built for a colony and became the centre of a new country within a year or so.
+xl-head-smashed-in-buffalo-jump | It shows the skill and planning of hunters who used the same method for more than 5,000 years.
+xl-teatro-amazonas | It shows the huge wealth that rubber brought to a few, much of it from forced Indigenous labour.
+xl-brasilia | It moved Brazil's government inland and became a landmark of modern architecture.
+xl-teatro-colon | It shows how rich Argentina had become, when it ranked among the wealthiest countries in the world.
+xl-valparaiso | It was the main stop for ships rounding Cape Horn until the Panama Canal opened.
+xl-panama-viejo | Silver from Peru crossed the isthmus here, until the pirate Henry Morgan attacked it in 1671.
+xl-antigua-guatemala | It governed most of Central America until earthquakes forced the capital to move.
+xl-tulum | It was one of the last Maya cities, still busy when the Spanish sailed past.
+xl-uxmal | It is the finest example of a Maya style that covered walls in stone mosaic.
+xl-ollantaytambo | It is one of the few places where the Spanish lost a battle to the Incas, in 1537.
+xl-kuelap | It shows that powerful peoples lived in the Andes long before the Incas ruled there.
+xl-mcmurdo-station | Science done from here has revealed ancient climates, and a treaty keeps the continent for peaceful use.
+xl-svalbard-global-seed-vault | It protects the variety of food crops, and Syria's seed bank has already drawn on it after war.
+xl-chernobyl-exclusion-zone | It shows how long a nuclear accident lasts, and how wildlife returns when people leave.
+xl-bletchley-park | Its work is thought to have shortened the war, and it built Colossus, an early electronic computer.
+xl-auschwitz-birkenau-state-museum | It preserves the evidence of the murder of about 1.1 million people, most of them Jews.
+xl-anne-frank-house | It lets visitors see the Holocaust through the life of one girl and her family.
+xl-jantar-mantar-jaipur | Its huge sundial can tell the time to within about two seconds.
+xl-great-pyramid-of-cholula | A Spanish church stands on top, one faith built over another.
+xl-royal-palaces-of-abomey | They tell of a powerful African kingdom, known for its women soldiers and its part in the slave trade.
+xl-ait-benhaddou | It shows how traders and families lived along the routes that joined the Sahara to Marrakesh.
+xl-fes-el-bali | It is home to a university founded in 859, often called the oldest still running.
+xl-chefchaouen | It took in Muslims and Jews driven out of Spain, who shaped its streets and houses.
+xl-constitutional-court-of-south-africa | Gandhi and Mandela were both held in the prison that became the home of the country's highest law.

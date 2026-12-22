@@ -128,7 +128,7 @@ function sameTime(item: HistoricalItem): HistoricalItem[] {
 
 function nearHtml(item: HistoricalItem): string {
   return `<button type="button" class="near-card" data-item="${escapeHtml(item.id)}">
-    <span class="near-art">${artHtml(item, { alt: false, small: true })}</span>
+    <span class="near-art">${artHtml(item, { alt: false })}</span>
     <span class="near-name">${escapeHtml(item.title)}</span>
     <span class="near-year">${escapeHtml(formatAnchorDate(item))}</span>
   </button>`;
