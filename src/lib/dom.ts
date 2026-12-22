@@ -32,13 +32,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-/** Parse a trusted HTML snippet (our own templates) into one element. */
-export function fromHtml<T extends Element = HTMLElement>(html: string): T {
-  const tpl = document.createElement('template');
-  tpl.innerHTML = html.trim();
-  return tpl.content.firstElementChild as T;
-}
-
 export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -84,8 +77,3 @@ export function wait(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, prefersReducedMotion() ? 0 : ms));
 }
 
-/** Smoothly scroll the window so a node's top sits just under the header. */
-export function scrollToNode(node: Element, offset = 72): void {
-  const top = node.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-}

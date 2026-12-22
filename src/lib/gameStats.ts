@@ -1,4 +1,5 @@
-import { DAILY_KEY } from './daily';
+import { allDays, cleanDays, DAILY_DAYS_KEY, DAILY_KEY, fromOldDaily } from './daily';
+import { cleanMemory, MEMORY_KEY } from './memory';
 
 /** A small record per game: how often it was played and the best score. */
 export interface GameStat {
@@ -19,24 +20,47 @@ try {
   /* ignore */
 }
 
+/** Counts and scores; some games give half points. */
+const count = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.round(v * 2) / 2 : 0);
+
+/** Only well-formed records, whatever a save file or old version holds. */
+function cleanStats(v: unknown): Record<string, GameStat> {
+  const out: Record<string, GameStat> = {};
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  for (const [id, s] of Object.entries(v as Record<string, Partial<GameStat> | null>)) {
+    if (!/^[a-z]+(:[A-Za-z]+)?$/.test(id) || !s || typeof s !== 'object') continue;
+    out[id] = { played: count(s.played), best: count(s.best), ...(s.last === undefined ? {} : { last: count(s.last) }) };
+  }
+  return out;
+}
+
 function readAll(): Record<string, GameStat> {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, GameStat>;
+    return cleanStats(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
   } catch {
     return {};
   }
 }
 
-export function getGameStat(id: string): GameStat {
-  return readAll()[id] ?? { played: 0, best: 0 };
+/** Each card type keeps its own record; "all" (every card) uses the game's own id. */
+const statKey = (id: string, cat = 'all') => (cat === 'all' ? id : `${id}:${cat}`);
+
+export function getGameStat(id: string, cat?: string): GameStat {
+  return readAll()[statKey(id, cat)] ?? { played: 0, best: 0 };
+}
+
+/** Finished games of every kind. */
+export function gamesPlayed(): number {
+  return Object.values(readAll()).reduce((n, s) => n + (s.played || 0), 0);
 }
 
 /** Note a finished game and its score. Returns true when it beats the best. */
-export function noteGame(id: string, score: number): boolean {
+export function noteGame(id: string, score: number, cat?: string): boolean {
   const all = readAll();
-  const prev = all[id] ?? { played: 0, best: 0 };
+  const key = statKey(id, cat);
+  const prev = all[key] ?? { played: 0, best: 0 };
   const beat = score > prev.best;
-  all[id] = { played: prev.played + 1, best: Math.max(prev.best, score), last: score };
+  all[key] = { played: prev.played + 1, best: Math.max(prev.best, score), last: score };
   try {
     localStorage.setItem(KEY, JSON.stringify(all));
   } catch {
@@ -45,27 +69,40 @@ export function noteGame(id: string, score: number): boolean {
   return beat;
 }
 
-export function exportSaveJson(): string {
-  let daily: unknown = null;
+function stored(key: string): unknown {
   try {
-    const raw = localStorage.getItem(DAILY_KEY);
-    if (raw) daily = JSON.parse(raw);
+    return JSON.parse(localStorage.getItem(key) ?? 'null');
   } catch {
-    /* ignore */
+    return null;
   }
-  return JSON.stringify({ version: 2, gameStats: readAll(), ...(daily ? { dailySix: daily } : {}) }, null, 2);
 }
 
+export function exportSaveJson(): string {
+  const memory = stored(MEMORY_KEY);
+  return JSON.stringify({ version: 4, gameStats: readAll(), dailyDays: allDays(), ...(memory ? { memory } : {}) }, null, 2);
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Load a save file. Anything malformed in it is left out, and a file with nothing usable is refused. */
 export function importSaveJson(raw: string): boolean {
   try {
-    const parsed = JSON.parse(raw) as { gameStats?: unknown; dailySix?: unknown; records?: unknown };
-    if (!parsed || typeof parsed !== 'object') return false;
-    const hasStats = parsed.gameStats && typeof parsed.gameStats === 'object' && !Array.isArray(parsed.gameStats);
-    const hasDaily = parsed.dailySix && typeof parsed.dailySix === 'object' && !Array.isArray(parsed.dailySix);
-    // Accept v2 files as well as legacy v1 exports that included gameStats or records.
-    if (!hasStats && !hasDaily && !parsed.records) return false;
-    if (hasStats) localStorage.setItem(KEY, JSON.stringify(parsed.gameStats));
-    if (hasDaily) localStorage.setItem(DAILY_KEY, JSON.stringify(parsed.dailySix));
+    const parsed = JSON.parse(raw) as unknown;
+    if (!isRecord(parsed)) return false;
+    const stats = cleanStats(parsed.gameStats);
+    const hasStats = Object.keys(stats).length > 0;
+    const days = cleanDays(parsed.dailyDays);
+    // Files saved by older versions hold one day.
+    const old = fromOldDaily(parsed.dailySix);
+    if (old && !days[old.date]) days[old.date] = old;
+    const hasDays = Object.keys(days).length > 0;
+    // A file saved before any game was finished is still a Chronicle file.
+    const empty = isRecord(parsed.gameStats) && Object.keys(parsed.gameStats).length === 0;
+    const memory = isRecord(parsed.memory) ? cleanMemory(parsed.memory) : null;
+    if (!hasStats && !hasDays && !memory && !empty) return false;
+    if (memory) localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
+    if (hasStats) localStorage.setItem(KEY, JSON.stringify(stats));
+    if (hasDays) localStorage.setItem(DAILY_DAYS_KEY, JSON.stringify(days));
     return true;
   } catch {
     return false;
@@ -76,6 +113,10 @@ export function resetAllSaves(): void {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(DAILY_KEY);
+    localStorage.removeItem(DAILY_DAYS_KEY);
+    localStorage.removeItem(MEMORY_KEY);
+    localStorage.removeItem('chronicle_pinned');
+    for (const k of Object.keys(localStorage)) if (k.startsWith('chronicle_round_')) localStorage.removeItem(k);
   } catch {
     /* ignore */
   }

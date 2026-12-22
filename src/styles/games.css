@@ -1,0 +1,514 @@
+/* The games' own pieces. Shared looks (cards, buttons, verdicts, the results list) are in main.css. */
+
+/* ------------------------------------------------------------------ small shared pieces */
+html.slate .time-end,
+html.slate .run-head,
+html.slate .shelf-ends {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 18px;
+}
+html.slate .time-end {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 4px;
+}
+html.slate .time-end .icon { flex: none; opacity: 0.8; }
+
+html.slate .text-btn {
+  min-height: 40px;
+  margin: -10px 0;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+html.slate .chances {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+html.slate .chances i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+html.slate .chances i.is-left { background: var(--accent); box-shadow: none; }
+html.slate .progress-row.is-open-ended .progress-track { visibility: hidden; }
+html.slate .progress-right .chances { margin-left: 10px; }
+
+html.slate .q-stake {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+}
+html.slate .learn-slot > .fact-card { margin-bottom: 12px; }
+
+html.slate .pick-group { display: flex; flex-direction: column; gap: 10px; }
+html.slate .pick-group .game-q { margin: 0; text-align: left; }
+html.slate .pick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html.slate .pick-group.is-wide .pick-row { flex-direction: column; }
+html.slate .pick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+html.slate .pick-btn[aria-checked='true'] { box-shadow: 0 0 0 2px var(--accent); background: var(--soft); }
+html.slate .pick-btn:disabled { opacity: 0.4; cursor: default; }
+html.slate .pick-text { display: flex; flex-direction: column; min-width: 0; }
+html.slate .pick-label { font-size: 16px; line-height: 21px; font-weight: 500; }
+html.slate .pick-line { color: var(--ink-2); font-size: 14px; line-height: 19px; }
+html.slate .pick-art { display: flex; flex: none; }
+html.slate .pick-art > * {
+  width: 34px;
+  height: 34px;
+  margin-left: -9px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+html.slate .mini-tl { position: relative; margin: 4px 0 14px; }
+html.slate .mini-line { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--line-strong); }
+html.slate .mini-band { position: absolute; top: 2px; height: 20px; min-width: 6px; border-radius: 6px; background: color-mix(in srgb, var(--good) 22%, transparent); }
+html.slate .mini-dot { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink-2); box-shadow: 0 0 0 2px var(--bg, #f3f3f1); }
+html.slate .mini-dot.is-good { background: var(--good); }
+html.slate .mini-dot.is-miss { background: var(--ink); }
+html.slate .mini-label { position: absolute; transform: translateX(-50%); font-size: 13px; line-height: 18px; white-space: nowrap; color: var(--ink-2); }
+html.slate .mini-label.is-miss { color: var(--ink); font-weight: 500; }
+
+/* ------------------------------------------------------------------ Daily six */
+html.slate .six-tries { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -4px 0 0; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+html.slate .six-zone { display: flex; flex-direction: column; gap: 6px; }
+html.slate .six-row-text { display: flex; flex: 1; flex-direction: column; min-width: 0; text-align: left; }
+html.slate .six-row-text .six-name { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+html.slate .six-row-item.is-locked { background: var(--good-soft); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--good) 55%, transparent); cursor: pointer; touch-action: auto; }
+html.slate .six-row-item.is-locked > .icon { flex: none; margin-right: 6px; color: var(--good); }
+html.slate .six-result { display: flex; flex-direction: column; gap: 8px; }
+html.slate .six-note { margin: 4px 0; color: var(--ink-2); font-size: 16px; line-height: 23px; }
+html.slate .six-note strong { color: var(--ink); font-weight: 500; }
+
+html.slate .cmp { display: grid; grid-template-columns: 104px 1fr 158px; row-gap: 8px; }
+html.slate .cmp-head { color: var(--ink-2); font-size: 14px; line-height: 18px; }
+html.slate .cmp-col { display: flex; flex-direction: column; gap: 8px; }
+html.slate .cmp-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 8px 0 5px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+html.slate .cmp-cell.is-off { box-shadow: 0 0 0 2px var(--miss); }
+html.slate .cmp-art { flex: none; width: 36px; height: 40px; border-radius: 7px; overflow: hidden; }
+html.slate .cmp-art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.slate .cmp-text { font-size: 14px; line-height: 17px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+html.slate .cmp-lines { width: 100%; height: 340px; overflow: visible; fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+html.slate .cmp-lines .is-off { stroke: var(--miss); stroke-width: 2.5; }
+
+html.slate .scale { position: relative; margin: 2px 0; }
+html.slate .scale-line { position: absolute; left: 5px; width: 2px; background: var(--line-strong); }
+html.slate .scale-gap { position: absolute; left: 4px; width: 4px; border-radius: 2px; background: var(--accent); }
+html.slate .scale-links { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+html.slate .scale-dot { position: absolute; left: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg, #f3f3f1); }
+html.slate .scale-row {
+  position: absolute;
+  left: 58px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 10px 0 5px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+html.slate .scale-row .six-thumb { width: 42px; height: 42px; flex: none; }
+html.slate .scale-row .six-name { font-size: 15px; line-height: 18px; -webkit-line-clamp: 1; }
+html.slate .scale-row .six-year { font-size: 14px; line-height: 18px; }
+html.slate .scale-note { position: absolute; left: 62px; right: 0; margin: 0; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+html.slate .scale-note strong { display: block; color: var(--accent); font-weight: 500; font-size: 16px; line-height: 22px; }
+
+html.slate .six-days { display: flex; flex-direction: column; gap: 10px; }
+html.slate .days-head { display: flex; align-items: center; justify-content: space-between; }
+html.slate .days-head h2 { margin: 0; font-size: 20px; font-weight: 500; }
+html.slate .days-head .round-btn { width: 44px; height: 44px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+html.slate .days-head .round-btn:disabled { opacity: 0.25; cursor: default; }
+html.slate .days-count { margin: -10px 0 0; text-align: center; font-size: 15px; }
+html.slate .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; justify-items: center; }
+html.slate .day-name { color: var(--ink-3); font-size: 13px; line-height: 20px; }
+html.slate .day { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; max-width: 100%; padding: 0; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+html.slate button.day { cursor: pointer; }
+html.slate .day.is-off { background: none; box-shadow: none; color: var(--ink-3); opacity: 0.55; }
+html.slate .day.is-all, html.slate .days-key .is-all { background: var(--good); color: #fff; }
+html.slate .day.is-most, html.slate .days-key .is-most { background: color-mix(in srgb, var(--good) 32%, #fff); }
+html.slate .day.is-some, html.slate .days-key .is-some { background: color-mix(in srgb, var(--accent) 24%, #fff); }
+html.slate .days-key .is-open { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+html.slate .day.is-today { box-shadow: 0 0 0 2px var(--accent); }
+html.slate .days-key { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-2); font-size: 14px; }
+html.slate .days-key span { display: inline-flex; align-items: center; gap: 6px; }
+html.slate .days-key i { width: 14px; height: 14px; border-radius: 4px; }
+
+/* ------------------------------------------------------------------ Pin the Year */
+html.slate .pin-play { display: flex; flex-direction: column; gap: 8px; }
+html.slate .pin-play[hidden], html.slate .pin-answer[hidden], html.slate .pin-marks-head[hidden] { display: none; }
+html.slate .pin-ask { margin: 0; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 20px; }
+html.slate .pin-range { display: flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 40px; color: var(--accent); font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html.slate .pin-range small { color: var(--ink-2); font-size: 17px; font-weight: 400; }
+html.slate .pin-marks-head { display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: 14px; }
+html.slate .pin-worth { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+html.slate .pin-worth strong { min-width: 88px; text-align: right; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+html.slate .pin-worth-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-3, #e3e3df); overflow: hidden; }
+html.slate .pin-worth-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+html.slate .pin-pattern { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+html.slate .pp-head { display: flex; justify-content: space-between; padding: 0 58px 0 0; color: var(--ink-3); font-size: 13px; }
+html.slate .pp-row { display: grid; grid-template-columns: 1fr 48px; gap: 2px 10px; align-items: center; }
+html.slate .pp-name { grid-column: 1 / -1; font-size: 14px; line-height: 18px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.slate .pp-track { position: relative; height: 10px; border-radius: 5px; background: var(--surface-3, #e3e3df); }
+html.slate .pp-track::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-3); }
+html.slate .pp-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--miss); }
+html.slate .pp-track i.is-right { background: var(--good); }
+html.slate .pp-track i.is-near { background: #a07722; }
+html.slate .pp-pts { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+html.slate .rs { padding: 0 24px; }
+html.slate .rs-marks { position: relative; height: 58px; }
+html.slate .rs-marks[hidden] { display: none; }
+html.slate .rs-mark { position: absolute; top: 0; width: 76px; margin-left: -38px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+html.slate .rs-mark::after { content: ''; width: 2px; height: 7px; background: var(--line-strong); }
+html.slate .rs-art { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; }
+html.slate .rs-art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.slate .rs-year { color: var(--ink-2); font-size: 13px; line-height: 17px; white-space: nowrap; }
+html.slate .rs-track { position: relative; height: 48px; touch-action: none; cursor: pointer; }
+html.slate .rs-rail { position: absolute; left: -24px; right: -24px; top: 20px; height: 8px; border-radius: 4px; background: var(--surface-3, #e3e3df); }
+html.slate .rs-bar { position: absolute; top: 12px; height: 24px; border-radius: 3px; background: var(--accent); cursor: grab; }
+html.slate .rs-handle { position: absolute; left: 0; top: 4px; width: 26px; height: 40px; background: var(--surface); box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.14); cursor: ew-resize; touch-action: none; }
+html.slate .rs-handle.is-a { margin-left: -26px; border-radius: 11px 3px 3px 11px; }
+html.slate .rs-handle.is-b { border-radius: 3px 11px 11px 3px; }
+html.slate .rs-handle::before { content: ''; position: absolute; inset: -4px -14px -4px -6px; }
+html.slate .rs-handle.is-a::before { inset: -4px -6px -4px -14px; }
+html.slate .rs-handle::after { content: ''; position: absolute; left: 50%; top: 12px; bottom: 12px; width: 6px; margin-left: -3px; border: solid var(--line-strong); border-width: 0 2px; }
+html.slate .rs-handle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+html.slate .rs-labels { position: relative; height: 20px; margin: 0 -24px; padding: 0 24px; color: var(--ink-3); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
+html.slate .rs-labels > span { position: absolute; transform: translateX(-50%); margin-left: 24px; white-space: nowrap; }
+html.slate .rs-labels > .is-start { left: 0; margin: 0; transform: none; }
+html.slate .rs-labels > .is-end { right: 0; margin: 0; transform: none; }
+
+/* ------------------------------------------------------------------ Card Drop */
+html.slate .drop-setup { padding-top: 12px; display: flex; flex-direction: column; gap: 22px; }
+html.slate .strip { position: relative; height: 46px; margin: 0 6px 6px; touch-action: none; cursor: pointer; }
+html.slate .strip-line { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px; background: var(--surface-3, #e3e3df); }
+html.slate .strip-window { position: absolute; top: 2px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); transition: left 140ms, width 140ms; }
+html.slate .strip-dot { position: absolute; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink-2); box-shadow: 0 0 0 1.5px var(--bg, #f3f3f1); }
+html.slate .strip-dot.is-now { top: 7px; width: 16px; height: 16px; margin-left: -8px; background: var(--accent); }
+html.slate .strip-label { position: absolute; top: 29px; transform: translateX(-50%); color: var(--ink-3); font-size: 13px; line-height: 16px; white-space: nowrap; }
+html.slate .strip-label.is-end { left: auto; right: 0; transform: none; }
+html.slate .tl-card.is-near .tl-photo { box-shadow: 0 0 0 3px #a07722; }
+html.slate .rail-count.is-near { color: #85601c; }
+html.slate .drop-line-wrap { margin: 0 -16px 8px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; }
+html.slate .drop-line { display: flex; gap: 8px; }
+html.slate .drop-tile { flex: none; }
+
+/* ------------------------------------------------------------------ Overlap */
+html.slate .overlap { gap: 14px; }
+html.slate .photo-pair.is-place .photo-card { height: clamp(130px, 22svh, 190px); aspect-ratio: auto; }
+html.slate .placer-wrap { display: flex; flex-direction: column; gap: 10px; }
+html.slate .placer { position: relative; height: 176px; touch-action: none; cursor: grab; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-card); outline-offset: 3px; }
+html.slate .placer-chip { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 24px; background: var(--accent); color: #fff; font-size: 16px; white-space: nowrap; pointer-events: none; z-index: 1; }
+html.slate .placer-chip strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+html.slate .placer-art { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; }
+html.slate .placer-art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.slate .placer-stem { position: absolute; left: 50%; top: 56px; bottom: 32px; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+html.slate .placer:not(.is-set) .placer-stem { opacity: 0.35; }
+html.slate .placer-bar { position: absolute; top: 84px; height: 34px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 24%, #fff); display: flex; align-items: center; justify-content: center; overflow: visible; }
+html.slate .placer-bar > span { padding: 0 6px; font-size: 14px; line-height: 17px; white-space: nowrap; }
+html.slate .placer-axis { position: absolute; left: 0; right: 0; bottom: 32px; height: 2px; background: var(--line-strong); }
+html.slate .placer-tick { position: absolute; bottom: 7px; transform: translateX(-50%); color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+html.slate .placer-said { margin: 0; min-height: 22px; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 22px; }
+
+html.slate .ages { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-card); }
+html.slate .ages-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+html.slate .ages-one { display: flex; flex-direction: column; font-size: 15px; line-height: 20px; color: var(--ink-2); }
+html.slate .ages-one strong { color: var(--accent); font-size: 36px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
+html.slate .ages-slide { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+html.slate .ages-slide > span:first-child { text-align: center; }
+html.slate .ages-slide strong { font-weight: 500; }
+html.slate .ages-ends { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 13px; }
+html.slate .ages-bars { position: relative; display: flex; flex-direction: column; gap: 8px; }
+html.slate .ages-row { display: flex; flex-direction: column; gap: 3px; }
+html.slate .ages-name { font-size: 13px; line-height: 16px; color: var(--ink-2); }
+html.slate .ages-track { position: relative; height: 10px; border-radius: 5px; background: var(--surface-3, #e3e3df); }
+html.slate .ages-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); }
+html.slate .ages-lines { position: absolute; inset: 0; pointer-events: none; }
+html.slate .ages-lines i { position: absolute; top: 14px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+
+html.slate .chain { display: flex; flex-direction: column; gap: 14px; }
+html.slate .chain-card { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 7px 12px 7px 7px; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-card); }
+html.slate .chain-card.is-open { cursor: pointer; }
+html.slate .chain-card + .chain-card::before { content: ''; position: absolute; left: 29px; top: -14px; width: 2px; height: 14px; background: var(--line-strong); }
+html.slate .chain-card.is-middle:not(.is-set) { padding-left: 16px; background: none; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html.slate .chain-card.is-middle.is-set { box-shadow: 0 0 0 2px var(--accent); }
+html.slate .chain-card.is-middle.is-right { box-shadow: 0 0 0 2px var(--good); }
+html.slate .chain-card.is-middle.is-wrong { box-shadow: 0 0 0 2px var(--miss); }
+html.slate .chain-art { flex: none; width: 46px; height: 46px; border-radius: 9px; overflow: hidden; }
+html.slate .chain-art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.slate .chain-text { display: flex; flex-direction: column; min-width: 0; color: var(--ink-2); font-size: 15px; line-height: 20px; }
+html.slate .chain-text strong { color: var(--ink); font-size: 16px; font-weight: 500; }
+html.slate .chain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html.slate .chain-grid .photo-card { height: clamp(104px, 16svh, 150px); aspect-ratio: auto; }
+html.slate .chain-grid .photo-card[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--bg, #f3f3f1), 0 0 0 6px var(--accent); }
+html.slate .chain-grid .photo-card.is-right { box-shadow: 0 0 0 3px var(--bg, #f3f3f1), 0 0 0 6px var(--good); }
+html.slate .chain-grid .photo-card.is-wrong { box-shadow: 0 0 0 3px var(--bg, #f3f3f1), 0 0 0 6px var(--miss); }
+
+/* ------------------------------------------------------------------ Where on the map */
+html.slate .hint-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html.slate .hint-row[hidden] { display: none; }
+html.slate .hint-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 5px 10px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font: inherit; font-size: 15px; line-height: 19px; font-weight: 500; cursor: pointer; }
+html.slate .hint-btn small { color: var(--ink-2); font-size: 13px; line-height: 16px; font-weight: 400; }
+html.slate .hint-btn:disabled { background: var(--soft); box-shadow: none; color: var(--on-soft); cursor: default; }
+html.slate .hint-worth { flex-basis: 100%; margin: 0; text-align: center; color: var(--ink-2); font-size: 14px; line-height: 18px; }
+html.slate .pick-shade { fill: rgba(34, 37, 42, 0.4); pointer-events: none; }
+html.slate .pick-ring { fill: none; stroke: #fff; pointer-events: none; }
+html.slate .pick-mark { fill: var(--ink-2); stroke: #fff; }
+html.slate .pick-mark.is-good { fill: var(--good); }
+html.slate .pick-mark.is-near { fill: #a07722; }
+html.slate .pick-mark.is-miss { fill: var(--miss); }
+html.slate .nearby-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 8px; }
+html.slate .nearby-head h2 { margin: 0; font-size: 17px; font-weight: 500; }
+html.slate .nearby-head span { color: var(--ink-3); font-size: 13px; }
+html.slate .nearby-row { position: relative; display: flex; gap: 10px; margin: 0 -16px; padding: 4px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+html.slate .nearby-row .tl-card { flex: none; }
+html.slate .nearby-row .tl-card.is-here .tl-photo { box-shadow: 0 0 0 3px var(--accent); }
+html.slate .where-end { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+html.slate .end-map-hold, html.slate .end-map { height: 160px; min-height: 0; border-radius: 14px; overflow: hidden; }
+html.slate .end-map svg { width: 100%; height: 100%; display: block; }
+html.slate .far-list { display: flex; flex-direction: column; gap: 8px; }
+html.slate .far-row { display: grid; grid-template-columns: 1fr 74px; gap: 2px 10px; align-items: center; }
+html.slate .far-name { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.slate .far-track { height: 8px; border-radius: 4px; background: var(--surface-3, #e3e3df); }
+html.slate .far-track i { display: block; height: 100%; border-radius: 4px; background: var(--miss); }
+html.slate .far-track i.is-good { background: var(--good); }
+html.slate .far-track i.is-near { background: #a07722; }
+html.slate .far-km { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+html.slate .practise-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-card); }
+html.slate .practise-row p { flex: 1; margin: 0; color: var(--ink-2); font-size: 15px; line-height: 21px; }
+html.slate .practise-row strong { color: var(--ink); font-weight: 500; }
+
+/* ------------------------------------------------------------------ Before or after */
+html.slate .run { margin-top: 14px; }
+html.slate .run[hidden] { display: none; }
+html.slate .run-head, html.slate .shelf-ends { display: flex; justify-content: space-between; }
+html.slate .run-head > :nth-child(2) { color: var(--ink-2); }
+html.slate .run-row { position: relative; display: flex; gap: 6px; margin: 4px -16px 0; padding: 4px 16px 8px; overflow-x: auto; scrollbar-width: none; }
+html.slate .run-card { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 58px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+html.slate .run-art { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; }
+html.slate .run-art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.slate .run-card.is-miss .run-art { box-shadow: 0 0 0 2px var(--miss); }
+html.slate .run-card.is-latest .run-art { box-shadow: 0 0 0 2.5px var(--accent); }
+html.slate .run-card.is-latest.is-miss .run-art { box-shadow: 0 0 0 2.5px var(--miss); }
+html.slate .run-year { font-size: 13px; line-height: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html.slate .run-card.is-latest .run-year { color: var(--ink); font-weight: 500; }
+
+/* ------------------------------------------------------------------ Who was alive */
+html.slate .alive-scene { margin: 6px 0 0; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 21px; }
+html.slate .alive-scene span { color: var(--ink-3); }
+html.slate .alive-note { padding: 0 8px 8px; margin-top: -5px; color: var(--ink-2); font-size: 13px; line-height: 17px; }
+html.slate .alive-person.was-alive .alive-note { color: var(--good); }
+
+/* ------------------------------------------------------------------ Odd one out */
+html.slate .bonus-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 2px 0 10px; }
+html.slate .bonus-btn { min-height: 46px; padding: 4px 6px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--accent); color: var(--accent); font: inherit; font-size: 15px; line-height: 18px; font-weight: 500; cursor: pointer; }
+html.slate .bonus-btn.is-right { background: var(--good-soft); box-shadow: 0 0 0 2px var(--good); color: var(--good); }
+html.slate .bonus-btn.is-wrong { box-shadow: 0 0 0 2px var(--miss); color: var(--miss); }
+html.slate .bonus-btn.is-dim { opacity: 0.45; box-shadow: 0 0 0 1px var(--line-strong); color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ Years apart */
+html.slate .apart-stick { margin: -2px 0 6px; min-height: 22px; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 22px; }
+html.slate .peek-row { display: flex; justify-content: center; margin-top: 10px; }
+html.slate .peek-row:empty { display: none; }
+
+/* ------------------------------------------------------------------ Century sort */
+html.slate .shelf-name { font-size: 15px; line-height: 18px; }
+html.slate .shelf-years { margin-top: -6px; text-align: center; color: var(--ink-3); font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; }
+html.slate .shelf-slot.is-out { opacity: 0.4; }
+html.slate .shelf-ends { margin-bottom: 4px; padding: 0 4px; }
+html.slate .nudge:empty { display: none; }
+html.slate .nudge p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; line-height: 21px; text-align: center; }
+html.slate .end-shelf { margin-bottom: 8px; }
+
+/* ------------------------------------------------------------------ Pin the Year: how sure are you */
+html.slate .sure-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+html.slate .sure-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 2px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font: inherit; cursor: pointer; }
+html.slate .sure-btn[aria-pressed='true'] { background: var(--soft); box-shadow: 0 0 0 2px var(--accent); }
+html.slate .sure-name { font-size: 15px; line-height: 19px; font-weight: 500; white-space: nowrap; }
+html.slate .sure-pts { color: var(--ink-2); font-size: 13px; line-height: 17px; white-space: nowrap; }
+html.slate .apart-truth.is-far > span { transform: none; left: auto; right: -6px; }
+
+/* the picture must not decide the map's height, or the two grow each other */
+html.slate .ask-area.is-map .pick-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* once answered, the map gives some room to the fact and what happened nearby */
+html.slate .ask-area.is-map:has(.fact-card) .pick-map { flex: none; height: clamp(200px, 32svh, 320px); min-height: 0; }
+
+/* the finished Card Drop line */
+html.slate .drop-tile { width: 72px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+html.slate .drop-tile > span { display: block; width: 72px; height: 90px; border-radius: 10px; overflow: hidden; }
+html.slate .drop-tile > span > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.slate .drop-tile small { display: block; margin-top: 4px; font-size: 13px; line-height: 17px; text-align: center; }
+html.slate .drop-tile.is-right > span { box-shadow: 0 0 0 2px var(--good); }
+html.slate .drop-tile.is-near > span { box-shadow: 0 0 0 2px #a07722; }
+html.slate .drop-tile.is-wrong > span { box-shadow: 0 0 0 2px var(--miss); }
+html.slate .drop-line-wrap .game-sub { position: sticky; left: 0; margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+
+/* ------------------------------------------------------------------ after the answer: pictures give way, so the fact is on screen */
+html.slate .ask-area:has(.fact-card) .thumb-zone { margin-top: 0; }
+html.slate .ask-area:has(.fact-card) .apart-art { aspect-ratio: 5 / 4; }
+html.slate .ask-area:has(.fact-card) .odd-card { aspect-ratio: auto; height: clamp(104px, 17svh, 150px); }
+html.slate .ask-area:has(.fact-card) .ba-stage { gap: 14px; }
+html.slate .ask-area:has(.fact-card) .ba-new .ba-card { height: clamp(110px, 20svh, 170px); }
+html.slate .ask-area:has(.fact-card) .alive-art { aspect-ratio: 4 / 3; }
+html.slate .ask-area:has(.fact-card) .alive-label,
+html.slate .ask-area:has(.fact-card) .alive-scene { display: none; }
+html.slate .ask-area:has(.fact-card) .alive-year { padding: 0; }
+@media (min-height: 760px) {
+  html.slate .ask-area:has(.shelf) .q-card { flex-direction: column; }
+  html.slate .ask-area:has(.shelf) .q-art { width: 100%; max-width: none; height: clamp(150px, calc(100svh - 600px), 260px); }
+  html.slate .ask-area:has(.shelf):has(.fact-card) .q-art { height: 140px; }
+}
+@media (max-height: 700px) {
+  html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 170px; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-art { display: none; }
+}
+html.slate .nearby-row { --tl-w: 96px; --tl-h: 122px; }
+html.slate .ba-line .ba-date { white-space: nowrap; font-size: 13px; }
+html.slate .summary-row .related-title { white-space: normal; overflow-wrap: anywhere; }
+
+/* Overlap: the pictures step back once answered, so the verdict and the fact are on screen */
+html.slate .overlap.is-answered .photo-pair .photo-card { height: clamp(112px, 20svh, 176px); aspect-ratio: auto; }
+html.slate .overlap.is-answered .photo-card.is-anchor { height: clamp(90px, 14svh, 130px); aspect-ratio: auto; }
+html.slate .overlap.is-answered .chain { gap: 8px; }
+html.slate .overlap.is-answered .chain-card { min-height: 50px; padding-block: 4px; }
+html.slate .overlap.is-answered .chain-card + .chain-card::before { top: -8px; height: 8px; }
+html.slate .overlap.is-answered .chain-art { width: 40px; height: 40px; }
+html.slate .answer-panel > .ages { padding: 0; background: none; box-shadow: none; }
+
+/* Who was alive: the year's line passes behind the names */
+html.slate .alive-lives .life-label { right: auto; max-width: 100%; z-index: 1; padding-right: 6px; background: var(--surface); }
+
+/* ------------------------------------------------------------------ small phones: every control of a question on one screen */
+@media (max-height: 640px) and (orientation: portrait) {
+  html.slate .game .game-q { font-size: 18px; line-height: 23px; }
+  html.slate .ask-area { gap: 8px; }
+  html.slate .ask-area .thumb-zone { gap: 6px; }
+  html.slate .six-zone { gap: 4px; }
+  html.slate .six-zone .six-list { gap: 5px; }
+  html.slate .six-zone .six-row-item { min-height: 46px; padding-block: 3px; }
+  html.slate .six-zone .six-thumb { width: 36px; height: 36px; }
+  html.slate .six-zone .six-name { font-size: 15px; line-height: 18px; -webkit-line-clamp: 1; }
+  html.slate .six-tries { margin: 0; }
+  html.slate .pin .poster.is-short:not(.is-open) .poster-media { height: 64px; }
+  html.slate .pin .poster.is-short:not(.is-open) .poster-text { padding: 8px 14px 10px; }
+  html.slate .pin-play { gap: 4px; }
+  html.slate .pin-play > .pin-ask,
+  html.slate .pin-play > .pin-worth { display: none; }
+  html.slate .pin-play .pin-range { font-size: 26px; line-height: 32px; min-height: 32px; }
+  html.slate .overlap { gap: 8px; }
+  html.slate .overlap .question { font-size: 18px; line-height: 23px; }
+  html.slate .photo-pair.is-place .photo-card { height: 92px; }
+  html.slate .placer { height: 150px; }
+  html.slate .placer-bar { top: 66px; }
+  html.slate .placer-said { font-size: 14px; }
+  html.slate .ask-area.is-map .q-art { max-width: 84px; }
+  html.slate .ask-area.is-map .q-card { min-height: 0; }
+  html.slate .ask-area.is-map .q-name { font-size: 18px; line-height: 22px; }
+  html.slate .ask-area.is-map .category-tag, html.slate .ask-area.is-map .cat-tag { display: none; }
+  html.slate .ask-area.is-map .pick-map { min-height: 190px; }
+  html.slate .alive-year { padding: 0; }
+  html.slate .alive-label { display: none; }
+  html.slate .alive-num { font-size: 40px; }
+  html.slate .alive-scene { margin: 0; font-size: 14px; line-height: 18px; }
+  html.slate .alive-art { aspect-ratio: 4 / 3; }
+  html.slate .alive-name { padding: 4px 6px 5px; font-size: 14px; line-height: 17px; }
+  html.slate .ba-stage { gap: 26px; }
+  html.slate .ba-new .ba-card { height: 150px; }
+  html.slate .apart-name { font-size: 15px; line-height: 18px; }
+  html.slate .apart-art { aspect-ratio: 16 / 10; }
+  html.slate .apart-num { font-size: 38px; line-height: 40px; }
+  html.slate .apart-stick { font-size: 14px; line-height: 18px; min-height: 18px; margin: 0; }
+  html.slate .shelf-name { font-size: 14px; letter-spacing: -0.02em; }
+  html.slate .overlap .chain { gap: 6px; }
+  html.slate .overlap .chain-card { min-height: 46px; padding-block: 3px; }
+  html.slate .overlap .chain-card + .chain-card::before { top: -6px; height: 6px; }
+  html.slate .overlap .chain-art { width: 36px; height: 36px; }
+  html.slate .chain-grid .photo-card { height: 74px; }
+  /* Once answered, the pictures and the map give their room to the answer. */
+  html.slate .overlap.is-answered .photo-pair .photo-card { height: 86px; }
+  html.slate .overlap.is-answered .photo-card.is-anchor { height: 60px; }
+  html.slate .overlap.is-answered .photo-card .photo-name { font-size: 14px; line-height: 17px; }
+  html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 118px; min-height: 0; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card .tag,
+  html.slate .ask-area.is-map:has(.fact-card) .q-ask { display: none; }
+  html.slate .overlap.is-answered .answer-panel { padding: 12px; }
+  html.slate .overlap.is-answered .answer-panel .verdict-sub { font-size: 14px; line-height: 18px; }
+}
+
+/* Pin the Year: the four "how sure" choices share the width evenly on the narrowest phones */
+@media (max-width: 350px) {
+  html.slate .sure-row { gap: 2px; }
+  html.slate .sure-row .sure-btn { flex: 1 1 0; min-width: 0; padding-inline: 1px; }
+  html.slate .sure-row .sure-name { font-size: 13px; letter-spacing: -0.02em; white-space: nowrap; }
+  html.slate .sure-row .sure-pts { font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+}
+
+/* ------------------------------------------------------------------ phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Overlap: the two cards and the line you drop one on stay on screen together */
+  html.slate .overlap .photo-pair.is-place .photo-card { height: 68px; }
+  html.slate .placer { height: 122px; }
+  html.slate .placer-bar { top: 52px; height: 30px; }
+  html.slate .overlap .chain-card { min-height: 44px; padding-block: 2px; }
+  html.slate .overlap.is-answered .photo-pair .photo-card { height: 64px; }
+  html.slate .overlap.is-answered .photo-card.is-anchor { height: 52px; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card { min-height: 0; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card .tag,
+  html.slate .ask-area.is-map:has(.fact-card) .q-ask { display: none; }
+}
+
+/* long dates, such as "c. 2600 BC – 1900 BC", stay inside narrow pictures */
+html.slate .overlap .photo-date { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 350px) {
+  html.slate .overlap .photo-date { font-size: 12px; letter-spacing: -0.02em; padding-inline: 7px; }
+}

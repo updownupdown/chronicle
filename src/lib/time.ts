@@ -89,7 +89,14 @@ export function dateNote(item: HistoricalItem): string {
   }
 }
 
-export const lowerFirst = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);
+export const lowerFirst = (t: string): string => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+export const upperFirst = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** An era's name inside a sentence: "the Mongol Empire", but "Safavid Iran" and "Classical Greece" with no "the". */
+export function eraInSentence(title: string): string {
+  if (/^the\s/i.test(title)) return `the ${title.slice(4)}`;
+  return /^(Archaic|Classical|Colonial|Spanish Colonial|Safavid|Asuka|Republican|Apartheid|Kyivan|Westward)\b/.test(title) ? title : `the ${title}`;
+}
 
 export function hasSpan(item: HistoricalItem): boolean {
   return typeof item.spanStart === 'number' && typeof item.spanEnd === 'number' && item.spanEnd > item.spanStart;
@@ -208,7 +215,3 @@ export function randomShuffle<T>(arr: readonly T[]): T[] {
   return seededShuffle(arr, Math.floor(Math.random() * 1e9) ^ Date.now());
 }
 
-/** Seconds since a timestamp from performance.now(). */
-export function secondsSince(start: number): number {
-  return (performance.now() - start) / 1000;
-}

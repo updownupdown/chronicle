@@ -1,9 +1,10 @@
 import manifestData from '../data/art-manifest.json';
-import type { ArtManifest, ArtManifestEntry, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
+import { ERA_ART } from '../data/eraArt';
+import type { ArtManifest, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
 import { escapeHtml } from './dom';
+import { creditFile } from './shard';
 
 const manifest = manifestData as ArtManifest;
-let metaPromise: Promise<ArtMetaMap> | null = null;
 
 const PALETTE: Record<HistoricalItem['category'], [string, string, string]> = {
   Invention: ['#f3e9e1', '#e8d6c8', '#b5541c'],
@@ -18,26 +19,33 @@ function base(): string {
   return b.endsWith('/') ? b : `${b}/`;
 }
 
-export function getArtEntry(item: HistoricalItem): ArtManifestEntry | null {
-  return manifest[item.id] ?? null;
-}
+/** Cards drawn so far, so a picture that fails can be replaced without loading the whole catalog here. */
+const drawn = new Map<string, HistoricalItem>();
 
-/** Lazily loads full Wikimedia URLs and attribution credits only when Learn More opens. */
+/** The card whose picture this one shows: itself, except for ages that borrow one. */
+const artId = (item: HistoricalItem): string => ERA_ART[item.id] ?? item.id;
+
+const creditParts = new Map<string, Promise<ArtMetaMap>>();
+
+/** The full picture's address and who to credit, fetched only when Learn More opens. */
 export function loadArtMeta(item: HistoricalItem): Promise<ArtMetaEntry | null> {
-  if (!metaPromise) {
-    metaPromise = fetch(`${base()}art-meta.json`)
+  const file = creditFile(artId(item));
+  let part = creditParts.get(file);
+  if (!part) {
+    part = fetch(`${base()}${file}`)
       .then((r) => (r.ok ? (r.json() as Promise<ArtMetaMap>) : {}))
       .catch(() => {
-        metaPromise = null;
+        creditParts.delete(file);
         return {};
       });
+    creditParts.set(file, part);
   }
-  return metaPromise.then((map) => map[item.id] ?? null);
+  return part.then((map) => map[artId(item)] ?? null);
 }
 
 /** The bundled card image (small, works offline). */
 export function getArtUrl(item: HistoricalItem): string | null {
-  const entry = manifest[item.id];
+  const entry = manifest[artId(item)];
   if (!entry?.file) return null;
   const v = entry.v;
   return `${base()}${entry.file}${v ? `?v=${v}` : ''}`;
@@ -81,26 +89,59 @@ export function fallbackArtSvg(item: HistoricalItem): string {
 
 /** The whole-face portrait of a person, when one was built. */
 export function getPortraitUrl(item: HistoricalItem): string | null {
-  const entry = manifest[item.id];
+  const entry = manifest[artId(item)];
   if (item.category !== 'Person' || !entry?.pf) return null;
   return `${base()}${entry.pf}${entry.v ? `?v=${entry.v}` : ''}`;
+}
+
+/** The small copy of a picture, which the build makes. The dev server has none, so it uses the full one. */
+const smallUrl = (url: string): string => (import.meta.env.DEV ? url : url.replace('/art/', '/art-s/'));
+
+export interface ArtOptions {
+  eager?: boolean;
+  alt?: boolean;
+  /** For thumbnails up to about 80 px: a copy a tenth of the size. */
+  small?: boolean;
 }
 
 /**
  * <img> for the bundled art, or the placeholder. A person with a whole-face portrait is
  * shown whole in any frame: the portrait in the middle on a soft blur of itself.
  */
-export function artHtml(item: HistoricalItem, opts: { eager?: boolean; alt?: boolean } = {}): string {
+export function artHtml(item: HistoricalItem, opts: ArtOptions = {}): string {
+  drawn.set(item.id, item);
   const alt = opts.alt === false ? '' : escapeHtml(item.title);
+  const lazy = opts.eager ? '' : 'loading="lazy"';
+  const src = (url: string) => escapeHtml(opts.small ? smallUrl(url) : url);
   const portrait = getPortraitUrl(item);
   if (portrait) {
-    const lazy = opts.eager ? '' : 'loading="lazy"';
-    return `<span class="art-pf"><img class="art-pf-bg" src="${escapeHtml(portrait)}" alt="" aria-hidden="true" ${lazy} decoding="async" /><img class="art-pf-img" src="${escapeHtml(portrait)}" alt="${alt}" ${lazy} decoding="async" /></span>`;
+    return `<span class="art-pf" data-art="${item.id}"><img class="art-pf-bg" src="${escapeHtml(smallUrl(portrait))}" alt="" aria-hidden="true" ${lazy} decoding="async" /><img class="art-pf-img" src="${src(portrait)}" alt="${alt}" ${lazy} decoding="async" /></span>`;
   }
-  const src = getArtUrl(item);
-  if (!src) return fallbackArtSvg(item);
-  return `<img src="${escapeHtml(src)}" alt="${alt}" style="object-position:50% ${focusY(item)}%" ${opts.eager ? '' : 'loading="lazy"'} decoding="async" />`;
+  const url = getArtUrl(item);
+  if (!url) return fallbackArtSvg(item);
+  return `<img data-art="${item.id}" src="${src(url)}" alt="${alt}" style="object-position:50% ${focusY(item)}%" ${lazy} decoding="async" />`;
 }
+
+/**
+ * When a picture can't be loaded, offline or after a failed request, put the painted
+ * placeholder in its place instead of a broken-image mark.
+ */
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    // Only the soft blur behind a portrait: the portrait itself can stand without it.
+    if (img.classList.contains('art-pf-bg')) {
+      img.remove();
+      return;
+    }
+    const art = img.closest<HTMLElement>('[data-art]');
+    const item = art && drawn.get(art.dataset.art ?? '');
+    if (art && item) art.outerHTML = fallbackArtSvg(item);
+  },
+  true
+);
 
 /**
  * Vertical object-position for a card picture. Card bands are much wider than the
@@ -108,7 +149,7 @@ export function artHtml(item: HistoricalItem, opts: { eager?: boolean; alt?: boo
  * head stays in view, and lean portraits without a detected face towards the top.
  */
 export function focusY(item: HistoricalItem): number {
-  const fy = manifest[item.id]?.fy;
+  const fy = manifest[artId(item)]?.fy;
   if (typeof fy === 'number') return Math.max(0, Math.min(100, Math.round(fy - 12)));
   return item.category === 'Person' ? 28 : 50;
 }

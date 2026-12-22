@@ -309,16 +309,6 @@ p {
   }
 }
 
-.nudge-row {
-  display: flex;
-  gap: 8px;
-}
-
-.nudge-row .btn {
-  flex: 1;
-  padding: 0;
-}
-
 /* ------------------------------------------------------------------ category badge */
 .cat-badge {
   display: inline-flex;
@@ -1043,10 +1033,6 @@ p {
   font-weight: 500;
 }
 
-.chip.no-badge {
-  padding: 0 16px;
-}
-
 .chip[aria-pressed='true'] {
   border-color: var(--brass);
   background: var(--brass-soft);
@@ -1164,7 +1150,6 @@ p {
     transition-duration: 1ms !important;
   }
 }
-
 
 /* ------------------------------------------------------------------ wider screens */
 @media (min-width: 720px) {
@@ -2842,25 +2827,6 @@ body.in-game .stage.no-action {
   font-weight: 600;
 }
 
-.tile-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
-  background: var(--g);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 6px;
-}
-
-.tile-name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
 /* ------------------------------------------------------------------ shared game parts */
 .game-body {
   display: flex;
@@ -3465,67 +3431,6 @@ body.in-game .stage.no-action {
 
 /* ------------------------------------------------------------------ Century sort */
 
-/* ------------------------------------------------------------------ Clue ladder */
-.clue-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.clue-list[data-learn] {
-  cursor: pointer;
-}
-
-.clue-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  font-size: 16px;
-  line-height: 22px;
-}
-
-.clue-step > .icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--accent);
-}
-
-.clue-n {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  border-radius: 11px;
-  background: var(--accent);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 600;
-  margin-top: 1px;
-}
-
-.clue-art {
-  flex: 1;
-  height: 150px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.clue-art > img,
-.clue-art > svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* ==================================================================== r10 */
 /* Round 10: every game puts its question up top and its controls low, near the thumb,
    with the bottom action bar holding the main button and the learn-more panel below. */
@@ -3620,8 +3525,6 @@ body.in-game .stage.no-action {
   font-size: 16px;
   color: var(--ink-3);
 }
-
-/* ------------------------------------------------------------------ Learn more */
 
 /* ------------------------------------------------------------------ Overlap: legend for the two buttons */
 .answer-key {
@@ -3797,7 +3700,6 @@ body.in-game .stage.no-action {
   color: var(--ink-3);
   white-space: nowrap;
 }
-
 
 .era-pick .era-marker {
   top: 8px;
@@ -4193,46 +4095,6 @@ body.in-game .stage.no-action {
   object-fit: cover;
 }
 
-/* ------------------------------------------------------------------ Clue ladder */
-.clue-step {
-  position: relative;
-}
-
-.clue-pts {
-  flex: none;
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-.clue-step.is-locked {
-  color: var(--ink-3);
-  background: transparent;
-  border: 2px dashed var(--line);
-  box-shadow: none;
-}
-
-.clue-step.is-locked .clue-n {
-  background: var(--surface-2);
-  color: var(--ink-3);
-}
-
-.clue-guesses {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.clue-guesses .choice {
-  width: 100%;
-  min-height: 54px;
-}
-
 .choice-name {
   flex: 1;
   min-width: 0;
@@ -4251,7 +4113,6 @@ h1,
 h2,
 h3,
 .page-title,
-.tile-name,
 .home-h,
 .question,
 .section-head,
@@ -4264,8 +4125,7 @@ h3,
 }
 
 .page-title,
-.home-h,
-.tile-name {
+.home-h {
   font-weight: 550;
 }
 
@@ -4778,7 +4638,6 @@ html.slate .today-thumb {
   box-shadow: 0 0 0 2px #fff;
 }
 
-
 html.slate .today-thumb img {
   width: 100%;
   height: 100%;
@@ -4979,8 +4838,7 @@ html.slate .apart-card,
 html.slate .alive-person,
 html.slate .six-row-item,
 html.slate .six-row,
-html.slate .shelf-slot,
-html.slate .clue-step {
+html.slate .shelf-slot {
   border-radius: 12px;
   background-color: var(--surface);
   box-shadow: var(--shadow-card);
@@ -6311,49 +6169,6 @@ html.slate .learn .facts .fact {
 /* Years apart: hold the date line open before the answer, so the cards keep their height */
 html.slate .apart-date.is-placeholder { visibility: hidden; }
 
-/* Clue ladder: open clues are plain white rows; clues still to come are quiet lines, not boxes */
-html.slate .clue-list {
-  gap: 8px;
-}
-html.slate .clue-step {
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 17px;
-  line-height: 24px;
-}
-html.slate .clue-text {
-  flex: 1 1 auto;
-}
-html.slate .clue-n {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  margin-top: 0;
-  font-size: 14px;
-  font-weight: 500;
-}
-html.slate .clue-pts {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--ink-3);
-}
-html.slate .clue-step.is-locked {
-  background: none;
-  box-shadow: none;
-  border: 0;
-  color: var(--ink-3);
-}
-html.slate .clue-step.is-locked .clue-n {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--ink-3);
-}
-
 /* Who was alive: a clear pick before the answer; after it, green for the living, red for what you got wrong */
 html.slate .alive-person {
   border: 0;
@@ -6670,4 +6485,17 @@ html.slate .type-btn:active {
   .type-btn:hover {
     background-color: #fbfbfa;
   }
+}
+
+/* ------------------------------------------------------------------ A screen that is loading, or didn't */
+.load-note,
+.load-failed {
+  padding: 18vh 12px 0;
+  text-align: center;
+}
+
+.load-failed p {
+  margin: 0 auto 20px;
+  max-width: 30ch;
+  font-size: 18px;
 }

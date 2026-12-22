@@ -7,6 +7,7 @@ export type Region =
   | 'Africa'
   | 'South Asia'
   | 'East Asia'
+  | 'Oceania'
   | 'Global';
 
 export interface HistoricalItem {

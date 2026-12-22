@@ -3,9 +3,9 @@ import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { artHtml, cleanCredit, focusY, getPortraitUrl, largeImageUrl, loadArtMeta } from '../lib/art';
 import { el, escapeHtml } from '../lib/dom';
 import { fetchArticle, fetchMedia, type WikiArticle, type WikiSection } from '../lib/wiki';
-import { formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, MIN_YEAR, NOW_YEAR, yearsAgo, yearsBetween } from '../lib/time';
+import { formatAnchorDate, formatDuration, formatItemDate, formatSpanLabel, hasSpan, isOngoing, MIN_YEAR, NOW_YEAR, yearsAgo, yearsBetween } from '../lib/time';
 import { relatedHtml, wikiUrl } from './card';
-import { CATEGORY_LABEL, categoryTag, icon } from './icons';
+import { CATEGORY_LABEL, icon } from './icons';
 import { createMap } from './map';
 import { Timeline, windowAround } from './timeline';
 import { openSheet } from './sheet';
@@ -30,6 +30,7 @@ const REGION_NAME: Record<HistoricalItem['region'], string> = {
   Africa: 'Africa',
   'South Asia': 'South Asia',
   'East Asia': 'East and Southeast Asia',
+  Oceania: 'Australia and the Pacific',
   Global: 'Worldwide',
 };
 
@@ -65,7 +66,8 @@ function factsHtml(item: HistoricalItem): string {
 
 function matchesPerson(who: string, person: HistoricalItem, itemYear: number): boolean {
   const name = person.title.split(' (')[0].trim();
-  if (!name) return false;
+  // A plain search first: building a pattern for every card made opening this page slow.
+  if (!name || !who.includes(name)) return false;
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Require word boundaries and temporal plausibility so "Muhammad" (570) never matches "Muhammad Ali Jinnah" (1947).
   if (!new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(who)) return false;
@@ -113,6 +115,23 @@ function relatedItems(item: HistoricalItem): Array<{ item: HistoricalItem; why: 
   if (before) out.push({ item: before, why: `Previous ${kind}, ${gap(item.year, before.year, 'earlier')}` });
   if (after) out.push({ item: after, why: `Next ${kind}, ${gap(after.year, item.year, 'later')}` });
   return out.slice(0, 4);
+}
+
+/** Up to six cards from the same years, the best known first in line when two are as close. Oldest on the left. */
+function sameTime(item: HistoricalItem): HistoricalItem[] {
+  const reach = Math.max(30, Math.abs(NOW_YEAR - item.year) * 0.08);
+  return CATALOG.filter((c) => c.id !== item.id && c.category !== 'Era' && Math.abs(c.year - item.year) <= reach)
+    .sort((a, b) => a.tier - b.tier || Math.abs(a.year - item.year) - Math.abs(b.year - item.year))
+    .slice(0, 6)
+    .sort((a, b) => a.year - b.year);
+}
+
+function nearHtml(item: HistoricalItem): string {
+  return `<button type="button" class="near-card" data-item="${escapeHtml(item.id)}">
+    <span class="near-art">${artHtml(item, { alt: false })}</span>
+    <span class="near-name">${escapeHtml(item.title)}</span>
+    <span class="near-year">${escapeHtml(formatAnchorDate(item))}</span>
+  </button>`;
 }
 
 function sectionHtml(s: WikiSection, top: boolean): string {
@@ -172,7 +191,9 @@ function renderStory(target: HTMLElement, article: WikiArticle) {
 export function timelineNames(item: HistoricalItem): string[] {
   const plain = item.title.replace(/\s*\([^)]*\)/g, '').trim();
   const words = plain.replace(/^The\s+/i, '').split(/\s+/);
-  const short = item.category === 'Person' ? words[words.length - 1] : words.slice(0, 2).join(' ');
+  // "Henry VIII" keeps both words: the number alone names nobody.
+  const last = /^[IVX]+$/.test(words[words.length - 1]) ? 2 : 1;
+  const short = item.category === 'Person' ? words.slice(-last).join(' ') : words.slice(0, 2).join(' ');
   return [...new Set([item.title, plain, short, words[0]])].concat(['']);
 }
 
@@ -192,31 +213,33 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     root.append(cue);
   }
 
+  // The picture runs edge to edge, then the name and why the card matters, then the facts.
   const hero = el('figure', { class: 'learn-hero' });
-  const meta = [formatSpanLabel(item), item.place?.split(',')[0]].filter(Boolean).join(' · ');
-  hero.innerHTML = `<div class="learn-photo">${artHtml(item, { eager: true })}<span class="poster-fade"></span>
-      <div class="poster-text">${categoryTag(item.category, true)}<h2 class="learn-name">${escapeHtml(item.title)}</h2><p class="learn-meta">${escapeHtml(meta)}</p></div>
-    </div><figcaption>Picture: Wikimedia Commons</figcaption>`;
+  hero.innerHTML = `<div class="learn-photo">${artHtml(item, { eager: true })}</div><figcaption>Picture: Wikimedia Commons</figcaption>`;
   root.append(hero);
 
   root.append(
-    el('div', {
-      class: 'chips learn-chips',
-      html: `<a class="chip" href="${escapeHtml(wikiUrl(item))}" target="_blank" rel="noopener">${icon('external', 17)}<span>Open in Wikipedia</span></a>`,
+    el('header', {
+      class: 'learn-intro',
+      html: `<h2 class="learn-name">${escapeHtml(item.title)}</h2>
+        <p class="learn-why">${escapeHtml(item.whyItMattered || item.hook)}</p>
+        ${item.whyItMattered ? `<p class="learn-hook"><strong>Did you know?</strong> ${escapeHtml(item.hook)}</p>` : ''}`,
     })
   );
+  root.append(el('div', { html: factsHtml(item) }));
 
-  root.append(el('h3', { class: 'section-head', text: 'At a glance' }), el('div', { html: factsHtml(item) }));
-
-  root.append(
-    el('h3', { class: 'section-head', text: item.whyItMattered ? 'Why it matters' : 'Did you know?' }),
-    el('div', {
-      class: 'panel blurbs',
-      html: item.whyItMattered
-        ? `<p class="blurb-why">${escapeHtml(item.whyItMattered)}</p><p class="blurb-hook"><strong>Did you know?</strong> ${escapeHtml(item.hook)}</p>`
-        : `<p class="blurb-hook">${escapeHtml(item.hook)}</p>`,
-    })
-  );
+  const near = sameTime(item);
+  if (near.length) {
+    const block = el('div', { class: 'learn-block' }, el('h3', { class: 'section-head', text: 'Around the same time' }));
+    const strip = el('div', { class: 'near-strip', html: near.map(nearHtml).join('') });
+    strip.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-item]') as HTMLElement | null;
+      const next = btn ? ITEM_BY_ID[btn.dataset.item ?? ''] : null;
+      if (next) openLearnSheet(next);
+    });
+    block.append(strip);
+    root.append(block);
+  }
 
   // Where
   if (item.coords && (item.coords[0] !== 0 || item.coords[1] !== 0)) {
@@ -263,6 +286,12 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
   storyBody.innerHTML = `<p class="story-lede">${escapeHtml(item.clue)}</p><div class="skeleton" style="width:100%"></div><div class="skeleton" style="width:96%"></div><div class="skeleton" style="width:99%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:55%"></div>`;
   story.append(storyBody);
   root.append(story);
+  story.append(
+    el('div', {
+      class: 'chips learn-chips',
+      html: `<a class="chip" href="${escapeHtml(wikiUrl(item))}" target="_blank" rel="noopener">${icon('external', 17)}<span>Open in Wikipedia</span></a>`,
+    })
+  );
   const storyDone = (text: string) => {
     storyState.textContent = text;
     storyBar.remove();
@@ -294,6 +323,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     img.alt = item.title;
     img.decoding = 'async';
     img.style.objectPosition = `50% ${focusY(item)}%`;
+    img.dataset.art = item.id;
     img.onload = () => {
       if (!hero.isConnected) return;
       const portrait = img.naturalHeight > img.naturalWidth * 1.05;
@@ -350,6 +380,6 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
 }
 
 export function openLearnSheet(item: HistoricalItem) {
-  const sheet = openSheet({ title: item.title, full: true });
+  const sheet = openSheet({ title: item.title, full: true, story: true });
   sheet.body.append(createLearn(item));
 }

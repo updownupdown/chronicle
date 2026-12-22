@@ -2,6 +2,8 @@ import { el } from '../lib/dom';
 import { exportSaveJson, importSaveJson, resetAllSaves } from '../lib/gameStats';
 import { openSheet, showToast } from '../components/sheet';
 import { icon, logoSvg } from '../components/icons';
+import { buzz, buzzOn, canBuzz, setBuzz } from '../lib/feedback';
+import { canDownload, downloadPack, missingFrom, packInfo } from '../lib/offline';
 import { buildLabel, checkForUpdate, reloadToUpdate } from '../lib/update';
 
 let installPrompt: (Event & { prompt: () => Promise<void> }) | null = null;
@@ -29,9 +31,43 @@ function confirmReset(onConfirm: () => void) {
     onConfirm();
   });
   dialog.body.append(
-    el('p', { class: 'muted', text: 'This erases your best scores and today’s Daily six result. It can’t be undone.' }),
+    el('p', { class: 'muted', text: 'This erases your best scores, today’s Daily six result and the cards waiting for a second look. It can’t be undone.' }),
     el('div', { class: 'btn-pair', style: 'margin-top:16px' }, cancelBtn, eraseBtn)
   );
+}
+
+/** Downloads every picture for playing without a connection, only when asked. */
+function offlineRow(): HTMLElement {
+  const text = el('span', { text: 'Checking what is saved…' });
+  const btn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', html: `${icon('arrowDown', 20)}<span>Download</span>`, hidden: true }) as HTMLButtonElement;
+  const mb = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
+  const refresh = async () => {
+    const pack = await packInfo();
+    if (!pack) {
+      text.textContent = 'The games work offline. Go online to download the pictures too.';
+      return;
+    }
+    const missing = await missingFrom(pack);
+    if (!missing.length) {
+      btn.hidden = true;
+      text.textContent = 'Every picture is saved on this device.';
+      return;
+    }
+    text.textContent = `Save a small copy of every picture, about ${mb((pack.bytes * missing.length) / pack.files.length)}.`;
+    btn.hidden = false;
+    btn.disabled = false;
+    btn.onclick = async () => {
+      btn.disabled = true;
+      const ok = await downloadPack(pack, (done, total) => {
+        text.textContent = `Saving pictures, ${Math.floor((done / total) * 100)}%`;
+      });
+      if (ok) return refresh();
+      btn.disabled = false;
+      text.textContent = 'The download stopped early. What was saved is kept, so you can carry on.';
+    };
+  };
+  refresh().catch(() => (text.textContent = 'This browser can’t save pictures.'));
+  return el('div', { class: 'setting-row set-update' }, el('div', { class: 'set-update-text' }, el('strong', { text: 'Play offline' }), text), btn);
 }
 
 export function openSettings(onDataChanged: () => void) {
@@ -68,8 +104,19 @@ export function openSettings(onDataChanged: () => void) {
 
   sheet.body.append(
     row('Save your scores', 'Download a file you can load on another device.', el('div', { class: 'btn-pair' }, exportBtn, importBtn, file)),
-    row('Start over', 'Erase your best scores and today’s Daily six.', resetBtn)
+    row('Start over', 'Erase your best scores, today’s Daily six and the cards you missed.', resetBtn)
   );
+
+  // Only phones whose browser can vibrate get the switch; iPhone browsers can't.
+  if (canBuzz()) {
+    const toggle = el('button', { type: 'button', class: 'switch', role: 'switch', 'aria-label': 'Vibration', 'aria-checked': String(buzzOn()) });
+    toggle.addEventListener('click', () => {
+      setBuzz(!buzzOn());
+      toggle.setAttribute('aria-checked', String(buzzOn()));
+      buzz('right');
+    });
+    sheet.body.append(row('Vibration', 'A short buzz when you answer.', toggle));
+  }
 
   if (installPrompt) {
     const installBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: 'Install' });
@@ -80,6 +127,8 @@ export function openSettings(onDataChanged: () => void) {
     });
     sheet.body.append(row('Install Chronicle', 'Add it to your home screen and play offline.', installBtn));
   }
+
+  if (canDownload()) sheet.body.append(offlineRow());
 
   // Version and updates: check now, and reload when a newer version is on the site.
   const updText = el('span', { text: `Version of ${buildLabel()}` });

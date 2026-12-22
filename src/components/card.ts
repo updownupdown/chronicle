@@ -65,12 +65,11 @@ export function updateCard(node: HTMLElement, item: HistoricalItem, opts: CardOp
   n.innerHTML = cardInner(item, opts);
 }
 
-/** Show the answer on the card (a green or red pill with the date) and let the card open the look-up. */
+/** Show the answer on the card (its date, large, with a right or missed chip) and let the card open the look-up. */
 export function revealCard(
   node: HTMLElement,
   item: HistoricalItem,
   state: 'right' | 'wrong' | 'near' | null,
-  prefix?: string,
   dateText?: string
 ) {
   node.classList.toggle('is-right', state === 'right');
@@ -79,29 +78,20 @@ export function revealCard(
   node.setAttribute('role', 'button');
   node.tabIndex = 0;
   node.setAttribute('aria-label', `${item.title}, ${formatItemDate(item)}. Read about it.`);
-  const tag = node.querySelector('.poster-tag');
-  if (tag) {
-    const ic = state === 'right' ? 'check' : state === 'wrong' ? 'cross' : 'calendar';
-    const word = prefix ?? (state === 'right' ? 'Right' : state === 'wrong' ? 'It was' : '');
+  const text = node.querySelector('.poster-text');
+  if (text) {
+    node.querySelector('.poster-answer')?.remove();
     const date = dateText ?? formatItemDate(item);
-    tag.innerHTML = `<span class="result-pill is-${state ?? 'plain'} fade-in">${icon(ic, 15)}<span>${escapeHtml(word ? (state === 'right' ? `${word}, ${date}` : `${word} ${date}`) : date)}</span></span>`;
+    const shown = date.charAt(0).toUpperCase() === date.charAt(0) || /^c\./.test(date) ? date : date.charAt(0).toUpperCase() + date.slice(1);
+    const word = state === 'right' ? 'Right' : state === 'near' ? 'Close' : 'Missed';
+    const chip = state ? `<span class="mark-chip is-${state}">${icon(state === 'right' ? 'check' : state === 'near' ? 'minus' : 'cross', 22)}<span>${word}</span></span>` : '';
+    text.insertAdjacentHTML('afterbegin', `<div class="poster-answer fade-in"><span class="poster-date${shown.length > 9 ? ' is-long' : ''}">${escapeHtml(shown)}</span>${chip}</div>`);
   }
 }
 
-/**
- * Reveal a card by the year it was placed by. People and Eras read "Right, born 1643" or
- * "Born 1643" rather than their whole lifespan, which is not what the game asked for.
- */
+/** Reveal a card by the year it was placed by: a person reads "Born 1643", not their whole lifespan. */
 export function revealAnchored(node: HTMLElement, item: HistoricalItem, state: 'right' | 'wrong' | 'near') {
-  if (!anchorNote(item)) {
-    revealCard(node, item, state, state === 'near' ? 'Close, it was' : undefined);
-    return;
-  }
-  const date = formatAnchorDate(item);
-  const lower = date.charAt(0).toLowerCase() + date.slice(1);
-  if (state === 'right') revealCard(node, item, state, 'Right', lower);
-  else if (state === 'near') revealCard(node, item, state, 'Close,', lower);
-  else revealCard(node, item, state, '', date);
+  revealCard(node, item, state, anchorNote(item) ? formatAnchorDate(item) : undefined);
 }
 
 /** A row card for Card Drop's timeline: a small picture, the name, and its kind or a right or wrong mark. */
@@ -122,7 +112,7 @@ export function tlCardHtml(item: HistoricalItem, state: 'right' | 'wrong' | null
 
 export function relatedHtml(item: HistoricalItem, why: string): string {
   return `<button type="button" class="related-item" data-item="${escapeHtml(item.id)}">
-    <span class="related-thumb">${artHtml(item, { alt: false })}</span>
+    <span class="related-thumb">${artHtml(item, { alt: false, small: true })}</span>
     <span class="related-text">
       <span class="related-title">${escapeHtml(item.title)}</span>
       <span class="related-why">${escapeHtml(why)}</span>

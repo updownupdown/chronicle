@@ -27,15 +27,16 @@ function syncInert() {
 
 /**
  * Bottom sheet for deep dives and settings. Closes on the X, the backdrop,
- * Escape, or the phone's back gesture.
+ * Escape, or the phone's back gesture. A `story` sheet opens on a full-width picture, so
+ * its title bar gives way to a close button that floats over the picture.
  */
-export function openSheet(opts: { title: string; full?: boolean; onClose?: () => void }): SheetHandle {
+export function openSheet(opts: { title: string; full?: boolean; story?: boolean; onClose?: () => void }): SheetHandle {
   const backdrop = el('div', { class: 'sheet-backdrop' });
   const closeBtn = el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', html: icon('close') });
   const body = el('div', { class: 'sheet-body' });
   const sheet = el(
     'div',
-    { class: `sheet${opts.full ? ' is-full' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title },
+    { class: `sheet${opts.full ? ' is-full' : ''}${opts.story ? ' is-story' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title },
     el('div', { class: 'sheet-head' }, el('div', { class: 'sheet-title', text: opts.title }), closeBtn),
     body
   );

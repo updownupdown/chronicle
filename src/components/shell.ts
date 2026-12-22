@@ -163,6 +163,8 @@ export class ModeActions implements ActionsLike {
 export interface ModeContext {
   stage: HTMLElement;
   actions: ActionsLike;
+  /** Go back to the list of games. */
+  home: () => void;
 }
 
 export interface ModeHandle {

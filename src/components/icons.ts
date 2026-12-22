@@ -53,7 +53,6 @@ const PATHS = {
   gOdd: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><circle cx="17" cy="17" r="3.6"/>',
   gApart: '<path d="M3.5 12h17"/><path d="M6.5 8.5 3.5 12l3 3.5M17.5 8.5l3 3.5-3 3.5"/><path d="M8 5v3M16 5v3M8 16v3M16 16v3"/>',
   gSort: '<path d="M4 4v16h16"/><rect x="7" y="11" width="3" height="6" rx=".8"/><rect x="12" y="7" width="3" height="10" rx=".8"/><rect x="17" y="13" width="3" height="4" rx=".8"/>',
-  gClue: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8.5 9a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3"/><circle cx="10.5" cy="14" r=".6" fill="currentColor"/>',
   home: '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/>',
   explore: '<path d="M12 3v18"/><circle cx="12" cy="6.5" r="1.6"/><path d="M12 11h6.5M12 16h-6.5"/><rect x="15" y="9" width="5.5" height="4" rx="1.2"/><rect x="3.5" y="14" width="5.5" height="4" rx="1.2"/>',
   progress: '<path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"/><path d="M12 7.5a4.5 4.5 0 1 1-4.5 4.5"/>',
@@ -100,12 +99,6 @@ export const CATEGORY_PLURAL: Record<Category, string> = {
 /** A card's kind as one small icon in a ring, named for screen readers. */
 export function categoryTag(cat: Category, onPhoto = false): string {
   return `<span class="tag tag-icon cat-${cat}${onPhoto ? ' on-photo' : ''}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], 15)}</span>`;
-}
-
-/** White icon on a coloured circle, labelled for screen readers. */
-export function categoryBadge(cat: Category, size: 'sm' | 'md' | 'lg' = 'md'): string {
-  const px = size === 'sm' ? 16 : size === 'lg' ? 24 : 20;
-  return `<span class="cat-badge cat-badge-${size} cat-${cat}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], px)}</span>`;
 }
 
 /** The trilithon: two standing stones and a lintel over a ground line, in slate. */
