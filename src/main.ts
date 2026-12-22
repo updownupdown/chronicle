@@ -124,7 +124,7 @@ async function show(route: Route, force = false) {
     pane.remove();
     return;
   }
-  const handle = mount({ stage: pane, actions: modeActions });
+  const handle = mount({ stage: pane, actions: modeActions, home: goHome });
   screen = { route, handle, pane, actions: modeActions, scrollY: 0, keep: def.keep, cat: route.startsWith('game:') ? lastCategory(route.slice(5)) : undefined };
   screens.set(route, screen);
   current = screen;
@@ -158,10 +158,11 @@ function openRoute(route: Route) {
   void show(route);
 }
 
-backBtn.addEventListener('click', () => {
+function goHome() {
   if (pushedFromHome) history.back();
   else openRoute('home');
-});
+}
+backBtn.addEventListener('click', goHome);
 
 window.addEventListener('popstate', (e) => {
   const st = e.state as { route?: unknown } | null;

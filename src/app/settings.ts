@@ -2,6 +2,7 @@ import { el } from '../lib/dom';
 import { exportSaveJson, importSaveJson, resetAllSaves } from '../lib/gameStats';
 import { openSheet, showToast } from '../components/sheet';
 import { icon, logoSvg } from '../components/icons';
+import { buzz, buzzOn, canBuzz, setBuzz } from '../lib/feedback';
 import { buildLabel, checkForUpdate, reloadToUpdate } from '../lib/update';
 
 let installPrompt: (Event & { prompt: () => Promise<void> }) | null = null;
@@ -29,7 +30,7 @@ function confirmReset(onConfirm: () => void) {
     onConfirm();
   });
   dialog.body.append(
-    el('p', { class: 'muted', text: 'This erases your best scores and today’s Daily six result. It can’t be undone.' }),
+    el('p', { class: 'muted', text: 'This erases your best scores, today’s Daily six result and the cards waiting for a second look. It can’t be undone.' }),
     el('div', { class: 'btn-pair', style: 'margin-top:16px' }, cancelBtn, eraseBtn)
   );
 }
@@ -68,8 +69,19 @@ export function openSettings(onDataChanged: () => void) {
 
   sheet.body.append(
     row('Save your scores', 'Download a file you can load on another device.', el('div', { class: 'btn-pair' }, exportBtn, importBtn, file)),
-    row('Start over', 'Erase your best scores and today’s Daily six.', resetBtn)
+    row('Start over', 'Erase your best scores, today’s Daily six and the cards you missed.', resetBtn)
   );
+
+  // Only phones whose browser can vibrate get the switch; iPhone browsers can't.
+  if (canBuzz()) {
+    const toggle = el('button', { type: 'button', class: 'switch', role: 'switch', 'aria-label': 'Vibration', 'aria-checked': String(buzzOn()) });
+    toggle.addEventListener('click', () => {
+      setBuzz(!buzzOn());
+      toggle.setAttribute('aria-checked', String(buzzOn()));
+      buzz('right');
+    });
+    sheet.body.append(row('Vibration', 'A short buzz when you answer.', toggle));
+  }
 
   if (installPrompt) {
     const installBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-small', text: 'Install' });
