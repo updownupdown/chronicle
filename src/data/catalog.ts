@@ -23,7 +23,7 @@ export const CATALOG: HistoricalItem[] = [
   ...MORE_ERAS,
   ...MORE,
   ...WORLD,
-  ...EXTRA.filter((x, i, all) => all.findIndex((y) => y.wikiSlug === x.wikiSlug) === i),
+  ...new Map([...EXTRA].reverse().map((x) => [x.wikiSlug, x])).values(),
 ]
   .map((item) => {
     const meta = META[item.id];

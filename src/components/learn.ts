@@ -66,7 +66,8 @@ function factsHtml(item: HistoricalItem): string {
 
 function matchesPerson(who: string, person: HistoricalItem, itemYear: number): boolean {
   const name = person.title.split(' (')[0].trim();
-  if (!name) return false;
+  // A plain search first: building a pattern for every card made opening this page slow.
+  if (!name || !who.includes(name)) return false;
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Require word boundaries and temporal plausibility so "Muhammad" (570) never matches "Muhammad Ali Jinnah" (1947).
   if (!new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(who)) return false;
@@ -295,6 +296,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
     img.alt = item.title;
     img.decoding = 'async';
     img.style.objectPosition = `50% ${focusY(item)}%`;
+    img.dataset.art = item.id;
     img.onload = () => {
       if (!hero.isConnected) return;
       const portrait = img.naturalHeight > img.naturalWidth * 1.05;
