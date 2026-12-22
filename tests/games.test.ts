@@ -3,7 +3,7 @@ import { CATALOG } from '../src/data/catalog';
 import { DAILY_KEY, getDaily, saveDaily } from '../src/lib/daily';
 import { buildOverlapRound, checkOverlap, livedAlongside, placedMeansYes } from '../src/lib/overlap';
 import { inOrder, pairsInOrder } from '../src/lib/score';
-import { MIN_YEAR } from '../src/lib/time';
+import { MIN_YEAR, eraInSentence } from '../src/lib/time';
 import { mappable } from '../src/modes/where';
 import { pointsFor, stretchFor, sureWidths } from '../src/modes/pinYear';
 
@@ -79,5 +79,14 @@ describe('Where on the map', () => {
       expect(Math.abs(c.coords[0])).toBeLessThanOrEqual(80);
       expect(c.place).not.toMatch(/orbit|worldwide/i);
     }
+  });
+});
+
+describe('Era names', () => {
+  it('take "the" only where English does', () => {
+    expect(eraInSentence('The Cold War')).toBe('the Cold War');
+    expect(eraInSentence('Napoleonic Era')).toBe('the Napoleonic Era');
+    expect(eraInSentence('Safavid Iran')).toBe('Safavid Iran');
+    expect(eraInSentence('Classical Greece')).toBe('Classical Greece');
   });
 });

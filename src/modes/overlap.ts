@@ -165,10 +165,11 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     setHead(i + 1);
     keep(i + 1);
     const learn = frame.body.querySelector('.learn-slot')!;
-    // One panel under the pictures: the verdict, the two lives or times drawn to scale, and the fact.
+    // One panel under the pictures: the verdict, the fact, and the two lives or times drawn to scale.
     const panel = el('div', { class: 'answer-panel', html: verdictHtml(state, title, sub) });
-    if (chart) panel.append(chart);
     panel.append(factFor(row.item));
+    if (chart) panel.append(chart);
+    body.classList.add('is-answered');
     body.append(panel);
     nameFact(body, row.item);
     learn.append(learnMore(cards));
@@ -242,7 +243,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
         : `Yes, ${people ? 'their lives overlapped' : 'they overlapped'} for ${formatDuration(res.overlapYears)}`
       : `No, ${formatDuration(res.gapYears)} separate them`;
     const [first, second] = getItemSpan(q.a)[0] <= getItemSpan(q.b)[0] ? [q.a, q.b] : [q.b, q.a];
-    const sub = q.answer ? '' : `${plainName(first)} ${people ? 'died' : 'ended'} in ${formatYear(getItemSpan(first)[1])}, before ${plainName(second)} ${people ? 'was born' : 'began'} in ${formatYear(getItemSpan(second)[0])}.`;
+    const sub = q.answer ? '' : `${plainName(first)} ${first.category === 'Person' ? 'died' : 'ended'} in ${formatYear(getItemSpan(first)[1])}, before ${plainName(second)} ${second.category === 'Person' ? 'was born' : 'began'} in ${formatYear(getItemSpan(second)[0])}.`;
     const chart = q.answer && people && res.overlapYears >= 8 ? agesPanel(q.a, q.b) : spanChart(q.a, q.b);
     settle(ok ? 'right' : 'wrong', title, `${ok ? '' : `You said ${said ? 'yes' : 'no'}. `}${sub}`.trim(), { item: q.a, note: `${q.answer ? 'Overlapped with' : 'Separate from'} ${plainName(q.b)}` }, chart, [q.a, q.b]);
   };
@@ -408,11 +409,12 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     const ok = works(p);
     const good = q.options.filter(works);
     const link = ok ? p : good[0];
-    openCards(q.options, Object.fromEntries(q.options.map((o) => [o.id, works(o) ? 'right' : o === p ? 'wrong' : null])));
-    body.querySelectorAll('.is-pickable').forEach((c) => c.classList.remove('is-pickable'));
+    // The chain is shown whole, with someone who does link the two; the other choices are done with.
+    body.querySelector('.chain-grid')?.remove();
     const middle = body.querySelector<HTMLElement>('.chain-card.is-middle')!;
-    middle.classList.add(ok ? 'is-right' : 'is-wrong');
-    middle.querySelector('.chain-text > span')!.textContent = spanText(p);
+    middle.classList.add('is-set', 'is-right');
+    middle.dataset.item = link.id;
+    middle.innerHTML = `<span class="chain-art">${artHtml(link, { alt: false })}</span><span class="chain-text"><strong>${escapeHtml(plainName(link))}</strong><span>${escapeHtml(spanText(link))}</span></span>`;
     body.querySelectorAll('.chain-card').forEach((c) => c.classList.add('is-open'));
     const diedA = getItemSpan(q.a)[1];
     const bornB = getItemSpan(q.b)[0];

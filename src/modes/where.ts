@@ -51,7 +51,7 @@ function promptFor(item: HistoricalItem): string {
       if (/discover|found\b/i.test(item.title) || item.anchorVerb === 'Discovered') return 'Where was that?';
       if (/theory|law|table|calculus|drift|proposed|message|algebra|numerals/i.test(item.title) || ['Published', 'Proposed'].includes(item.anchorVerb)) return 'Where was it worked out?';
       if (/demonstration|trial|first ran|sold|opened/i.test(`${item.title} ${item.anchorVerb}`)) return 'Where was that?';
-      return 'Where was it invented?';
+      return 'Where did it come from?';
     case 'Place':
       return 'Where is it?';
     default:
@@ -59,7 +59,7 @@ function promptFor(item: HistoricalItem): string {
   }
 }
 
-const placeOf = (item: HistoricalItem) => ASK[item.id]?.label ?? item.place ?? item.title;
+const placeOf = (item: HistoricalItem) => ASK[item.id]?.label ?? item.place?.split(';')[0] ?? item.title;
 
 /** Places too wide for one pin to be fair: whole continents, and events spread over two countries. */
 const TOO_WIDE = /\borbit\b|\bMoon\b|worldwide|\bL2\b|many places|International|^(Europe|Western Europe|Central Europe|(West|Central|Southern|East|North) Africa|Beringia|Fertile Crescent|Middle East|Hellenistic world|Roman Empire|Eastern Mediterranean|The Mediterranean world|Southeast Asia|United States|Great Lakes|North Atlantic Ocean)$|\b(and|to) (the )?[A-Z]/i;

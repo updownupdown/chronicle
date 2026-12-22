@@ -381,7 +381,7 @@ html.slate .apart-truth.is-far > span { transform: none; left: auto; right: -6px
 /* the picture must not decide the map's height, or the two grow each other */
 html.slate .ask-area.is-map .pick-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* once answered, the map gives some room to the fact and what happened nearby */
-html.slate .ask-area.is-map:has(.fact-card) .pick-map { flex: none; height: clamp(260px, 44svh, 400px); min-height: 0; }
+html.slate .ask-area.is-map:has(.fact-card) .pick-map { flex: none; height: clamp(200px, 32svh, 320px); min-height: 0; }
 
 /* the finished Card Drop line */
 html.slate .drop-tile { width: 72px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
@@ -413,6 +413,82 @@ html.slate .ask-area:has(.fact-card) .alive-year { padding: 0; }
   html.slate .ask-area.is-map:has(.fact-card) .q-art { display: none; }
 }
 html.slate .nearby-row { --tl-w: 96px; --tl-h: 122px; }
-html.slate .shelf-years { white-space: nowrap; letter-spacing: -0.03em; }
 html.slate .ba-line .ba-date { white-space: nowrap; font-size: 13px; }
 html.slate .summary-row .related-title { white-space: normal; overflow-wrap: anywhere; }
+
+/* Overlap: the pictures step back once answered, so the verdict and the fact are on screen */
+html.slate .overlap.is-answered .photo-pair .photo-card { height: clamp(112px, 20svh, 176px); aspect-ratio: auto; }
+html.slate .overlap.is-answered .photo-card.is-anchor { height: clamp(90px, 14svh, 130px); aspect-ratio: auto; }
+html.slate .overlap.is-answered .chain { gap: 8px; }
+html.slate .overlap.is-answered .chain-card { min-height: 50px; padding-block: 4px; }
+html.slate .overlap.is-answered .chain-card + .chain-card::before { top: -8px; height: 8px; }
+html.slate .overlap.is-answered .chain-art { width: 40px; height: 40px; }
+html.slate .answer-panel > .ages { padding: 0; background: none; box-shadow: none; }
+
+/* Who was alive: the year's line passes behind the names */
+html.slate .alive-lives .life-label { right: auto; max-width: 100%; z-index: 1; padding-right: 6px; background: var(--surface); }
+
+/* ------------------------------------------------------------------ small phones: every control of a question on one screen */
+@media (max-height: 640px) and (orientation: portrait) {
+  html.slate .game .game-q { font-size: 18px; line-height: 23px; }
+  html.slate .ask-area { gap: 8px; }
+  html.slate .ask-area .thumb-zone { gap: 6px; }
+  html.slate .six-zone { gap: 4px; }
+  html.slate .six-zone .six-list { gap: 5px; }
+  html.slate .six-zone .six-row-item { min-height: 46px; padding-block: 3px; }
+  html.slate .six-zone .six-thumb { width: 36px; height: 36px; }
+  html.slate .six-zone .six-name { font-size: 15px; line-height: 18px; -webkit-line-clamp: 1; }
+  html.slate .six-tries { margin: 0; }
+  html.slate .pin .poster.is-short:not(.is-open) .poster-media { height: 64px; }
+  html.slate .pin .poster.is-short:not(.is-open) .poster-text { padding: 8px 14px 10px; }
+  html.slate .pin-play { gap: 4px; }
+  html.slate .pin-play > .pin-ask,
+  html.slate .pin-play > .pin-worth { display: none; }
+  html.slate .pin-play .pin-range { font-size: 26px; line-height: 32px; min-height: 32px; }
+  html.slate .overlap { gap: 8px; }
+  html.slate .overlap .question { font-size: 18px; line-height: 23px; }
+  html.slate .photo-pair.is-place .photo-card { height: 92px; }
+  html.slate .placer { height: 150px; }
+  html.slate .placer-bar { top: 66px; }
+  html.slate .placer-said { font-size: 14px; }
+  html.slate .ask-area.is-map .q-art { max-width: 84px; }
+  html.slate .ask-area.is-map .q-card { min-height: 0; }
+  html.slate .ask-area.is-map .q-name { font-size: 18px; line-height: 22px; }
+  html.slate .ask-area.is-map .category-tag, html.slate .ask-area.is-map .cat-tag { display: none; }
+  html.slate .ask-area.is-map .pick-map { min-height: 190px; }
+  html.slate .alive-year { padding: 0; }
+  html.slate .alive-label { display: none; }
+  html.slate .alive-num { font-size: 40px; }
+  html.slate .alive-scene { margin: 0; font-size: 14px; line-height: 18px; }
+  html.slate .alive-art { aspect-ratio: 4 / 3; }
+  html.slate .alive-name { padding: 4px 6px 5px; font-size: 14px; line-height: 17px; }
+  html.slate .ba-stage { gap: 26px; }
+  html.slate .ba-new .ba-card { height: 150px; }
+  html.slate .apart-name { font-size: 15px; line-height: 18px; }
+  html.slate .apart-art { aspect-ratio: 16 / 10; }
+  html.slate .apart-num { font-size: 38px; line-height: 40px; }
+  html.slate .apart-stick { font-size: 14px; line-height: 18px; min-height: 18px; margin: 0; }
+  html.slate .shelf-name { font-size: 14px; letter-spacing: -0.02em; }
+  html.slate .overlap .chain { gap: 6px; }
+  html.slate .overlap .chain-card { min-height: 46px; padding-block: 3px; }
+  html.slate .overlap .chain-card + .chain-card::before { top: -6px; height: 6px; }
+  html.slate .overlap .chain-art { width: 36px; height: 36px; }
+  html.slate .chain-grid .photo-card { height: 74px; }
+  /* Once answered, the pictures and the map give their room to the answer. */
+  html.slate .overlap.is-answered .photo-pair .photo-card { height: 86px; }
+  html.slate .overlap.is-answered .photo-card.is-anchor { height: 60px; }
+  html.slate .overlap.is-answered .photo-card .photo-name { font-size: 14px; line-height: 17px; }
+  html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 118px; min-height: 0; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card .tag,
+  html.slate .ask-area.is-map:has(.fact-card) .q-clue { display: none; }
+  html.slate .overlap.is-answered .answer-panel { padding: 12px; }
+  html.slate .overlap.is-answered .answer-panel .verdict-sub { font-size: 14px; line-height: 18px; }
+}
+
+/* Pin the Year: the four "how sure" choices share the width evenly on the narrowest phones */
+@media (max-width: 350px) {
+  html.slate .sure-row { gap: 2px; }
+  html.slate .sure-row .sure-btn { flex: 1 1 0; min-width: 0; padding-inline: 1px; }
+  html.slate .sure-row .sure-name { font-size: 13px; letter-spacing: -0.02em; white-space: nowrap; }
+  html.slate .sure-row .sure-pts { font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+}

@@ -3,7 +3,7 @@ import { escapeHtml } from '../lib/dom';
 import { bestEra } from '../data/eraAreas';
 import { dateRange } from '../lib/fair';
 import { dropRound, keepRound, keptRound } from '../lib/rounds';
-import { formatAnchorDate, formatDuration, formatYearShort, randomShuffle, yearsBetween } from '../lib/time';
+import { formatAnchorDate, formatDuration, formatYearShort, eraInSentence, randomShuffle, upperFirst, yearsBetween } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
 import { dealFrom } from '../lib/familiarity';
@@ -27,13 +27,10 @@ const rulesOut = (e: HistoricalItem, [lo, hi]: [number, number]) => hi < e.spanS
 /** Why the age picked can't be right: "The Bronze Age ended about 1,200 years earlier." */
 function whyNot(e: HistoricalItem, item: HistoricalItem): string {
   const [lo, hi] = dateRange(item);
-  const name = withThe(e.title).replace(/^t/, 'T');
+  const name = upperFirst(eraInSentence(e.title));
   const about = lo === hi && !/^c\./.test(e.yearLabel ?? '') ? '' : 'about ';
   return e.spanEnd! < lo ? `${name} ended ${about}${formatDuration(yearsBetween(e.spanEnd!, item.year))} earlier.` : `${name} began ${about}${formatDuration(yearsBetween(e.spanStart!, item.year))} later.`;
 }
-
-/** Prefix "the " unless the era name already starts with "The ". */
-const withThe = (title: string) => (/^the\s+/i.test(title) ? `the ${title.slice(4)}` : `the ${title}`);
 
 function buildRound(): Q[] {
   const out: Q[] = [];
@@ -139,10 +136,10 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
   const answer = (choice: string) => {
     const q = deck[i];
     const ok = choice === q.right.id;
-    rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}` });
+    rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in ${eraInSentence(q.right.title)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = q.item.id;
     frame.body.querySelector('.era-slot')!.innerHTML = eraPickHtml(q, { picked: choice });
-    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}.${ok ? '' : ` ${whyNot(q.options.find((o) => o.id === choice)!, q.item)}`}`));
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${eraInSentence(q.right.title)}.${ok ? '' : ` ${whyNot(q.options.find((o) => o.id === choice)!, q.item)}`}`));
     answered('era', q.item, ok);
     showFact(frame.body, q.item);
     // Learn more about the card, the age it belongs to, and the other two choices.

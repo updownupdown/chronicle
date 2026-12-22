@@ -167,7 +167,7 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
     }
     showDate(q.odd);
     setHead(i + 0.5);
-    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `Not quite, it was ${q.odd.title}`, 'Now a bonus point: which century are the other three from?'));
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : `Not quite. The odd one out: ${q.odd.title}`, 'Now a bonus point: which century are the other three from?'));
     const choices = el('div', { class: 'bonus-row fade-in', role: 'group', 'aria-label': 'Which century are the other three from?' });
     for (const c of centuryChoices(q.c)) {
       const b = el('button', { type: 'button', class: 'bonus-btn', 'data-c': c, text: centuryLabel(c) });

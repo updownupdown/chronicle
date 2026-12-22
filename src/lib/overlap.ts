@@ -1,7 +1,7 @@
 import type { HistoricalItem } from '../types';
 import { CATALOG, ITEM_BY_ID } from '../data/catalog';
 import { aliveIn, dateRange, isExact, sureOverlap } from './fair';
-import { NOW_YEAR, randomShuffle, yearsBetween } from './time';
+import { NOW_YEAR, eraInSentence, randomShuffle, yearsBetween } from './time';
 
 /** Did they share any time? Answered yes or no. */
 export interface YesNoQuestion {
@@ -97,12 +97,7 @@ export function checkOverlap(a: HistoricalItem, b: HistoricalItem): { overlaps: 
 
 /** The name without its bracketed note: "Han Dynasty (China)" reads as "Han Dynasty". */
 export const plainName = (item: HistoricalItem): string => item.title.replace(/\s*\([^)]*\)/g, '').trim();
-const theEra = (item: HistoricalItem): string => {
-  const n = plainName(item);
-  if (/^the\s/i.test(n)) return `the ${n.slice(4)}`;
-  // Names of places, and plurals such as "Warring States", read better on their own or with "the" already there.
-  return /^(Classical Greece|Colonial|Medieval|Ancient)\b/.test(n) ? n : `the ${n}`;
-};
+const theEra = (item: HistoricalItem): string => eraInSentence(plainName(item));
 const whose = (item: HistoricalItem): string => {
   const n = plainName(item);
   return /s$/.test(n) ? `${n}’` : `${n}’s`;
