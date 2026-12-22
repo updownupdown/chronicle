@@ -1,4 +1,5 @@
 import { DAILY_KEY } from './daily';
+import { cleanMemory, MEMORY_KEY } from './memory';
 
 /** A small record per game: how often it was played and the best score. */
 export interface GameStat {
@@ -19,7 +20,8 @@ try {
   /* ignore */
 }
 
-const count = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.round(v) : 0);
+/** Counts and scores; some games give half points. */
+const count = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.round(v * 2) / 2 : 0);
 
 /** Only well-formed records, whatever a save file or old version holds. */
 function cleanStats(v: unknown): Record<string, GameStat> {
@@ -77,7 +79,8 @@ function stored(key: string): unknown {
 
 export function exportSaveJson(): string {
   const daily = stored(DAILY_KEY);
-  return JSON.stringify({ version: 3, gameStats: readAll(), ...(daily ? { dailySix: daily } : {}) }, null, 2);
+  const memory = stored(MEMORY_KEY);
+  return JSON.stringify({ version: 3, gameStats: readAll(), ...(daily ? { dailySix: daily } : {}), ...(memory ? { memory } : {}) }, null, 2);
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -97,7 +100,9 @@ export function importSaveJson(raw: string): boolean {
     const daily = isDaily(parsed.dailySix) ? parsed.dailySix : null;
     // A file saved before any game was finished is still a Chronicle file.
     const empty = isRecord(parsed.gameStats) && Object.keys(parsed.gameStats).length === 0;
-    if (!hasStats && !daily && !empty) return false;
+    const memory = isRecord(parsed.memory) ? cleanMemory(parsed.memory) : null;
+    if (!hasStats && !daily && !memory && !empty) return false;
+    if (memory) localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
     if (hasStats) localStorage.setItem(KEY, JSON.stringify(stats));
     if (daily) localStorage.setItem(DAILY_KEY, JSON.stringify(daily));
     return true;
@@ -110,6 +115,7 @@ export function resetAllSaves(): void {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(DAILY_KEY);
+    localStorage.removeItem(MEMORY_KEY);
     for (const k of Object.keys(localStorage)) if (k.startsWith('chronicle_round_')) localStorage.removeItem(k);
   } catch {
     /* ignore */
