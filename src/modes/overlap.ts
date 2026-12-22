@@ -297,7 +297,7 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     let year: number | null = null;
     const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => (hi - lo) / s <= 5) ?? 1000;
     const ticks: number[] = [];
-    for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
+    for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) if (at(y) > 6 && at(y) < 94) ticks.push(y);
     const board = el('div', { class: 'placer', tabindex: '0', role: 'slider', 'aria-label': `The year for ${plainName(q.item)}`, 'aria-valuemin': String(lo), 'aria-valuemax': String(hi) });
     board.innerHTML = `
       <span class="placer-chip"><span class="placer-art">${artHtml(q.item, { alt: false })}</span><strong>?</strong></span>
