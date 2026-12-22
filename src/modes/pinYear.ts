@@ -105,10 +105,11 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   const slider = new RangeSlider({
     onChange: (lo, hi) => {
       big.innerHTML = lo === hi ? `<span>${escapeHtml(formatYear(lo))}</span>` : `<span>${escapeHtml(formatYear(lo))}</span><small>to</small><span>${escapeHtml(formatYear(hi))}</span>`;
-      const p = pointsInside(hi - lo, stretches[i]);
+      const width = slider.years;
+      const p = pointsInside(width, stretches[i]);
       worth.innerHTML = `<span class="pin-worth-label">${lo === hi ? 'If it’s that exact year' : 'If it’s in there'}</span><span class="pin-worth-bar"><i style="width:${p / 10}%"></i></span><strong>${p.toLocaleString('en-US')} points</strong>`;
-      sureRow.querySelectorAll<HTMLElement>('.sure-btn').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.width) === hi - lo)));
-      ctx.actions.setLabel(0, lo === hi ? `Lock in ${formatYear(lo)}` : `Lock in ${formatDuration(hi - lo)}`);
+      sureRow.querySelectorAll<HTMLElement>('.sure-btn').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.width) === width)));
+      ctx.actions.setLabel(0, lo === hi ? `Lock in ${formatYear(lo)}` : `Lock in ${formatDuration(width)}`);
     },
   });
   const play = el('div', { class: 'pin-play' }, el('p', { class: 'pin-ask', text: 'Somewhere between' }), big, marksHead, slider.el, el('p', { class: 'pin-ask', text: 'How sure are you?' }), sureRow, worth);
@@ -202,7 +203,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     const stretch = stretches[i];
     // An uncertain date counts as right anywhere it could be.
     const miss = Math.min(yearMiss(item, lo), yearMiss(item, hi), lo <= item.year && item.year <= hi ? 0 : Infinity);
-    const points = pointsFor(hi - lo, miss, stretch);
+    const points = pointsFor(slider.years, miss, stretch);
     const state = miss === 0 ? 'right' : miss <= slack(item.year) ? 'near' : 'wrong';
     results.push({ item, lo, hi, points, miss, state });
     answered('pin', item, state === 'right', state === 'near');

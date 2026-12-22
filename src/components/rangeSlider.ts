@@ -56,6 +56,13 @@ export class RangeSlider {
     this.ro.observe(this.track);
   }
 
+  /** How many years wide the guess is. AD 1 stands in for the missing year 0, so AD 1 to AD 500 is 500 years. */
+  get years(): number {
+    if (this.lo === 1 && this.hi >= 10 && this.hi % 10 === 0) return this.hi;
+    if (this.hi === 1 && this.lo <= -10 && this.lo % 10 === 0) return -this.lo;
+    return this.hi - this.lo;
+  }
+
   destroy() {
     this.ro.disconnect();
   }

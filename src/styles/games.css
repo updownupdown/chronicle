@@ -480,7 +480,7 @@ html.slate .alive-lives .life-label { right: auto; max-width: 100%; z-index: 1; 
   html.slate .overlap.is-answered .photo-card .photo-name { font-size: 14px; line-height: 17px; }
   html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 118px; min-height: 0; }
   html.slate .ask-area.is-map:has(.fact-card) .q-card .tag,
-  html.slate .ask-area.is-map:has(.fact-card) .q-clue { display: none; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-ask { display: none; }
   html.slate .overlap.is-answered .answer-panel { padding: 12px; }
   html.slate .overlap.is-answered .answer-panel .verdict-sub { font-size: 14px; line-height: 18px; }
 }
@@ -491,4 +491,24 @@ html.slate .alive-lives .life-label { right: auto; max-width: 100%; z-index: 1; 
   html.slate .sure-row .sure-btn { flex: 1 1 0; min-width: 0; padding-inline: 1px; }
   html.slate .sure-row .sure-name { font-size: 13px; letter-spacing: -0.02em; white-space: nowrap; }
   html.slate .sure-row .sure-pts { font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+}
+
+/* ------------------------------------------------------------------ phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Overlap: the two cards and the line you drop one on stay on screen together */
+  html.slate .overlap .photo-pair.is-place .photo-card { height: 68px; }
+  html.slate .placer { height: 122px; }
+  html.slate .placer-bar { top: 52px; height: 30px; }
+  html.slate .overlap .chain-card { min-height: 44px; padding-block: 2px; }
+  html.slate .overlap.is-answered .photo-pair .photo-card { height: 64px; }
+  html.slate .overlap.is-answered .photo-card.is-anchor { height: 52px; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card { min-height: 0; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-card .tag,
+  html.slate .ask-area.is-map:has(.fact-card) .q-ask { display: none; }
+}
+
+/* long dates, such as "c. 2600 BC – 1900 BC", stay inside narrow pictures */
+html.slate .overlap .photo-date { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 350px) {
+  html.slate .overlap .photo-date { font-size: 12px; letter-spacing: -0.02em; padding-inline: 7px; }
 }
