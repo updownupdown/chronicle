@@ -373,3 +373,8 @@ html.slate .switch[aria-checked='true'] {
 html.slate .switch[aria-checked='true']::after {
   transform: translateX(20px);
 }
+
+html.slate .story .question {
+  padding: 0;
+  margin: 0 0 4px;
+}

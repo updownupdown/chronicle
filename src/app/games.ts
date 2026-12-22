@@ -51,7 +51,7 @@ export const GAMES: GameDef[] = [
 /** Not games of their own: Home gives each its own place above the list. */
 export const EXTRAS: GameDef[] = [
   { id: 'second', name: 'Second look', line: 'Cards you missed, asked another way', color: '#3E5C76', icon: 'refresh', load: () => import('../modes/secondLook').then((m) => m.mountSecondLook) },
-  { id: 'journeys', name: 'Journeys', line: 'Place a few cards, then read their story', color: '#3E5C76', icon: 'book', load: () => import('../modes/journeys').then((m) => m.mountJourneys) },
+  { id: 'journeys', name: 'Journeys', line: 'Short stories, told card by card', color: '#3E5C76', icon: 'book', load: () => import('../modes/journeys').then((m) => m.mountJourneys) },
 ];
 
 export const GAME_BY_ID = Object.fromEntries([...GAMES, ...EXTRAS].map((g) => [g.id, g])) as Record<GameId, GameDef>;

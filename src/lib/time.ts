@@ -89,7 +89,7 @@ export function dateNote(item: HistoricalItem): string {
   }
 }
 
-export const lowerFirst = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);
+export const lowerFirst = (t: string): string => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 
 export function hasSpan(item: HistoricalItem): boolean {
   return typeof item.spanStart === 'number' && typeof item.spanEnd === 'number' && item.spanEnd > item.spanStart;

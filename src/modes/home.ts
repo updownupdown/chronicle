@@ -93,7 +93,7 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
         <span class="today-go">${daily.done ? 'See today’s order' : 'Start'}</span>
       </button>
       <div class="game-list">
-        ${due ? rowHtml(second, due === 1 ? 'A card you missed is ready to try again' : `${due} cards you missed are ready to try again`) : ''}
+        ${due ? rowHtml(second, due === 1 ? 'One card you missed is ready' : `${due} cards you missed are ready`) : ''}
         ${rowHtml(journeys)}
       </div>
       <h2 class="eyebrow home-h">Games</h2>
