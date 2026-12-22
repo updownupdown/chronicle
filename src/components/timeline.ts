@@ -610,24 +610,3 @@ export class Timeline {
   }
 }
 
-/** Standard −10 −1 +1 +10 row for a pick timeline. */
-export function nudgeRow(tl: Timeline): HTMLElement {
-  const row = document.createElement('div');
-  row.className = 'nudge-row';
-  const steps: Array<[number, string, string]> = [
-    [-10, '−10', 'Back 10 years'],
-    [-1, '−1', 'Back 1 year'],
-    [1, '+1', 'Forward 1 year'],
-    [10, '+10', 'Forward 10 years'],
-  ];
-  for (const [n, text, label] of steps) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn btn-quiet nudge';
-    btn.textContent = text;
-    btn.setAttribute('aria-label', label);
-    btn.addEventListener('click', () => tl.nudge(n));
-    row.append(btn);
-  }
-  return row;
-}

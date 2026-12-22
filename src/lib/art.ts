@@ -1,5 +1,5 @@
 import manifestData from '../data/art-manifest.json';
-import type { ArtManifest, ArtManifestEntry, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
+import type { ArtManifest, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
 import { escapeHtml } from './dom';
 import { creditFile } from './shard';
 
@@ -20,10 +20,6 @@ function base(): string {
 
 /** Cards drawn so far, so a picture that fails can be replaced without loading the whole catalog here. */
 const drawn = new Map<string, HistoricalItem>();
-
-export function getArtEntry(item: HistoricalItem): ArtManifestEntry | null {
-  return manifest[item.id] ?? null;
-}
 
 const creditParts = new Map<string, Promise<ArtMetaMap>>();
 

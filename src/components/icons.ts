@@ -102,12 +102,6 @@ export function categoryTag(cat: Category, onPhoto = false): string {
   return `<span class="tag tag-icon cat-${cat}${onPhoto ? ' on-photo' : ''}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], 15)}</span>`;
 }
 
-/** White icon on a coloured circle, labelled for screen readers. */
-export function categoryBadge(cat: Category, size: 'sm' | 'md' | 'lg' = 'md'): string {
-  const px = size === 'sm' ? 16 : size === 'lg' ? 24 : 20;
-  return `<span class="cat-badge cat-badge-${size} cat-${cat}" role="img" aria-label="${CATEGORY_LABEL[cat]}" title="${CATEGORY_LABEL[cat]}">${icon(CATEGORY_ICON[cat], px)}</span>`;
-}
-
 /** The trilithon: two standing stones and a lintel over a ground line, in slate. */
 export function logoSvg(size = 28): string {
   return `<svg class="logo" role="img" aria-label="Chronicle" width="${size}" height="${size}" viewBox="0 0 32 32"><g fill="currentColor"><rect x="4" y="4" width="24" height="5" rx="1"/><rect x="7" y="10" width="5" height="13" rx="1"/><rect x="20" y="10" width="5" height="13" rx="1"/></g><path d="M2 25.5h28M5 28.5h22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
