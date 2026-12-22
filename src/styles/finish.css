@@ -799,6 +799,7 @@ html.slate .rs-handle::after {
 
 /* How sure are you: four choices in one panel. */
 html.slate .sure-row {
+  gap: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 4px;
@@ -817,6 +818,7 @@ html.slate .sure-btn {
   border: 0;
   border-radius: 10px;
   background: none;
+  box-shadow: none;
   color: var(--ink);
   font: inherit;
   text-align: center;
@@ -824,8 +826,14 @@ html.slate .sure-btn {
 }
 
 html.slate .sure-btn[aria-pressed='true'] {
+  box-shadow: none;
   background: var(--soft);
   color: var(--on-soft);
+}
+
+/* The chosen button already says what the guess is worth. */
+html.slate .sure-row:has([aria-pressed='true']) ~ .pin-worth {
+  visibility: hidden;
 }
 
 html.slate .sure-name {
@@ -970,5 +978,19 @@ html.slate .era-ticks > span {
 @media (max-width: 360px) {
   html.slate .action-bar .btn:not(.btn-compact) .icon {
     display: none;
+  }
+}
+
+/* Sideways, the four "how sure" choices need to clear the bottom bar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.slate .pin-ask:first-child {
+    display: none;
+  }
+
+  html.slate .pin-range,
+  html.slate .pin-range:has(small) {
+    min-height: 40px;
+    font-size: 34px;
+    line-height: 40px;
   }
 }
