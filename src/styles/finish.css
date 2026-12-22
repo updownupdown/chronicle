@@ -254,6 +254,7 @@ html.slate .summary-head {
 
 html.slate .summary-score {
   flex: none;
+  font-size: clamp(42px, 14.4vw, 56px);
 }
 
 html.slate .summary-aside {
