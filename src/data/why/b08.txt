@@ -1,0 +1,88 @@
+xe-battle-of-mohacs | It opened Hungary to Ottoman rule and brought the Habsburgs in.
+xe-first-battle-of-panipat | It founded the Mughal Empire.
+xe-sack-of-rome-1527 | It is often taken as the end of the High Renaissance in Rome.
+xe-english-reformation | It cut England off from the pope and changed its religion for good.
+xe-council-of-trent | It renewed the Catholic Church in answer to Protestantism.
+xe-potosi | Its silver paid for Spain's empire and flowed as far as China.
+xe-history-of-manila | It linked Asia and the Americas in regular trade for the first time.
+xe-battle-of-lepanto | It was the last great battle fought by rowing ships.
+xe-st-bartholomew-s-day-massacre | It deepened the religious wars that divided France.
+xe-battle-of-sekigahara | It gave the Tokugawa family control of Japan for over 250 years.
+xe-quebec-city | It became the heart of French-speaking North America.
+xe-thirty-years-war | It killed millions and reshaped central Europe.
+xe-new-amsterdam | The trading post grew into New York.
+xe-sakoku | It kept Japan largely apart from the world for over 200 years.
+xe-execution-of-charles-i | It showed that a king could be tried by his own people.
+xe-peace-of-westphalia | It is often seen as the start of the modern system of states.
+xe-great-plague-of-london | It was the last major outbreak of plague in England.
+xe-battle-of-vienna | It ended Ottoman expansion into central Europe.
+xe-glorious-revolution | It made parliament stronger than the king.
+xe-saint-petersburg | It turned Russia towards Europe.
+xe-acts-of-union-1707 | It created Great Britain.
+xe-battle-of-plassey | It began British rule in India.
+xe-seven-years-war | It was fought on several continents and left Britain the leading colonial power.
+xe-battles-of-lexington-and-concord | They began the war that created the United States.
+xe-treaty-of-paris-1783 | It made the United States an independent country.
+xe-declaration-of-the-rights-of-man-and-of-the-citi | It set out ideas of equality that still shape laws around the world.
+xe-reign-of-terror | It showed how a revolution can turn on its own people.
+xe-lewis-and-clark-expedition | It mapped a route to the Pacific and opened the West to settlement.
+xe-slave-trade-act-1807 | It ended Britain's part in the trade and turned its navy against it.
+xe-cry-of-dolores | It began Mexico's war of independence.
+xe-1815-eruption-of-mount-tambora | It caused a year without a summer across the northern half of the world.
+xe-battle-of-boyaca | It freed Colombia and turned the war against Spain.
+xe-greek-war-of-independence | It created the first new nation-state in the Balkans.
+xe-independence-of-brazil | It kept Portuguese America together as one country.
+xe-stockton-and-darlington-railway | It was the first public railway to use steam locomotives.
+xe-indian-removal-act | It forced tens of thousands of Native Americans from their homes.
+xe-slavery-abolition-act-1833 | It freed about 800,000 people in the British Empire.
+xe-first-opium-war | It forced China open to foreign trade and began a century of humiliation.
+xe-revolutions-of-1848 | It spread ideas of nationhood and rights across Europe.
+xe-seneca-falls-convention | It launched the campaign for women's votes in the United States.
+xe-taiping-rebellion | It was among the deadliest civil wars in history.
+xe-the-great-exhibition | It showed the world what industry could do.
+xe-perry-expedition | It ended Japan's isolation and set off its modernisation.
+xe-crimean-war | It changed nursing, war reporting and the balance of power in Europe.
+xe-indian-rebellion-of-1857 | It ended the East India Company's rule and brought in the British Crown.
+xe-italian-unification | It made one country out of many small states.
+xe-emancipation-reform-of-1861 | It freed more than 20 million people.
+xe-international-committee-of-the-red-cross | It created rules for protecting the wounded in war.
+xe-canadian-confederation | It created Canada as a self-governing country.
+xe-paraguayan-war | It was the deadliest war in South American history.
+xe-franco-prussian-war | It created the German Empire and a lasting grudge with France.
+xe-paris-commune | It inspired socialist movements for generations.
+xe-battle-of-the-little-bighorn | It was the greatest victory of the Plains nations, and brought a harsh response.
+xe-battle-of-isandlwana | It showed that an African army could defeat a modern European one.
+xe-berlin-conference | European powers set rules for dividing Africa without asking Africans.
+xe-lei-aurea | Brazil was the last country in the Americas to end slavery.
+xe-wounded-knee-massacre | It marked the end of armed Native resistance on the Plains.
+xe-first-sino-japanese-war | It made Japan the leading power in East Asia.
+xe-klondike-gold-rush | It drew 100,000 people north and opened up the Yukon.
+xe-spanish-american-war | It made the United States a power overseas.
+xe-boxer-rebellion | It weakened China's last dynasty beyond repair.
+xe-second-boer-war | It cost thousands of civilian lives in camps and shaped modern South Africa.
+xe-treaty-of-nanking | It gave Hong Kong to Britain.
+xe-battle-of-ayacucho | It ended Spanish rule in South America.
+xe-zulu-kingdom | Its rise redrew the map of southern Africa.
+xe-sokoto-caliphate | It became one of the largest states in nineteenth-century Africa.
+xe-muhammad-ali-dynasty | It set Egypt on the path to becoming a modern state.
+xe-tanzimat | It began the modernisation of the Ottoman state.
+xe-scramble-for-africa | It put most of Africa under European rule within 30 years.
+xe-indian-national-congress | It led India's movement for independence.
+xe-haymarket-affair | It is why much of the world marks workers' day on 1 May.
+xe-jack-the-ripper | The case shaped modern crime reporting.
+xe-dreyfus-affair | It exposed deep antisemitism and divided France.
+xe-fatehpur-sikri | It shows Akbar's blend of Persian, Hindu and Islamic design.
+xe-safavid-dynasty | It made Iran a Shia country.
+xe-battle-of-chaldiran | It fixed a border close to the one between Turkey and Iran today.
+xe-ottoman-mamluk-war-1516-1517 | It gave the Ottomans control of Islam's holy cities.
+xe-battle-of-tondibi | It ended the Songhai Empire.
+xe-imjin-war | It devastated Korea and drew China and Japan into war.
+xe-maratha-empire | It became the power that replaced the Mughals in much of India.
+xe-kingdom-of-tungning | It brought Taiwan under Qing rule.
+xe-ashanti-empire | It became one of Africa's richest and best-organised states.
+xe-nader-shah-s-invasion-of-india | It broke Mughal power and carried off the Peacock Throne.
+xe-pugachev-s-rebellion | It frightened Russia's rulers into tightening serfdom.
+xe-rebellion-of-tupac-amaru-ii | It was the largest revolt in Spanish America before independence.
+xe-pueblo-revolt | It drove the Spanish out for 12 years and helped Pueblo culture survive.
+xe-battle-of-blenheim | It stopped Louis XIV from dominating Europe.
+xe-south-sea-company | It was one of the first great stock market crashes.
