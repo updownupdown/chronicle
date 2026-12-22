@@ -514,15 +514,12 @@ html.slate .learn-why {
 }
 
 html.slate .learn-hook {
+  display: flex;
+  gap: 10px;
   padding-top: 8px;
   font-size: 16px;
   line-height: 23px;
   color: var(--ink-2);
-}
-
-html.slate .learn-hook strong {
-  font-weight: 500;
-  color: var(--ink);
 }
 
 html.slate .learn .facts.panel {

@@ -11,8 +11,7 @@ export function timeEnd(end: 'older' | 'newer'): string {
 
 /** Head the fact with the card's name, for questions with several cards in play. */
 export function nameFact(scope: ParentNode, item: HistoricalItem): void {
-  const head = scope.querySelector('.fact-card .fact-head');
-  if (head) head.textContent = item.title;
+  scope.querySelector('.fact-card .fact-text')?.prepend(el('strong', { class: 'fact-head', text: item.title }));
 }
 
 /** The chances left in a game that ends on the third miss. */

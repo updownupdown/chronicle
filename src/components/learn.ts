@@ -223,7 +223,7 @@ export function createLearn(item: HistoricalItem, opts: LearnOptions = {}): HTML
       class: 'learn-intro',
       html: `<h2 class="learn-name">${escapeHtml(item.title)}</h2>
         <p class="learn-why">${escapeHtml(item.whyItMattered || item.hook)}</p>
-        ${item.whyItMattered ? `<p class="learn-hook"><strong>Did you know?</strong> ${escapeHtml(item.hook)}</p>` : ''}`,
+        ${item.whyItMattered ? `<p class="learn-hook">${icon('sparkle', 18, 'fact-icon')}<span>${escapeHtml(item.hook)}</span></p>` : ''}`,
     })
   );
   root.append(el('div', { html: factsHtml(item) }));
