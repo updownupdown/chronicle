@@ -3,7 +3,7 @@ import { ITEM_BY_ID } from '../data/catalog';
 import { animate, el, prefersReducedMotion } from '../lib/dom';
 import { artHtml, preloadArt } from '../lib/art';
 import { dateRange, takeClear } from '../lib/fair';
-import { fame } from '../lib/familiarity';
+import { dealFrom, fame } from '../lib/familiarity';
 import { dropRound, keepRound, keptRound } from '../lib/rounds';
 import { halves, slack } from '../lib/score';
 import { anchorNote, formatAnchorDate, formatDuration, lowerFirst, formatItemDate, formatYearShort, randomShuffle, yearsBetween } from '../lib/time';
@@ -379,7 +379,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const p = PERIODS[x.period];
     const inTime = poolFor(category).filter((i) => i.year >= p.a && i.year <= p.b);
     if (x.known === 'mixed') return inTime;
-    return inTime.filter((i) => (x.known === 'well') === fame(i) >= 3);
+    return inTime.filter((i) => (x.known === 'well') === fame(i) <= 2);
   }
 
   const enough = (x: Setup) => poolOf(x).length >= ROUND_CARDS + 3;
@@ -439,14 +439,9 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
 
   /** Deal cards whose dates can be told apart, at least `gap` years from each other to begin with. */
   function deal(pool: HistoricalItem[], n: number): HistoricalItem[] {
-    let list = randomShuffle(pool);
-    // Mixed leans on cards people know, with about one surprise in three.
-    if (setup.known === 'mixed') {
-      const known = list.filter((i) => fame(i) >= 3);
-      const rest = list.filter((i) => fame(i) < 3);
-      list = [];
-      while (known.length || rest.length) list.push((Math.random() < 0.65 ? (known.shift() ?? rest.shift()) : (rest.shift() ?? known.shift()))!);
-    }
+    // Mixed follows how you have been doing; the other two are easy or hard on purpose.
+    const level = { well: 0, mixed: undefined, deep: 1 }[setup.known];
+    const list = dealFrom(pool, Math.min(pool.length, n * 3), 'drop', level);
     for (const gap of [8, 3, 1]) {
       const got = takeClear(list, n, { gap });
       if (got.length >= n) return got;
@@ -463,7 +458,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
     const pool = poolOf(setup);
     if (cards?.length) {
       deck = randomShuffle(cards);
-      const rest = randomShuffle(poolFor(category).filter((i) => fame(i) >= 3 && !cards.includes(i)));
+      const rest = randomShuffle(poolFor(category).filter((i) => fame(i) <= 2 && !cards.includes(i)));
       placed = takeClear(rest, 3, { gap: 40, already: cards });
     } else {
       const drawn = deal(pool, setup.long ? Math.min(pool.length, 60) : ROUND_CARDS + 3);
@@ -704,6 +699,7 @@ export function mountCardDrop(ctx: ModeContext): ModeHandle {
       rows,
       extra: lineNode(),
       onAgain: () => newGame(),
+      counts: !replay,
       onReplay: (items) => newGame(items),
       secondary: { label: 'Change cards', onClick: showSetup },
     });

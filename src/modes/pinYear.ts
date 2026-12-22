@@ -3,6 +3,7 @@ import { ITEM_BY_ID } from '../data/catalog';
 import { animate, el, escapeHtml } from '../lib/dom';
 import { artHtml, preloadArt } from '../lib/art';
 import { yearMiss } from '../lib/fair';
+import { dealFrom } from '../lib/familiarity';
 import { keepRound, keptRound } from '../lib/rounds';
 import { slack } from '../lib/score';
 import { formatAnchorDate, formatDuration, formatYear, hasSpan, MIN_YEAR, NOW_YEAR, randomShuffle } from '../lib/time';
@@ -85,6 +86,8 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   let stretches: [number, number][] = [];
   let i = 0;
   let results: Result[] = [];
+  /** True for a round made from cards you missed. */
+  let replay = false;
   let card: HTMLElement | null = null;
   let showMarks = recall(MARKS_KEY, true, isBool);
 
@@ -112,10 +115,11 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     frame.head.setProgress(`Round ${i + 1} of ${deck.length}`, done / deck.length, 0);
     frame.head.node.querySelector('.progress-right')!.textContent = total() === 1 ? '1 point' : `${total().toLocaleString('en-US')} points`;
   };
-  const keep = (at: number) => keepRound('pin', cat, { deck, stretches, i: at, results });
+  const keep = (at: number) => keepRound('pin', cat, { replay, deck, stretches, i: at, results });
 
   const newGame = (cards?: HistoricalItem[]) => {
-    deck = cards?.length ? randomShuffle(cards).slice(0, ROUNDS) : randomShuffle(poolFor(cat).filter((c) => c.year >= MIN_YEAR)).slice(0, ROUNDS);
+    replay = !!cards?.length;
+    deck = cards?.length ? randomShuffle(cards).slice(0, ROUNDS) : dealFrom(poolFor(cat).filter((c) => c.year >= MIN_YEAR), ROUNDS, 'pin');
     stretches = deck.map((c) => stretchFor(c.year));
     i = 0;
     results = [];
@@ -258,12 +262,13 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
       near: r.state === 'near',
       note: r.lo === r.hi && r.miss === 0 ? `Spot on: ${formatYear(r.item.year)}` : `${formatAnchorDate(r.item)}. You said ${r.lo === r.hi ? formatYear(r.lo) : `${formatYear(r.lo)} to ${formatYear(r.hi)}`}.`,
     }));
-    finishGame(ctx, frame, { gameId: 'pin', cat, score: total(), max: deck.length * 1000, caption: 'points', rows, extra: patternNode(), onAgain: () => newGame(), onReplay: (items) => newGame(items) });
+    finishGame(ctx, frame, { gameId: 'pin', cat, score: total(), max: deck.length * 1000, caption: 'points', rows, extra: patternNode(), counts: !replay, onAgain: () => newGame(), onReplay: (items) => newGame(items) });
   };
 
-  const kept = keptRound<{ deck: HistoricalItem[]; stretches: [number, number][]; i: number; results: Result[] }>('pin', cat);
+  const kept = keptRound<{ replay?: boolean; deck: HistoricalItem[]; stretches: [number, number][]; i: number; results: Result[] }>('pin', cat);
   if (kept?.deck.length && kept.stretches?.length === kept.deck.length) {
     ({ deck, stretches, i, results } = kept);
+    replay = !!kept.replay;
     if (i < deck.length) showRound(false);
     else finish();
   } else newGame();
