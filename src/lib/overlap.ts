@@ -100,7 +100,8 @@ export const plainName = (item: HistoricalItem): string => item.title.replace(/\
 const theEra = (item: HistoricalItem): string => {
   const n = plainName(item);
   if (/^the\s/i.test(n)) return `the ${n.slice(4)}`;
-  return /^Classical Greece/.test(n) ? n : `the ${n}`;
+  // Names of places, and plurals such as "Warring States", read better on their own or with "the" already there.
+  return /^(Classical Greece|Colonial|Medieval|Ancient)\b/.test(n) ? n : `the ${n}`;
 };
 const whose = (item: HistoricalItem): string => {
   const n = plainName(item);
@@ -115,8 +116,7 @@ export function placedMeansYes(q: PlaceQuestion, year: number): boolean {
 
 function placePrompt(span: HistoricalItem, item: HistoricalItem): string {
   const when = span.category === 'Person' ? `in ${whose(span)} lifetime` : `during ${theEra(span)}`;
-  const verb = item.category === 'Event' ? 'did it happen' : item.category === 'Place' ? 'was it built' : /discover|found|proposed/i.test(item.title) ? 'was that' : 'was it invented';
-  return `${plainName(item)}: ${verb} ${when}?`;
+  return `${plainName(item)}: ${when} or not?`;
 }
 
 function yesNoPrompt(a: HistoricalItem, b: HistoricalItem): string {

@@ -6,11 +6,12 @@ import { dealFrom } from '../lib/familiarity';
 import { keepRound, keptRound } from '../lib/rounds';
 import { ITEM_BY_ID } from '../data/catalog';
 import { LANDMARKS } from '../data/landmarks';
-import { formatAnchorDate, formatDuration, lowerFirst, NOW_YEAR, yearsBetween } from '../lib/time';
+import { formatAnchorDate, formatDuration, NOW_YEAR, yearsBetween } from '../lib/time';
 import { halves } from '../lib/score';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
 import { answeredAll, finishGame, gameFrame, learnMore, nextButton, showFact, type SummaryRow } from './kit';
+import { nameFact } from './play';
 
 /** The cards this game deals from, set each time it opens from the category the player picked. */
 let PLAYABLE: HistoricalItem[] = [];
@@ -212,18 +213,17 @@ export function mountYearsApart(ctx: ModeContext): ModeHandle {
     range.disabled = true;
     const slider = frame.body.querySelector('.apart-slider')!;
     slider.classList.add('is-answered', `is-${state}`);
-    slider.insertAdjacentHTML('beforeend', `<span class="apart-truth fade-in" style="left:${pctOf(q.gap)}%"><span>${q.gap.toLocaleString()}</span></span>`);
+    slider.insertAdjacentHTML('beforeend', `<span class="apart-truth fade-in${pctOf(q.gap) > 90 ? ' is-far' : ''}" style="left:${pctOf(q.gap)}%"><span>${q.gap.toLocaleString()}</span></span>`);
     // The verdict takes the question's place; your number stays in the readout, the slider shows both marks.
     showVerdict(
       frame.body,
-      verdictHtml(state, `${ok ? 'Right, ' : state === 'near' ? 'Close, ' : 'Not quite, '}${formatDuration(q.gap)} apart`, near ? 'Half a point for being close.' : '')
+      verdictHtml(state, `${ok ? 'Right, ' : state === 'near' ? 'Close, ' : 'Not quite, '}${formatDuration(q.gap)} apart`, `${near ? 'Half a point for being close. ' : ''}${yardstick(q.gap)}.`)
     );
     frame.body.querySelector('.apart-unit')!.textContent = 'years, your guess';
-    frame.body.querySelector('.apart-stick')!.textContent = `The real gap: ${lowerFirst(yardstick(q.gap))}`;
+    frame.body.querySelector('.apart-stick')!.textContent = '';
     showFact(frame.body, q.b);
+    nameFact(frame.body, q.b);
     const learn = frame.body.querySelector('.learn-slot')!;
-    const fact = frame.body.querySelector('.fact-card');
-    if (fact) learn.append(fact);
     learn.append(learnMore([q.a, q.b]));
     peeked = null;
     setHead(i + 1);

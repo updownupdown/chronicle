@@ -8,7 +8,7 @@ import { formatAnchorDate, formatDuration, formatYearShort, randomShuffle, years
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
 import { answered, finishGame, gameFrame, learnMore, nextButton, plural, showFact, type SummaryRow } from './kit';
-import { chancesHtml } from './play';
+import { nameFact, chancesHtml } from './play';
 import { icon } from '../components/icons';
 
 const CHANCES = 3;
@@ -202,6 +202,7 @@ export function mountBeforeAfter(ctx: ModeContext): ModeHandle {
       verdictHtml(ok ? 'right' : 'wrong', ok ? `Right, ${isBefore ? 'earlier' : 'later'}` : `Not quite, it came ${isBefore ? 'earlier' : 'later'}`, `${formatDuration(gap)} apart.${chances}`)
     );
     showFact(frame.body, next);
+    nameFact(frame.body, next);
     // The fact goes under the cards, so they stay where they were.
     const fact = frame.body.querySelector('.fact-card');
     if (fact) frame.body.querySelector('.ask-area')!.append(fact);

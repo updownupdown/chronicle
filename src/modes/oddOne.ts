@@ -9,7 +9,7 @@ import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
 import { icon } from '../components/icons';
 import { answered, centuryLabel, finishGame, gameFrame, learnMore, nextButton, showFact, type SummaryRow } from './kit';
-import { miniTimeline } from './play';
+import { nameFact, miniTimeline } from './play';
 
 const ROUNDS = 6;
 /** How far the odd one sits from the other three, from the first set to the last. */
@@ -202,10 +202,12 @@ export function mountOddOne(ctx: ModeContext): ModeHandle {
       { a: startOf(q.c), b: endOf(q.c), label: centuryLabel(q.c) }
     );
     const learn = frame.body.querySelector('.learn-slot')!;
-    learn.append(line);
     showFact(frame.body, q.odd);
+    nameFact(frame.body, q.odd);
+    // Under the bonus answers, which stay next to the verdict they belong to.
     const fact = frame.body.querySelector('.fact-card');
-    if (fact) learn.append(fact);
+    if (fact) choices.after(fact);
+    learn.append(line);
     learn.append(learnMore([q.odd, ...three]));
     setHead(i + 1);
     keep(i + 1);

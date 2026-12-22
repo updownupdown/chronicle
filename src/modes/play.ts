@@ -9,6 +9,12 @@ export function timeEnd(end: 'older' | 'newer'): string {
   return `<p class="time-end is-${end}">${icon(end === 'older' ? 'arrowUp' : 'arrowDown', 13)}<span>${end === 'older' ? 'Older' : 'Newer'}</span></p>`;
 }
 
+/** Head the fact with the card's name, for questions with several cards in play. */
+export function nameFact(scope: ParentNode, item: HistoricalItem): void {
+  const head = scope.querySelector('.fact-card .fact-head');
+  if (head) head.textContent = item.title;
+}
+
 /** The chances left in a game that ends on the third miss. */
 export function chancesHtml(left: number, of = 3): string {
   return `<span class="chances" role="img" aria-label="${left} of ${of} chances left">${Array.from({ length: of }, (_, k) => `<i class="${k < left ? 'is-left' : ''}"></i>`).join('')}</span>`;

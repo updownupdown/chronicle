@@ -9,8 +9,8 @@ import { formatDuration, formatYear, formatYearShort, randomShuffle, yearsBetwee
 import { icon } from '../components/icons';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml } from './common';
-import { answeredAll, finishGame, gameFrame, learnMore, nextButton, PEOPLE_WITH_SPAN, type SummaryRow } from './kit';
-import { timeEnd } from './play';
+import { answeredAll, finishGame, gameFrame, learnMore, nextButton, PEOPLE_WITH_SPAN, showFact, type SummaryRow } from './kit';
+import { nameFact, timeEnd } from './play';
 
 const ROUNDS = 5;
 const PEOPLE = PEOPLE_WITH_SPAN.filter((p) => p.spanEnd !== undefined && aliveIn(p, p.spanStart! + 1) !== null);
@@ -61,6 +61,7 @@ function lifeNote(p: HistoricalItem, year: number, full = false): string {
   const y = formatYear(year);
   if (year < p.spanStart!) return `Born ${rough}${formatDuration(yearsBetween(year, p.spanStart!))} ${full ? `after ${y}` : 'later'}`;
   if (year > p.spanEnd!) return `Died ${rough}${formatDuration(yearsBetween(year, p.spanEnd!))} before${full ? ` ${y}` : ''}`;
+  if (year === p.spanStart) return full ? `Born in ${y}` : 'Born that year';
   return `Aged ${rough}${yearsBetween(year, p.spanStart!)}${full ? ` in ${y}` : ''}`;
 }
 
@@ -192,6 +193,10 @@ export function mountAlive(ctx: ModeContext): ModeHandle {
       frame.body,
       verdictHtml(found === living.length ? 'right' : found ? 'near' : 'wrong', found === living.length ? `You found all ${living.length}` : `${found} of ${living.length} found`, 'Tap a face to read more.')
     );
+    // One fact: about someone you missed, or else the least known of those you found.
+    const told = living.find((p) => !chosen.includes(p.id)) ?? [...living].sort((x, y) => fame(y) - fame(x))[0];
+    showFact(frame.body, told);
+    nameFact(frame.body, told);
     frame.body.querySelector('.learn-slot')!.append(lives, learnMore(living));
     setHead(i + 1);
     keep(i + 1);

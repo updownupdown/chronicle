@@ -6,7 +6,7 @@ import { yearMiss } from '../lib/fair';
 import { dealFrom } from '../lib/familiarity';
 import { keepRound, keptRound } from '../lib/rounds';
 import { slack } from '../lib/score';
-import { formatAnchorDate, formatDuration, formatYear, hasSpan, MIN_YEAR, NOW_YEAR, randomShuffle } from '../lib/time';
+import { upperFirst, formatAnchorDate, formatDuration, formatYear, hasSpan, MIN_YEAR, NOW_YEAR, randomShuffle } from '../lib/time';
 import { createCard, revealAnchored, updateCard } from '../components/card';
 import { openLearnSheet, timelineNames, CAT_COLOR } from '../components/learn';
 import { frameYears, Timeline } from '../components/timeline';
@@ -75,6 +75,13 @@ export function pointsFor(width: number, miss: number, stretch: [number, number]
   return miss === 0 ? inside : Math.round(inside * 0.6 * Math.exp(-miss / slack((stretch[0] + stretch[1]) / 2)));
 }
 
+/** Four ways to say how sure you are, in years: wide, narrower, close, and the exact year. */
+export function sureWidths([lo, hi]: [number, number]): number[] {
+  const fit = (hi - lo) / 3.5;
+  const wide = [100, 200, 500, 1000, 2000].reduce((best, w) => (Math.abs(Math.log(w / fit)) < Math.abs(Math.log(best / fit)) ? w : best));
+  return [wide, wide * 0.4, wide * 0.1, 0];
+}
+
 const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean';
 
@@ -94,15 +101,17 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
   const big = el('div', { class: 'pin-range', 'aria-live': 'polite' });
   const worth = el('div', { class: 'pin-worth' });
   const marksHead = el('div', { class: 'pin-marks-head' });
+  const sureRow = el('div', { class: 'sure-row', role: 'group', 'aria-label': 'How sure are you' });
   const slider = new RangeSlider({
     onChange: (lo, hi) => {
       big.innerHTML = lo === hi ? `<span>${escapeHtml(formatYear(lo))}</span>` : `<span>${escapeHtml(formatYear(lo))}</span><small>to</small><span>${escapeHtml(formatYear(hi))}</span>`;
       const p = pointsInside(hi - lo, stretches[i]);
       worth.innerHTML = `<span class="pin-worth-label">${lo === hi ? 'If it’s that exact year' : 'If it’s in there'}</span><span class="pin-worth-bar"><i style="width:${p / 10}%"></i></span><strong>${p.toLocaleString('en-US')} points</strong>`;
-      ctx.actions.setLabel(1, lo === hi ? `Lock in ${formatYear(lo)}` : `Lock in ${formatDuration(hi - lo)}`);
+      sureRow.querySelectorAll<HTMLElement>('.sure-btn').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.width) === hi - lo)));
+      ctx.actions.setLabel(0, lo === hi ? `Lock in ${formatYear(lo)}` : `Lock in ${formatDuration(hi - lo)}`);
     },
   });
-  const play = el('div', { class: 'pin-play' }, el('p', { class: 'pin-ask', text: 'Somewhere between' }), big, marksHead, slider.el, worth);
+  const play = el('div', { class: 'pin-play' }, el('p', { class: 'pin-ask', text: 'Somewhere between' }), big, marksHead, slider.el, el('p', { class: 'pin-ask', text: 'How sure are you?' }), sureRow, worth);
   const tl = new Timeline({ window: [1000, NOW_YEAR], rows: 0 });
   const verdict = el('div', { class: 'verdict-slot' });
   const answerBox = el('div', { class: 'pin-answer' }, tl.el);
@@ -169,16 +178,20 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     learnSlot.innerHTML = '';
     play.hidden = false;
     answerBox.hidden = true;
-    ctx.actions.set([
-      { label: 'Narrower, for more points', icon: 'minus', compact: true, repeat: true, onClick: () => slider.widen(-1) },
-      { label: 'Lock in', icon: 'pin', primary: true, onClick: lockIn },
-      { label: 'Wider, to be safer', icon: 'plus', compact: true, repeat: true, onClick: () => slider.widen(1) },
-    ]);
+    ctx.actions.set([{ label: 'Lock in', icon: 'pin', primary: true, onClick: lockIn }]);
     const [lo, hi] = stretches[i];
-    const mid = (lo + hi) / 2;
-    const w = (hi - lo) * 0.24;
+    const widths = sureWidths(stretches[i]);
+    sureRow.innerHTML = '';
+    for (const w of widths) {
+      const b = el('button', { type: 'button', class: 'sure-btn', 'data-width': w, 'aria-pressed': 'false', html: `<span class="sure-name">${w ? formatDuration(w) : 'Exact'}</span><span class="sure-pts">${pointsInside(w, stretches[i]).toLocaleString('en-US')} pts</span>` });
+      b.addEventListener('click', () => slider.setWidth(w));
+      sureRow.append(b);
+    }
+    const mid = Math.round((lo + hi) / 2);
+    const w = widths[0];
     drawMarks();
     slider.reset(lo, hi, mid - w / 2, mid + w / 2);
+    slider.setWidth(w);
     if (animateIn) void animate(card, [{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(0.2,0.8,0.2,1)' });
   };
 
@@ -200,7 +213,7 @@ export function mountPinYear(ctx: ModeContext): ModeHandle {
     verdict.innerHTML = verdictHtml(
       state,
       state === 'right' ? (lo === hi ? `Spot on, ${pts}` : `Inside your range, ${pts}`) : state === 'near' ? `Close, ${pts}` : `Not quite, ${pts}`,
-      `${formatAnchorDate(item)}${miss ? `, ${formatDuration(miss)} ${side} than your range` : ''}.`
+      `${upperFirst(formatAnchorDate(item))}${miss ? `, ${formatDuration(miss)} ${side} than your range` : ''}.`
     );
     revealAnchored(card, item, state);
     const tone = state === 'right' ? 'var(--good)' : state === 'near' ? 'var(--accent)' : 'var(--miss)';

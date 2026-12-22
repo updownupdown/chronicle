@@ -25,6 +25,7 @@ import { CAT_COLOR, openLearnSheet, timelineNames } from '../components/learn';
 import { frameYears, Timeline, type TimelineBar, type TimelineMarker, type TimelineSpan } from '../components/timeline';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { answered as noteAnswer, factFor, finishGame, gameFrame, learnMore, nextButton, type SummaryRow } from './kit';
+import { nameFact } from './play';
 import { verdictHtml } from './common';
 
 type State = 'right' | 'near' | 'wrong';
@@ -165,7 +166,9 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     keep(i + 1);
     body.querySelector('.verdict-slot')!.innerHTML = verdictHtml(state, title, sub);
     const learn = frame.body.querySelector('.learn-slot')!;
-    body.append(factFor(row.item));
+    // Straight after the verdict, so it is on screen without scrolling.
+    body.querySelector('.verdict-slot')!.after(factFor(row.item));
+    nameFact(body, row.item);
     if (chart) body.append(chart);
     learn.append(learnMore(cards));
     nextButton(ctx, {
@@ -363,9 +366,9 @@ export function mountOverlap(ctx: ModeContext): ModeHandle {
     const [s0, s1] = getItemSpan(q.span);
     const when = q.answer
       ? `${plainName(q.item)}: ${formatYear(q.item.year)}.`
-      : `${plainName(q.item)}: ${formatYear(q.item.year)}, ${formatDuration(yearsBetween(q.item.year, q.item.year < s0 ? s0 : s1))} ${q.item.year < s0 ? 'before it began' : 'after the end'}.`;
+      : `${plainName(q.item)}: ${formatYear(q.item.year)}, ${formatDuration(yearsBetween(q.item.year, q.item.year < s0 ? s0 : s1))} ${q.span.category === 'Person' ? (q.item.year < s0 ? `before ${plainName(q.span)} was born` : `after ${plainName(q.span)} died`) : q.item.year < s0 ? 'before it began' : 'after it ended'}.`;
     const by = miss === 0 ? 'You placed it spot on.' : `You were ${formatDuration(miss)} out.`;
-    settle(state, state === 'near' ? `${q.answer ? 'Yes' : 'No'}, but you were close: half a point` : q.answer ? 'Yes, it was' : 'No, it wasn’t', `${when} ${by}`, { item: q.item, note: `${formatYear(q.item.year)}. You said ${formatYear(year)}.` }, spanChart(q.span, q.stays ? { ...q.item, spanEnd: q.item.year } : q.item), [q.item, q.span]);
+    settle(state, state === 'near' ? `${q.answer ? 'Yes' : 'No'}, but you were close: half a point` : q.answer ? 'Yes' : q.item.year < s0 ? 'No, it came before' : 'No, it came after', `${when} ${by}`, { item: q.item, note: `${formatYear(q.item.year)}. You said ${formatYear(year)}.` }, spanChart(q.span, q.stays ? { ...q.item, spanEnd: q.item.year } : q.item), [q.item, q.span]);
   };
 
   // ------------------------------------------------------------ handshakes

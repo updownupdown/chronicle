@@ -122,12 +122,12 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
           .join('');
         if (answer) {
           return `<div class="shelf-slot${state}" aria-label="${escapeHtml(centuryLabel(c))}, ${inIt.length} so far">
-            <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span><span class="shelf-years">${escapeHtml(shelfYears(c))}</span>
+            <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span><span class="shelf-years">${escapeHtml(shelfYears(c)).replace(' BC', '<br>BC')}</span>
             <span class="shelf-items">${thumbs}</span>
           </div>`;
         }
         return `<button type="button" class="shelf-slot${c === first ? ' is-out' : ''}" role="radio" aria-checked="${chosen === c}"${c === first ? ' disabled' : ''} data-c="${c}" aria-label="${escapeHtml(centuryLabel(c))}, ${inIt.length} so far">
-          <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span><span class="shelf-years">${escapeHtml(shelfYears(c))}</span>
+          <span class="shelf-name">${escapeHtml(shelfLabel(c))}</span><span class="shelf-years">${escapeHtml(shelfYears(c)).replace(' BC', '<br>BC')}</span>
           <span class="shelf-items">${thumbs}</span>
         </button>`;
       })
@@ -181,8 +181,6 @@ export function mountCenturySort(ctx: ModeContext): ModeHandle {
     showVerdict(frame.body, verdictHtml(ok ? 'right' : near ? 'near' : 'wrong', ok ? 'Right' : near ? 'Right on the second try' : 'Not quite', `${formatAnchorDate(it)}, the ${centuryLabel(right)}`));
     const learn = frame.body.querySelector('.learn-slot')!;
     showFact(frame.body, it);
-    const fact = frame.body.querySelector('.fact-card');
-    if (fact) learn.append(fact);
     learn.append(learnMore([it]));
     first = null;
     k++;

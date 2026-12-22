@@ -202,7 +202,7 @@ html.slate .pp-track { position: relative; height: 10px; border-radius: 5px; bac
 html.slate .pp-track::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-3); }
 html.slate .pp-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--miss); }
 html.slate .pp-track i.is-right { background: var(--good); }
-html.slate .pp-track i.is-near { background: var(--brass, #b8862d); }
+html.slate .pp-track i.is-near { background: #a07722; }
 html.slate .pp-pts { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 html.slate .rs { padding: 0 24px; }
@@ -237,8 +237,8 @@ html.slate .strip-dot { position: absolute; top: 10px; width: 10px; height: 10px
 html.slate .strip-dot.is-now { top: 7px; width: 16px; height: 16px; margin-left: -8px; background: var(--accent); }
 html.slate .strip-label { position: absolute; top: 29px; transform: translateX(-50%); color: var(--ink-3); font-size: 13px; line-height: 16px; white-space: nowrap; }
 html.slate .strip-label.is-end { left: auto; right: 0; transform: none; }
-html.slate .tl-card.is-near .tl-photo { box-shadow: 0 0 0 3px var(--brass, #b8862d); }
-html.slate .rail-count.is-near { color: var(--brass-ink, #85601c); }
+html.slate .tl-card.is-near .tl-photo { box-shadow: 0 0 0 3px #a07722; }
+html.slate .rail-count.is-near { color: #85601c; }
 html.slate .drop-line-wrap { margin: 0 -16px 8px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; }
 html.slate .drop-line { display: flex; gap: 8px; }
 html.slate .drop-tile { flex: none; }
@@ -305,7 +305,7 @@ html.slate .pick-shade { fill: rgba(34, 37, 42, 0.4); pointer-events: none; }
 html.slate .pick-ring { fill: none; stroke: #fff; pointer-events: none; }
 html.slate .pick-mark { fill: var(--ink-2); stroke: #fff; }
 html.slate .pick-mark.is-good { fill: var(--good); }
-html.slate .pick-mark.is-near { fill: var(--brass, #b8862d); }
+html.slate .pick-mark.is-near { fill: #a07722; }
 html.slate .pick-mark.is-miss { fill: var(--miss); }
 html.slate .nearby-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 8px; }
 html.slate .nearby-head h2 { margin: 0; font-size: 17px; font-weight: 500; }
@@ -322,7 +322,7 @@ html.slate .far-name { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px
 html.slate .far-track { height: 8px; border-radius: 4px; background: var(--surface-3, #e3e3df); }
 html.slate .far-track i { display: block; height: 100%; border-radius: 4px; background: var(--miss); }
 html.slate .far-track i.is-good { background: var(--good); }
-html.slate .far-track i.is-near { background: var(--brass, #b8862d); }
+html.slate .far-track i.is-near { background: #a07722; }
 html.slate .far-km { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
 html.slate .practise-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-card); }
 html.slate .practise-row p { flex: 1; margin: 0; color: var(--ink-2); font-size: 15px; line-height: 21px; }
@@ -369,3 +369,52 @@ html.slate .shelf-ends { margin-bottom: 4px; padding: 0 4px; }
 html.slate .nudge:empty { display: none; }
 html.slate .nudge p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; line-height: 21px; text-align: center; }
 html.slate .end-shelf { margin-bottom: 8px; }
+
+/* ------------------------------------------------------------------ Pin the Year: how sure are you */
+html.slate .sure-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+html.slate .sure-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 2px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font: inherit; cursor: pointer; }
+html.slate .sure-btn[aria-pressed='true'] { background: var(--soft); box-shadow: 0 0 0 2px var(--accent); }
+html.slate .sure-name { font-size: 15px; line-height: 19px; font-weight: 500; white-space: nowrap; }
+html.slate .sure-pts { color: var(--ink-2); font-size: 13px; line-height: 17px; white-space: nowrap; }
+html.slate .apart-truth.is-far > span { transform: none; left: auto; right: -6px; }
+
+/* the picture must not decide the map's height, or the two grow each other */
+html.slate .ask-area.is-map .pick-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* once answered, the map gives some room to the fact and what happened nearby */
+html.slate .ask-area.is-map:has(.fact-card) .pick-map { flex: none; height: clamp(260px, 44svh, 400px); min-height: 0; }
+
+/* the finished Card Drop line */
+html.slate .drop-tile { width: 72px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+html.slate .drop-tile > span { display: block; width: 72px; height: 90px; border-radius: 10px; overflow: hidden; }
+html.slate .drop-tile > span > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.slate .drop-tile small { display: block; margin-top: 4px; font-size: 13px; line-height: 17px; text-align: center; }
+html.slate .drop-tile.is-right > span { box-shadow: 0 0 0 2px var(--good); }
+html.slate .drop-tile.is-near > span { box-shadow: 0 0 0 2px #a07722; }
+html.slate .drop-tile.is-wrong > span { box-shadow: 0 0 0 2px var(--miss); }
+html.slate .drop-line-wrap .game-sub { position: sticky; left: 0; margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+
+/* ------------------------------------------------------------------ after the answer: pictures give way, so the fact is on screen */
+html.slate .ask-area:has(.fact-card) .thumb-zone { margin-top: 0; }
+html.slate .ask-area:has(.fact-card) .apart-art { aspect-ratio: 5 / 4; }
+html.slate .ask-area:has(.fact-card) .odd-card { aspect-ratio: auto; height: clamp(104px, 17svh, 150px); }
+html.slate .ask-area:has(.fact-card) .ba-stage { gap: 14px; }
+html.slate .ask-area:has(.fact-card) .ba-new .ba-card { height: clamp(110px, 20svh, 170px); }
+html.slate .ask-area:has(.fact-card) .alive-art { aspect-ratio: 4 / 3; }
+html.slate .ask-area:has(.fact-card) .alive-label,
+html.slate .ask-area:has(.fact-card) .alive-scene { display: none; }
+html.slate .ask-area:has(.fact-card) .alive-year { padding: 0; }
+@media (min-height: 760px) {
+  html.slate .ask-area:has(.shelf) .q-card { flex-direction: column; }
+  html.slate .ask-area:has(.shelf) .q-art { width: 100%; max-width: none; height: clamp(150px, calc(100svh - 600px), 260px); }
+  html.slate .ask-area:has(.shelf):has(.fact-card) .q-art { height: 140px; }
+}
+@media (max-height: 700px) {
+  html.slate .ask-area.is-map:has(.fact-card) .pick-map { height: 170px; }
+  html.slate .ask-area.is-map:has(.fact-card) .q-art { display: none; }
+  html.slate .ba-h:has(.fact-card) .ba-stage { order: 2; }
+  html.slate .ba-h > .fact-card { order: 1; }
+}
+html.slate .nearby-row { --tl-w: 96px; --tl-h: 122px; }
+html.slate .shelf-years { white-space: nowrap; letter-spacing: -0.03em; }
+html.slate .ba-line .ba-date { white-space: nowrap; font-size: 13px; }
+html.slate .summary-row .related-title { white-space: normal; overflow-wrap: anywhere; }

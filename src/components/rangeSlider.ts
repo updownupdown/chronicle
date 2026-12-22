@@ -66,11 +66,11 @@ export class RangeSlider {
     this.set(lo, hi);
   }
 
-  /** Make the guess wider or narrower about its middle. */
-  widen(dir: -1 | 1) {
-    const w = this.hi - this.lo;
-    const step = Math.max(1, Math.round(w * 0.12));
-    this.set(this.lo - dir * step, w <= 1 && dir < 0 ? this.lo : this.hi + dir * step);
+  /** Make the guess this many years wide, about its middle and inside the stretch. */
+  setWidth(years: number) {
+    const mid = (this.lo + this.hi) / 2;
+    const a = Math.max(this.min, Math.min(this.max - years, this.tidy(Math.round(mid - years / 2), years)));
+    this.set(a, a + years);
   }
 
   /** Cards already placed, shown above the line to steer by. */
@@ -78,6 +78,13 @@ export class RangeSlider {
     this.marks.innerHTML = html.map((m) => `<span class="rs-mark" data-year="${m.year}">${m.html}</span>`).join('');
     this.marks.hidden = html.length === 0;
     this.render();
+  }
+
+  /** Round a dragged year to tidy steps on a long stretch, unless the range is already narrow. */
+  private tidy(y: number, w: number): number {
+    const span = this.max - this.min;
+    const step = span > 1200 ? 10 : span > 500 ? 5 : 1;
+    return w < step * 3 || y <= this.min || y >= this.max ? y : Math.round(y / step) * step;
   }
 
   private set(lo: number, hi: number) {
@@ -119,7 +126,7 @@ export class RangeSlider {
   }
 
   private shift(lo: number, w: number) {
-    const a = Math.max(this.min, Math.min(this.max - w, lo));
+    const a = Math.max(this.min, Math.min(this.max - w, this.tidy(lo, w)));
     this.set(a, a + w);
   }
 
@@ -128,8 +135,8 @@ export class RangeSlider {
     if (!d || d.id !== e.pointerId) return;
     const dy = ((e.clientX - d.x) / this.width()) * (this.max - this.min);
     if (d.part === 'bar') this.shift(d.lo + dy, d.hi - d.lo);
-    else if (d.part === 'a') this.set(Math.min(d.lo + dy, d.hi), d.hi);
-    else this.set(d.lo, Math.max(d.hi + dy, d.lo));
+    else if (d.part === 'a') this.set(Math.min(this.tidy(d.lo + dy, d.hi - d.lo - dy), d.hi), d.hi);
+    else this.set(d.lo, Math.max(this.tidy(d.hi + dy, d.hi + dy - d.lo), d.lo));
   }
 
   private key(e: KeyboardEvent, part: 'a' | 'b') {
@@ -165,7 +172,7 @@ export class RangeSlider {
     // The two ends, and round years between them about every 80px.
     const span = this.max - this.min;
     const step = STEPS.find((s) => (s / span) * w >= 76) ?? 5000;
-    const end = (y: number) => (y >= NOW_YEAR ? 'Now' : formatYearShort(real(y)));
+    const end = (y: number) => (y >= NOW_YEAR ? 'Now' : real(y) > 0 && y < 1000 ? formatYear(real(y)) : formatYearShort(real(y)));
     const parts = [`<span class="is-start">${end(this.min)}</span>`, `<span class="is-end">${end(this.max)}</span>`];
     for (let y = Math.ceil(this.min / step) * step; y < this.max; y += step) {
       const px = this.x(y);
