@@ -3,9 +3,10 @@ import { escapeHtml } from '../lib/dom';
 import { bestEra } from '../data/eraAreas';
 import { dateRange } from '../lib/fair';
 import { dropRound, keepRound, keptRound } from '../lib/rounds';
-import { formatAnchorDate, formatYearShort, randomShuffle } from '../lib/time';
+import { formatAnchorDate, formatDuration, formatYearShort, randomShuffle, yearsBetween } from '../lib/time';
 import type { ModeContext, ModeHandle } from '../components/shell';
 import { showVerdict, verdictHtml, lastCategory, poolFor } from './common';
+import { timeEnd } from './play';
 import { ERAS_ONLY, finishGame, gameFrame, learnMore, nextButton, qCardHtml, type SummaryRow } from './kit';
 
 /** The cards this game deals from, set each time it opens from the category the player picked. */
@@ -21,6 +22,14 @@ interface Q {
 
 /** True when no year the card could date from falls in the age, so it is certainly a wrong answer. */
 const rulesOut = (e: HistoricalItem, [lo, hi]: [number, number]) => hi < e.spanStart! || lo > e.spanEnd!;
+
+/** Why the age picked can't be right: "The Bronze Age ended about 1,200 years earlier." */
+function whyNot(e: HistoricalItem, item: HistoricalItem): string {
+  const [lo, hi] = dateRange(item);
+  const name = withThe(e.title).replace(/^t/, 'T');
+  const about = lo === hi && !/^c\./.test(e.yearLabel ?? '') ? '' : 'about ';
+  return e.spanEnd! < lo ? `${name} ended ${about}${formatDuration(yearsBetween(e.spanEnd!, item.year))} earlier.` : `${name} began ${about}${formatDuration(yearsBetween(e.spanStart!, item.year))} later.`;
+}
 
 /** Prefix "the " unless the era name already starts with "The ". */
 const withThe = (title: string) => (/^the\s+/i.test(title) ? `the ${title.slice(4)}` : `the ${title}`);
@@ -44,7 +53,7 @@ function buildRound(): Q[] {
     const wrong = [...local, ...near, ...randomShuffle(others)].filter((e, i, a) => a.indexOf(e) === i).slice(0, 2);
     if (wrong.length < 2) continue;
     used.add(right.id);
-    out.push({ item, right, options: randomShuffle([right, ...wrong]) });
+    out.push({ item, right, options: [right, ...wrong].sort((a, b) => a.spanStart! - b.spanStart!) });
   }
   return out;
 }
@@ -111,7 +120,7 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
         ${qCardHtml(q.item)}
         <div class="thumb-zone">
           <p class="game-q">Which age does it belong to?</p>
-          <div class="era-slot">${eraPickHtml(q, null)}</div>
+          ${timeEnd('older')}<div class="era-slot">${eraPickHtml(q, null)}</div>${timeEnd('newer')}
         </div>
       </div>
       <div class="learn-slot"></div>`;
@@ -131,7 +140,7 @@ export function mountWhichEra(ctx: ModeContext): ModeHandle {
     rows.push({ item: q.item, ok, note: `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}` });
     (frame.body.querySelector('.q-card') as HTMLElement).dataset.learn = q.item.id;
     frame.body.querySelector('.era-slot')!.innerHTML = eraPickHtml(q, { picked: choice });
-    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}`));
+    showVerdict(frame.body, verdictHtml(ok ? 'right' : 'wrong', ok ? 'Right' : 'Not quite', `${formatAnchorDate(q.item)}, in ${withThe(q.right.title)}.${ok ? '' : ` ${whyNot(q.options.find((o) => o.id === choice)!, q.item)}`}`));
     // Learn more about the card, the age it belongs to, and the other two choices.
     frame.body.querySelector('.learn-slot')!.append(learnMore([q.item, q.right, ...q.options.filter((o) => o.id !== q.right.id)]));
     frame.head.setProgress(`Card ${i + 1} of ${deck.length}`, (i + 1) / deck.length, right());

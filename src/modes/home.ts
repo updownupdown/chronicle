@@ -55,7 +55,7 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
   const render = () => {
     const daily = getDaily();
     const dateText = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-    const line = daily.done ? `Done today: ${daily.score} of 6 in place. A new six comes tomorrow.` : 'Six moments to stack in time, newest on top.';
+    const line = daily.done ? `Done today: ${daily.pairs ?? 0} of 15 pairs in order. A new six comes tomorrow.` : 'Six moments to stack in time, oldest at the top.';
     root.innerHTML = `
       <p class="home-date">${escapeHtml(dateText)}</p>
       <button type="button" class="home-today" data-game="six">
@@ -68,11 +68,11 @@ export function mountHome(ctx: ModeContext, open: (id: GameId, cat?: PlayableCat
       <h2 class="eyebrow home-h">Games</h2>
       <div class="game-list">${GAMES.filter((g) => g.id !== 'six').map(gameHtml).join('')}</div>`;
     // Today's pictures come with the game's own code, after the page has drawn.
-    void import('./dailySix').then(({ todaysSix }) => {
+    void import('../lib/daily-pick').then(({ pickSix }) => {
       import('../lib/art').then(({ artHtml }) => {
         const strip = root.querySelector('.today-strip');
         if (!strip) return;
-        strip.innerHTML = todaysSix()
+        strip.innerHTML = pickSix()
           .map((it) => `<span class="today-thumb">${artHtml(it, { alt: false })}</span>`)
           .join('');
       });
