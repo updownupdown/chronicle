@@ -965,3 +965,10 @@ html.slate .era-ticks > span {
     font-size: 32px;
   }
 }
+
+/* A narrow screen has no room for a picture beside the words on the main button. */
+@media (max-width: 360px) {
+  html.slate .action-bar .btn:not(.btn-compact) .icon {
+    display: none;
+  }
+}
