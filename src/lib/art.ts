@@ -1,4 +1,5 @@
 import manifestData from '../data/art-manifest.json';
+import { ERA_ART } from '../data/eraArt';
 import type { ArtManifest, ArtMetaEntry, ArtMetaMap, HistoricalItem } from '../types';
 import { escapeHtml } from './dom';
 import { creditFile } from './shard';
@@ -21,11 +22,14 @@ function base(): string {
 /** Cards drawn so far, so a picture that fails can be replaced without loading the whole catalog here. */
 const drawn = new Map<string, HistoricalItem>();
 
+/** The card whose picture this one shows: itself, except for ages that borrow one. */
+const artId = (item: HistoricalItem): string => ERA_ART[item.id] ?? item.id;
+
 const creditParts = new Map<string, Promise<ArtMetaMap>>();
 
 /** The full picture's address and who to credit, fetched only when Learn More opens. */
 export function loadArtMeta(item: HistoricalItem): Promise<ArtMetaEntry | null> {
-  const file = creditFile(item.id);
+  const file = creditFile(artId(item));
   let part = creditParts.get(file);
   if (!part) {
     part = fetch(`${base()}${file}`)
@@ -36,12 +40,12 @@ export function loadArtMeta(item: HistoricalItem): Promise<ArtMetaEntry | null> 
       });
     creditParts.set(file, part);
   }
-  return part.then((map) => map[item.id] ?? null);
+  return part.then((map) => map[artId(item)] ?? null);
 }
 
 /** The bundled card image (small, works offline). */
 export function getArtUrl(item: HistoricalItem): string | null {
-  const entry = manifest[item.id];
+  const entry = manifest[artId(item)];
   if (!entry?.file) return null;
   const v = entry.v;
   return `${base()}${entry.file}${v ? `?v=${v}` : ''}`;
@@ -85,7 +89,7 @@ export function fallbackArtSvg(item: HistoricalItem): string {
 
 /** The whole-face portrait of a person, when one was built. */
 export function getPortraitUrl(item: HistoricalItem): string | null {
-  const entry = manifest[item.id];
+  const entry = manifest[artId(item)];
   if (item.category !== 'Person' || !entry?.pf) return null;
   return `${base()}${entry.pf}${entry.v ? `?v=${entry.v}` : ''}`;
 }
@@ -145,7 +149,7 @@ document.addEventListener(
  * head stays in view, and lean portraits without a detected face towards the top.
  */
 export function focusY(item: HistoricalItem): number {
-  const fy = manifest[item.id]?.fy;
+  const fy = manifest[artId(item)]?.fy;
   if (typeof fy === 'number') return Math.max(0, Math.min(100, Math.round(fy - 12)));
   return item.category === 'Person' ? 28 : 50;
 }
